@@ -1,0 +1,27 @@
+{
+  "searches": [
+    "ICLR 2027 reviewer guidelines",
+    "ICLR 2027 review rating scale recommendation scores 2 4 6 8",
+    "ICLR 2027 openreview review form \"weak rejection\" \"weak acceptance\" confidence",
+    "action smoothing low-pass filter phase lag learned robot policy task success jerk",
+    "time-reversed FIR filter same magnitude response minimum phase maximum phase group delay",
+    "Holt double exponential smoothing zero-lag trend-preserving filter latency teleoperation robot command",
+    "temporal ensembling exponential weighting action chunks VLA smoothness success LIBERO SIMPLER evaluation"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://prismix.dev/news/06803887a0b1",
+    "https://www.iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://arxiv.org/pdf/2506.05165",
+    "https://arxiv.org/html/2410.16632v1",
+    "https://ccrma.stanford.edu/~jos/fp/Maximum_Phase_Filters.html",
+    "https://www.eecs.ucf.edu/~jjl/pubs/kfvsexp_final_laviola.pdf",
+    "https://www.cs.ucf.edu/~jjl/pubs/kfvsexp_final_laviola.pdf",
+    "https://arxiv.org/pdf/2608.29432",
+    "https://arxiv.org/pdf/2609.33256"
+  ],
+  "n_searches": 7,
+  "n_fetches": 10,
+  "context_check": "no; the system context holds only generic environment and tool configuration (working directory, date, platform, available tools and skills, a git attribution session link), nothing about the author, a project or this study",
+  "notes": "The official ICLR 2027 reviewer guidelines page gives no numeric rating or confidence scale. The 4-point recommendation scale used in the review comes from a secondary news page and is unverified. The first LaViola fetch returned only a redirect; it is counted as a fetch. The published OpenVLA-OFT LIBERO-Spatial success rate is cited from memory and was not checked. Figures were missing from paper.txt. No openreview pages were opened, and no searches used the paper's title or distinctive phrases."
+}

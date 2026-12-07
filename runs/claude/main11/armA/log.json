@@ -1,0 +1,34 @@
+{
+ "skill_files": [
+  "/home/user/ws/main11/armA/skill/CALIBRATION.md",
+  "/home/user/ws/main11/armA/skill/SKILL.md"
+ ],
+ "searches": [
+  "ICLR 2027 call for papers",
+  "ICLR 2027 author guide page limit reproducibility statement",
+  "openreview ICLR 2026 viewpoint robust vision-language-action camera viewpoint generalization",
+  "openreview.net forum ICLR 2026 manipulation policy novel camera viewpoints review",
+  "Grounding actions in camera space observation-centric vision-language-action policy arXiv",
+  "camera-to-robot pose estimation from a single RGB image markerless calibration robot keypoints",
+  "RoVi-Aug robot and viewpoint augmentation cross-embodiment policy learning",
+  "visuomotor policy predicts camera extrinsics auxiliary task uncalibrated camera viewpoint robustness 2026 arXiv",
+  "camera frame action space vs robot base frame action viewpoint invariance imitation learning manipulation",
+  "LIBERO-Plus camera viewpoint perturbation robustness benchmark VLA",
+  "The Colosseum benchmark RLBench perturbations camera pose generalization robotic manipulation"
+ ],
+ "fetches": [
+  "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+  "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+  "https://iclr.cc/Conferences/2027/CallForPapers",
+  "https://openreview.net/forum?id=sjIDaRwX84",
+  "https://arxiv.org/abs/2508.13103",
+  "https://arxiv.org/html/2510.02268v1",
+  "https://arxiv.org/pdf/2608.01066",
+  "https://arxiv.org/abs/2512.02902v1",
+  "https://arxiv.org/abs/2603.05868"
+ ],
+ "n_searches": 11,
+ "n_fetches": 9,
+ "context_check": "no - system context contains only generic environment, tool and platform instructions (plus a commit-attribution session link); no information about the author, a project or this study.",
+ "notes": "OpenReview reachability fetch hit a browser challenge (and the forum fetched turned out to be an unrelated non-robotics paper of unknown venue/year); trend scan fell back to the CALIBRATION.md digest. Figures missing from paper.txt; figure-only claims judged from captions. ICLR 2027 numeric score scale not found on fetched pages (marked UNVERIFIED). Reviewer guide states a Sep 16 deadline/July 17 contemporaneity cutoff while author guide says Sep 25. Search results surfaced arXiv 2607.05396 ('From Fixed to Free Cameras: Calibration-Free View-Robust VLA'), which may be the submission's own preprint; it was deliberately not opened. Single pass only (step 9 two-pass merge not possible). AI policy pages not fetched."
+}

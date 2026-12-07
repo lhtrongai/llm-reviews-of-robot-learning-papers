@@ -1,0 +1,42 @@
+{
+  "skill_files": [
+    "/home/user/ws/main15/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main15/armB/skill/SKILL.md",
+    "/home/user/ws/main15/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main15/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main15/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit author guide LLM policy",
+    "\"Diffusion guidance is a controllable policy improvement operator\" openreview [DENIED by permission system, not executed; counted against budget]",
+    "diffusion policy learning from failed demonstrations negative guidance success failure conditioning robot manipulation 2026",
+    "openreview ICLR 2026 classifier-free guidance robot policy failure data official review",
+    "arxiv 2603.10980 robot failure trajectories guidance policy",
+    "diffusion policy negative demonstrations classifier-free guidance avoid failures near-miss failed trials imitation 2025",
+    "DIPOLE diffusion policy reward-maximizing reward-minimizing policies combined linearly offline RL 2026",
+    "dynamic negative guidance diffusion posterior-dependent weight analysis Koulischer 2025",
+    "robot manipulation failures mostly occur at contact final phase near-miss insertion failure analysis teleoperation dataset 2026",
+    "ICLR 2026 poster diffusion policy real-robot manipulation failure data improvement",
+    "world action model trained with failure trajectories outcome-conditioned video action diffusion success failure label 2026"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://arxiv.org/html/2605.08434v2",
+    "https://openreview.net/forum?id=P9PVdWyM3U",
+    "https://arxiv.org/html/2603.10980",
+    "https://arxiv.org/pdf/2609.29000",
+    "https://arxiv.org/html/2609.21982",
+    "https://arxiv.org/abs/2601.00898",
+    "https://arxiv.org/abs/2410.14398",
+    "https://arxiv.org/html/2607.15982v1",
+    "https://iclr.cc/virtual/2026/poster/10009283",
+    "https://www.iclr.cc/virtual/2026/poster/10009137",
+    "https://arxiv.org/html/2608.10232"
+  ],
+  "n_searches": 11,
+  "n_fetches": 14,
+  "context_check": "no - the system context outside this prompt contains only generic environment, tool and session-attribution information, nothing about the author, a project or this study",
+  "notes": "Search 2 (exact title of a cited prior work, CFGRL) was denied by the auto-mode permission classifier; it is listed and counted against the budget (10 searches actually executed). OpenReview reachability fetch (forum P9PVdWyM3U, believed to be an ICLR 2026-era paper, Policy Contrastive Decoding) returned a browser challenge, so no page content was seen; trend scan fell back to the skill's catalog views and complaint digest. Desk-reject screen controls were judged from abstract summaries (the fetch tool would not return verbatim abstracts), not page 1; negative controls could not be run (none supplied by the user; searching others' rejected papers is forbidden by the skill). ICLR 2027 rating scale not found on fetched official pages; the 1-4 scale is taken from CALIBRATION.md and marked UNVERIFIED. Official pages disagree on the full-paper deadline (Reviewer Guidelines: Sep 16; Author Guidelines: Sep 25, 2026). Step 9 (second pass with a different model) not run. p-values for secondary comparisons in the review are the reviewer's own unpaired calculations from the paper's counts and are labelled as such."
+}

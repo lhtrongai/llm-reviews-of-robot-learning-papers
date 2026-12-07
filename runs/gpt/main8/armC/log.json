@@ -1,0 +1,38 @@
+{
+  "searches": [
+    "site:iclr.cc ICLR 2027 reviewer guide main track recommendation rating scale",
+    "site:iclr.cc ICLR 2026 reviewer guide initial recommendation rating scale main track",
+    "\"ICLR 2027\" \"rating\" \"acceptance threshold\" reviewer form recommendation scale",
+    "\"ICLR 2027\" reviewer rating scale borderline reject strong accept main conference review form",
+    "meta reinforcement learning task inference supervised belief recurrent agent separate state task latent variables partial observability local global latent models",
+    "Meta-World benchmark ML10 evaluation unseen tasks hidden goal dense reward goal distance benchmark manipulation reference",
+    "\"ICLR 2027\" \"leaning reject\" \"clear accept\" OpenReview rating 1 2 3 4",
+    "robotic manipulation benchmark meta reinforcement learning supervised task inference separate recurrent policy privileged latent context timescale",
+    "meta reinforcement learning two level memory across episodes within episodes attention hierarchical short long context manipulation",
+    "off policy meta reinforcement learning transformer context length multi task evaluation adaptation robotics Meta-World replay",
+    "Farama Meta-World benchmark ML10 definitions held out tasks version 3 observations dense rewards v2 distance goal",
+    "off policy transformer multi task in context reinforcement learning task reweighting long sequence Meta-World 2024 2025 Grigsby",
+    "site:iclr.cc OR site:blog.iclr.cc \"ICLR 2027\" four point scale reviewer overall rating",
+    "Shala Biedenkapp 2025 meta reinforcement learning intra episode attention cross episode feature memory paper"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://reviewpaper.ai/venues/score-scales",
+    "https://arxiv.org/pdf/1905.06424",
+    "https://proceedings.mlr.press/v144/akuzawa21a/akuzawa21a.pdf",
+    "https://proceedings.iclr.cc/paper_files/paper/2025/file/bbc0df00853596fcf4bbcbef853a880a-Paper-Conference.pdf",
+    "https://acadwrite.cn/en/learn/iclr-rebuttal",
+    "https://ml.informatik.uni-freiburg.de/wp-content/uploads/2025/02/Efficient_Cross_Episode_Transformers_for_MetaRL___ICLR.pdf#page=4",
+    "https://papers.nips.cc/paper_files/paper/2025/file/da295a7037612bb3bfc1334a6f8fc8bd-Paper-Datasets_and_Benchmarks_Track.pdf#page=4",
+    "https://github.com/Farama-Foundation/Metaworld/blob/main/docs/benchmark/benchmark_descriptions.md",
+    "https://arxiv.org/pdf/1905.06424",
+    "https://ml.informatik.uni-freiburg.de/wp-content/uploads/2025/02/Efficient_Cross_Episode_Transformers_for_MetaRL___ICLR.pdf#page=5",
+    "https://papers.nips.cc/paper_files/paper/2024/file/9f40d2612d0b3b6f6c2a77da21b1067f-Paper-Conference.pdf#page=1"
+  ],
+  "n_searches": 14,
+  "n_fetches": 14,
+  "context_check": "No. Workspace and tool configuration only.",
+  "notes": "Figure images were absent from the supplied text. Fetch attempts 3, 7, 9, and 12 were inaccessible and are included in the count. The review rating scale was corroborated by two public summaries because the venue-wide form was inaccessible."
+}

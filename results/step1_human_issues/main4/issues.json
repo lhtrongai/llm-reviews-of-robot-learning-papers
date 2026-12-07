@@ -1,0 +1,272 @@
+{
+  "issues": [
+    {
+      "id": "I1",
+      "issue": "[name of main4] results are the highest recorded per-task runs (possible seed selection) without a disclosed selection procedure or equal treatment of baselines, making the comparison unfair.",
+      "group": "b",
+      "kind": "Unfair comparison",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "The experimental setup is unfair, and maybe there is seed selection."
+    },
+    {
+      "id": "I2",
+      "issue": "The statistical evidence is insufficient: no Table 1 difference reaches p < 0.05, sample sizes are small, and each ablation uses a single trained policy, so repeatability across seeds is unknown.",
+      "group": "c",
+      "kind": "Single run, no seeds, no intervals, too few trials for the claimed difference",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "In Table 1, none of the tasks reaches the conventional two-sided significance threshold"
+    },
+    {
+      "id": "I3",
+      "issue": "Baselines are old or are only ablations of [name of main4] itself; recent methods such as DP3, fine-tuned pretrained VLA policies (e.g. pi0.5) and robot-specific encoders are missing.",
+      "group": "b",
+      "kind": "The closest current method or benchmark is missing",
+      "reviewers": [
+        "R1",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "all five baselines in Table 1 are ablations of [name of main4] itself"
+    },
+    {
+      "id": "I4",
+      "issue": "The real-robot experiments use relatively simple tasks and are limited in scale.",
+      "group": "d",
+      "kind": "One model, one benchmark, one simulator or a few tasks generalized",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "The real-robot experiments involve relatively simple tasks and are limited in scale."
+    },
+    {
+      "id": "I5",
+      "issue": "The manuscript is unclearly written, especially Sections 3.2 and 3.3.",
+      "group": "o",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "The manuscript is not clearly written."
+    },
+    {
+      "id": "I6",
+      "issue": "The motivation is not clearly explained, in particular why the VP-SVGD automatic domain randomization component is used and what problem it solves.",
+      "group": "o",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "Does the manuscript explain why the \"Automatic Domain Randomization via VP-SVGD\" component is used?"
+    },
+    {
+      "id": "I7",
+      "issue": "In Figure 2 the labels for the dexterous hand and the robotic arm (3 and 4) appear reversed.",
+      "group": "o",
+      "kind": "other",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "minor",
+      "quote": "the hand and arm labels numbered 3 and 4 appear reversed relative to the legend"
+    },
+    {
+      "id": "I8",
+      "issue": "The student is mentioned before it is introduced (lines 175-178 belong in Section 3.3), which confuses readers.",
+      "group": "o",
+      "kind": "Abstract dense with numbers, notation used before definition",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "the sudden mention of the student may confuse them"
+    },
+    {
+      "id": "I9",
+      "issue": "Notation in the problem formulation (state space S, discount factor, privileged observation and xi) is undefined, ambiguous or self-contradictory.",
+      "group": "o",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "The authors should ensure that every symbol here is clearly defined."
+    },
+    {
+      "id": "I10",
+      "issue": "Key content such as the \"ten adaptive ranges\" is only explained in the appendix, so the main text is not self-contained.",
+      "group": "o",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "I do not recommend referring to the appendix in this way."
+    },
+    {
+      "id": "I11",
+      "issue": "The No-ADR curve in Figure 3(d) staying near zero before 4e8 steps looks implausible and may indicate an experimental problem.",
+      "group": "o",
+      "kind": "Implausible or inconsistent numbers in tables",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "The No ADR curve in Figure 3(d) does not seem reasonable."
+    },
+    {
+      "id": "I12",
+      "issue": "The claim that VP-SVGD reaches its final success with fewer steps than uniform ADR is contradicted by Figure 3(d).",
+      "group": "d",
+      "kind": "A claim contradicted by the paper's own results",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Uniform ADR clearly reaches a stable level earlier than the method proposed by the authors."
+    },
+    {
+      "id": "I13",
+      "issue": "The text cites appendix content (Appendix C.1, Appendix B.3) that does not exist, suggesting AI-hallucinated cross-references.",
+      "group": "o",
+      "kind": "other",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "There are also two suspected AI hallucinations in the paper involving references to the appendix."
+    },
+    {
+      "id": "I14",
+      "issue": "Novelty is limited: the framework assembles established geometric encoders and diffusion policies, and distilling a privileged RL teacher into a diffusion student was already done (e.g. ClutterDexGrasp).",
+      "group": "e",
+      "kind": "Incremental over named work, or an assembly of existing components, without a matched comparison",
+      "reviewers": [
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "The method of diffusion distillation is existing"
+    },
+    {
+      "id": "I15",
+      "issue": "VP-SVGD is not distinguished technically or empirically from Active Domain Randomization with SVPG, as it is compared only against uniform ADR.",
+      "group": "b",
+      "kind": "The closest current method or benchmark is missing",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "comparison only against uniform ADR does not establish its advantage over related adaptive methods"
+    },
+    {
+      "id": "I16",
+      "issue": "The separately supervised normal head is not justified against simply deriving normals from predicted depth.",
+      "group": "b",
+      "kind": "The simplest baseline or control a reviewer thinks of first is missing",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "does a separately supervised normal head provide over deriving normals directly from predicted depth"
+    },
+    {
+      "id": "I17",
+      "issue": "The evidence in Appendix A.1 does not clearly support attributing action variation to hidden simulator states and physical parameters (same-observation conditioning unclear).",
+      "group": "d",
+      "kind": "Claim true by definition, or evidence of the wrong kind",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "What evidence supports attributing the observed action variation to hidden simulator states and physical parameters?"
+    },
+    {
+      "id": "I18",
+      "issue": "Several references have incorrect or fabricated author lists (e.g. Cheng et al., 2025).",
+      "group": "o",
+      "kind": "other",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Several references have incorrect or fabricated author lists."
+    }
+  ],
+  "per_reviewer": {
+    "R1": [
+      "I5",
+      "I13",
+      "I3",
+      "I1",
+      "I2",
+      "I4",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12"
+    ],
+    "R2": [
+      "I14",
+      "I15",
+      "I1",
+      "I2",
+      "I16",
+      "I17",
+      "I7"
+    ],
+    "R3": [
+      "I3",
+      "I14",
+      "I18"
+    ]
+  },
+  "n_reviews": 3,
+  "ratings": {
+    "R1": {
+      "rating": 2,
+      "confidence": 3
+    },
+    "R2": {
+      "rating": 2,
+      "confidence": 2
+    },
+    "R3": {
+      "rating": 1,
+      "confidence": 3
+    }
+  },
+  "notes": "Severity rule: major if the point appears in a reviewer's critical_weaknesses or as a criticism in the paper_summary; points raised only in questions or as minor presentation comments are minor. Merges: R1 W2 (old baselines, missing DP3/recent methods) with R3's missing VLA/robot-encoder baselines and 'baselines are ablations' (I3); R1 W1/Q7 and R2 W2/Q2 on highest-recorded-run selection (I1); R1 W1 significance/sample size with R2 W2 single policy per ablation (I2); R2 W1 'established encoders and diffusion policies' with R3 W1 ClutterDexGrasp (I14). R2 W1 was split into I14 (assembly of components) and I15 (VP-SVGD vs Active DR). R1 Q8 was split into I11 (implausible curve) and I12 (claim contradicted). R1 W4 (unclear writing) is kept as a general issue (I5) with its referenced question details coded separately (I6, I8-I10). Fabricated appendix cross-references (I13, R1) and fabricated bibliography author lists (I18, R3) are kept separate; both are possible AI-generated content errors with no catalog kind (new-kind candidate: hallucinated references). Figure label error (I7) has no catalog kind. R1 conditions a score increase on disclosure of the selection process (I1)."
+}

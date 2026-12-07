@@ -1,0 +1,39 @@
+{
+  "searches": [
+    "site:iclr.cc ICLR 2027 reviewer guidelines overall recommendation rating scale main track",
+    "robot manipulation policy history frame selection action prediction imitation learning long context arxiv",
+    "robot manipulation event keyframes episodic memory simulation benchmark released policy arxiv",
+    "vision language action robot manipulation episodic memory learned frame eviction temporal compression arxiv",
+    "ICLR 2027 review form rating recommendation weak reject borderline reject scale confidence rubric site:iclr.cc OR site:openreview.net",
+    "robot keyframe history selection imitation learning sparse visual frames action loss arxiv",
+    "episodic memory robot manipulation event based visual keyframes dual arm simulation temporal reasoning benchmark arxiv June 2026",
+    "bounded memory robot control learned memory retention eviction compact history imitation learning temporal shortcuts manipulation arxiv",
+    "ICLR 2027 review scores 2 4 6 8 10 borderline reject overall review scale 2026",
+    "ICLR 2027 official review rating score 4 6 weak reject marginally below acceptance November 2026",
+    "robot imitation learning selective visual history sparse keyframes predicting actions long context site:arxiv.org OR site:roboticsproceedings.org",
+    "site:iclr.cc ICLR 2027 rating \"weak rejection\" \"clear acceptance\" review form",
+    "site:openreview.net \"ICLR.cc/2027/Conference/-/Official_Review\" ICLR official review form schema",
+    "long history robot imitation learning selective frame retention keyframes action robot manipulation arxiv RSS 2026"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://arxiv.org/abs/2508.19236",
+    "https://robin-lab.cs.utexas.edu/HALO/",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://arxiv.org/html/2606.20092",
+    "https://arxiv.org/abs/2606.23589",
+    "https://openreview.net/invitation?id=ICLR.cc/2027/Conference/-/Official_Review",
+    "https://arxiv.org/html/2606.20092",
+    "https://arxiv.org/html/2606.20092",
+    "https://arxiv.org/html/2603.24576v2",
+    "https://roboticsproceedings.org/rss22/p201.html",
+    "https://arxiv.org/abs/2606.20092",
+    "https://arxiv.org/html/2606.20092v3"
+  ],
+  "n_searches": 14,
+  "n_fetches": 15,
+  "context_check": "No. General workspace metadata only.",
+  "notes": "The source was a text extraction with figure graphics unavailable and some links removed. The initial batched paper output was truncated and recovered with smaller local reads. Two venue-level OpenReview form requests were inaccessible. The 1–4 rating scale was corroborated by public search results. The cited 77.5% reference and exact B3 release configuration could not be verified from the public EventVLA text consulted. Fetch counts include every explicit open or find request, including repeated URLs and inaccessible attempts. Initial artifact verification hit a PowerShell serialization error. Direct UTF-8 readback verified both files."
+}

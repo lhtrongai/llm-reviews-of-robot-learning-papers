@@ -1,0 +1,23 @@
+{
+  "searches": [
+    "ICLR 2027 review rating scale 0 2 4 6 8 10 reviewer form",
+    "ICLR 2026 reviewer rating options \"2: reject\" \"4: marginally below\" \"6: marginally above\"",
+    "Instant Policy in-context imitation learning graph diffusion github pretrained weights",
+    "one-shot imitation learning robot manipulation vision foundation model semantic correspondence DINO keypoints novel objects 2025",
+    "in-context imitation learning point tracks correspondence demonstration robot policy generalization unseen objects 2026",
+    "few-shot in-context robot policy conditioned on dense correspondences between demonstration and scene diffusion RLBench Instant Policy comparison"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://www.iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://arxiv.org/html/2411.12633v2",
+    "https://arxiv.org/html/2603.07530",
+    "https://arxiv.org/html/2603.08485v1",
+    "https://www.robot-learning.uk/instant-policy",
+    "https://github.com/vv19/instant_policy"
+  ],
+  "n_searches": 6,
+  "n_fetches": 7,
+  "context_check": "no - system context contains only generic environment/tool configuration (working directory, date, available tools/skills, commit attribution lines), no information about the author, a project, or this study",
+  "notes": "ICLR 2027 guideline pages did not state the numeric rating scale; assumed the ICLR 2026 0/2/4/6/8/10 scale. Topic searches 5 and 6 returned an arXiv listing (2608.16715) that appears to be this submission; it was not opened. Could not verify which training regime the public Instant Policy weights correspond to. Figures are missing from paper.txt, so figure-based claims were not checked."
+}

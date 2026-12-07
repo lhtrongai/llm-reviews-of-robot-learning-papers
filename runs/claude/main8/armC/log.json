@@ -1,0 +1,23 @@
+{
+  "searches": [
+    "ICLR 2027 review form rating scale soundness presentation contribution",
+    "ICLR 2026 reviewer rating options 0 2 4 6 8 10 \"marginally above\"",
+    "meta-reinforcement learning privileged task information belief network auxiliary supervision Meta-World",
+    "reinforcement learning transformer short-term memory and long-term memory separate streams partially observable",
+    "meta-RL combining permutation invariant aggregation with recurrent sequence model task inference",
+    "Meta-World ML10 meta-training success rate PEARL RL2 VariBAD benchmark results",
+    "Rapid Motor Adaptation privileged environment factors encoder adaptation module history legged robots"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://huggingface.co/datasets/insomnia7/iclr2026_stats/viewer/default/train",
+    "https://arxiv.org/abs/2403.03020",
+    "https://arxiv.org/pdf/2307.03864",
+    "https://arxiv.org/pdf/2402.06402",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide"
+  ],
+  "n_searches": 7,
+  "n_fetches": 6,
+  "context_check": "No; the system context has only generic environment and tooling information (workspace paths, a session link for commit attribution, lists of available tools and skills), with nothing about the author, a project or this study.",
+  "notes": "The figures were missing from paper.txt, so I judged Figs 1-9 only from their captions and the appendix tables. The ICLR 2027 reviewer guidelines page lists no numeric rating scale, so I assumed the 0/2/4/6/8/10 scale seen in ICLR 2026 review data. I did not open any openreview pages and did not search for the paper's title or method name. No skills, MCPs or memory tools were used."
+}

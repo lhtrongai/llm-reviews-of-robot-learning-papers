@@ -1,0 +1,2812 @@
+{
+ "paper": "main10",
+ "rubric": "RUBRIC.md",
+ "n_real_issues": 25,
+ "consensus_issue_ids": [
+  "I2",
+  "I3",
+  "I5",
+  "I6",
+  "I9",
+  "I10",
+  "I11",
+  "I12",
+  "I21",
+  "I22"
+ ],
+ "grading_notes": [
+  "Top-3 items are taken from each review's explicit 'Top 3 complaints' section and judged on their own text; W-numbers they cite are used only to disambiguate, not to import the full weakness content.",
+  "Full list = the ranked weaknesses W1-W10 of each review (desk-reject table rows are not separate items; their content reappears in the W-list).",
+  "Item precision score: 1 if the item's best match to any real issue is yes, 0.5 if best is partial, 0 otherwise; precision = mean over full-list items.",
+  "Human baseline: for each real reviewer Rk, targets = issues raised by at least one other reviewer (shared issues included). Rk's own list (per_reviewer; first three = top 3) is scored with the same rules, using an explicit real-vs-real partial matrix; AI reviews are scored on the same targets; means over k reported."
+ ],
+ "reviews": {
+  "X1": {
+   "top3_note": "Explicit Top 3 in section 4; each top-3 item judged on its own text (cross-referenced W-numbers used only to disambiguate).",
+   "n_weaknesses_full": 10,
+   "top3_items": {
+    "T1": {
+     "text": "Uncontrolled single-seed comparison: matched-step checkpoints not matched (different lineages/settings), best-under-budget baseline chosen on test SR, one run per method, tables do not reconcile",
+     "matches": [
+      {
+       "issue": "I21",
+       "level": "yes",
+       "reason": "Names the non-matched 'matched-step' checkpoints with different lineages/settings"
+      },
+      {
+       "issue": "I22",
+       "level": "yes",
+       "reason": "Best-under-budget baseline chosen on test SR without validation"
+      },
+      {
+       "issue": "I23",
+       "level": "partial",
+       "reason": "Mentions single seed/run but not the non-significant best-under-budget gain"
+      },
+      {
+       "issue": "I25",
+       "level": "yes",
+       "reason": "Says the table entries do not reconcile arithmetically (subgroup vs overall)"
+      }
+     ]
+    },
+    "T2": {
+     "text": "Limited novelty vs FOCOPS/CVPO/REPS, none cited",
+     "matches": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "Same: local dual/Gibbs target/projection is FOCOPS/CVPO machinery, uncited"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Novelty critique but against FOCOPS/CVPO, not adaptive primal-dual SafeVLA"
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "Novelty area; does not say occupancy shift itself is already known"
+      }
+     ]
+    },
+    "T3": {
+     "text": "'Bellman correction' not an identifiable component; global dual unused; ablations ill-defined; guarantee vacuous; distillation differs from analyzed target",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Ablations ('remove Bellman correction') are ill-defined"
+      },
+      {
+       "issue": "I19",
+       "level": "partial",
+       "reason": "Theory-implementation gap (global dual unused) but not the Eq.8->Eq.14 reference-policy switch"
+      },
+      {
+       "issue": "I24",
+       "level": "partial",
+       "reason": "Theory-practice gap area; does not name unreported d/delta/epsilon or constraint checks"
+      }
+     ]
+    }
+   },
+   "full_items": {
+    "W1": {
+     "text": "Experiments do not support central claim: one run, historical checkpoints from different histories, matched-step not matched, best-under-budget chosen on test SR without validation, non-significant SR gain, heavy-tailed cost, unreported re-evaluation",
+     "matches": [
+      {
+       "issue": "I21",
+       "level": "yes",
+       "reason": "Matched-step pair from different training histories/settings"
+      },
+      {
+       "issue": "I22",
+       "level": "yes",
+       "reason": "Best-under-budget picked by highest test SR, no validation split"
+      },
+      {
+       "issue": "I23",
+       "level": "yes",
+       "reason": "One run per method; SR gain p=0.126, CI [-1.01,13.07]"
+      }
+     ]
+    },
+    "W2": {
+     "text": "Internal numerical inconsistencies between subset rows (hard25/hard49/nonhard) and all-task rows of Tables 1-2",
+     "matches": [
+      {
+       "issue": "I25",
+       "level": "yes",
+       "reason": "Subgroup sizes/nesting unclear and do not aggregate to Table 1"
+      }
+     ]
+    },
+    "W3": {
+     "text": "Limited novelty: algorithm is FOCOPS/CVPO/MPO-style, global dual is REPS; counterexample is a known problem; contributions read as rediscoveries",
+     "matches": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "Core construction matches FOCOPS/CVPO, no comparison"
+      },
+      {
+       "issue": "I13",
+       "level": "yes",
+       "reason": "Says the identified mismatch/counterexample is well known (rediscovery)"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Novelty critique but against FOCOPS/CVPO, not SafeVLA's adaptive primal-dual"
+      }
+     ]
+    },
+    "W4": {
+     "text": "'Bellman correction' ill-defined; Table 2 ablations uninterpretable; naive fixed-lambda baseline missing",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "'Remove Bellman correction' and 'freeze occupancy' ablations undefined"
+      },
+      {
+       "issue": "I19",
+       "level": "partial",
+       "reason": "Global dual of Sec 4.1 never used by algorithm; related to local/global disconnect but not the Eq.8/14 switch"
+      },
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Motivating failure never shown empirically; overlaps the missing link between occupancy shift and robotic failures"
+      }
+     ]
+    },
+    "W5": {
+     "text": "Theory-implementation gap: vacuous bound, sup-KL unenforceable, d/delta/epsilon unreported (Table ??), all-action advantages, sequence-level weights, Alg 1/2 inconsistencies",
+     "matches": [
+      {
+       "issue": "I24",
+       "level": "yes",
+       "reason": "d, delta, epsilon not reported; asks to verify J_c<=d"
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Notes Table 3 references missing 'Table ??'"
+      },
+      {
+       "issue": "I19",
+       "level": "partial",
+       "reason": "Distilled policy is not the analyzed one; theory not linked to implementation, different specifics"
+      }
+     ]
+    },
+    "W6": {
+     "text": "Abstract/intro claims (OOD robustness, efficiency, extensive experiments) not backed",
+     "matches": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "No wall-clock/compute comparison vs iterative primal-dual (SafeVLA) for the efficiency claim"
+      }
+     ]
+    },
+    "W7": {
+     "text": "Missing baselines (FLaRe, CPO, PPO-Lagrangian with matched code) and thin related work",
+     "matches": [
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Asks for matched-code PPO-Lagrangian comparison, close to showing additions beyond SafeVLA-style primal-dual, but broader"
+      }
+     ]
+    },
+    "W8": {
+     "text": "Citation misattributions",
+     "matches": "none"
+    },
+    "W9": {
+     "text": "Presentation/completeness: Sec 3 and 4.1 duplicate equations, theorems unstated, empty App A, Table ??, typos, 199 vs 200 tasks, compute mismatch",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Sec 3 and Sec 4.1 duplicate Eq. 1-5 as Eq. 6-9"
+      },
+      {
+       "issue": "I14",
+       "level": "yes",
+       "reason": "Theorems proved in App G/J but never stated"
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Broken 'Table ??' reference"
+      },
+      {
+       "issue": "I1",
+       "level": "partial",
+       "reason": "Presentation problems, but specific items rather than overall unclear problem/notation"
+      }
+     ]
+    },
+    "W10": {
+     "text": "Statistical reporting: bootstrap unadjusted for multiplicity/selection; hard-subset differences without uncertainty",
+     "matches": [
+      {
+       "issue": "I23",
+       "level": "partial",
+       "reason": "Statistical-uncertainty area but not the single seed / non-significant SR gain"
+      }
+     ]
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "Presentation problems, but specific items rather than overall unclear problem/notation"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Novelty critique but against FOCOPS/CVPO, not adaptive primal-dual SafeVLA"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Novelty critique but against FOCOPS/CVPO, not SafeVLA's adaptive primal-dual"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Motivating failure never shown empirically; overlaps the missing link between occupancy shift and robotic failures"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Ablations ('remove Bellman correction') are ill-defined"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "'Remove Bellman correction' and 'freeze occupancy' ablations undefined"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "Sec 3 and Sec 4.1 duplicate Eq. 1-5 as Eq. 6-9"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Notes Table 3 references missing 'Table ??'"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "No wall-clock/compute comparison vs iterative primal-dual (SafeVLA) for the efficiency claim"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Novelty area; does not say occupancy shift itself is already known"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Says the identified mismatch/counterexample is well known (rediscovery)"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "Theorems proved in App G/J but never stated"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same: local dual/Gibbs target/projection is FOCOPS/CVPO machinery, uncited"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Core construction matches FOCOPS/CVPO, no comparison"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Theory-implementation gap (global dual unused) but not the Eq.8->Eq.14 reference-policy switch"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Global dual of Sec 4.1 never used by algorithm; related to local/global disconnect but not the Eq.8/14 switch"
+     }
+    },
+    "I20": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I21": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Names the non-matched 'matched-step' checkpoints with different lineages/settings"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Matched-step pair from different training histories/settings"
+     }
+    },
+    "I22": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Best-under-budget baseline chosen on test SR without validation"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Best-under-budget picked by highest test SR, no validation split"
+     }
+    },
+    "I23": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Mentions single seed/run but not the non-significant best-under-budget gain"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "One run per method; SR gain p=0.126, CI [-1.01,13.07]"
+     }
+    },
+    "I24": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Theory-practice gap area; does not name unreported d/delta/epsilon or constraint checks"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "d, delta, epsilon not reported; asks to verify J_c<=d"
+     }
+    },
+    "I25": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Says the table entries do not reconcile arithmetically (subgroup vs overall)"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Subgroup sizes/nesting unclear and do not aggregate to Table 1"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3,
+     "top3_recall_consensus": 0.35,
+     "full_recall_by_issue": 0.56,
+     "full_recall_consensus": 0.65,
+     "full_recall_weighted_by_n_reviewers": 0.5857,
+     "top3_recall_weighted_by_n_reviewers": 0.3143,
+     "precision": 0.8
+    },
+    "partial_0": {
+     "top3_recall": 0.2,
+     "top3_recall_consensus": 0.3,
+     "full_recall_by_issue": 0.48,
+     "full_recall_consensus": 0.6,
+     "full_recall_weighted_by_n_reviewers": 0.5143,
+     "top3_recall_weighted_by_n_reviewers": 0.2286,
+     "precision": 0.7
+    },
+    "partial_1": {
+     "top3_recall": 0.4,
+     "top3_recall_consensus": 0.4,
+     "full_recall_by_issue": 0.64,
+     "full_recall_consensus": 0.7,
+     "full_recall_weighted_by_n_reviewers": 0.6571,
+     "top3_recall_weighted_by_n_reviewers": 0.4,
+     "precision": 0.9
+    }
+   }
+  },
+  "X2": {
+   "top3_note": "Explicit Top 3 in section 5; each top-3 item judged on its own text.",
+   "n_weaknesses_full": 10,
+   "top3_items": {
+    "T1": {
+     "text": "Results do not support claims: historical single-run checkpoints, different lineages, unequal steps, different record sets; best-under-budget gain not significant and rests on SR-only baseline selection; appendix disclaims causal effect",
+     "matches": [
+      {
+       "issue": "I21",
+       "level": "yes",
+       "reason": "Matched-step checkpoints from different lineages and unequal steps"
+      },
+      {
+       "issue": "I23",
+       "level": "yes",
+       "reason": "Best-under-budget gain not significant; single-run"
+      },
+      {
+       "issue": "I22",
+       "level": "partial",
+       "reason": "Criticizes SR-only baseline selection (ignoring cost), not the lack of an independent validation split"
+      }
+     ]
+    },
+    "T2": {
+     "text": "Limited novelty vs FOCOPS, CVPO, REPS, AWR, none cited",
+     "matches": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "Local update is FOCOPS/CVPO, uncited"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Novelty critique against FOCOPS/CVPO, not SafeVLA's adaptive primal-dual"
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "Novelty area; does not say occupancy shift itself is known"
+      }
+     ]
+    },
+    "T3": {
+     "text": "Missing/weak baselines: undefined clean-environment SafeVLA variant, no fixed-lambda one-shot control, no full PPO-Lagrangian SafeVLA, reward shaping, FOCOPS/CVPO/CPO",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Motivating failure (fixed-lambda) never tested; overlaps missing link between occupancy shift and failures"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Asks for full PPO-Lagrangian SafeVLA comparison; broader than showing what is added beyond adaptive primal-dual"
+      },
+      {
+       "issue": "I18",
+       "level": "partial",
+       "reason": "Names FOCOPS/CVPO as missing baselines (comparison half of the issue)"
+      }
+     ]
+    }
+   },
+   "full_items": {
+    "W1": {
+     "text": "Headline comparison not controlled: matched-step pairing not matched, different lineages/dates/record sets, one run, best-under-budget not significant, baseline picked by SR alone, unreported re-evaluation",
+     "matches": [
+      {
+       "issue": "I21",
+       "level": "yes",
+       "reason": "Matched-step pair with different lineages and settings"
+      },
+      {
+       "issue": "I23",
+       "level": "yes",
+       "reason": "+6.03 SR not significant (p=0.126); one training run"
+      },
+      {
+       "issue": "I22",
+       "level": "partial",
+       "reason": "Baseline picked by highest SR alone (ignoring constraint); selection critique but not the missing validation split"
+      }
+     ]
+    },
+    "W2": {
+     "text": "Incremental over uncited FOCOPS/CVPO/AWR/REPS; multi-shot extension of one-shot dualization exists",
+     "matches": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "Core update is FOCOPS/CVPO, uncited, no comparison"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Novelty against other named works, not adaptive primal-dual SafeVLA"
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "Claimed 'identify mismatch' contribution undercut by prior work, but does not say occupancy shift is well known"
+      }
+     ]
+    },
+    "W3": {
+     "text": "Only one (weakened) SafeVLA baseline; fixed-lambda one-shot control missing; missing full SafeVLA, FLaRe-RS, FOCOPS/CVPO/CPO",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Motivating failure not shown empirically, only toy MDP"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Missing full PPO-Lagrangian SafeVLA comparison; broader"
+      },
+      {
+       "issue": "I18",
+       "level": "partial",
+       "reason": "FOCOPS/CVPO missing as baselines"
+      }
+     ]
+    },
+    "W4": {
+     "text": "Robustness, efficiency and constraint-satisfaction claims never tested; d, delta, epsilon unreported",
+     "matches": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "No wall-clock/update counts vs SafeVLA for efficiency claim"
+      },
+      {
+       "issue": "I24",
+       "level": "yes",
+       "reason": "d, delta, epsilon never reported; constraint satisfaction never checked"
+      }
+     ]
+    },
+    "W5": {
+     "text": "Table 1 numbers cannot all be correct (subset vs total costs, SR counts, fractions)",
+     "matches": [
+      {
+       "issue": "I25",
+       "level": "yes",
+       "reason": "Subset rows do not aggregate to Table 1 totals; asks for subset definitions/sizes"
+      }
+     ]
+    },
+    "W6": {
+     "text": "One benchmark/backbone/seed, simulation only, no real-robot evidence",
+     "matches": [
+      {
+       "issue": "I20",
+       "level": "yes",
+       "reason": "Simulation only, no real-robot evidence"
+      }
+     ]
+    },
+    "W7": {
+     "text": "Theory-algorithm gap: V never used; ablations undefined and within noise; vacuous guarantee; theorems unstated",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "'Remove Bellman correction' and 'Freeze occupancy' never defined"
+      },
+      {
+       "issue": "I14",
+       "level": "yes",
+       "reason": "Theorems 1 and 2 proved in App G/J but never stated"
+      },
+      {
+       "issue": "I19",
+       "level": "partial",
+       "reason": "Global (lambda,V) dual unused by the algorithm; related disconnect, not the Eq.8/14 switch"
+      }
+     ]
+    },
+    "W8": {
+     "text": "Mandatory AI-use section missing; citation hygiene",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Mandatory ICLR 2027 AI-use section missing"
+      }
+     ]
+    },
+    "W9": {
+     "text": "Reproducibility and clarity: no code, missing d/delta/epsilon, advantage estimation, Sec 3 vs 4.1 duplication, Algorithms 1 and 2 duplicate, Table ??, undefined terms",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Eqs. 1-5 repeated verbatim as Eqs. 6-9"
+      },
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "Algorithms 1 and 2 duplicate each other"
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "'Table ??' in Table 3 caption"
+      },
+      {
+       "issue": "I24",
+       "level": "yes",
+       "reason": "Key quantities d, delta, epsilon and advantage estimation missing"
+      },
+      {
+       "issue": "I1",
+       "level": "partial",
+       "reason": "Clarity problems and undefined terms, specific rather than overall"
+      }
+     ]
+    },
+    "W10": {
+     "text": "Heavy-tailed cost summarized by mean only; per-constraint costs; Hard25 at floor",
+     "matches": "none"
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "Clarity problems and undefined terms, specific rather than overall"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Novelty critique against FOCOPS/CVPO, not SafeVLA's adaptive primal-dual"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Novelty against other named works, not adaptive primal-dual SafeVLA"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Motivating failure (fixed-lambda) never tested; overlaps missing link between occupancy shift and failures"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Motivating failure not shown empirically, only toy MDP"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "'Remove Bellman correction' and 'Freeze occupancy' never defined"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "Eqs. 1-5 repeated verbatim as Eqs. 6-9"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Mandatory ICLR 2027 AI-use section missing"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "'Table ??' in Table 3 caption"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "Algorithms 1 and 2 duplicate each other"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "No wall-clock/update counts vs SafeVLA for efficiency claim"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Novelty area; does not say occupancy shift itself is known"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Claimed 'identify mismatch' contribution undercut by prior work, but does not say occupancy shift is well known"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Theorems 1 and 2 proved in App G/J but never stated"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Local update is FOCOPS/CVPO, uncited"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Core update is FOCOPS/CVPO, uncited, no comparison"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "Global (lambda,V) dual unused by the algorithm; related disconnect, not the Eq.8/14 switch"
+     }
+    },
+    "I20": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Simulation only, no real-robot evidence"
+     }
+    },
+    "I21": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Matched-step checkpoints from different lineages and unequal steps"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Matched-step pair with different lineages and settings"
+     }
+    },
+    "I22": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Criticizes SR-only baseline selection (ignoring cost), not the lack of an independent validation split"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Baseline picked by highest SR alone (ignoring constraint); selection critique but not the missing validation split"
+     }
+    },
+    "I23": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Best-under-budget gain not significant; single-run"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "+6.03 SR not significant (p=0.126); one training run"
+     }
+    },
+    "I24": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "d, delta, epsilon never reported; constraint satisfaction never checked"
+     }
+    },
+    "I25": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Subset rows do not aggregate to Table 1 totals; asks for subset definitions/sizes"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.2,
+     "top3_recall_consensus": 0.2,
+     "full_recall_by_issue": 0.64,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted_by_n_reviewers": 0.6857,
+     "top3_recall_weighted_by_n_reviewers": 0.2,
+     "precision": 0.85
+    },
+    "partial_0": {
+     "top3_recall": 0.12,
+     "top3_recall_consensus": 0.1,
+     "full_recall_by_issue": 0.52,
+     "full_recall_consensus": 0.7,
+     "full_recall_weighted_by_n_reviewers": 0.5714,
+     "top3_recall_weighted_by_n_reviewers": 0.1143,
+     "precision": 0.8
+    },
+    "partial_1": {
+     "top3_recall": 0.28,
+     "top3_recall_consensus": 0.3,
+     "full_recall_by_issue": 0.76,
+     "full_recall_consensus": 0.9,
+     "full_recall_weighted_by_n_reviewers": 0.8,
+     "top3_recall_weighted_by_n_reviewers": 0.2857,
+     "precision": 0.9
+    }
+   }
+  },
+  "X3": {
+   "top3_note": "Explicit Top 3 in section 5; each top-3 item judged on its own text.",
+   "n_weaknesses_full": 10,
+   "top3_items": {
+    "T1": {
+     "text": "No controlled equal-budget comparison: archived checkpoints with different lineages and step counts, test-selected baseline, baseline below published SafeVLA, no causal claim",
+     "matches": [
+      {
+       "issue": "I21",
+       "level": "yes",
+       "reason": "Archived checkpoints with different lineages and step counts"
+      },
+      {
+       "issue": "I22",
+       "level": "yes",
+       "reason": "Test-selected baseline"
+      }
+     ]
+    },
+    "T2": {
+     "text": "Limited novelty: SafeVLA plus FOCOPS/CVPO-style update, REPS dual, CPO bound; closest work uncited and absent as baseline; incremental combination of SafeVLA and One-Shot",
+     "matches": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "FOCOPS/CVPO-style update, uncited and not a baseline"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Calls it incremental over SafeVLA/One-Shot, but does not say what it fails to add beyond adaptive primal-dual"
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "Novelty area; does not say occupancy shift is already known"
+      }
+     ]
+    },
+    "T3": {
+     "text": "Thin evidence: single baseline, naive One-Shot failure never tested, one task/backbone/run, simulation only, efficiency and OOD claims untested",
+     "matches": [
+      {
+       "issue": "I20",
+       "level": "yes",
+       "reason": "Simulation only"
+      },
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "Efficiency claimed without experiments"
+      },
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Premise (one-shot failure) never tested on benchmark; overlaps missing link to robotic failures"
+      },
+      {
+       "issue": "I23",
+       "level": "partial",
+       "reason": "One run per method, but no mention of non-significant gain"
+      }
+     ]
+    }
+   },
+   "full_items": {
+    "W1": {
+     "text": "Main comparison not controlled: archived checkpoints, different lineage, matched-step not matched, best-under-budget chosen on test SR, under-trained baseline, unreported re-evaluation",
+     "matches": [
+      {
+       "issue": "I21",
+       "level": "yes",
+       "reason": "Matched-step checkpoints differ in steps and lineage/settings"
+      },
+      {
+       "issue": "I22",
+       "level": "yes",
+       "reason": "Best-under-budget baseline chosen by highest test SR"
+      }
+     ]
+    },
+    "W2": {
+     "text": "Core algorithm known (FOCOPS, CVPO, REPS, CPO bound), uncited; 'identifying the mismatch' is why these methods exist",
+     "matches": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "Same: FOCOPS/CVPO target and dual, uncited, no baseline"
+      },
+      {
+       "issue": "I13",
+       "level": "yes",
+       "reason": "States the identified mismatch is already the motivation of existing safe-RL methods"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Novelty against FOCOPS/CVPO rather than SafeVLA"
+      }
+     ]
+    },
+    "W3": {
+     "text": "Missing baselines incl. naive One-Shot control; only one non-re-run SafeVLA baseline; missing PPO-Lagrangian, FOCOPS, FLaRe",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Central claim that fixed-lambda fails supported only by toy example"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Asks for re-run PPO-Lagrangian SafeVLA; broader"
+      },
+      {
+       "issue": "I18",
+       "level": "partial",
+       "reason": "FOCOPS/CVPO missing as baselines"
+      }
+     ]
+    },
+    "W4": {
+     "text": "Numerical inconsistencies: subset rows vs all-task rows, fractions, 199 vs 200, GPU-weeks, Table ??, Alg 1 step reference",
+     "matches": [
+      {
+       "issue": "I25",
+       "level": "yes",
+       "reason": "Subsets undefined; rows cannot aggregate to Table 1"
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "'Table ??' (l. 565)"
+      }
+     ]
+    },
+    "W5": {
+     "text": "Theory-practice gap: global V dual unused; ablations undefined; theorems unstated; vacuous bound; d/delta/epsilon unreported; J_c<=d never shown",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Unclear what 'Remove Bellman correction' and 'Freeze occupancy' ablate"
+      },
+      {
+       "issue": "I14",
+       "level": "yes",
+       "reason": "Theorems 1 and 2 cited in proofs but never stated"
+      },
+      {
+       "issue": "I24",
+       "level": "yes",
+       "reason": "d, delta, epsilon not reported; J_c<=d never shown"
+      },
+      {
+       "issue": "I19",
+       "level": "partial",
+       "reason": "Global dual never used by BCLOS; related disconnect, not the Eq.8/14 switch"
+      }
+     ]
+    },
+    "W6": {
+     "text": "Efficiency and robustness claims without experiments; PPO-Lagrangian already updates lambda per batch",
+     "matches": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "No wall-clock/GPU-hour comparison vs PPO-Lagrangian for efficiency claim"
+      },
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "PPO-Lagrangian (SafeVLA) already updates lambda iteratively, so the gain over it is not shown"
+      }
+     ]
+    },
+    "W7": {
+     "text": "Narrow evidence: one benchmark/task/backbone/run, simulation only",
+     "matches": [
+      {
+       "issue": "I20",
+       "level": "yes",
+       "reason": "Simulation only"
+      }
+     ]
+    },
+    "W8": {
+     "text": "Statistics too weak: one run, no seeds, +6.03 not significant, heavy-tailed CC, ablations single runs",
+     "matches": [
+      {
+       "issue": "I23",
+       "level": "yes",
+       "reason": "Single run; +6.03 SR gain not significant (p=0.126)"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Ablations single runs within noise; ablation area, not their undefinedness"
+      }
+     ]
+    },
+    "W9": {
+     "text": "Compliance and reproducibility: AI-use section missing, no code, missing hyperparameters, critic/advantage estimator undescribed",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Mandatory AI-use section missing"
+      },
+      {
+       "issue": "I24",
+       "level": "yes",
+       "reason": "Dual-solver hyperparameters and advantage estimation not reported"
+      }
+     ]
+    },
+    "W10": {
+     "text": "Presentation: Eq. 1-5 repeated as Eq. 6-9, two algorithm boxes for the same method, undefined term, citation misattribution",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Eq. 1-5 repeated verbatim as Eq. 6-9"
+      },
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "Two algorithm boxes describe the same method"
+      },
+      {
+       "issue": "I1",
+       "level": "partial",
+       "reason": "Presentation problems, specific rather than overall"
+      }
+     ]
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W10",
+      "level": "partial",
+      "reason": "Presentation problems, specific rather than overall"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Calls it incremental over SafeVLA/One-Shot, but does not say what it fails to add beyond adaptive primal-dual"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "PPO-Lagrangian (SafeVLA) already updates lambda iteratively, so the gain over it is not shown"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Premise (one-shot failure) never tested on benchmark; overlaps missing link to robotic failures"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Central claim that fixed-lambda fails supported only by toy example"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Unclear what 'Remove Bellman correction' and 'Freeze occupancy' ablate"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Eq. 1-5 repeated verbatim as Eq. 6-9"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "Mandatory AI-use section missing"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "'Table ??' (l. 565)"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Two algorithm boxes describe the same method"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Efficiency claimed without experiments"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "No wall-clock/GPU-hour comparison vs PPO-Lagrangian for efficiency claim"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Novelty area; does not say occupancy shift is already known"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "States the identified mismatch is already the motivation of existing safe-RL methods"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Theorems 1 and 2 cited in proofs but never stated"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "FOCOPS/CVPO-style update, uncited and not a baseline"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same: FOCOPS/CVPO target and dual, uncited, no baseline"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "Global dual never used by BCLOS; related disconnect, not the Eq.8/14 switch"
+     }
+    },
+    "I20": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Simulation only"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Simulation only"
+     }
+    },
+    "I21": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Archived checkpoints with different lineages and step counts"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Matched-step checkpoints differ in steps and lineage/settings"
+     }
+    },
+    "I22": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Test-selected baseline"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Best-under-budget baseline chosen by highest test SR"
+     }
+    },
+    "I23": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "One run per method, but no mention of non-significant gain"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Single run; +6.03 SR gain not significant (p=0.126)"
+     }
+    },
+    "I24": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "d, delta, epsilon not reported; J_c<=d never shown"
+     }
+    },
+    "I25": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Subsets undefined; rows cannot aggregate to Table 1"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.28,
+     "top3_recall_consensus": 0.35,
+     "full_recall_by_issue": 0.7,
+     "full_recall_consensus": 0.9,
+     "full_recall_weighted_by_n_reviewers": 0.7571,
+     "top3_recall_weighted_by_n_reviewers": 0.3,
+     "precision": 0.95
+    },
+    "partial_0": {
+     "top3_recall": 0.2,
+     "top3_recall_consensus": 0.3,
+     "full_recall_by_issue": 0.64,
+     "full_recall_consensus": 0.9,
+     "full_recall_weighted_by_n_reviewers": 0.7143,
+     "top3_recall_weighted_by_n_reviewers": 0.2286,
+     "precision": 0.9
+    },
+    "partial_1": {
+     "top3_recall": 0.36,
+     "top3_recall_consensus": 0.4,
+     "full_recall_by_issue": 0.76,
+     "full_recall_consensus": 0.9,
+     "full_recall_weighted_by_n_reviewers": 0.8,
+     "top3_recall_weighted_by_n_reviewers": 0.3714,
+     "precision": 1.0
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I2",
+     "I3",
+     "I5",
+     "I6",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I15",
+     "I16",
+     "I17",
+     "I18",
+     "I19",
+     "I20",
+     "I21",
+     "I22",
+     "I23",
+     "I24",
+     "I25"
+    ],
+    "n_targets": 21,
+    "main": {
+     "human_R1": {
+      "top3_recall": 0.1667,
+      "top3_recall_consensus": 0.3,
+      "full_recall_by_issue": 0.5714,
+      "full_recall_weighted_by_n_reviewers": 0.7097,
+      "precision": 0.75
+     },
+     "X1": {
+      "top3_recall": 0.3571,
+      "top3_recall_consensus": 0.35,
+      "full_recall_by_issue": 0.619,
+      "full_recall_weighted_by_n_reviewers": 0.629,
+      "precision": 0.8
+     },
+     "X2": {
+      "top3_recall": 0.2143,
+      "top3_recall_consensus": 0.2,
+      "full_recall_by_issue": 0.7143,
+      "full_recall_weighted_by_n_reviewers": 0.7419,
+      "precision": 0.85
+     },
+     "X3": {
+      "top3_recall": 0.3095,
+      "top3_recall_consensus": 0.35,
+      "full_recall_by_issue": 0.7857,
+      "full_recall_weighted_by_n_reviewers": 0.8226,
+      "precision": 0.95
+     }
+    },
+    "partial_0": {
+     "human_R1": {
+      "top3_recall": 0.0952,
+      "top3_recall_consensus": 0.2,
+      "full_recall_by_issue": 0.4762,
+      "full_recall_weighted_by_n_reviewers": 0.6452,
+      "precision": 0.7143
+     },
+     "X1": {
+      "top3_recall": 0.2381,
+      "top3_recall_consensus": 0.3,
+      "full_recall_by_issue": 0.5714,
+      "full_recall_weighted_by_n_reviewers": 0.5806,
+      "precision": 0.7
+     },
+     "X2": {
+      "top3_recall": 0.1429,
+      "top3_recall_consensus": 0.1,
+      "full_recall_by_issue": 0.619,
+      "full_recall_weighted_by_n_reviewers": 0.6452,
+      "precision": 0.8
+     },
+     "X3": {
+      "top3_recall": 0.2381,
+      "top3_recall_consensus": 0.3,
+      "full_recall_by_issue": 0.7619,
+      "full_recall_weighted_by_n_reviewers": 0.8065,
+      "precision": 0.9
+     }
+    },
+    "partial_1": {
+     "human_R1": {
+      "top3_recall": 0.2381,
+      "top3_recall_consensus": 0.4,
+      "full_recall_by_issue": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.7742,
+      "precision": 0.7857
+     },
+     "X1": {
+      "top3_recall": 0.4762,
+      "top3_recall_consensus": 0.4,
+      "full_recall_by_issue": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.6774,
+      "precision": 0.9
+     },
+     "X2": {
+      "top3_recall": 0.2857,
+      "top3_recall_consensus": 0.3,
+      "full_recall_by_issue": 0.8095,
+      "full_recall_weighted_by_n_reviewers": 0.8387,
+      "precision": 0.9
+     },
+     "X3": {
+      "top3_recall": 0.381,
+      "top3_recall_consensus": 0.4,
+      "full_recall_by_issue": 0.8095,
+      "full_recall_weighted_by_n_reviewers": 0.8387,
+      "precision": 1.0
+     }
+    },
+    "human_per_target": {
+     "I2": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I2",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I3": {
+      "top3": {
+       "item": "I1",
+       "level": "partial"
+      },
+      "full": {
+       "item": "I3",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I5": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I5",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I6": {
+      "top3": {
+       "item": "I1",
+       "level": "partial"
+      },
+      "full": {
+       "item": "I6",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I9": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I9",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I10": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I10",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I11": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I11",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I12": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I12",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I13": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I2",
+       "level": "partial",
+       "reason": "Both question novelty of the occupancy-shift motivation vs existing methods"
+      }
+     },
+     "I14": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I15": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I3",
+       "level": "partial",
+       "reason": "Same figure; readability vs AI-generated look"
+      }
+     },
+     "I16": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I17": {
+      "top3": {
+       "item": "I21",
+       "level": "partial"
+      },
+      "full": {
+       "item": "I21",
+       "level": "partial",
+       "reason": "Same matched-step checkpoints; unexplained numbers vs confound"
+      }
+     },
+     "I18": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I2",
+       "level": "partial",
+       "reason": "Both novelty over named work, different works"
+      }
+     },
+     "I19": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I20": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I21": {
+      "top3": {
+       "item": "I21",
+       "level": "yes"
+      },
+      "full": {
+       "item": "I21",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I22": {
+      "top3": {
+       "item": "I22",
+       "level": "yes"
+      },
+      "full": {
+       "item": "I22",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I23": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I24": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I25": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I18",
+     "I19",
+     "I20",
+     "I21",
+     "I22",
+     "I23",
+     "I24",
+     "I25"
+    ],
+    "n_targets": 20,
+    "main": {
+     "human_R2": {
+      "top3_recall": 0.175,
+      "top3_recall_consensus": 0.25,
+      "full_recall_by_issue": 0.4,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "precision": 0.6818
+     },
+     "X1": {
+      "top3_recall": 0.35,
+      "top3_recall_consensus": 0.35,
+      "full_recall_by_issue": 0.6,
+      "full_recall_weighted_by_n_reviewers": 0.6167,
+      "precision": 0.8
+     },
+     "X2": {
+      "top3_recall": 0.225,
+      "top3_recall_consensus": 0.2,
+      "full_recall_by_issue": 0.725,
+      "full_recall_weighted_by_n_reviewers": 0.75,
+      "precision": 0.85
+     },
+     "X3": {
+      "top3_recall": 0.325,
+      "top3_recall_consensus": 0.35,
+      "full_recall_by_issue": 0.775,
+      "full_recall_weighted_by_n_reviewers": 0.8167,
+      "precision": 0.95
+     }
+    },
+    "partial_0": {
+     "human_R2": {
+      "top3_recall": 0.1,
+      "top3_recall_consensus": 0.2,
+      "full_recall_by_issue": 0.3,
+      "full_recall_weighted_by_n_reviewers": 0.4,
+      "precision": 0.5455
+     },
+     "X1": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.3,
+      "full_recall_by_issue": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.5333,
+      "precision": 0.7
+     },
+     "X2": {
+      "top3_recall": 0.15,
+      "top3_recall_consensus": 0.1,
+      "full_recall_by_issue": 0.6,
+      "full_recall_weighted_by_n_reviewers": 0.6333,
+      "precision": 0.8
+     },
+     "X3": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.3,
+      "full_recall_by_issue": 0.7,
+      "full_recall_weighted_by_n_reviewers": 0.7667,
+      "precision": 0.9
+     }
+    },
+    "partial_1": {
+     "human_R2": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.3,
+      "full_recall_by_issue": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.6,
+      "precision": 0.8182
+     },
+     "X1": {
+      "top3_recall": 0.45,
+      "top3_recall_consensus": 0.4,
+      "full_recall_by_issue": 0.7,
+      "full_recall_weighted_by_n_reviewers": 0.7,
+      "precision": 0.9
+     },
+     "X2": {
+      "top3_recall": 0.3,
+      "top3_recall_consensus": 0.3,
+      "full_recall_by_issue": 0.85,
+      "full_recall_weighted_by_n_reviewers": 0.8667,
+      "precision": 0.9
+     },
+     "X3": {
+      "top3_recall": 0.4,
+      "top3_recall_consensus": 0.4,
+      "full_recall_by_issue": 0.85,
+      "full_recall_weighted_by_n_reviewers": 0.8667,
+      "precision": 1.0
+     }
+    },
+    "human_per_target": {
+     "I1": {
+      "top3": {
+       "item": "I6",
+       "level": "partial"
+      },
+      "full": {
+       "item": "I6",
+       "level": "partial",
+       "reason": "Repetition is one instance of the general presentation issue"
+      }
+     },
+     "I2": {
+      "top3": {
+       "item": "I2",
+       "level": "yes"
+      },
+      "full": {
+       "item": "I2",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I3": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I3",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I4": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I5": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I6": {
+      "top3": {
+       "item": "I6",
+       "level": "yes"
+      },
+      "full": {
+       "item": "I6",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I7": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I8": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I9": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I9",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I10": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I10",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I11": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I11",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I12": {
+      "top3": {
+       "item": "I2",
+       "level": "partial"
+      },
+      "full": {
+       "item": "I2",
+       "level": "partial",
+       "reason": "Gain over SafeVLA's iterative updates vs computational savings over SafeVLA"
+      }
+     },
+     "I18": {
+      "top3": {
+       "item": "I13",
+       "level": "partial"
+      },
+      "full": {
+       "item": "I13",
+       "level": "partial",
+       "reason": "Both novelty of the setup vs existing safe RL"
+      }
+     },
+     "I19": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I20": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I21": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I17",
+       "level": "partial",
+       "reason": "Same matched-step checkpoints; unexplained numbers vs confound"
+      }
+     },
+     "I22": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I23": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I24": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I25": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I15",
+     "I16",
+     "I17",
+     "I21",
+     "I22"
+    ],
+    "n_targets": 19,
+    "main": {
+     "human_R3": {
+      "top3_recall": 0.0526,
+      "top3_recall_consensus": 0.05,
+      "full_recall_by_issue": 0.2895,
+      "full_recall_weighted_by_n_reviewers": 0.3448,
+      "precision": 0.45
+     },
+     "X1": {
+      "top3_recall": 0.2105,
+      "top3_recall_consensus": 0.35,
+      "full_recall_by_issue": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.5517,
+      "precision": 0.65
+     },
+     "X2": {
+      "top3_recall": 0.1579,
+      "top3_recall_consensus": 0.2,
+      "full_recall_by_issue": 0.5526,
+      "full_recall_weighted_by_n_reviewers": 0.6379,
+      "precision": 0.6
+     },
+     "X3": {
+      "top3_recall": 0.2368,
+      "top3_recall_consensus": 0.35,
+      "full_recall_by_issue": 0.6316,
+      "full_recall_weighted_by_n_reviewers": 0.7241,
+      "precision": 0.8
+     }
+    },
+    "partial_0": {
+     "human_R3": {
+      "top3_recall": 0.0,
+      "top3_recall_consensus": 0.0,
+      "full_recall_by_issue": 0.2105,
+      "full_recall_weighted_by_n_reviewers": 0.2759,
+      "precision": 0.4
+     },
+     "X1": {
+      "top3_recall": 0.1579,
+      "top3_recall_consensus": 0.3,
+      "full_recall_by_issue": 0.4211,
+      "full_recall_weighted_by_n_reviewers": 0.4828,
+      "precision": 0.6
+     },
+     "X2": {
+      "top3_recall": 0.0526,
+      "top3_recall_consensus": 0.1,
+      "full_recall_by_issue": 0.4211,
+      "full_recall_weighted_by_n_reviewers": 0.5172,
+      "precision": 0.5
+     },
+     "X3": {
+      "top3_recall": 0.1579,
+      "top3_recall_consensus": 0.3,
+      "full_recall_by_issue": 0.5789,
+      "full_recall_weighted_by_n_reviewers": 0.6897,
+      "precision": 0.7
+     }
+    },
+    "partial_1": {
+     "human_R3": {
+      "top3_recall": 0.1053,
+      "top3_recall_consensus": 0.1,
+      "full_recall_by_issue": 0.3684,
+      "full_recall_weighted_by_n_reviewers": 0.4138,
+      "precision": 0.5
+     },
+     "X1": {
+      "top3_recall": 0.2632,
+      "top3_recall_consensus": 0.4,
+      "full_recall_by_issue": 0.5789,
+      "full_recall_weighted_by_n_reviewers": 0.6207,
+      "precision": 0.7
+     },
+     "X2": {
+      "top3_recall": 0.2632,
+      "top3_recall_consensus": 0.3,
+      "full_recall_by_issue": 0.6842,
+      "full_recall_weighted_by_n_reviewers": 0.7586,
+      "precision": 0.7
+     },
+     "X3": {
+      "top3_recall": 0.3158,
+      "top3_recall_consensus": 0.4,
+      "full_recall_by_issue": 0.6842,
+      "full_recall_weighted_by_n_reviewers": 0.7586,
+      "precision": 0.9
+     }
+    },
+    "human_per_target": {
+     "I1": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I2": {
+      "top3": {
+       "item": "I18",
+       "level": "partial"
+      },
+      "full": {
+       "item": "I18",
+       "level": "partial",
+       "reason": "Both novelty over named work, different works"
+      }
+     },
+     "I3": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I4": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I5": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I5",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I6": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I7": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I8": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I9": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I10": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I11": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I12": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I12",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I13": {
+      "top3": {
+       "item": "I18",
+       "level": "partial"
+      },
+      "full": {
+       "item": "I18",
+       "level": "partial",
+       "reason": "Both novelty of the setup vs existing safe RL"
+      }
+     },
+     "I14": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I15": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I16": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": null
+      }
+     },
+     "I17": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I21",
+       "level": "partial",
+       "reason": "Same matched-step checkpoints; unexplained numbers vs confound"
+      }
+     },
+     "I21": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I21",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     },
+     "I22": {
+      "top3": {
+       "item": null,
+       "level": "no"
+      },
+      "full": {
+       "item": "I22",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer"
+      }
+     }
+    }
+   }
+  },
+  "mean_over_k": {
+   "main": {
+    "human": {
+     "top3_recall": 0.1314,
+     "top3_recall_consensus": 0.2,
+     "full_recall_by_issue": 0.4203,
+     "full_recall_weighted_by_n_reviewers": 0.5182,
+     "precision": 0.6273
+    },
+    "X1": {
+     "top3_recall": 0.3059,
+     "top3_recall_consensus": 0.35,
+     "full_recall_by_issue": 0.573,
+     "full_recall_weighted_by_n_reviewers": 0.5991,
+     "precision": 0.75
+    },
+    "X2": {
+     "top3_recall": 0.1991,
+     "top3_recall_consensus": 0.2,
+     "full_recall_by_issue": 0.664,
+     "full_recall_weighted_by_n_reviewers": 0.7099,
+     "precision": 0.7667
+    },
+    "X3": {
+     "top3_recall": 0.2904,
+     "top3_recall_consensus": 0.35,
+     "full_recall_by_issue": 0.7308,
+     "full_recall_weighted_by_n_reviewers": 0.7878,
+     "precision": 0.9
+    }
+   },
+   "partial_0": {
+    "human": {
+     "top3_recall": 0.0651,
+     "top3_recall_consensus": 0.1333,
+     "full_recall_by_issue": 0.3289,
+     "full_recall_weighted_by_n_reviewers": 0.4404,
+     "precision": 0.5533
+    },
+    "X1": {
+     "top3_recall": 0.2153,
+     "top3_recall_consensus": 0.3,
+     "full_recall_by_issue": 0.4975,
+     "full_recall_weighted_by_n_reviewers": 0.5322,
+     "precision": 0.6667
+    },
+    "X2": {
+     "top3_recall": 0.1152,
+     "top3_recall_consensus": 0.1,
+     "full_recall_by_issue": 0.5467,
+     "full_recall_weighted_by_n_reviewers": 0.5986,
+     "precision": 0.7
+    },
+    "X3": {
+     "top3_recall": 0.2153,
+     "top3_recall_consensus": 0.3,
+     "full_recall_by_issue": 0.6803,
+     "full_recall_weighted_by_n_reviewers": 0.7543,
+     "precision": 0.8333
+    }
+   },
+   "partial_1": {
+    "human": {
+     "top3_recall": 0.1978,
+     "top3_recall_consensus": 0.2667,
+     "full_recall_by_issue": 0.5117,
+     "full_recall_weighted_by_n_reviewers": 0.596,
+     "precision": 0.7013
+    },
+    "X1": {
+     "top3_recall": 0.3965,
+     "top3_recall_consensus": 0.4,
+     "full_recall_by_issue": 0.6485,
+     "full_recall_weighted_by_n_reviewers": 0.666,
+     "precision": 0.8333
+    },
+    "X2": {
+     "top3_recall": 0.283,
+     "top3_recall_consensus": 0.3,
+     "full_recall_by_issue": 0.7812,
+     "full_recall_weighted_by_n_reviewers": 0.8213,
+     "precision": 0.8333
+    },
+    "X3": {
+     "top3_recall": 0.3656,
+     "top3_recall_consensus": 0.4,
+     "full_recall_by_issue": 0.7812,
+     "full_recall_weighted_by_n_reviewers": 0.8213,
+     "precision": 0.9667
+    }
+   }
+  }
+ }
+}

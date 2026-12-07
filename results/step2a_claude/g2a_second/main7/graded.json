@@ -1,0 +1,1078 @@
+{
+ "paper": "main7",
+ "rubric_notes": [
+  "Top 3 = the review own Top-3 complaints; where a Top-3 entry merges several weaknesses (e.g. W1+W6) the matched content of the merged W bodies is used.",
+  "Human baseline: human issue ids are the same issue if ids equal (yes) else no; AI scored against the same targets using the AI grading above."
+ ],
+ "reviews": {
+  "X1": {
+   "n_weaknesses": 10,
+   "items_full": [
+    {
+     "id": "W1",
+     "matched_issues": {
+      "I1": 1
+     },
+     "reason": "same loss as pi-Flow"
+    },
+    {
+     "id": "W2",
+     "matched_issues": {
+      "I12": 0.5
+     },
+     "reason": "action baseline weak; M-sample control not run noted in passing, main point is coupled-noise baselines"
+    },
+    {
+     "id": "W3",
+     "matched_issues": {
+      "I9": 1,
+      "I2": 1,
+      "I11": 0.5
+     },
+     "reason": "narrow setting, no practical value, title general; real-robot transfer noted"
+    },
+    {
+     "id": "W4",
+     "matched_issues": {
+      "I3": 1,
+      "I6": 1
+     },
+     "reason": "gap shrinks to +2.2 within noise; K=2 and off-grid failures"
+    },
+    {
+     "id": "W5",
+     "matched_issues": {
+      "I13": 1,
+      "I6": 0.5
+     },
+     "reason": "fixed ManiSkill training noise vs Gaussian eval; success-once metric"
+    },
+    {
+     "id": "W6",
+     "matched_issues": {
+      "I10": 1
+     },
+     "reason": "theory is standard error propagation, does not predict failures"
+    },
+    {
+     "id": "W7",
+     "matched_issues": {
+      "I7": 1,
+      "I5": 0.5
+     },
+     "reason": "decomposition rests on one seed; placement vs target attribution in noise"
+    },
+    {
+     "id": "W8",
+     "matched_issues": {
+      "I7": 1
+     },
+     "reason": "2 Meta-World seeds, thin statistics"
+    },
+    {
+     "id": "W9",
+     "matched_issues": {
+      "I8": 1
+     },
+     "reason": "PVD uses more GPU-hours"
+    },
+    {
+     "id": "W10",
+     "matched_issues": {
+      "I17": 1,
+      "I15": 0.5
+     },
+     "reason": "AI-use raises scrutiny; dense prose"
+    }
+   ],
+   "items_top3": [
+    {
+     "id": "T1",
+     "matched_issues": {
+      "I1": 1,
+      "I10": 1
+     },
+     "reason": "W1 novelty (pi-Flow loss) + W6 mechanism/standard theory"
+    },
+    {
+     "id": "T2",
+     "matched_issues": {
+      "I12": 0.5,
+      "I3": 1,
+      "I6": 1
+     },
+     "reason": "W2 weak action baseline (M-sample control mentioned) + W4 config dependence, +2.2 within noise, K=2 / off-grid failures"
+    },
+    {
+     "id": "T3",
+     "matched_issues": {
+      "I9": 1,
+      "I2": 1,
+      "I11": 0.5
+     },
+     "reason": "W3 same-size student, unclear value, title general; simulation-only/real-robot only touched"
+    }
+   ],
+   "best_top3": {
+    "I1": {
+     "item": "T1",
+     "level": 1,
+     "reason": "W1 novelty (pi-Flow loss) + W6 mechanism/standard theory"
+    },
+    "I2": {
+     "item": "T3",
+     "level": 1,
+     "reason": "W3 same-size student, unclear value, title general; simulation-only/real-robot only touched"
+    },
+    "I3": {
+     "item": "T2",
+     "level": 1,
+     "reason": "W2 weak action baseline (M-sample control mentioned) + W4 config dependence, +2.2 within noise, K=2 / off-grid failures"
+    },
+    "I4": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I5": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I6": {
+     "item": "T2",
+     "level": 1,
+     "reason": "W2 weak action baseline (M-sample control mentioned) + W4 config dependence, +2.2 within noise, K=2 / off-grid failures"
+    },
+    "I7": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I8": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I9": {
+     "item": "T3",
+     "level": 1,
+     "reason": "W3 same-size student, unclear value, title general; simulation-only/real-robot only touched"
+    },
+    "I10": {
+     "item": "T1",
+     "level": 1,
+     "reason": "W1 novelty (pi-Flow loss) + W6 mechanism/standard theory"
+    },
+    "I11": {
+     "item": "T3",
+     "level": 0.5,
+     "reason": "W3 same-size student, unclear value, title general; simulation-only/real-robot only touched"
+    },
+    "I12": {
+     "item": "T2",
+     "level": 0.5,
+     "reason": "W2 weak action baseline (M-sample control mentioned) + W4 config dependence, +2.2 within noise, K=2 / off-grid failures"
+    },
+    "I13": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I14": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I15": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I16": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I17": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    }
+   },
+   "best_full": {
+    "I1": {
+     "item": "W1",
+     "level": 1,
+     "reason": "same loss as pi-Flow"
+    },
+    "I2": {
+     "item": "W3",
+     "level": 1,
+     "reason": "narrow setting, no practical value, title general; real-robot transfer noted"
+    },
+    "I3": {
+     "item": "W4",
+     "level": 1,
+     "reason": "gap shrinks to +2.2 within noise; K=2 and off-grid failures"
+    },
+    "I4": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I5": {
+     "item": "W7",
+     "level": 0.5,
+     "reason": "decomposition rests on one seed; placement vs target attribution in noise"
+    },
+    "I6": {
+     "item": "W4",
+     "level": 1,
+     "reason": "gap shrinks to +2.2 within noise; K=2 and off-grid failures"
+    },
+    "I7": {
+     "item": "W7",
+     "level": 1,
+     "reason": "decomposition rests on one seed; placement vs target attribution in noise"
+    },
+    "I8": {
+     "item": "W9",
+     "level": 1,
+     "reason": "PVD uses more GPU-hours"
+    },
+    "I9": {
+     "item": "W3",
+     "level": 1,
+     "reason": "narrow setting, no practical value, title general; real-robot transfer noted"
+    },
+    "I10": {
+     "item": "W6",
+     "level": 1,
+     "reason": "theory is standard error propagation, does not predict failures"
+    },
+    "I11": {
+     "item": "W3",
+     "level": 0.5,
+     "reason": "narrow setting, no practical value, title general; real-robot transfer noted"
+    },
+    "I12": {
+     "item": "W2",
+     "level": 0.5,
+     "reason": "action baseline weak; M-sample control not run noted in passing, main point is coupled-noise baselines"
+    },
+    "I13": {
+     "item": "W5",
+     "level": 1,
+     "reason": "fixed ManiSkill training noise vs Gaussian eval; success-once metric"
+    },
+    "I14": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I15": {
+     "item": "W10",
+     "level": 0.5,
+     "reason": "AI-use raises scrutiny; dense prose"
+    },
+    "I16": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I17": {
+     "item": "W10",
+     "level": 1,
+     "reason": "AI-use raises scrutiny; dense prose"
+    }
+   },
+   "metrics": {
+    "partial_0.5": {
+     "top3_recall": 0.4117647058823529,
+     "top3_recall_consensus": 0.6666666666666666,
+     "full_recall_by_issue": 0.7058823529411765,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7619047619047619,
+     "precision": 0.95
+    },
+    "partial_0": {
+     "top3_recall": 0.35294117647058826,
+     "top3_recall_consensus": 0.6666666666666666,
+     "full_recall_by_issue": 0.5882352941176471,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.6666666666666666,
+     "precision": 0.9
+    },
+    "partial_1": {
+     "top3_recall": 0.47058823529411764,
+     "top3_recall_consensus": 0.6666666666666666,
+     "full_recall_by_issue": 0.8235294117647058,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8571428571428571,
+     "precision": 1.0
+    }
+   },
+   "ai_vs_human_targets": [
+    {
+     "reviewer": "R1",
+     "n_targets": 16,
+     "ai_top3_recall": 0.375,
+     "ai_full_recall": 0.6875
+    },
+    {
+     "reviewer": "R2",
+     "n_targets": 13,
+     "ai_top3_recall": 0.46153846153846156,
+     "ai_full_recall": 0.7307692307692307
+    },
+    {
+     "reviewer": "R3",
+     "n_targets": 8,
+     "ai_top3_recall": 0.5,
+     "ai_full_recall": 0.8125
+    }
+   ],
+   "ai_vs_human_targets_mean": {
+    "top3": 0.44551282051282054,
+    "full": 0.7435897435897436
+   }
+  },
+  "X2": {
+   "n_weaknesses": 12,
+   "items_full": [
+    {
+     "id": "W1",
+     "matched_issues": {
+      "I9": 1,
+      "I2": 0.5,
+      "I3": 0.5
+     },
+     "reason": "same-size student, no compression; claim holds only in favourable case"
+    },
+    {
+     "id": "W2",
+     "matched_issues": {
+      "I6": 1
+     },
+     "reason": "+2.2 gap inside cross-node noise (plus under-tuned baseline)"
+    },
+    {
+     "id": "W3",
+     "matched_issues": {
+      "I7": 1,
+      "I13": 1,
+      "I12": 1,
+      "I5": 0.5
+     },
+     "reason": "one-seed decomposition; fixed linspace noise vs Gaussian eval; M-sample control not run"
+    },
+    {
+     "id": "W4",
+     "matched_issues": {
+      "I3": 1
+     },
+     "reason": "fragile to solver grid, K=2 collapse"
+    },
+    {
+     "id": "W5",
+     "matched_issues": {
+      "I1": 1,
+      "I10": 1
+     },
+     "reason": "pi-Flow objective, standard theory"
+    },
+    {
+     "id": "W6",
+     "matched_issues": {
+      "I7": 1,
+      "I6": 0.5
+     },
+     "reason": "thin statistics, 2 seeds, noise comparable to gaps"
+    },
+    {
+     "id": "W7",
+     "matched_issues": "none",
+     "reason": "success-at-end reversal: no real issue"
+    },
+    {
+     "id": "W8",
+     "matched_issues": {
+      "I8": 1
+     },
+     "reason": "17-41% more GPU-hours"
+    },
+    {
+     "id": "W9",
+     "matched_issues": {
+      "I2": 0.5
+     },
+     "reason": "title outcome/process dichotomy not what is tested; naming"
+    },
+    {
+     "id": "W10",
+     "matched_issues": {
+      "I15": 0.5
+     },
+     "reason": "dense writing, generic"
+    },
+    {
+     "id": "W11",
+     "matched_issues": {
+      "I10": 1
+     },
+     "reason": "Prop 1 loose, adds little"
+    },
+    {
+     "id": "W12",
+     "matched_issues": {
+      "I11": 1
+     },
+     "reason": "simulation only, no real robot"
+    }
+   ],
+   "items_top3": [
+    {
+     "id": "T1",
+     "matched_issues": {
+      "I1": 1,
+      "I10": 1
+     },
+     "reason": "W5 novelty vs pi-Flow/Flow-OPD, theory standard"
+    },
+    {
+     "id": "T2",
+     "matched_issues": {
+      "I9": 1,
+      "I3": 1,
+      "I11": 0.5,
+      "I2": 0.5
+     },
+     "reason": "W1+W4 narrow setting, no compression, K=2/off-grid fragility; simulation-only mentioned"
+    },
+    {
+     "id": "T3",
+     "matched_issues": {
+      "I6": 1,
+      "I7": 1,
+      "I12": 1,
+      "I13": 1,
+      "I5": 0.5
+     },
+     "reason": "W2+W3+W6 baseline weak, +2.2 within noise, one-seed decomposition, fixed-noise point mass, M-sample control not run"
+    }
+   ],
+   "best_top3": {
+    "I1": {
+     "item": "T1",
+     "level": 1,
+     "reason": "W5 novelty vs pi-Flow/Flow-OPD, theory standard"
+    },
+    "I2": {
+     "item": "T2",
+     "level": 0.5,
+     "reason": "W1+W4 narrow setting, no compression, K=2/off-grid fragility; simulation-only mentioned"
+    },
+    "I3": {
+     "item": "T2",
+     "level": 1,
+     "reason": "W1+W4 narrow setting, no compression, K=2/off-grid fragility; simulation-only mentioned"
+    },
+    "I4": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I5": {
+     "item": "T3",
+     "level": 0.5,
+     "reason": "W2+W3+W6 baseline weak, +2.2 within noise, one-seed decomposition, fixed-noise point mass, M-sample control not run"
+    },
+    "I6": {
+     "item": "T3",
+     "level": 1,
+     "reason": "W2+W3+W6 baseline weak, +2.2 within noise, one-seed decomposition, fixed-noise point mass, M-sample control not run"
+    },
+    "I7": {
+     "item": "T3",
+     "level": 1,
+     "reason": "W2+W3+W6 baseline weak, +2.2 within noise, one-seed decomposition, fixed-noise point mass, M-sample control not run"
+    },
+    "I8": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I9": {
+     "item": "T2",
+     "level": 1,
+     "reason": "W1+W4 narrow setting, no compression, K=2/off-grid fragility; simulation-only mentioned"
+    },
+    "I10": {
+     "item": "T1",
+     "level": 1,
+     "reason": "W5 novelty vs pi-Flow/Flow-OPD, theory standard"
+    },
+    "I11": {
+     "item": "T2",
+     "level": 0.5,
+     "reason": "W1+W4 narrow setting, no compression, K=2/off-grid fragility; simulation-only mentioned"
+    },
+    "I12": {
+     "item": "T3",
+     "level": 1,
+     "reason": "W2+W3+W6 baseline weak, +2.2 within noise, one-seed decomposition, fixed-noise point mass, M-sample control not run"
+    },
+    "I13": {
+     "item": "T3",
+     "level": 1,
+     "reason": "W2+W3+W6 baseline weak, +2.2 within noise, one-seed decomposition, fixed-noise point mass, M-sample control not run"
+    },
+    "I14": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I15": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I16": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I17": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    }
+   },
+   "best_full": {
+    "I1": {
+     "item": "W5",
+     "level": 1,
+     "reason": "pi-Flow objective, standard theory"
+    },
+    "I2": {
+     "item": "W1",
+     "level": 0.5,
+     "reason": "same-size student, no compression; claim holds only in favourable case"
+    },
+    "I3": {
+     "item": "W4",
+     "level": 1,
+     "reason": "fragile to solver grid, K=2 collapse"
+    },
+    "I4": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I5": {
+     "item": "W3",
+     "level": 0.5,
+     "reason": "one-seed decomposition; fixed linspace noise vs Gaussian eval; M-sample control not run"
+    },
+    "I6": {
+     "item": "W2",
+     "level": 1,
+     "reason": "+2.2 gap inside cross-node noise (plus under-tuned baseline)"
+    },
+    "I7": {
+     "item": "W3",
+     "level": 1,
+     "reason": "one-seed decomposition; fixed linspace noise vs Gaussian eval; M-sample control not run"
+    },
+    "I8": {
+     "item": "W8",
+     "level": 1,
+     "reason": "17-41% more GPU-hours"
+    },
+    "I9": {
+     "item": "W1",
+     "level": 1,
+     "reason": "same-size student, no compression; claim holds only in favourable case"
+    },
+    "I10": {
+     "item": "W5",
+     "level": 1,
+     "reason": "pi-Flow objective, standard theory"
+    },
+    "I11": {
+     "item": "W12",
+     "level": 1,
+     "reason": "simulation only, no real robot"
+    },
+    "I12": {
+     "item": "W3",
+     "level": 1,
+     "reason": "one-seed decomposition; fixed linspace noise vs Gaussian eval; M-sample control not run"
+    },
+    "I13": {
+     "item": "W3",
+     "level": 1,
+     "reason": "one-seed decomposition; fixed linspace noise vs Gaussian eval; M-sample control not run"
+    },
+    "I14": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I15": {
+     "item": "W10",
+     "level": 0.5,
+     "reason": "dense writing, generic"
+    },
+    "I16": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I17": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    }
+   },
+   "metrics": {
+    "partial_0.5": {
+     "top3_recall": 0.5588235294117647,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.6764705882352942,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7380952380952381,
+     "precision": 0.8333333333333334
+    },
+    "partial_0": {
+     "top3_recall": 0.47058823529411764,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.5882352941176471,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.6666666666666666,
+     "precision": 0.75
+    },
+    "partial_1": {
+     "top3_recall": 0.6470588235294118,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7647058823529411,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8095238095238095,
+     "precision": 0.9166666666666666
+    }
+   },
+   "ai_vs_human_targets": [
+    {
+     "reviewer": "R1",
+     "n_targets": 16,
+     "ai_top3_recall": 0.5625,
+     "ai_full_recall": 0.6875
+    },
+    {
+     "reviewer": "R2",
+     "n_targets": 13,
+     "ai_top3_recall": 0.6153846153846154,
+     "ai_full_recall": 0.6923076923076923
+    },
+    {
+     "reviewer": "R3",
+     "n_targets": 8,
+     "ai_top3_recall": 0.625,
+     "ai_full_recall": 0.75
+    }
+   ],
+   "ai_vs_human_targets_mean": {
+    "top3": 0.6009615384615384,
+    "full": 0.7099358974358975
+   }
+  },
+  "X3": {
+   "n_weaknesses": 10,
+   "items_full": [
+    {
+     "id": "W1",
+     "matched_issues": {
+      "I1": 1
+     },
+     "reason": "pi-Flow loss"
+    },
+    {
+     "id": "W2",
+     "matched_issues": {
+      "I9": 1,
+      "I16": 1,
+      "I2": 1,
+      "I11": 0.5
+     },
+     "reason": "same-size student, compatibility limitation, general title"
+    },
+    {
+     "id": "W3",
+     "matched_issues": {
+      "I12": 1,
+      "I8": 1
+     },
+     "reason": "M-sample control not run; more GPU-hours"
+    },
+    {
+     "id": "W4",
+     "matched_issues": {
+      "I3": 1,
+      "I6": 1
+     },
+     "reason": "config dependence, +2.2 within noise, step-count failures"
+    },
+    {
+     "id": "W5",
+     "matched_issues": {
+      "I10": 1,
+      "I7": 1,
+      "I5": 0.5
+     },
+     "reason": "standard theory, one-seed decomposition"
+    },
+    {
+     "id": "W6",
+     "matched_issues": "none",
+     "reason": "success-once vs success-at-end metric: no real issue"
+    },
+    {
+     "id": "W7",
+     "matched_issues": {
+      "I7": 1,
+      "I6": 0.5
+     },
+     "reason": "few seeds, cross-node noise"
+    },
+    {
+     "id": "W8",
+     "matched_issues": {
+      "I13": 1
+     },
+     "reason": "ManiSkill fixed noise vs Gaussian eval, unexplained"
+    },
+    {
+     "id": "W9",
+     "matched_issues": {
+      "I17": 1,
+      "I15": 0.5
+     },
+     "reason": "AI-use scrutiny; dense presentation"
+    },
+    {
+     "id": "W10",
+     "matched_issues": {
+      "I11": 1
+     },
+     "reason": "simulation only"
+    }
+   ],
+   "items_top3": [
+    {
+     "id": "T1",
+     "matched_issues": {
+      "I1": 1
+     },
+     "reason": "W1 pi-Flow loss in DAgger loop"
+    },
+    {
+     "id": "T2",
+     "matched_issues": {
+      "I9": 1,
+      "I16": 1,
+      "I2": 1,
+      "I11": 0.5
+     },
+     "reason": "W2 same-size student, velocity label needs compatible teacher, title general, simulation noted"
+    },
+    {
+     "id": "T3",
+     "matched_issues": {
+      "I12": 1,
+      "I3": 1,
+      "I6": 1,
+      "I8": 1
+     },
+     "reason": "W3+W4 M-sample control not run, GPU-hours, config dependence, +2.2 within noise, off-grid failure"
+    }
+   ],
+   "best_top3": {
+    "I1": {
+     "item": "T1",
+     "level": 1,
+     "reason": "W1 pi-Flow loss in DAgger loop"
+    },
+    "I2": {
+     "item": "T2",
+     "level": 1,
+     "reason": "W2 same-size student, velocity label needs compatible teacher, title general, simulation noted"
+    },
+    "I3": {
+     "item": "T3",
+     "level": 1,
+     "reason": "W3+W4 M-sample control not run, GPU-hours, config dependence, +2.2 within noise, off-grid failure"
+    },
+    "I4": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I5": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I6": {
+     "item": "T3",
+     "level": 1,
+     "reason": "W3+W4 M-sample control not run, GPU-hours, config dependence, +2.2 within noise, off-grid failure"
+    },
+    "I7": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I8": {
+     "item": "T3",
+     "level": 1,
+     "reason": "W3+W4 M-sample control not run, GPU-hours, config dependence, +2.2 within noise, off-grid failure"
+    },
+    "I9": {
+     "item": "T2",
+     "level": 1,
+     "reason": "W2 same-size student, velocity label needs compatible teacher, title general, simulation noted"
+    },
+    "I10": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I11": {
+     "item": "T2",
+     "level": 0.5,
+     "reason": "W2 same-size student, velocity label needs compatible teacher, title general, simulation noted"
+    },
+    "I12": {
+     "item": "T3",
+     "level": 1,
+     "reason": "W3+W4 M-sample control not run, GPU-hours, config dependence, +2.2 within noise, off-grid failure"
+    },
+    "I13": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I14": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I15": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I16": {
+     "item": "T2",
+     "level": 1,
+     "reason": "W2 same-size student, velocity label needs compatible teacher, title general, simulation noted"
+    },
+    "I17": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    }
+   },
+   "best_full": {
+    "I1": {
+     "item": "W1",
+     "level": 1,
+     "reason": "pi-Flow loss"
+    },
+    "I2": {
+     "item": "W2",
+     "level": 1,
+     "reason": "same-size student, compatibility limitation, general title"
+    },
+    "I3": {
+     "item": "W4",
+     "level": 1,
+     "reason": "config dependence, +2.2 within noise, step-count failures"
+    },
+    "I4": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I5": {
+     "item": "W5",
+     "level": 0.5,
+     "reason": "standard theory, one-seed decomposition"
+    },
+    "I6": {
+     "item": "W4",
+     "level": 1,
+     "reason": "config dependence, +2.2 within noise, step-count failures"
+    },
+    "I7": {
+     "item": "W5",
+     "level": 1,
+     "reason": "standard theory, one-seed decomposition"
+    },
+    "I8": {
+     "item": "W3",
+     "level": 1,
+     "reason": "M-sample control not run; more GPU-hours"
+    },
+    "I9": {
+     "item": "W2",
+     "level": 1,
+     "reason": "same-size student, compatibility limitation, general title"
+    },
+    "I10": {
+     "item": "W5",
+     "level": 1,
+     "reason": "standard theory, one-seed decomposition"
+    },
+    "I11": {
+     "item": "W10",
+     "level": 1,
+     "reason": "simulation only"
+    },
+    "I12": {
+     "item": "W3",
+     "level": 1,
+     "reason": "M-sample control not run; more GPU-hours"
+    },
+    "I13": {
+     "item": "W8",
+     "level": 1,
+     "reason": "ManiSkill fixed noise vs Gaussian eval, unexplained"
+    },
+    "I14": {
+     "item": null,
+     "level": 0,
+     "reason": "no match"
+    },
+    "I15": {
+     "item": "W9",
+     "level": 0.5,
+     "reason": "AI-use scrutiny; dense presentation"
+    },
+    "I16": {
+     "item": "W2",
+     "level": 1,
+     "reason": "same-size student, compatibility limitation, general title"
+    },
+    "I17": {
+     "item": "W9",
+     "level": 1,
+     "reason": "AI-use scrutiny; dense presentation"
+    }
+   },
+   "metrics": {
+    "partial_0.5": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.6666666666666666,
+     "full_recall_by_issue": 0.8235294117647058,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8571428571428571,
+     "precision": 0.9
+    },
+    "partial_0": {
+     "top3_recall": 0.47058823529411764,
+     "top3_recall_consensus": 0.6666666666666666,
+     "full_recall_by_issue": 0.7647058823529411,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8095238095238095,
+     "precision": 0.9
+    },
+    "partial_1": {
+     "top3_recall": 0.5294117647058824,
+     "top3_recall_consensus": 0.6666666666666666,
+     "full_recall_by_issue": 0.8823529411764706,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9047619047619048,
+     "precision": 0.9
+    }
+   },
+   "ai_vs_human_targets": [
+    {
+     "reviewer": "R1",
+     "n_targets": 16,
+     "ai_top3_recall": 0.46875,
+     "ai_full_recall": 0.8125
+    },
+    {
+     "reviewer": "R2",
+     "n_targets": 13,
+     "ai_top3_recall": 0.5,
+     "ai_full_recall": 0.8846153846153846
+    },
+    {
+     "reviewer": "R3",
+     "n_targets": 8,
+     "ai_top3_recall": 0.625,
+     "ai_full_recall": 0.8125
+    }
+   ],
+   "ai_vs_human_targets_mean": {
+    "top3": 0.53125,
+    "full": 0.8365384615384616
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": [
+   {
+    "reviewer": "R1",
+    "n_targets": 16,
+    "top3_recall": 0.125,
+    "full_recall": 0.125,
+    "precision": 0.6666666666666666,
+    "top3_hits": [
+     "I1",
+     "I3"
+    ],
+    "full_hits": [
+     "I1",
+     "I3"
+    ]
+   },
+   {
+    "reviewer": "R2",
+    "n_targets": 13,
+    "top3_recall": 0.07692307692307693,
+    "full_recall": 0.15384615384615385,
+    "precision": 0.3333333333333333,
+    "top3_hits": [
+     "I3"
+    ],
+    "full_hits": [
+     "I3",
+     "I7"
+    ]
+   },
+   {
+    "reviewer": "R3",
+    "n_targets": 8,
+    "top3_recall": 0.25,
+    "full_recall": 0.375,
+    "precision": 0.25,
+    "top3_hits": [
+     "I1",
+     "I3"
+    ],
+    "full_hits": [
+     "I1",
+     "I3",
+     "I7"
+    ]
+   }
+  ],
+  "mean_top3_recall": 0.15064102564102563,
+  "mean_full_recall": 0.21794871794871795,
+  "mean_precision": 0.4166666666666667
+ }
+}

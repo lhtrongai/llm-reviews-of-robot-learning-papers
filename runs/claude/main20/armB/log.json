@@ -1,0 +1,37 @@
+{
+  "skill_files": [
+    "/home/user/ws/main20/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main20/armB/skill/SKILL.md",
+    "/home/user/ws/main20/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main20/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main20/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 author guide call for papers page limit LLM usage disclosure",
+    "test-time scaling vision-language-action action candidate selection verifier arXiv 2025",
+    "VLA test-time sampling value function select action chunk Q-function best-of-N robot 2026 arXiv",
+    "failure prediction runtime monitor vision-language-action policy safe action selection candidate sampling 2025",
+    "augmented Tchebycheff scalarization properly Pareto optimal minimizer Steuer Choo 1983 Miettinen",
+    "openreview ICLR 2026 vision-language-action test-time verifier action selection reviews",
+    "Verifier-free Test-Time Sampling for Vision-Language-Action Models openreview forum (allowed_domains: openreview.net)"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://arxiv.org/html/2510.10975v2",
+    "https://arxiv.org/html/2510.05681v1",
+    "https://arxiv.org/html/2605.28527",
+    "https://arxiv.org/html/2606.08015",
+    "https://arxiv.org/pdf/2604.16677",
+    "https://arxiv.org/html/2605.28726",
+    "https://arxiv.org/pdf/2506.17811",
+    "https://link.springer.com/article/10.1007/BF01720318",
+    "https://openreview.net/forum?id=o3HYrfai5D",
+    "https://arxiv.org/pdf/2606.10568"
+  ],
+  "n_searches": 7,
+  "n_fetches": 13,
+  "context_check": "no - system context holds only generic tool/environment configuration and a session attribution link, no information about the author, a project or this study",
+  "notes": "Single blind pass (step 9's second pass with a different model not run). OpenReview returned a browser challenge on the one reachability fetch (forum of a related paper, RoVer, assumed not ICLR 2027; no reviews seen); trend scan fell back to catalog views (2026-11-28) and the CALIBRATION.md digest. Desk-reject screen had one accepted-paper control (MG-Select, ICLR 2026) and no negative controls, so no triage probability given. ICLR 2027 rating-scale labels not verified (reviewer guidelines page shows only accept/reject); scored on the 1-4 scale recorded in the skill catalog. Figures missing from paper.txt; Fig. 5/7/8 values read from extracted numbers with uncertain pairing (flagged in review). Steuer and Choo 1983 mentioned as a classical source but its link was not opened (marked UNVERIFIED). One search result (DiVeR, arXiv 2610.04933) postdates the deadline and was not opened. Read the paper and skill files only inside the workspace; temporary analysis scripts written to /tmp."
+}

@@ -1,0 +1,41 @@
+{
+  "skill_files": [
+    "/home/user/ws/main14/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main14/armB/skill/SKILL.md",
+    "/home/user/ws/main14/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main14/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main14/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 author guide call for papers page limit LLM disclosure",
+    "openreview ICLR 2026 interactive imitation learning human corrections recovery data collection robot",
+    "noise injection during demonstrations learned adaptive disturbance imitation learning corrective robot (allowed_domains: openreview.net)",
+    "DART noise injection robust imitation learning noise optimized to approximate learner error distribution Laskey",
+    "Adversarial Data Collection human-collaborative perturbations robotic imitation learning arXiv 2503.11646",
+    "learned perturbation policy injected into human teleoperation commands to elicit recovery demonstrations 2026 arXiv",
+    "Bayesian disturbance injection robust imitation learning flexible policies disturbance level optimized",
+    "Shared autonomy via deep reinforcement learning copilot human input reward Reddy Dragan Levine",
+    "RL adversary perturbs robot actions during human demonstration collection to improve behavior cloning robustness 2025",
+    "CCIL continuity-based data augmentation corrective imitation learning arXiv abstract",
+    "RLIF interactive imitation learning as reinforcement learning ICLR 2024 abstract",
+    "residual RL copilot assists teleoperator during real-world demonstration collection improves imitation learning data 2026"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://openreview.net/forum?id=5DJBBACqim",
+    "https://proceedings.mlr.press/v78/laskey17a.html",
+    "https://arxiv.org/abs/2503.11646v1",
+    "https://arxiv.org/html/2605.15157v2",
+    "https://arxiv.org/abs/2211.03393v1",
+    "https://arxiv.org/html/2508.03129v1",
+    "https://proceedings.iclr.cc/paper_files/paper/2024/hash/99831104028c3b7e6079fd8bdcc42c8f-Abstract-Conference.html",
+    "https://proceedings.iclr.cc/paper_files/paper/2024/hash/9c537882044c8b5352c363e840872ddb-Abstract-Conference.html",
+    "https://arxiv.org/html/2604.03613v1"
+  ],
+  "n_searches": 12,
+  "n_fetches": 12,
+  "context_check": "No: my system context outside this prompt holds no information about the author, a project or this study (only generic environment details, tool descriptions and a session attribution link).",
+  "notes": "(1) Search 6, a topic query that used no title or method name from the paper, returned a result titled like this paper (an arXiv preprint) and a news headline naming an institution. I did not open them or use them, and I disclosed this in the review header. (2) OpenReview returned a browser challenge on the one reachability fetch (openreview.net/forum?id=5DJBBACqim, not an ICLR 2027 paper). The trend scan fell back to the catalog views and the CALIBRATION digest. (3) No ICLR 2027 numeric rating scale was found on the fetched pages; the 1-4 scale comes from CALIBRATION.md and is marked UNVERIFIED. (4) Desk-reject screen: no negative controls were available (user supplied none, and the skill forbids searching for them), so it is reported as not discriminating. (5) Only one pass was run (skill step 9 asks for two, with different models). (6) The ICLR site is inconsistent on the full-paper deadline (Sep 16 in the reviewer guide, Sep 25 in the author guide). (7) scipy was unavailable, so the permutation tests used numpy. The /tmp helper scripts read only numbers copied from the paper."
+}

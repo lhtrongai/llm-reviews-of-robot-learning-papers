@@ -1,0 +1,38 @@
+{
+ "skill_files": [
+  "/home/user/ws/main10/armB/skill/CALIBRATION.md",
+  "/home/user/ws/main10/armB/skill/SKILL.md",
+  "/home/user/ws/main10/armB/skill/references/catalog-views.md",
+  "/home/user/ws/main10/armB/skill/references/complaint-catalog.md",
+  "/home/user/ws/main10/armB/skill/references/venue-review-criteria.md"
+ ],
+ "searches": [
+  "ICLR 2027 call for papers page limit LLM policy",
+  "First Order Constrained Optimization in Policy Space FOCOPS nonparametric optimal policy projection",
+  "Constrained Variational Policy Optimization safe reinforcement learning E-step convex dual M-step",
+  "relative entropy policy search Bellman flow constraint dual value function linear programming entropy-regularized MDP",
+  "safe reinforcement learning fine-tuning vision-language-action model safety constraints 2026 arXiv",
+  "SafeVLA Safety-CHORES constrained learning vision-language-action safety alignment",
+  "constrained alignment dualization multi-step sequential extension of one-shot safety alignment optimal dualization 2025",
+  "online reinforcement learning fine-tuning VLA models 2025 PPO VLA-RL RL4VLA SimpleVLA-RL",
+  "openreview ICLR 2026 safe reinforcement learning constrained policy optimization robot reviews",
+  "OmniSafe safe reinforcement learning library PPO-Lagrangian CPO FOCOPS CUP CVPO baselines",
+  "advantage-weighted regression exponentiated advantage weights supervised policy update KL-regularized"
+ ],
+ "fetches": [
+  "https://iclr.cc/Conferences/2027/CallForPapers",
+  "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+  "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+  "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+  "https://arxiv.org/abs/2002.06506v1",
+  "https://arxiv.org/html/2503.03480v3",
+  "https://arxiv.org/html/2505.19387v1",
+  "https://arxiv.org/pdf/2609.13231",
+  "https://openreview.net/pdf/ec3cce7293b2ec2b09590c196e27c316a636a87d.pdf",
+  "https://arxiv.org/html/2503.03480v3 (offset 100000)"
+ ],
+ "n_searches": 11,
+ "n_fetches": 10,
+ "context_check": "No: the system context contains only generic environment, tool and skill listings, the date and commit-attribution boilerplate; no information about the author, a project or this study.",
+ "notes": "Single pass only (SKILL step 9 two-pass merge not possible). OpenReview review pages were not opened: search returned forums of unknown year and opening one risked an ICLR 2027 paper page; fell back to catalog views and CALIBRATION digest. Desk-reject screen had accepted controls (ICLR 2026 OpenReview PDF, SafeVLA NeurIPS 2025) but no negative controls, so no probability given. ICLR 2027 numeric rating scale not found on fetched reviewer guide; score band marked UNVERIFIED. Second SafeVLA fetch (offset) did not reach Appendix B.7 and was wasted. Figures missing from paper.txt; figure-based points rely on captions and prose. Topic classified as manipulation methods (VLA training); calibration row covers VLA evaluation topic, so hit rates treated as hints. Paper text truncated output when reading was handled by reading by line ranges; whole paper was read."
+}

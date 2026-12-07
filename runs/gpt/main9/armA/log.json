@@ -1,0 +1,49 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main9\\armA\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main9\\armA\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc/Conferences/2027 ICLR 2027 call for papers main track author guide reviewer guidelines rating review form rebuttal checklist AI policy",
+    "site:openreview.net/forum ICLR 2026 poster robot manipulation future video prediction world action model official review",
+    "ICLR 2027 official review form rating scale confidence scores strong reject borderline accept checklist site:iclr.cc",
+    "site:arxiv.org/abs robot manipulation world action model pretrained vision language video generation shared latent future video action one way attention representation 2026 after:2025-12-05",
+    "site:openaccess.thecvf.com CVPR 2026 robot manipulation pretrained video generation language action unified world action model latent dynamics",
+    "site:openreview.net ICLR 2026 robot manipulation joint future video prediction and robot actions world model published conference paper",
+    "ICLR 2027 main track reviewer form official review rating scale \"weak reject\" \"weak accept\" 2027 site:iclr.cc OR site:blog.iclr.cc OR site:docs.openreview.net",
+    "site:arxiv.org robot manipulation \"world action\" video action inference future imagination language robot robustness 2026",
+    "LIBERO-Plus benchmark GitHub issues camera perturbation robot initial state feasibility success checker total trials 10030 site:github.com",
+    "RoboTwin 2.0 benchmark domain randomization documentation evaluation expert valid seeds task max steps table height clean randomized",
+    "robot manipulation pretrained video diffusion vision language action model shared latent tokens video prediction auxiliary training 2026 site:arxiv.org",
+    "robot manipulation comparative robustness world action models versus vision language action models benchmarking domain shifts 2026 site:arxiv.org",
+    "ICLR 2027 official main track review form numeric rating recommendation confidence scale reviewer assessment site:iclr.cc OR site:blog.iclr.cc",
+    "ICLR 2027 submission checklist reproducibility statement mandatory author guidelines template camera ready",
+    "\"ICLR 2027\" OpenReview \"official review\" recommendation rating scale \"borderline\" reviewer form venue rating"
+  ],
+  "fetches": [
+    "https://openreview.net/forum?id=cWczH8ontO",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://raw.githubusercontent.com/ICLR/Master-Template/master/iclr2027/iclr2027_conference.tex",
+    "https://robotwin-platform.github.io/doc/usage/configurations.html",
+    "https://arxiv.org/abs/2603.22078",
+    "https://arxiv.org/abs/2608.09730",
+    "https://arxiv.org/abs/2607.04988",
+    "https://arxiv.org/abs/2603.16666",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review"
+  ],
+  "n_searches": 15,
+  "n_fetches": 14,
+  "context_check": "No",
+  "notes": [
+    "The single ICLR 2026 paper-forum reachability check returned an OpenReview browser challenge, automatically redirected to https://openreview.net/challenge?redirect=/forum?id%3DcWczH8ontO. Used the 2026-11-17 local calibration digest for the public-review trend scan.",
+    "The conference-level official review-form endpoint was inaccessible. The scale is attributed to an unofficial aggregate search result. The exact official form and a standalone checklist are UNVERIFIED.",
+    "Figures, PDF metadata, and the cited supplemental code were unavailable in the supplied text extract. This was one blind pass as requested.",
+    "A combined tool response was truncated. The affected passages and source excerpts were recovered in smaller reads.",
+    "Search counts are for submitted queries. Fetch counts are for requested URL opens, including failed and repeated opens. The forum challenge was an automatic redirect of the first open."
+  ]
+}

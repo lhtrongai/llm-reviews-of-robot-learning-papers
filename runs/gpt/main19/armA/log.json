@@ -1,0 +1,49 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>\\gpt_runs\\main19\\armA\\skill\\CALIBRATION.md",
+                        "<WORKDIR>\\gpt_runs\\main19\\armA\\skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 call for papers author guide reviewer guidelines AI policy reviewers",
+                     "ICLR 2027 reviewer form rating scale confidence rebuttal revisions paper checklist public reviews official guidelines",
+                     "ICLR 2026 OpenReview accepted online policy adaptation nonstationary deployment continual reinforcement learning robot adaptation reviews",
+                     "site:arxiv.org 2026 robotic policy online continual reinforcement learning recurring dynamics adaptation learned world model context retention",
+                     "2026 continuous control robot online policy adaptation choose update capacity budget continual adapters reduce forgetting PMLR arXiv conference",
+                     "2026 robot manipulation repeated failures recovery progress process reward stuck oscillation beyond success trajectory CVPR proceedings",
+                     "2026 robotic policy adaptation benchmark recurrent dynamics nonstationary continual reinforcement learning simulation ICLR ICML CoRL arXiv",
+                     "ICLR 2027 official review form 4 point rating clear reject leaning reject leaning accept reviewer confidence site:iclr.cc",
+                     "ICLR 2027 submission checklist mandatory paper checklist review form score scale reviewer confidence clear accept -site:openreview.net",
+                     "NVIDIA Isaac Sim documentation set joint positions teleport articulation kinematic replay physics Isaac Sim known issues",
+                     "multi-objective optimization minimum norm convex hull gradients common descent multi-task 2018 NeurIPS steepest descent",
+                     "site:proceedings.mlr.press 2026 offline online reinforcement learning interaction budget select candidate policy fine tuning ranking",
+                     "site:arxiv.org 2026 continual robot vision language action autonomous adapter routing expansion manipulation task free",
+                     "site:arxiv.org 2026 robot progress stagnation oscillation failure recovery benchmark robotic manipulation fixed horizon",
+                     "ICLR 2027 official review form overall rating confidence 4 point scale review invitation conference guidelines -site:openreview.net"
+                 ],
+    "fetches":  [
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://openreview.net/forum?id=usw1NVkczu",
+                    "https://openreview.net/challenge?redirect=/forum?id%3Dusw1NVkczu",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+                    "https://proceedings.mlr.press/v331/bozkurt26a.html",
+                    "https://arxiv.org/abs/2606.27353",
+                    "https://arxiv.org/abs/2609.22591"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No.",
+    "notes":  [
+                  "The supplied manuscript is a text extraction. Figures, PDF metadata, embedded link destinations, supplementary artifacts, and portal fields were unavailable for inspection.",
+                  "The single permitted ICLR 2026 review probe redirected to a browser challenge. Used the local 2026-11-17 calibration digest after the probe, with no user-attached reviews.",
+                  "The conference-level ICLR 2027 OpenReview invitation was inaccessible. Used the public reviewer guide and a secondary search result for the rating legend, and marked the live form and any separate checklist unverified.",
+                  "The fetch tally includes repeated opens for additional passages, the attempted venue-level form retrieval, and the single automatically followed challenge redirect."
+              ]
+}

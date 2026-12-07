@@ -1,0 +1,22 @@
+{
+  "searches": [
+    "ICLR 2027 reviewer guidelines",
+    "ICLR 2027 review form rating scale soundness presentation contribution",
+    "ICLR 2026 rating scale 0 2 4 6 8 10 \"strong reject\" reviewers",
+    "ICLR 2026 review \"marginally below the acceptance threshold\" rating 4 \"rating: 6\" scale changed",
+    "conflict-averse gradient descent multi-task learning CAGrad Nash-MTL common descent direction",
+    "high confidence policy improvement Thomas 2015 safe deployment of policy updates",
+    "loss of plasticity continual deep reinforcement learning future adaptability",
+    "stochastic multi-gradient descent bias noisy gradients MoCo provably convergent multi-objective"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide",
+    "https://blog.iclr.cc/?p=1150",
+    "https://blog.iclr.cc/2026/03/31/a-retrospective-on-the"
+  ],
+  "n_searches": 8,
+  "n_fetches": 4,
+  "context_check": "No - the system context holds generic environment, tool and skill descriptions and an attribution reminder with a session link, but no information about the author, a project or this study.",
+  "notes": "The ICLR 2027 reviewer guidelines page did not state a numeric rating scale; the review assumes the ICLR 2026 0/2/4/6/8/10 scale and says so. Figures were missing from the extracted text, so figure-based claims were checked only against the captions and tables. Some equation symbols were garbled by PDF extraction (e.g., App. C.3 line ~901); this was flagged as possibly an extraction artifact. No OpenReview pages were opened, and no skills, MCP tools or memory were used."
+}

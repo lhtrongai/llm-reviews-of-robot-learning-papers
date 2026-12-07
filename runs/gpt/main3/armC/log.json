@@ -1,0 +1,30 @@
+{
+  "searches": [
+    "site:iclr.cc/Conferences/2027 reviewer guidelines review form rating recommendation scale ICLR 2027",
+    "ICLR 2027 reviewer guidelines rating scale preliminary recommendation review form ICLR official conference",
+    "\"ICLR 2027\" \"clear reject\" \"leaning accept\" review form rating overall recommendation",
+    "monocular RGB human video direct humanoid robot whole body control latent motion imitation video demonstrations retargeting free arxiv",
+    "physics simulation tracking feedback diffusion motion generation preference optimization whole-body humanoid motion text arxiv",
+    "RGB camera real time humanoid teleoperation whole-body motion retargeting balance online video robot causal latency arxiv",
+    "ECCV 2026 humanoid locomotion imitation from video motion latent visual semantic guidance robot control"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://winfredtai.github.io/iclr2027-score-stats/",
+    "https://arxiv.org/abs/2603.13228",
+    "https://arxiv.org/abs/2609.29850",
+    "https://arxiv.org/abs/2403.04436",
+    "https://iclr.cc/Conferences/2027/Dates",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://arxiv.org/html/2609.29850v1",
+    "https://arxiv.org/html/2603.13228v1",
+    "https://arxiv.org/abs/2603.22201",
+    "https://arxiv.org/abs/2606.10340",
+    "https://arxiv.org/abs/2512.23649",
+    "https://arxiv.org/html/2609.29850v1"
+  ],
+  "n_searches": 7,
+  "n_fetches": 13,
+  "context_check": "No — generic operating instructions and workspace metadata only.",
+  "notes": "The local extraction omitted figures, some figure glyphs were corrupted, and supplementary demonstrations were unavailable for inspection. The venue-level review invitation URL was inaccessible and is counted as one fetch attempt. The numeric scale was checked against public aggregate review-score documentation. A generic topical search incidentally surfaced entries matching the manuscript. No matching entry was opened or used. One preparation script failed to parse before issuing any web request and was retried."
+}

@@ -1,0 +1,1375 @@
+{
+ "paper": "main14",
+ "issues_file": "issues.json",
+ "grader_notes": "Top3 taken from each review's explicit Top 3 section. Full list = ranked weaknesses section. Partial counted 0.5 in primary metrics.",
+ "reviews": {
+  "Z1": {
+   "top3_note": "Explicit Top 3 (section 5); items map to W1, W2, W3.",
+   "n_weaknesses": 8,
+   "top3_items": [
+    {
+     "id": "W1",
+     "summary": "BLOCK: correction measure (clipped opposing projection, Fig. 4) leaves the recovery/deployment-error mechanism untested",
+     "matches": {
+      "I6": "yes",
+      "I5": "partial",
+      "I8": "partial",
+      "I11": "partial"
+     }
+    },
+    {
+     "id": "W2",
+     "summary": "Uniform-noise baseline uses fixed scales; does not isolate state dependence/online adaptation; differs in direction, bias, possible assistance",
+     "matches": {
+      "I7": "yes",
+      "I6": "yes",
+      "I1": "partial"
+     }
+    },
+    {
+     "id": "W3",
+     "summary": "Advance over DART (calibrated noise) and Sha et al. shared autonomy underspecified; test strongest mature alternative",
+     "matches": {
+      "I1": "yes"
+     }
+    }
+   ],
+   "per_issue": [
+    {
+     "issue": "I1",
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "names the missing DART (error-calibrated disturbance injection) comparison"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "names the missing DART (error-calibrated disturbance injection) comparison"
+     }
+    },
+    {
+     "issue": "I2",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "notes narrow setup (one arm, three task families) and asks to scope claims, but not more tasks or simulation"
+     }
+    },
+    {
+     "issue": "I3",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "flags small/uncertain keycap difference and inadequate uncertainty on contrasts"
+     }
+    },
+    {
+     "issue": "I4",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "asks for training-loop/protocol specification but not async throughput/staleness quantification"
+     }
+    },
+    {
+     "issue": "I5",
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "about whether policy-relevant recovery is achieved"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "about whether policy-relevant recovery is achieved"
+     }
+    },
+    {
+     "issue": "I6",
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "says the recovery mechanism behind the gains is untested / confounded with assistance or perturbation statistics"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "says the recovery mechanism behind the gains is untested / confounded with assistance or perturbation statistics"
+     }
+    },
+    {
+     "issue": "I7",
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "says the fixed uniform-noise baseline scale is mismatched/weak"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "says the fixed uniform-noise baseline scale is mismatched/weak"
+     }
+    },
+    {
+     "issue": "I8",
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "questions validity of the correction proxy (ordinary command changes), not the noise-free-human assumption"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "questions validity of the correction proxy (ordinary command changes), not the noise-free-human assumption"
+     }
+    },
+    {
+     "issue": "I9",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "asks which action (human vs executed) labels downstream BC"
+     }
+    },
+    {
+     "issue": "I10",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "raises operator burden/effort but not perception or cognitive load"
+     }
+    },
+    {
+     "issue": "I11",
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "mentions the clipped opposing projection but objects to counting planned changes, not to the clipping itself"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "mentions the clipped opposing projection but objects to counting planned changes, not to the clipping itself"
+     }
+    }
+   ],
+   "ai_items": [
+    {
+     "id": "W1",
+     "summary": "BLOCK: correction measure (clipped opposing projection, Fig. 4) leaves the recovery/deployment-error mechanism untested",
+     "in_top3": true,
+     "matches": {
+      "I6": "yes",
+      "I5": "partial",
+      "I8": "partial",
+      "I11": "partial"
+     }
+    },
+    {
+     "id": "W2",
+     "summary": "Uniform-noise baseline uses fixed scales; does not isolate state dependence/online adaptation; differs in direction, bias, possible assistance",
+     "in_top3": true,
+     "matches": {
+      "I7": "yes",
+      "I6": "yes",
+      "I1": "partial"
+     }
+    },
+    {
+     "id": "W3",
+     "summary": "Advance over DART (calibrated noise) and Sha et al. shared autonomy underspecified; test strongest mature alternative",
+     "in_top3": true,
+     "matches": {
+      "I1": "yes"
+     }
+    },
+    {
+     "id": "W4",
+     "summary": "Practical collection tradeoff unmeasured: operator minutes, transitions, early-session burden, override",
+     "in_top3": false,
+     "matches": {
+      "I10": "partial"
+     }
+    },
+    {
+     "id": "W5",
+     "summary": "Robustness across operators/starts unclear; pairing unspecified; keycap 0.84 vs 0.81 compatible with many effect sizes",
+     "in_top3": false,
+     "matches": {
+      "I3": "yes"
+     }
+    },
+    {
+     "id": "W6",
+     "summary": "Failure termination / TD targets omit terminal masks and failure costs",
+     "in_top3": false,
+     "matches": null
+    },
+    {
+     "id": "W7",
+     "summary": "Training and action-label protocol (labels for downstream BC and critic, updates) unspecified; notation clash",
+     "in_top3": false,
+     "matches": {
+      "I9": "yes",
+      "I4": "partial"
+     }
+    },
+    {
+     "id": "W8",
+     "summary": "Results are an extraction-pipeline outcome; one arm, one interface, three task families; value-function claim untested",
+     "in_top3": false,
+     "matches": {
+      "I2": "partial"
+     }
+    }
+   ],
+   "metrics": {
+    "top3_recall": 0.4091,
+    "top3_recall_consensus": 1.0,
+    "top3_recall_weighted": 0.5,
+    "full_recall": 0.7273,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted": 0.7692,
+    "precision": 0.75
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.2727,
+     "top3_recall_consensus": 1.0,
+     "top3_recall_weighted": 0.3846,
+     "full_recall": 0.4545,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.5385,
+     "precision": 0.625
+    },
+    "partial_1": {
+     "top3_recall": 0.5455,
+     "top3_recall_consensus": 1.0,
+     "top3_recall_weighted": 0.6154,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 1.0,
+     "precision": 0.875
+    }
+   }
+  },
+  "Z2": {
+   "top3_note": "Explicit Top 3 (section 4); T1~W1, T2~W2 (also names the operator-command-change measure), T3~W3.",
+   "n_weaknesses": 12,
+   "top3_items": [
+    {
+     "id": "T1",
+     "summary": "Clean and fixed uniform noise leave open whether online RL adds value over adaptive or magnitude-matched perturbation (W1)",
+     "matches": {
+      "I7": "yes",
+      "I1": "yes",
+      "I6": "partial"
+     }
+    },
+    {
+     "id": "T2",
+     "summary": "DI motivated by learner errors but measured via operator command changes and aggregate success (W2)",
+     "matches": {
+      "I6": "yes",
+      "I5": "partial",
+      "I8": "partial",
+      "I11": "partial"
+     }
+    },
+    {
+     "id": "T3",
+     "summary": "Budget, session assignment and evaluation setup need detail (W3)",
+     "matches": null
+    }
+   ],
+   "per_issue": [
+    {
+     "issue": "I1",
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "names the missing DART (error-calibrated disturbance injection) comparison"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "names the missing DART (error-calibrated disturbance injection) comparison"
+     }
+    },
+    {
+     "issue": "I2",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W12",
+      "level": "partial",
+      "reason": "notes narrow setup (one arm, three task families) and asks to scope claims, but not more tasks or simulation"
+     }
+    },
+    {
+     "issue": "I3",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "flags small/uncertain keycap difference and inadequate uncertainty on contrasts"
+     }
+    },
+    {
+     "issue": "I4",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "asks for training-loop/protocol specification but not async throughput/staleness quantification"
+     }
+    },
+    {
+     "issue": "I5",
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "about whether policy-relevant recovery is achieved"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "about whether policy-relevant recovery is achieved"
+     }
+    },
+    {
+     "issue": "I6",
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "says the recovery mechanism behind the gains is untested / confounded with assistance or perturbation statistics"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "says the recovery mechanism behind the gains is untested / confounded with assistance or perturbation statistics"
+     }
+    },
+    {
+     "issue": "I7",
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "says the fixed uniform-noise baseline scale is mismatched/weak"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "says the fixed uniform-noise baseline scale is mismatched/weak"
+     }
+    },
+    {
+     "issue": "I8",
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "questions validity of the correction proxy (ordinary command changes), not the noise-free-human assumption"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "questions validity of the correction proxy (ordinary command changes), not the noise-free-human assumption"
+     }
+    },
+    {
+     "issue": "I9",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "asks which action (human vs executed) labels downstream BC"
+     }
+    },
+    {
+     "issue": "I10",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    {
+     "issue": "I11",
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "critiques the correction proxy, not specifically the clipping of aligned changes"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "critiques the correction proxy, not specifically the clipping of aligned changes"
+     }
+    }
+   ],
+   "ai_items": [
+    {
+     "id": "W1",
+     "summary": "Comparison confounds residual learning with perturbation statistics; uniform bound 0.05 vs 0.10; DART and Bayesian Disturbance Injection are closer comparators",
+     "in_top3": false,
+     "matches": {
+      "I7": "yes",
+      "I1": "yes",
+      "I6": "partial"
+     }
+    },
+    {
+     "id": "W2",
+     "summary": "Deployment-error mechanism untested; no reason DI errors align with deployed learner errors",
+     "in_top3": false,
+     "matches": {
+      "I6": "yes",
+      "I5": "partial"
+     }
+    },
+    {
+     "id": "W3",
+     "summary": "Collection and evaluation budgets underspecified (episode counts, operator time, pairing)",
+     "in_top3": false,
+     "matches": null
+    },
+    {
+     "id": "W4",
+     "summary": "Downstream action labels ambiguous (human vs executed perturbed command)",
+     "in_top3": false,
+     "matches": {
+      "I9": "yes"
+     }
+    },
+    {
+     "id": "W5",
+     "summary": "Correction proxy can count ordinary teleoperation (braking, phase transitions) as recovery; share-based reporting",
+     "in_top3": false,
+     "matches": {
+      "I8": "partial",
+      "I11": "partial"
+     }
+    },
+    {
+     "id": "W6",
+     "summary": "Implemented training targets and timing unclear (chunk backup, termination, timing diagram, update loops)",
+     "in_top3": false,
+     "matches": {
+      "I4": "partial"
+     }
+    },
+    {
+     "id": "W7",
+     "summary": "Uncertainty on principal contrasts; pairing; keycap only 3 points above strongest control",
+     "in_top3": false,
+     "matches": {
+      "I3": "yes"
+     }
+    },
+    {
+     "id": "W8",
+     "summary": "Evidence for late-collection assistance indirect",
+     "in_top3": false,
+     "matches": null
+    },
+    {
+     "id": "W9",
+     "summary": "Framing of interactive prior work too broad; qualify advantages over intervention methods until matched-effort comparison",
+     "in_top3": false,
+     "matches": {
+      "I1": "partial"
+     }
+    },
+    {
+     "id": "W10",
+     "summary": "Safety claim exceeds evidence",
+     "in_top3": false,
+     "matches": null
+    },
+    {
+     "id": "W11",
+     "summary": "Better value estimates claimed without direct test",
+     "in_top3": false,
+     "matches": null
+    },
+    {
+     "id": "W12",
+     "summary": "Deployment scope: one Franka arm, same cameras/control stack; train-to-test variation unclear",
+     "in_top3": false,
+     "matches": {
+      "I2": "partial"
+     }
+    }
+   ],
+   "metrics": {
+    "top3_recall": 0.4091,
+    "top3_recall_consensus": 1.0,
+    "top3_recall_weighted": 0.5,
+    "full_recall": 0.6818,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted": 0.7308,
+    "precision": 0.5
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.2727,
+     "top3_recall_consensus": 1.0,
+     "top3_recall_weighted": 0.3846,
+     "full_recall": 0.4545,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.5385,
+     "precision": 0.3333
+    },
+    "partial_1": {
+     "top3_recall": 0.5455,
+     "top3_recall_consensus": 1.0,
+     "top3_recall_weighted": 0.6154,
+     "full_recall": 0.9091,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9231,
+     "precision": 0.6667
+    }
+   }
+  },
+  "Z3": {
+   "top3_note": "Explicit Top 3 (section 5); items map to W1, W2, W3.",
+   "n_weaknesses": 8,
+   "top3_items": [
+    {
+     "id": "W1",
+     "summary": "Unclear advance over DART/Oh et al./Huang/Sha; uniform noise not magnitude-matched; compare with error-calibrated disturbance injection; may assist operator",
+     "matches": {
+      "I1": "yes",
+      "I7": "yes",
+      "I6": "partial"
+     }
+    },
+    {
+     "id": "W2",
+     "summary": "Recovery mechanism unverified; correction proxy confounded; evaluate policies initialized near errors",
+     "matches": {
+      "I6": "yes",
+      "I5": "yes",
+      "I8": "partial",
+      "I11": "partial"
+     }
+    },
+    {
+     "id": "W3",
+     "summary": "Acquisition budgets, data selection, operator time, delay unclear",
+     "matches": null
+    }
+   ],
+   "per_issue": [
+    {
+     "issue": "I1",
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "names the missing DART (error-calibrated disturbance injection) comparison"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "names the missing DART (error-calibrated disturbance injection) comparison"
+     }
+    },
+    {
+     "issue": "I2",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "notes narrow setup (one arm, three task families) and asks to scope claims, but not more tasks or simulation"
+     }
+    },
+    {
+     "issue": "I3",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "flags small/uncertain keycap difference and inadequate uncertainty on contrasts"
+     }
+    },
+    {
+     "issue": "I4",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "asks to validate the learned human-action surrogate backup; async staleness not covered"
+     }
+    },
+    {
+     "issue": "I5",
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "proposes evaluating policies initialized near failure states"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "proposes evaluating policies initialized near failure states"
+     }
+    },
+    {
+     "issue": "I6",
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "says the recovery mechanism behind the gains is untested / confounded with assistance or perturbation statistics"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "says the recovery mechanism behind the gains is untested / confounded with assistance or perturbation statistics"
+     }
+    },
+    {
+     "issue": "I7",
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "says the fixed uniform-noise baseline scale is mismatched/weak"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "says the fixed uniform-noise baseline scale is mismatched/weak"
+     }
+    },
+    {
+     "issue": "I8",
+     "top3": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "questions validity of the correction proxy (ordinary command changes), not the noise-free-human assumption"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "questions validity of the correction proxy (ordinary command changes), not the noise-free-human assumption"
+     }
+    },
+    {
+     "issue": "I9",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "asks which action (human vs executed) labels downstream BC"
+     }
+    },
+    {
+     "issue": "I10",
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "raises operator burden/effort but not perception or cognitive load"
+     }
+    },
+    {
+     "issue": "I11",
+     "top3": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "critiques the correction proxy, not specifically the clipping of aligned changes"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "critiques the correction proxy, not specifically the clipping of aligned changes"
+     }
+    }
+   ],
+   "ai_items": [
+    {
+     "id": "W1",
+     "summary": "Unclear advance over DART/Oh et al./Huang/Sha; uniform noise not magnitude-matched; compare with error-calibrated disturbance injection; may assist operator",
+     "in_top3": true,
+     "matches": {
+      "I1": "yes",
+      "I7": "yes",
+      "I6": "partial"
+     }
+    },
+    {
+     "id": "W2",
+     "summary": "Recovery mechanism unverified; correction proxy confounded; evaluate policies initialized near errors",
+     "in_top3": true,
+     "matches": {
+      "I6": "yes",
+      "I5": "yes",
+      "I8": "partial",
+      "I11": "partial"
+     }
+    },
+    {
+     "id": "W3",
+     "summary": "Acquisition budgets, data selection, operator time, delay unclear",
+     "in_top3": true,
+     "matches": null
+    },
+    {
+     "id": "W4",
+     "summary": "One arm/gripper/camera/interface; operator effort vs alternatives; scope claims and safety",
+     "in_top3": false,
+     "matches": {
+      "I2": "partial",
+      "I10": "partial"
+     }
+    },
+    {
+     "id": "W5",
+     "summary": "Downstream BC labels (human vs executed) unclear; critic bootstraps from learned human-action surrogate with no validation",
+     "in_top3": false,
+     "matches": {
+      "I9": "yes",
+      "I4": "partial"
+     }
+    },
+    {
+     "id": "W6",
+     "summary": "Statistics: seed pairing, intervals for differences; keycap 0.84 vs 0.81 small",
+     "in_top3": false,
+     "matches": {
+      "I3": "yes"
+     }
+    },
+    {
+     "id": "W7",
+     "summary": "Success scoring procedure and timeouts unspecified",
+     "in_top3": false,
+     "matches": null
+    },
+    {
+     "id": "W8",
+     "summary": "Title/abstract scope and notation (beta vs lambda) clarity",
+     "in_top3": false,
+     "matches": null
+    }
+   ],
+   "metrics": {
+    "top3_recall": 0.4545,
+    "top3_recall_consensus": 1.0,
+    "top3_recall_weighted": 0.5385,
+    "full_recall": 0.7727,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted": 0.8077,
+    "precision": 0.5625
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.3636,
+     "top3_recall_consensus": 1.0,
+     "top3_recall_weighted": 0.4615,
+     "full_recall": 0.5455,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.6154,
+     "precision": 0.5
+    },
+    "partial_1": {
+     "top3_recall": 0.5455,
+     "top3_recall_consensus": 1.0,
+     "top3_recall_weighted": 0.6154,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 1.0,
+     "precision": 0.625
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "method": "Rotate over R1-R3; targets = issues raised by the other reviewers; Rk own list scored with same rules (identical issue = yes; closely related distinct issues I5-I6, I6-I8, I2-I3, I1-I7, I8-I11 = partial). AI reviews scored on same targets.",
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11"
+    ],
+    "main": {
+     "human": {
+      "top3_recall": 0.1667,
+      "top3_recall_consensus": 0.5,
+      "top3_recall_weighted": 0.2273,
+      "full_recall": 0.1667,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted": 0.2273,
+      "precision": 0.3333
+     },
+     "ai": {
+      "Z1": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.5909,
+       "full_recall": 0.7222,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.7727,
+       "precision": 0.5625
+      },
+      "Z2": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.5909,
+       "full_recall": 0.6667,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.7273,
+       "precision": 0.375
+      },
+      "Z3": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.6364,
+       "full_recall": 0.7778,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.8182,
+       "precision": 0.4375
+      }
+     }
+    },
+    "partial_0": {
+     "human": {
+      "top3_recall": 0.1111,
+      "top3_recall_consensus": 0.5,
+      "top3_recall_weighted": 0.1818,
+      "full_recall": 0.1111,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted": 0.1818,
+      "precision": 0.3333
+     },
+     "ai": {
+      "Z1": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.4545,
+       "full_recall": 0.4444,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.5455,
+       "precision": 0.5
+      },
+      "Z2": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.4545,
+       "full_recall": 0.4444,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.5455,
+       "precision": 0.25
+      },
+      "Z3": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.5455,
+       "full_recall": 0.5556,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.6364,
+       "precision": 0.375
+      }
+     }
+    },
+    "partial_1": {
+     "human": {
+      "top3_recall": 0.2222,
+      "top3_recall_consensus": 0.5,
+      "top3_recall_weighted": 0.2727,
+      "full_recall": 0.2222,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted": 0.2727,
+      "precision": 0.3333
+     },
+     "ai": {
+      "Z1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.7273,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 1.0,
+       "precision": 0.625
+      },
+      "Z2": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.7273,
+       "full_recall": 0.8889,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.9091,
+       "precision": 0.5
+      },
+      "Z3": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.7273,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 1.0,
+       "precision": 0.5
+      }
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11"
+    ],
+    "main": {
+     "human": {
+      "top3_recall": 0.1667,
+      "top3_recall_consensus": 0.5,
+      "top3_recall_weighted": 0.2273,
+      "full_recall": 0.1667,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted": 0.2273,
+      "precision": 0.5
+     },
+     "ai": {
+      "Z1": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.5455,
+       "full_recall": 0.7778,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.8182,
+       "precision": 0.75
+      },
+      "Z2": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.5455,
+       "full_recall": 0.7222,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.7727,
+       "precision": 0.4583
+      },
+      "Z3": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.5455,
+       "full_recall": 0.7778,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.8182,
+       "precision": 0.5625
+      }
+     }
+    },
+    "partial_0": {
+     "human": {
+      "top3_recall": 0.1111,
+      "top3_recall_consensus": 0.5,
+      "top3_recall_weighted": 0.1818,
+      "full_recall": 0.1111,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted": 0.1818,
+      "precision": 0.3333
+     },
+     "ai": {
+      "Z1": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.4545,
+       "full_recall": 0.5556,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.6364,
+       "precision": 0.625
+      },
+      "Z2": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.4545,
+       "full_recall": 0.5556,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.6364,
+       "precision": 0.3333
+      },
+      "Z3": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.4545,
+       "full_recall": 0.5556,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.6364,
+       "precision": 0.5
+      }
+     }
+    },
+    "partial_1": {
+     "human": {
+      "top3_recall": 0.2222,
+      "top3_recall_consensus": 0.5,
+      "top3_recall_weighted": 0.2727,
+      "full_recall": 0.2222,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted": 0.2727,
+      "precision": 0.6667
+     },
+     "ai": {
+      "Z1": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.6364,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 1.0,
+       "precision": 0.875
+      },
+      "Z2": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.6364,
+       "full_recall": 0.8889,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.9091,
+       "precision": 0.5833
+      },
+      "Z3": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.6364,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 1.0,
+       "precision": 0.625
+      }
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6"
+    ],
+    "main": {
+     "human": {
+      "top3_recall": 0.4167,
+      "top3_recall_consensus": 1.0,
+      "top3_recall_weighted": 0.5625,
+      "full_recall": 0.4167,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.5625,
+      "precision": 0.4286
+     },
+     "ai": {
+      "Z1": {
+       "top3_recall": 0.4167,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.5625,
+       "full_recall": 0.75,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.8125,
+       "precision": 0.625
+      },
+      "Z2": {
+       "top3_recall": 0.4167,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.5625,
+       "full_recall": 0.75,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.8125,
+       "precision": 0.375
+      },
+      "Z3": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.625,
+       "full_recall": 0.8333,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.875,
+       "precision": 0.5
+      }
+     }
+    },
+    "partial_0": {
+     "human": {
+      "top3_recall": 0.3333,
+      "top3_recall_consensus": 1.0,
+      "top3_recall_weighted": 0.5,
+      "full_recall": 0.3333,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.5,
+      "precision": 0.2857
+     },
+     "ai": {
+      "Z1": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.5,
+       "full_recall": 0.5,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.625,
+       "precision": 0.5
+      },
+      "Z2": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.5,
+       "full_recall": 0.5,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.625,
+       "precision": 0.25
+      },
+      "Z3": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.625,
+       "full_recall": 0.6667,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.75,
+       "precision": 0.375
+      }
+     }
+    },
+    "partial_1": {
+     "human": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "top3_recall_weighted": 0.625,
+      "full_recall": 0.5,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.625,
+      "precision": 0.5714
+     },
+     "ai": {
+      "Z1": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.625,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 1.0,
+       "precision": 0.75
+      },
+      "Z2": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.625,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 1.0,
+       "precision": 0.5
+      },
+      "Z3": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "top3_recall_weighted": 0.625,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 1.0,
+       "precision": 0.625
+      }
+     }
+    }
+   }
+  },
+  "mean_over_k": {
+   "main": {
+    "human": {
+     "top3_recall": 0.25,
+     "top3_recall_consensus": 0.6667,
+     "top3_recall_weighted": 0.339,
+     "full_recall": 0.25,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted": 0.339,
+     "precision": 0.4206
+    },
+    "ai": {
+     "Z1": {
+      "top3_recall": 0.4537,
+      "top3_recall_consensus": 1.0,
+      "top3_recall_weighted": 0.5663,
+      "full_recall": 0.75,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.8011,
+      "precision": 0.6458
+     },
+     "Z2": {
+      "top3_recall": 0.4537,
+      "top3_recall_consensus": 1.0,
+      "top3_recall_weighted": 0.5663,
+      "full_recall": 0.713,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.7708,
+      "precision": 0.4028
+     },
+     "Z3": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "top3_recall_weighted": 0.6023,
+      "full_recall": 0.7963,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.8371,
+      "precision": 0.5
+     }
+    }
+   },
+   "partial_0": {
+    "human": {
+     "top3_recall": 0.1852,
+     "top3_recall_consensus": 0.6667,
+     "top3_recall_weighted": 0.2879,
+     "full_recall": 0.1852,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted": 0.2879,
+     "precision": 0.3174
+    },
+    "ai": {
+     "Z1": {
+      "top3_recall": 0.3333,
+      "top3_recall_consensus": 1.0,
+      "top3_recall_weighted": 0.4697,
+      "full_recall": 0.5,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.6023,
+      "precision": 0.5417
+     },
+     "Z2": {
+      "top3_recall": 0.3333,
+      "top3_recall_consensus": 1.0,
+      "top3_recall_weighted": 0.4697,
+      "full_recall": 0.5,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.6023,
+      "precision": 0.2778
+     },
+     "Z3": {
+      "top3_recall": 0.4259,
+      "top3_recall_consensus": 1.0,
+      "top3_recall_weighted": 0.5417,
+      "full_recall": 0.5926,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.6743,
+      "precision": 0.4167
+     }
+    }
+   },
+   "partial_1": {
+    "human": {
+     "top3_recall": 0.3148,
+     "top3_recall_consensus": 0.6667,
+     "top3_recall_weighted": 0.3901,
+     "full_recall": 0.3148,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted": 0.3901,
+     "precision": 0.5238
+    },
+    "ai": {
+     "Z1": {
+      "top3_recall": 0.5741,
+      "top3_recall_consensus": 1.0,
+      "top3_recall_weighted": 0.6629,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.75
+     },
+     "Z2": {
+      "top3_recall": 0.5741,
+      "top3_recall_consensus": 1.0,
+      "top3_recall_weighted": 0.6629,
+      "full_recall": 0.9259,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.9394,
+      "precision": 0.5278
+     },
+     "Z3": {
+      "top3_recall": 0.5741,
+      "top3_recall_consensus": 1.0,
+      "top3_recall_weighted": 0.6629,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.5833
+     }
+    }
+   }
+  }
+ }
+}

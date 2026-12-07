@@ -1,0 +1,38 @@
+{
+  "skill_files": [
+    "/home/user/ws/main15/armA/skill/CALIBRATION.md",
+    "/home/user/ws/main15/armA/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit submission deadline",
+    "ICLR 2027 reviewer form rating scale soundness presentation contribution",
+    "Dichotomous Diffusion Policy Optimization openreview ICLR 2026",
+    "negative guidance from failed demonstrations diffusion policy robot manipulation arXiv 2026",
+    "Failing forward adaptive failure-informed learning vision-language-action models",
+    "contrastive attraction-repulsion failure-guided flow matching robot policy",
+    "failure-aware training world action models failed trajectories video policy arXiv",
+    "π0.6* RECAP advantage-conditioned policy classifier-free guidance learns from experience autonomous failures",
+    "dynamic negative guidance diffusion models posterior-dependent strength Koulischer",
+    "REBOOT failure to recovery dataset benchmark precision assembly",
+    "ICLR 2026 review rating options 0 2 4 6 8 10 new scale reviewers"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://blog.iclr.cc/?p=1150",
+    "https://iclr.cc/virtual/2026/poster/10009527",
+    "https://openreview.net/forum?id=R8y089OGoo",
+    "https://arxiv.org/html/2605.08434v2",
+    "https://huggingface.co/papers/2608.10232",
+    "https://arxiv.org/abs/2511.14759",
+    "https://arxiv.org/pdf/2609.06114",
+    "https://arxiv.org/abs/2410.14398",
+    "https://arxiv.org/html/2502.05086v2",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide",
+    "https://blog.iclr.cc/?p=1116"
+  ],
+  "n_searches": 11,
+  "n_fetches": 13,
+  "context_check": "no - the system context outside this prompt contains only generic tool, environment and skill-list descriptions, with no information about the author, a project or this study.",
+  "notes": "OpenReview returned a browser challenge on the single reachability fetch (an ICLR 2026 paper, DIPOLE, not this paper); the trend scan therefore fell back to the CALIBRATION.md complaint digest (2026-11-17, VLA evaluation/robustness topic, weak prior for this method paper). The ICLR 2027 numeric rating/confidence scale could not be found on fetched pages, so the score band is marked UNVERIFIED. The skill's step 9 (second independent pass with a different model) could not be run; single pass only. Searches 5 and 6 used names of cited prior works (AFIL, CARF), not this paper's title or method names. Figures are missing from paper.txt. Calibration rows match the reviewer model (Claude Opus 5.5) but cover a different topic."
+}

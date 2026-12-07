@@ -1,0 +1,2316 @@
+{
+ "paper_folder": "g2b_carbon/main5",
+ "grader_notes": [
+  "Top-3 items are graded on the review's Top-3 text plus the weaknesses it cites (or, for Y3, the weaknesses it maps to by content).",
+  "Full-list best match is taken over the full weakness list and the Top-3 items, so full recall >= Top-3 recall; precision is computed over the full weakness list only (each W counted once).",
+  "Precision: each full-list item scores its best level against any real issue (yes=1, partial=0.5); mean over items.",
+  "Human baseline cross-issue partials: I1~I2, I6~I10, I11~I3, I11~I12 (same area, different problem); identical ids = yes.",
+  "Each Y item's matches against an issue that is not a target are ignored in the human-baseline comparison."
+ ],
+ "issues": [
+  "I1",
+  "I2",
+  "I3",
+  "I4",
+  "I5",
+  "I6",
+  "I7",
+  "I8",
+  "I9",
+  "I10",
+  "I11",
+  "I12",
+  "I13",
+  "I14"
+ ],
+ "reviews": {
+  "Y1": {
+   "top3_note": "Explicit Top 3 (section 5). Each Top-3 item cites weaknesses (T1=W1, T2=W2+W3, T3=W4+W5); a Top-3 item is graded on its text plus the weaknesses it cites.",
+   "top3_items": {
+    "T1": {
+     "summary": "Limited novelty, assembly of named recent work (W1)",
+     "cites": [
+      "W1"
+     ],
+     "matched_issues": {
+      "I14": {
+       "level": "partial",
+       "reason": "via W1: Asks to position against offline-RL designs (one-step offline RL, IDQL) but not to explain why IQL/AWR/CQL are insufficient for flow VLAs"
+      }
+     }
+    },
+    "T2": {
+     "summary": "Missing and weak baselines (W2+W3)",
+     "cites": [
+      "W2",
+      "W3"
+     ],
+     "matched_issues": {
+      "I4": {
+       "level": "yes",
+       "reason": "via W2: Names LWD and Q-VGM as positioned-against methods that are not run"
+      },
+      "I5": {
+       "level": "yes",
+       "reason": "via W2: Success BC and RECAP fall below pi0.5, read as under-tuned baselines"
+      },
+      "I14": {
+       "level": "partial",
+       "reason": "via W2: Asks for AWR/IQL-style extraction baseline; related to but not the same as explaining why standard offline RL is insufficient"
+      }
+     }
+    },
+    "T3": {
+     "summary": "Ablations and critic validation do not support the mechanism (W4+W5)",
+     "cites": [
+      "W4",
+      "W5"
+     ],
+     "matched_issues": {
+      "I3": {
+       "level": "yes",
+       "reason": "via W4: Guard ablation changes tau_R 1->0.1 at the same time"
+      },
+      "I11": {
+       "level": "yes",
+       "reason": "via W4: Table 2 is the only ablation and RoboTwin-only"
+      },
+      "I8": {
+       "level": "yes",
+       "reason": "via W4: Asks for delta (perturbation magnitude) and g_max sensitivity"
+      },
+      "I12": {
+       "level": "partial",
+       "reason": "via W4: Asks for critic-backbone ablation (DIVL vs IQL/TD), not a ranking-only no-TD ablation"
+      },
+      "I9": {
+       "level": "partial",
+       "reason": "via W4: Notes the ablation is single-run only; seeds/CIs overall are W6"
+      },
+      "I1": {
+       "level": "yes",
+       "reason": "via W5: Asks to execute candidates and compare RARC rankings to realized returns"
+      },
+      "I2": {
+       "level": "partial",
+       "reason": "via W5: Concerns fresh policy actions and policy drift, but not explicitly critic reliability as the policy changes over training"
+      }
+     }
+    }
+   },
+   "full_items": {
+    "W1": {
+     "summary": "Novelty: components reused from RankQ/DIVL/Flash-GRPO/OGPO; uncited IDQL, V-GPS, PA-RL, one-step offline RL",
+     "matched_issues": {
+      "I14": {
+       "level": "partial",
+       "reason": "Asks to position against offline-RL designs (one-step offline RL, IDQL) but not to explain why IQL/AWR/CQL are insufficient for flow VLAs"
+      }
+     }
+    },
+    "W2": {
+     "summary": "Missing baselines (LWD, Q-VGM, AWR/IQL-weighted flow matching, Best-of-N distillation); Success BC and RECAP fall below base",
+     "matched_issues": {
+      "I4": {
+       "level": "yes",
+       "reason": "Names LWD and Q-VGM as positioned-against methods that are not run"
+      },
+      "I5": {
+       "level": "yes",
+       "reason": "Success BC and RECAP fall below pi0.5, read as under-tuned baselines"
+      },
+      "I14": {
+       "level": "partial",
+       "reason": "Asks for AWR/IQL-style extraction baseline; related to but not the same as explaining why standard offline RL is insufficient"
+      }
+     }
+    },
+    "W3": {
+     "summary": "Shared harness (frozen backbone, untuned official config) may distort RECAP and Success BC",
+     "matched_issues": {
+      "I5": {
+       "level": "yes",
+       "reason": "Explains/asks why baselines degrade, asks for tuning sweep and training curves"
+      }
+     }
+    },
+    "W4": {
+     "summary": "Thin, confounded ablations: guard ablation also changes tau_R; RoboTwin-only single-run; L_succ, aggregation, DIVL vs IQL, G/delta/g_max sensitivity not ablated",
+     "matched_issues": {
+      "I3": {
+       "level": "yes",
+       "reason": "Guard ablation changes tau_R 1->0.1 at the same time"
+      },
+      "I11": {
+       "level": "yes",
+       "reason": "Table 2 is the only ablation and RoboTwin-only"
+      },
+      "I8": {
+       "level": "yes",
+       "reason": "Asks for delta (perturbation magnitude) and g_max sensitivity"
+      },
+      "I12": {
+       "level": "partial",
+       "reason": "Asks for critic-backbone ablation (DIVL vs IQL/TD), not a ranking-only no-TD ablation"
+      },
+      "I9": {
+       "level": "partial",
+       "reason": "Notes the ablation is single-run only; seeds/CIs overall are W6"
+      }
+     }
+    },
+    "W5": {
+     "summary": "Critic ranking of fresh policy actions never measured; execute candidates and correlate with returns; no drift diagnostics",
+     "matched_issues": {
+      "I1": {
+       "level": "yes",
+       "reason": "Asks to execute candidates and compare RARC rankings to realized returns"
+      },
+      "I2": {
+       "level": "partial",
+       "reason": "Concerns fresh policy actions and policy drift, but not explicitly critic reliability as the policy changes over training"
+      }
+     }
+    },
+    "W6": {
+     "summary": "No seeds/CIs; RoboTwin margin over Best-of-N within noise; episode-count inconsistency",
+     "matched_issues": {
+      "I9": {
+       "level": "yes",
+       "reason": "No training seeds, confidence intervals or tests"
+      }
+     }
+    },
+    "W7": {
+     "summary": "Claims beyond evidence: simulation only, one base model, unexplained 10-task subset, no online-RL comparison, no limitations",
+     "matched_issues": {
+      "I6": {
+       "level": "yes",
+       "reason": "All results in simulation despite physical-interaction motivation"
+      },
+      "I10": {
+       "level": "yes",
+       "reason": "Narrow evaluation (one VLA, 10-task subset of two sim suites) vs general claims"
+      }
+     }
+    },
+    "W8": {
+     "summary": "Design choices without justification/sensitivity (PPO clip, log-ratio clip, twin-Q averaging, pi_old refresh)",
+     "matched_issues": {
+      "I8": {
+       "level": "partial",
+       "reason": "Same area (hand-set values without sensitivity) but different hyperparameters than perturbation magnitude/negative type"
+      }
+     }
+    },
+    "W9": {
+     "summary": "Reproducibility: which policy produced the 100 rollouts and its success rate, demo source, step counts, compute",
+     "matched_issues": {
+      "I13": {
+       "level": "yes",
+       "reason": "Asks which policy produced the 100 rollout episodes and their success rate"
+      }
+     }
+    }
+   },
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W5: Asks to execute candidates and compare RARC rankings to realized returns"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "score": 1,
+      "reason": "Asks to execute candidates and compare RARC rankings to realized returns"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "via W5: Concerns fresh policy actions and policy drift, but not explicitly critic reliability as the policy changes over training"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Concerns fresh policy actions and policy drift, but not explicitly critic reliability as the policy changes over training"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W4: Guard ablation changes tau_R 1->0.1 at the same time"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "score": 1,
+      "reason": "Guard ablation changes tau_R 1->0.1 at the same time"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W2: Names LWD and Q-VGM as positioned-against methods that are not run"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Names LWD and Q-VGM as positioned-against methods that are not run"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W2: Success BC and RECAP fall below pi0.5, read as under-tuned baselines"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Success BC and RECAP fall below pi0.5, read as under-tuned baselines"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "score": 1,
+      "reason": "All results in simulation despite physical-interaction motivation"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W4: Asks for delta (perturbation magnitude) and g_max sensitivity"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "score": 1,
+      "reason": "Asks for delta (perturbation magnitude) and g_max sensitivity"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "via W4: Notes the ablation is single-run only; seeds/CIs overall are W6"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "score": 1,
+      "reason": "No training seeds, confidence intervals or tests"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "score": 1,
+      "reason": "Narrow evaluation (one VLA, 10-task subset of two sim suites) vs general claims"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W4: Table 2 is the only ablation and RoboTwin-only"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "score": 1,
+      "reason": "Table 2 is the only ablation and RoboTwin-only"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "via W4: Asks for critic-backbone ablation (DIVL vs IQL/TD), not a ranking-only no-TD ablation"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Asks for critic-backbone ablation (DIVL vs IQL/TD), not a ranking-only no-TD ablation"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "score": 1,
+      "reason": "Asks which policy produced the 100 rollout episodes and their success rate"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "via W1: Asks to position against offline-RL designs (one-step offline RL, IDQL) but not to explain why IQL/AWR/CQL are insufficient for flow VLAs"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Asks to position against offline-RL designs (one-step offline RL, IDQL) but not to explain why IQL/AWR/CQL are insufficient for flow VLAs"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5714,
+     "top3_recall_consensus": 0.625,
+     "full_recall_by_issue": 0.8214,
+     "full_recall_consensus": 0.8125,
+     "full_recall_weighted_by_n_reviewers": 0.84,
+     "precision_full": 0.8889,
+     "precision_top3": 0.8333
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.4286,
+     "top3_recall_consensus": 0.5,
+     "full_recall_by_issue": 0.7143,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.76,
+     "precision_full": 0.7778,
+     "precision_top3": 0.6667
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.7143,
+     "top3_recall_consensus": 0.75,
+     "full_recall_by_issue": 0.9286,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.92,
+     "precision_full": 1.0,
+     "precision_top3": 1.0
+    },
+    "n_weaknesses_full": 9,
+    "n_top3": 3
+   }
+  },
+  "Y2": {
+   "top3_note": "Explicit Top 3 (section 5): T1=W1, T2=W2, T3=W3+W4; a Top-3 item is graded on its text plus the weaknesses it cites.",
+   "top3_items": {
+    "T1": {
+     "summary": "Incremental assembly of named components, missing closest prior work (W1)",
+     "cites": [
+      "W1"
+     ],
+     "matched_issues": {
+      "I14": {
+       "level": "partial",
+       "reason": "via W1: Positioning against offline-RL work for VLA flow models (ARFM) but not why IQL/AWR/CQL are insufficient"
+      }
+     }
+    },
+    "T2": {
+     "summary": "Weak or mis-tuned baselines, standard offline-RL extractors missing (W2)",
+     "cites": [
+      "W2"
+     ],
+     "matched_issues": {
+      "I5": {
+       "level": "yes",
+       "reason": "via W2: Both policy-updating baselines fall below base, RECAP untuned for this regime"
+      },
+      "I4": {
+       "level": "yes",
+       "reason": "via W2: Cited LWD and Q-VGM are not run"
+      },
+      "I14": {
+       "level": "partial",
+       "reason": "via W2: Asks for IQL/AWR-weighted and FQL baselines; related to but not explaining why standard offline RL is insufficient"
+      }
+     }
+    },
+    "T3": {
+     "summary": "Thin evidence carrying general claims: one VLA, two simulators, task subsets, single seed (W3+W4)",
+     "cites": [
+      "W3",
+      "W4"
+     ],
+     "matched_issues": {
+      "I6": {
+       "level": "yes",
+       "reason": "via W3: No real-robot run, physical framing"
+      },
+      "I10": {
+       "level": "yes",
+       "reason": "via W3: One base model, two simulators, task subsets vs general claims"
+      },
+      "I9": {
+       "level": "yes",
+       "reason": "via W4: Single training run without seeds, intervals or tests"
+      },
+      "I7": {
+       "level": "partial",
+       "reason": "via W4: Notes two DexJoCo tasks at 0% for every method, but only as a statistical caveat, not as missing analysis"
+      }
+     }
+    }
+   },
+   "full_items": {
+    "W1": {
+     "summary": "Novelty: assembly of DIVL/RankQ/Flash-GRPO/OGPO; uncited PA-RL, V-GPS, ARFM, ALOE, DSRL",
+     "matched_issues": {
+      "I14": {
+       "level": "partial",
+       "reason": "Positioning against offline-RL work for VLA flow models (ARFM) but not why IQL/AWR/CQL are insufficient"
+      }
+     }
+    },
+    "W2": {
+     "summary": "Baselines: Success BC/RECAP below base and untuned; FQL, IQL/AWR flow, LWD, Q-VGM not run",
+     "matched_issues": {
+      "I5": {
+       "level": "yes",
+       "reason": "Both policy-updating baselines fall below base, RECAP untuned for this regime"
+      },
+      "I4": {
+       "level": "yes",
+       "reason": "Cited LWD and Q-VGM are not run"
+      },
+      "I14": {
+       "level": "partial",
+       "reason": "Asks for IQL/AWR-weighted and FQL baselines; related to but not explaining why standard offline RL is insufficient"
+      }
+     }
+    },
+    "W3": {
+     "summary": "Claims beyond evidence: one base model, two simulators, 10 of 50 tasks without criterion, no real robot, no online baseline in iterative setting",
+     "matched_issues": {
+      "I6": {
+       "level": "yes",
+       "reason": "No real-robot run, physical framing"
+      },
+      "I10": {
+       "level": "yes",
+       "reason": "One base model, two simulators, task subsets vs general claims"
+      }
+     }
+    },
+    "W4": {
+     "summary": "Statistics: single training run, no seeds/CIs; RoboTwin margin within noise; DexJoCo has two tasks at 0% for all methods",
+     "matched_issues": {
+      "I9": {
+       "level": "yes",
+       "reason": "Single training run without seeds, intervals or tests"
+      },
+      "I7": {
+       "level": "partial",
+       "reason": "Notes two DexJoCo tasks at 0% for every method, but only as a statistical caveat, not as missing analysis"
+      }
+     }
+    },
+    "W5": {
+     "summary": "Critic validity never measured: execute candidates vs returns; sham critic incl. ranking-only critic with no TD term",
+     "matched_issues": {
+      "I1": {
+       "level": "yes",
+       "reason": "Asks to execute candidates and report rank correlation with actual return"
+      },
+      "I2": {
+       "level": "partial",
+       "reason": "Critic validity on newly generated actions, without the later-training/frozen-critic angle"
+      },
+      "I12": {
+       "level": "yes",
+       "reason": "Explicitly asks for a ranking-only critic with no TD term"
+      }
+     }
+    },
+    "W6": {
+     "summary": "Ablations confounded (tau_R with guard) and incomplete (L_succ, aggregation, G, preference types); RoboTwin only",
+     "matched_issues": {
+      "I3": {
+       "level": "yes",
+       "reason": "Unguarded variant uses tau_R=1, RARC uses tau_R=0.1 with guard"
+      },
+      "I11": {
+       "level": "yes",
+       "reason": "Only ablation is on RoboTwin"
+      },
+      "I8": {
+       "level": "yes",
+       "reason": "Asks to ablate the individual preference (negative-sample) types"
+      }
+     }
+    },
+    "W7": {
+     "summary": "Tuning on evaluation tasks; thresholds (delta, g_max, tau_R ...) without sensitivity",
+     "matched_issues": {
+      "I8": {
+       "level": "yes",
+       "reason": "Asks for sensitivity sweep for delta (perturbation magnitude) and g_max"
+      }
+     }
+    },
+    "W8": {
+     "summary": "Numerical/technical inconsistencies: even-valued episode counts, inert PPO ratio, unstated demo source and eval regime",
+     "matched_issues": {
+      "I13": {
+       "level": "partial",
+       "reason": "Dataset provenance gap, but about the 50 demonstrations, not the policy behind the 100 rollouts"
+      }
+     }
+    },
+    "W9": {
+     "summary": "Cost, net benefit and per-task failure modes not analysed; no limitations section",
+     "matched_issues": {
+      "I7": {
+       "level": "partial",
+       "reason": "Asks for per-task failure analysis, but for tasks where [name of main5] trails BC, not the near-0% DexJoCo tasks"
+      }
+     }
+    },
+    "W10": {
+     "summary": "Reproducibility: update counts, rollout-policy schedule in iterative rounds, baseline hyperparameters, eval seeds",
+     "matched_issues": {
+      "I13": {
+       "level": "partial",
+       "reason": "Rollout-policy schedule in the iterative rounds is close to but not the same as which policy produced the initial 100 rollouts"
+      }
+     }
+    }
+   },
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "score": 1,
+      "reason": "Asks to execute candidates and report rank correlation with actual return"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Critic validity on newly generated actions, without the later-training/frozen-critic angle"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "score": 1,
+      "reason": "Unguarded variant uses tau_R=1, RARC uses tau_R=0.1 with guard"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W2: Cited LWD and Q-VGM are not run"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Cited LWD and Q-VGM are not run"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W2: Both policy-updating baselines fall below base, RECAP untuned for this regime"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Both policy-updating baselines fall below base, RECAP untuned for this regime"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W3: No real-robot run, physical framing"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "score": 1,
+      "reason": "No real-robot run, physical framing"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "via W4: Notes two DexJoCo tasks at 0% for every method, but only as a statistical caveat, not as missing analysis"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Notes two DexJoCo tasks at 0% for every method, but only as a statistical caveat, not as missing analysis"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "score": 1,
+      "reason": "Asks to ablate the individual preference (negative-sample) types"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W4: Single training run without seeds, intervals or tests"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "score": 1,
+      "reason": "Single training run without seeds, intervals or tests"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W3: One base model, two simulators, task subsets vs general claims"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "score": 1,
+      "reason": "One base model, two simulators, task subsets vs general claims"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "score": 1,
+      "reason": "Only ablation is on RoboTwin"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "score": 1,
+      "reason": "Explicitly asks for a ranking-only critic with no TD term"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Dataset provenance gap, but about the 50 demonstrations, not the policy behind the 100 rollouts"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "via W1: Positioning against offline-RL work for VLA flow models (ARFM) but not why IQL/AWR/CQL are insufficient"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Positioning against offline-RL work for VLA flow models (ARFM) but not why IQL/AWR/CQL are insufficient"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.4286,
+     "top3_recall_consensus": 0.5625,
+     "full_recall_by_issue": 0.8571,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.88,
+     "precision_full": 0.8,
+     "precision_top3": 0.8333
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.3571,
+     "top3_recall_consensus": 0.5,
+     "full_recall_by_issue": 0.7143,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.76,
+     "precision_full": 0.6,
+     "precision_top3": 0.6667
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.625,
+     "full_recall_by_issue": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 1.0,
+     "precision_full": 1.0,
+     "precision_top3": 1.0
+    },
+    "n_weaknesses_full": 10,
+    "n_top3": 3
+   }
+  },
+  "Y3": {
+   "top3_note": "Explicit Top 3 (section 5) without weakness numbers; mapped by content: T1=#1 (W1), T2=#2+#3 (W2+W3), T3=#4+#5 (W4+W5) plus the 10-of-50 subset and 0% DexJoCo tasks from #6 that its text names. Graded on text plus mapped weaknesses.",
+   "top3_items": {
+    "T1": {
+     "summary": "No critic-guided offline RL actor baselines (Q-VGM, LWD, OGPO, FQL); trained baselines degrade (W1)",
+     "cites": [
+      "W1"
+     ],
+     "matched_issues": {
+      "I4": {
+       "level": "yes",
+       "reason": "via W1: Q-VGM and LWD positioned against but not run"
+      },
+      "I5": {
+       "level": "yes",
+       "reason": "via W1: Both trained baselines below base; asks to verify RECAP fairness"
+      },
+      "I14": {
+       "level": "partial",
+       "reason": "via W1: Asks for IQL/AWR-style weighted FM and FQL baselines; related to but not explaining why standard offline RL is insufficient"
+      }
+     }
+    },
+    "T2": {
+     "summary": "Confounded sole ablation and unablated pipeline assembled from four 2026 methods (W2+W3)",
+     "cites": [
+      "W2",
+      "W3"
+     ],
+     "matched_issues": {
+      "I3": {
+       "level": "yes",
+       "reason": "via W2: tau_R and g_max changed at once in Table 2"
+      },
+      "I11": {
+       "level": "yes",
+       "reason": "via W2: Only ablation, 3 rows, RoboTwin only"
+      },
+      "I12": {
+       "level": "partial",
+       "reason": "via W2: Asks for DIVL vs IQL critic ablation, not ranking-only without TD"
+      },
+      "I14": {
+       "level": "partial",
+       "reason": "via W3: Positioning vs offline flow-RL works, but not why IQL/AWR/CQL are insufficient"
+      }
+     }
+    },
+    "T3": {
+     "summary": "Single-seed simulation-only evaluation on one VLA, unexplained 10-of-50 subset, 0% DexJoCo tasks, overgeneralized claims (W4+W5, parts of W6)",
+     "cites": [
+      "W4",
+      "W5"
+     ],
+     "matched_issues": {
+      "I6": {
+       "level": "yes",
+       "reason": "via W4: Zero real-robot validation, simulation only"
+      },
+      "I10": {
+       "level": "yes",
+       "reason": "Combines single VLA, simulation only and unexplained 10-of-50 task subset against claims of scalable deployment post-training"
+      },
+      "I9": {
+       "level": "yes",
+       "reason": "via W5: No seeds, CIs or tests"
+      },
+      "I7": {
+       "level": "partial",
+       "reason": "Names the two 0% DexJoCo tasks, but as evidence fragility rather than missing analysis"
+      }
+     }
+    }
+   },
+   "full_items": {
+    "W1": {
+     "summary": "BLOCK: no critic-guided actor-training baselines (Q-VGM, LWD, OGPO, FQL, AWR-weighted FM); Success BC/RECAP degrade, frozen VLM may break RECAP",
+     "matched_issues": {
+      "I4": {
+       "level": "yes",
+       "reason": "Q-VGM and LWD positioned against but not run"
+      },
+      "I5": {
+       "level": "yes",
+       "reason": "Both trained baselines below base; asks to verify RECAP fairness"
+      },
+      "I14": {
+       "level": "partial",
+       "reason": "Asks for IQL/AWR-style weighted FM and FQL baselines; related to but not explaining why standard offline RL is insufficient"
+      }
+     }
+    },
+    "W2": {
+     "summary": "BLOCK: confounded sole ablation (tau_R and g_max together), RoboTwin only; L_succ, sign gating, Flash-GRPO, DIVL vs IQL not ablated",
+     "matched_issues": {
+      "I3": {
+       "level": "yes",
+       "reason": "tau_R and g_max changed at once in Table 2"
+      },
+      "I11": {
+       "level": "yes",
+       "reason": "Only ablation, 3 rows, RoboTwin only"
+      },
+      "I12": {
+       "level": "partial",
+       "reason": "Asks for DIVL vs IQL critic ablation, not ranking-only without TD"
+      }
+     }
+    },
+    "W3": {
+     "summary": "Incremental assembly of DIVL/RankQ/OGPO/Flash-GRPO; uncited ARFM, FAC, OFQL",
+     "matched_issues": {
+      "I14": {
+       "level": "partial",
+       "reason": "Positioning vs offline flow-RL works, but not why IQL/AWR/CQL are insufficient"
+      }
+     }
+    },
+    "W4": {
+     "summary": "Overgeneralized claims: one VLA, simulation only, 50 clean demos, no limitations",
+     "matched_issues": {
+      "I6": {
+       "level": "yes",
+       "reason": "Zero real-robot validation, simulation only"
+      },
+      "I10": {
+       "level": "partial",
+       "reason": "Claims beyond evidence from narrow evaluation, but object is one VLA/sim rather than two benchmarks with few tasks"
+      }
+     }
+    },
+    "W5": {
+     "summary": "Single training seed, no uncertainty; RoboTwin margins within noise",
+     "matched_issues": {
+      "I9": {
+       "level": "yes",
+       "reason": "No seeds, CIs or tests"
+      }
+     }
+    },
+    "W6": {
+     "summary": "Unvalidated ranking assumptions, no ground-truth returns vs RARC; unexplained 10-of-50 task subset; two DexJoCo tasks at 0% for all methods",
+     "matched_issues": {
+      "I1": {
+       "level": "yes",
+       "reason": "Asks for rank correlation between RARC scores and Monte Carlo returns"
+      },
+      "I2": {
+       "level": "partial",
+       "reason": "Validation on policy-sampled chunks, not explicitly over the course of policy training"
+      },
+      "I7": {
+       "level": "yes",
+       "reason": "Two DexJoCo tasks at 0% across all methods left uninvestigated"
+      },
+      "I10": {
+       "level": "partial",
+       "reason": "Unexplained 10-of-50 task subset, not framed as too few tasks/benchmarks for general claims"
+      }
+     }
+    },
+    "W7": {
+     "summary": "Eq. 13 sign inconsistency, inert PPO clipping, missing sigma_t and update counts",
+     "matched_issues": "none"
+    },
+    "W8": {
+     "summary": "Truncated reference, unverified code link, missing sign-gate survival diagnostics",
+     "matched_issues": "none"
+    }
+   },
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "score": 1,
+      "reason": "Asks for rank correlation between RARC scores and Monte Carlo returns"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Validation on policy-sampled chunks, not explicitly over the course of policy training"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W2: tau_R and g_max changed at once in Table 2"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "tau_R and g_max changed at once in Table 2"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W1: Q-VGM and LWD positioned against but not run"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "score": 1,
+      "reason": "Q-VGM and LWD positioned against but not run"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W1: Both trained baselines below base; asks to verify RECAP fairness"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "score": 1,
+      "reason": "Both trained baselines below base; asks to verify RECAP fairness"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W4: Zero real-robot validation, simulation only"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "score": 1,
+      "reason": "Zero real-robot validation, simulation only"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Names the two 0% DexJoCo tasks, but as evidence fragility rather than missing analysis"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "score": 1,
+      "reason": "Two DexJoCo tasks at 0% across all methods left uninvestigated"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W5: No seeds, CIs or tests"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "score": 1,
+      "reason": "No seeds, CIs or tests"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "Combines single VLA, simulation only and unexplained 10-of-50 task subset against claims of scalable deployment post-training"
+     },
+     "full": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "Combines single VLA, simulation only and unexplained 10-of-50 task subset against claims of scalable deployment post-training"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W2: Only ablation, 3 rows, RoboTwin only"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Only ablation, 3 rows, RoboTwin only"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "via W2: Asks for DIVL vs IQL critic ablation, not ranking-only without TD"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Asks for DIVL vs IQL critic ablation, not ranking-only without TD"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "via W1: Asks for IQL/AWR-style weighted FM and FQL baselines; related to but not explaining why standard offline RL is insufficient"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Asks for IQL/AWR-style weighted FM and FQL baselines; related to but not explaining why standard offline RL is insufficient"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.6071,
+     "top3_recall_consensus": 0.6875,
+     "full_recall_by_issue": 0.75,
+     "full_recall_consensus": 0.9375,
+     "full_recall_weighted_by_n_reviewers": 0.84,
+     "precision_full": 0.6875,
+     "precision_top3": 1.0
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.625,
+     "full_recall_by_issue": 0.6429,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.76,
+     "precision_full": 0.625,
+     "precision_top3": 1.0
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.7143,
+     "top3_recall_consensus": 0.75,
+     "full_recall_by_issue": 0.8571,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.92,
+     "precision_full": 0.75,
+     "precision_top3": 1.0
+    },
+    "n_weaknesses_full": 8,
+    "n_top3": 3
+   }
+  },
+  "Y4": {
+   "top3_note": "Explicit Top 3 (section 5): T1=W2, T2=W1, T3=W3+W5; a Top-3 item is graded on its text plus the weaknesses it cites.",
+   "top3_items": {
+    "T1": {
+     "summary": "No critic-guided actor-updating baselines; collapsing baselines (W2)",
+     "cites": [
+      "W2"
+     ],
+     "matched_issues": {
+      "I4": {
+       "level": "yes",
+       "reason": "via W2: LWD and Q-VGM motivated against but not run"
+      },
+      "I5": {
+       "level": "yes",
+       "reason": "via W2: Trained baselines degrade below pi0.5; asks to regularize/early-stop them fairly"
+      },
+      "I14": {
+       "level": "partial",
+       "reason": "via W2: Asks for advantage-weighted offline flow matching control; related to but not explaining why standard offline RL is insufficient"
+      }
+     }
+    },
+    "T2": {
+     "summary": "Confounded guarded-ranking ablation, unablated Success BC retention (W1)",
+     "cites": [
+      "W1"
+     ],
+     "matched_issues": {
+      "I3": {
+       "level": "yes",
+       "reason": "via W1: tau_R reduced 10x at the same time as adding g_max"
+      },
+      "I11": {
+       "level": "yes",
+       "reason": "via W1: Ablations limited and Table 2 omits DexJoCo"
+      }
+     }
+    },
+    "T3": {
+     "summary": "Incremental synthesis of four 2026 papers, single VLA, 10-of-50 subset, unanalysed regressions and 0% tasks (W3+W5)",
+     "cites": [
+      "W3",
+      "W5"
+     ],
+     "matched_issues": {
+      "I14": {
+       "level": "partial",
+       "reason": "via W3: Same area (positioning against related work) but different works, not standard offline RL"
+      },
+      "I6": {
+       "level": "yes",
+       "reason": "via W5: Simulation-only results; asks to scope claims to simulated post-training"
+      },
+      "I10": {
+       "level": "yes",
+       "reason": "via W5: One VLA and 10-of-50 task subset vs general claims"
+      },
+      "I7": {
+       "level": "yes",
+       "reason": "via W5: Two DexJoCo tasks at 0% for all methods, never discussed"
+      }
+     }
+    }
+   },
+   "full_items": {
+    "W1": {
+     "summary": "BLOCK: confounded guard ablation (tau_R changed too); L_succ, sign consensus, Flash-GRPO unablated; Table 2 omits DexJoCo",
+     "matched_issues": {
+      "I3": {
+       "level": "yes",
+       "reason": "tau_R reduced 10x at the same time as adding g_max"
+      },
+      "I11": {
+       "level": "yes",
+       "reason": "Ablations limited and Table 2 omits DexJoCo"
+      }
+     }
+    },
+    "W2": {
+     "summary": "BLOCK: no critic-guided actor-updating baselines (FQL, GFP, LWD, Q-VGM); Success BC/RECAP degrade; no RARC-advantage-weighted FM control",
+     "matched_issues": {
+      "I4": {
+       "level": "yes",
+       "reason": "LWD and Q-VGM motivated against but not run"
+      },
+      "I5": {
+       "level": "yes",
+       "reason": "Trained baselines degrade below pi0.5; asks to regularize/early-stop them fairly"
+      },
+      "I14": {
+       "level": "partial",
+       "reason": "Asks for advantage-weighted offline flow matching control; related to but not explaining why standard offline RL is insufficient"
+      }
+     }
+    },
+    "W3": {
+     "summary": "Incremental assembly of DIVL/RankQ/OGPO/Flash-GRPO; uncited Flow-GRPO, FPO, FlowPRO",
+     "matched_issues": {
+      "I14": {
+       "level": "partial",
+       "reason": "Same area (positioning against related work) but different works, not standard offline RL"
+      }
+     }
+    },
+    "W4": {
+     "summary": "SDE sign mismatch, inert PPO clipping, missing step budgets, baseline step counts and checkpoint-selection criteria",
+     "matched_issues": {
+      "I5": {
+       "level": "partial",
+       "reason": "Asks for baseline step counts and checkpoint-selection rules, part of I5's tuning/checkpoint concern"
+      }
+     }
+    },
+    "W5": {
+     "summary": "Narrow scope: one VLA, unexplained 10-of-50 subset, simulation only, 0% DexJoCo tasks and per-task regressions unanalysed, no limitations",
+     "matched_issues": {
+      "I6": {
+       "level": "yes",
+       "reason": "Simulation-only results; asks to scope claims to simulated post-training"
+      },
+      "I10": {
+       "level": "yes",
+       "reason": "One VLA and 10-of-50 task subset vs general claims"
+      },
+      "I7": {
+       "level": "yes",
+       "reason": "Two DexJoCo tasks at 0% for all methods, never discussed"
+      }
+     }
+    },
+    "W6": {
+     "summary": "Unvalidated local-optimality ranking prior; RARC ranking never compared with Monte Carlo returns",
+     "matched_issues": {
+      "I1": {
+       "level": "yes",
+       "reason": "Asks for correlation of RARC candidate scores with rollout returns"
+      },
+      "I2": {
+       "level": "partial",
+       "reason": "Critic fidelity on generated candidates, without the frozen-critic/later-training angle"
+      }
+     }
+    },
+    "W7": {
+     "summary": "Single seed, no uncertainty; finer comparisons within noise",
+     "matched_issues": {
+      "I9": {
+       "level": "yes",
+       "reason": "No seeds, SDs, CIs or tests"
+      }
+     }
+    },
+    "W8": {
+     "summary": "Notation (EMA target), underspecified perturbation normalization, incomplete references/checkpoint identifiers",
+     "matched_issues": {
+      "I8": {
+       "level": "partial",
+       "reason": "Concerns the perturbation magnitude delta, but its specification rather than sensitivity"
+      }
+     }
+    }
+   },
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "score": 1,
+      "reason": "Asks for correlation of RARC candidate scores with rollout returns"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Critic fidelity on generated candidates, without the frozen-critic/later-training angle"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W1: tau_R reduced 10x at the same time as adding g_max"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "score": 1,
+      "reason": "tau_R reduced 10x at the same time as adding g_max"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W2: LWD and Q-VGM motivated against but not run"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "LWD and Q-VGM motivated against but not run"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W2: Trained baselines degrade below pi0.5; asks to regularize/early-stop them fairly"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Trained baselines degrade below pi0.5; asks to regularize/early-stop them fairly"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W5: Simulation-only results; asks to scope claims to simulated post-training"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "score": 1,
+      "reason": "Simulation-only results; asks to scope claims to simulated post-training"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W5: Two DexJoCo tasks at 0% for all methods, never discussed"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "score": 1,
+      "reason": "Two DexJoCo tasks at 0% for all methods, never discussed"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Concerns the perturbation magnitude delta, but its specification rather than sensitivity"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "score": 1,
+      "reason": "No seeds, SDs, CIs or tests"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W5: One VLA and 10-of-50 task subset vs general claims"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "score": 1,
+      "reason": "One VLA and 10-of-50 task subset vs general claims"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "score": 1,
+      "reason": "via W1: Ablations limited and Table 2 omits DexJoCo"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "score": 1,
+      "reason": "Ablations limited and Table 2 omits DexJoCo"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "score": 0.0,
+      "reason": "no matching item"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "via W2: Asks for advantage-weighted offline flow matching control; related to but not explaining why standard offline RL is insufficient"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Asks for advantage-weighted offline flow matching control; related to but not explaining why standard offline RL is insufficient"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5357,
+     "top3_recall_consensus": 0.625,
+     "full_recall_by_issue": 0.75,
+     "full_recall_consensus": 0.9375,
+     "full_recall_weighted_by_n_reviewers": 0.84,
+     "precision_full": 0.8125,
+     "precision_top3": 1.0
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.625,
+     "full_recall_by_issue": 0.6429,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.76,
+     "precision_full": 0.625,
+     "precision_top3": 1.0
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.5714,
+     "top3_recall_consensus": 0.625,
+     "full_recall_by_issue": 0.8571,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.92,
+     "precision_full": 1.0,
+     "precision_top3": 1.0
+    },
+    "n_weaknesses_full": 8,
+    "n_top3": 3
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14"
+    ],
+    "n_targets": 13,
+    "human": {
+     "top3_recall": 0.2692,
+     "top3_recall_consensus": 0.375,
+     "full_recall_by_issue": 0.6154,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.75,
+     "precision_full": 0.875,
+     "precision_top3": 1.0
+    },
+    "human_sens_partial_0": {
+     "top3_recall": 0.2308,
+     "top3_recall_consensus": 0.375,
+     "full_recall_by_issue": 0.5385,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.7083,
+     "precision_full": 0.875,
+     "precision_top3": 1.0
+    },
+    "human_sens_partial_1": {
+     "top3_recall": 0.3077,
+     "top3_recall_consensus": 0.375,
+     "full_recall_by_issue": 0.6923,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.7917,
+     "precision_full": 0.875,
+     "precision_top3": 1.0
+    },
+    "ai": {
+     "Y1": {
+      "main": {
+       "top3_recall": 0.5385,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.8077,
+       "full_recall_consensus": 0.8125,
+       "full_recall_weighted_by_n_reviewers": 0.8333,
+       "precision_full": 0.8333,
+       "precision_top3": 0.8333
+      },
+      "sens_partial_0": {
+       "top3_recall": 0.3846,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.6923,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.75,
+       "precision_full": 0.7778,
+       "precision_top3": 0.6667
+      },
+      "sens_partial_1": {
+       "top3_recall": 0.6923,
+       "top3_recall_consensus": 0.75,
+       "full_recall_by_issue": 0.9231,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.9167,
+       "precision_full": 0.8889,
+       "precision_top3": 1.0
+      }
+     },
+     "Y2": {
+      "main": {
+       "top3_recall": 0.4615,
+       "top3_recall_consensus": 0.5625,
+       "full_recall_by_issue": 0.8462,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.875,
+       "precision_full": 0.7,
+       "precision_top3": 0.8333
+      },
+      "sens_partial_0": {
+       "top3_recall": 0.3846,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.6923,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.75,
+       "precision_full": 0.5,
+       "precision_top3": 0.6667
+      },
+      "sens_partial_1": {
+       "top3_recall": 0.5385,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 1.0,
+       "precision_full": 0.9,
+       "precision_top3": 1.0
+      }
+     },
+     "Y3": {
+      "main": {
+       "top3_recall": 0.6538,
+       "top3_recall_consensus": 0.6875,
+       "full_recall_by_issue": 0.8077,
+       "full_recall_consensus": 0.9375,
+       "full_recall_weighted_by_n_reviewers": 0.875,
+       "precision_full": 0.6875,
+       "precision_top3": 1.0
+      },
+      "sens_partial_0": {
+       "top3_recall": 0.5385,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.6923,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.7917,
+       "precision_full": 0.625,
+       "precision_top3": 1.0
+      },
+      "sens_partial_1": {
+       "top3_recall": 0.7692,
+       "top3_recall_consensus": 0.75,
+       "full_recall_by_issue": 0.9231,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.9583,
+       "precision_full": 0.75,
+       "precision_top3": 1.0
+      }
+     },
+     "Y4": {
+      "main": {
+       "top3_recall": 0.5769,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.7692,
+       "full_recall_consensus": 0.9375,
+       "full_recall_weighted_by_n_reviewers": 0.8542,
+       "precision_full": 0.75,
+       "precision_top3": 1.0
+      },
+      "sens_partial_0": {
+       "top3_recall": 0.5385,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.6923,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.7917,
+       "precision_full": 0.625,
+       "precision_top3": 1.0
+      },
+      "sens_partial_1": {
+       "top3_recall": 0.6154,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.8462,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.9167,
+       "precision_full": 0.875,
+       "precision_top3": 1.0
+      }
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14"
+    ],
+    "n_targets": 14,
+    "human": {
+     "top3_recall": 0.25,
+     "top3_recall_consensus": 0.375,
+     "full_recall_by_issue": 0.5714,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.72,
+     "precision_full": 1.0,
+     "precision_top3": 1.0
+    },
+    "human_sens_partial_0": {
+     "top3_recall": 0.2143,
+     "top3_recall_consensus": 0.375,
+     "full_recall_by_issue": 0.5,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.68,
+     "precision_full": 1.0,
+     "precision_top3": 1.0
+    },
+    "human_sens_partial_1": {
+     "top3_recall": 0.2857,
+     "top3_recall_consensus": 0.375,
+     "full_recall_by_issue": 0.6429,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.76,
+     "precision_full": 1.0,
+     "precision_top3": 1.0
+    },
+    "ai": {
+     "Y1": {
+      "main": {
+       "top3_recall": 0.5714,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.8214,
+       "full_recall_consensus": 0.8125,
+       "full_recall_weighted_by_n_reviewers": 0.84,
+       "precision_full": 0.8889,
+       "precision_top3": 0.8333
+      },
+      "sens_partial_0": {
+       "top3_recall": 0.4286,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.7143,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.76,
+       "precision_full": 0.7778,
+       "precision_top3": 0.6667
+      },
+      "sens_partial_1": {
+       "top3_recall": 0.7143,
+       "top3_recall_consensus": 0.75,
+       "full_recall_by_issue": 0.9286,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.92,
+       "precision_full": 1.0,
+       "precision_top3": 1.0
+      }
+     },
+     "Y2": {
+      "main": {
+       "top3_recall": 0.4286,
+       "top3_recall_consensus": 0.5625,
+       "full_recall_by_issue": 0.8571,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.88,
+       "precision_full": 0.8,
+       "precision_top3": 0.8333
+      },
+      "sens_partial_0": {
+       "top3_recall": 0.3571,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.7143,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.76,
+       "precision_full": 0.6,
+       "precision_top3": 0.6667
+      },
+      "sens_partial_1": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 1.0,
+       "precision_full": 1.0,
+       "precision_top3": 1.0
+      }
+     },
+     "Y3": {
+      "main": {
+       "top3_recall": 0.6071,
+       "top3_recall_consensus": 0.6875,
+       "full_recall_by_issue": 0.75,
+       "full_recall_consensus": 0.9375,
+       "full_recall_weighted_by_n_reviewers": 0.84,
+       "precision_full": 0.6875,
+       "precision_top3": 1.0
+      },
+      "sens_partial_0": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.6429,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.76,
+       "precision_full": 0.625,
+       "precision_top3": 1.0
+      },
+      "sens_partial_1": {
+       "top3_recall": 0.7143,
+       "top3_recall_consensus": 0.75,
+       "full_recall_by_issue": 0.8571,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.92,
+       "precision_full": 0.75,
+       "precision_top3": 1.0
+      }
+     },
+     "Y4": {
+      "main": {
+       "top3_recall": 0.5357,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.75,
+       "full_recall_consensus": 0.9375,
+       "full_recall_weighted_by_n_reviewers": 0.84,
+       "precision_full": 0.8125,
+       "precision_top3": 1.0
+      },
+      "sens_partial_0": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.6429,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.76,
+       "precision_full": 0.625,
+       "precision_top3": 1.0
+      },
+      "sens_partial_1": {
+       "top3_recall": 0.5714,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.8571,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.92,
+       "precision_full": 1.0,
+       "precision_top3": 1.0
+      }
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9"
+    ],
+    "n_targets": 9,
+    "human": {
+     "top3_recall": 0.1111,
+     "top3_recall_consensus": 0.125,
+     "full_recall_by_issue": 0.6667,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.75,
+     "precision_full": 0.6,
+     "precision_top3": 0.5
+    },
+    "human_sens_partial_0": {
+     "top3_recall": 0.1111,
+     "top3_recall_consensus": 0.125,
+     "full_recall_by_issue": 0.5556,
+     "full_recall_consensus": 0.625,
+     "full_recall_weighted_by_n_reviewers": 0.65,
+     "precision_full": 0.5,
+     "precision_top3": 0.3333
+    },
+    "human_sens_partial_1": {
+     "top3_recall": 0.1111,
+     "top3_recall_consensus": 0.125,
+     "full_recall_by_issue": 0.7778,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.85,
+     "precision_full": 0.7,
+     "precision_top3": 0.6667
+    },
+    "ai": {
+     "Y1": {
+      "main": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.8333,
+       "full_recall_consensus": 0.8125,
+       "full_recall_weighted_by_n_reviewers": 0.85,
+       "precision_full": 0.7222,
+       "precision_top3": 0.6667
+      },
+      "sens_partial_0": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.7778,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.8,
+       "precision_full": 0.6667,
+       "precision_top3": 0.6667
+      },
+      "sens_partial_1": {
+       "top3_recall": 0.7778,
+       "top3_recall_consensus": 0.75,
+       "full_recall_by_issue": 0.8889,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.9,
+       "precision_full": 0.7778,
+       "precision_top3": 0.6667
+      }
+     },
+     "Y2": {
+      "main": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.5625,
+       "full_recall_by_issue": 0.8889,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.9,
+       "precision_full": 0.65,
+       "precision_top3": 0.6667
+      },
+      "sens_partial_0": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.7778,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.8,
+       "precision_full": 0.6,
+       "precision_top3": 0.6667
+      },
+      "sens_partial_1": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 1.0,
+       "precision_full": 0.7,
+       "precision_top3": 0.6667
+      }
+     },
+     "Y3": {
+      "main": {
+       "top3_recall": 0.6111,
+       "top3_recall_consensus": 0.6875,
+       "full_recall_by_issue": 0.8333,
+       "full_recall_consensus": 0.9375,
+       "full_recall_weighted_by_n_reviewers": 0.9,
+       "precision_full": 0.625,
+       "precision_top3": 1.0
+      },
+      "sens_partial_0": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.7778,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.85,
+       "precision_full": 0.625,
+       "precision_top3": 1.0
+      },
+      "sens_partial_1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 0.75,
+       "full_recall_by_issue": 0.8889,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.95,
+       "precision_full": 0.625,
+       "precision_top3": 1.0
+      }
+     },
+     "Y4": {
+      "main": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.8889,
+       "full_recall_consensus": 0.9375,
+       "full_recall_weighted_by_n_reviewers": 0.925,
+       "precision_full": 0.75,
+       "precision_top3": 1.0
+      },
+      "sens_partial_0": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 0.7778,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.85,
+       "precision_full": 0.625,
+       "precision_top3": 1.0
+      },
+      "sens_partial_1": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 0.625,
+       "full_recall_by_issue": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 1.0,
+       "precision_full": 0.875,
+       "precision_top3": 1.0
+      }
+     }
+    }
+   }
+  },
+  "mean_over_reviewers": {
+   "human": {
+    "top3_recall": 0.2101,
+    "top3_recall_consensus": 0.2917,
+    "full_recall_by_issue": 0.6178,
+    "full_recall_consensus": 0.8333,
+    "full_recall_weighted_by_n_reviewers": 0.74,
+    "precision_full": 0.825,
+    "precision_top3": 0.8333
+   },
+   "human_sens_partial_0": {
+    "top3_recall": 0.1854,
+    "top3_recall_consensus": 0.2917,
+    "full_recall_by_issue": 0.5314,
+    "full_recall_consensus": 0.7917,
+    "full_recall_weighted_by_n_reviewers": 0.6794,
+    "precision_full": 0.7917,
+    "precision_top3": 0.7778
+   },
+   "human_sens_partial_1": {
+    "top3_recall": 0.2348,
+    "top3_recall_consensus": 0.2917,
+    "full_recall_by_issue": 0.7043,
+    "full_recall_consensus": 0.875,
+    "full_recall_weighted_by_n_reviewers": 0.8006,
+    "precision_full": 0.8583,
+    "precision_top3": 0.8889
+   },
+   "Y1": {
+    "top3_recall": 0.5922,
+    "top3_recall_consensus": 0.625,
+    "full_recall_by_issue": 0.8208,
+    "full_recall_consensus": 0.8125,
+    "full_recall_weighted_by_n_reviewers": 0.8411,
+    "precision_full": 0.8148,
+    "precision_top3": 0.7778
+   },
+   "Y1_sens_partial_0": {
+    "top3_recall": 0.4563,
+    "top3_recall_consensus": 0.5,
+    "full_recall_by_issue": 0.7281,
+    "full_recall_consensus": 0.75,
+    "full_recall_weighted_by_n_reviewers": 0.77,
+    "precision_full": 0.7408,
+    "precision_top3": 0.6667
+   },
+   "Y1_sens_partial_1": {
+    "top3_recall": 0.7281,
+    "top3_recall_consensus": 0.75,
+    "full_recall_by_issue": 0.9135,
+    "full_recall_consensus": 0.875,
+    "full_recall_weighted_by_n_reviewers": 0.9122,
+    "precision_full": 0.8889,
+    "precision_top3": 0.8889
+   },
+   "Y2": {
+    "top3_recall": 0.4634,
+    "top3_recall_consensus": 0.5625,
+    "full_recall_by_issue": 0.8641,
+    "full_recall_consensus": 0.875,
+    "full_recall_weighted_by_n_reviewers": 0.885,
+    "precision_full": 0.7167,
+    "precision_top3": 0.7778
+   },
+   "Y2_sens_partial_0": {
+    "top3_recall": 0.3954,
+    "top3_recall_consensus": 0.5,
+    "full_recall_by_issue": 0.7281,
+    "full_recall_consensus": 0.75,
+    "full_recall_weighted_by_n_reviewers": 0.77,
+    "precision_full": 0.5667,
+    "precision_top3": 0.6667
+   },
+   "Y2_sens_partial_1": {
+    "top3_recall": 0.5314,
+    "top3_recall_consensus": 0.625,
+    "full_recall_by_issue": 1.0,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 1.0,
+    "precision_full": 0.8667,
+    "precision_top3": 0.8889
+   },
+   "Y3": {
+    "top3_recall": 0.624,
+    "top3_recall_consensus": 0.6875,
+    "full_recall_by_issue": 0.797,
+    "full_recall_consensus": 0.9375,
+    "full_recall_weighted_by_n_reviewers": 0.8717,
+    "precision_full": 0.6667,
+    "precision_top3": 1.0
+   },
+   "Y3_sens_partial_0": {
+    "top3_recall": 0.5314,
+    "top3_recall_consensus": 0.625,
+    "full_recall_by_issue": 0.7043,
+    "full_recall_consensus": 0.875,
+    "full_recall_weighted_by_n_reviewers": 0.8006,
+    "precision_full": 0.625,
+    "precision_top3": 1.0
+   },
+   "Y3_sens_partial_1": {
+    "top3_recall": 0.7167,
+    "top3_recall_consensus": 0.75,
+    "full_recall_by_issue": 0.8897,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.9428,
+    "precision_full": 0.7083,
+    "precision_top3": 1.0
+   },
+   "Y4": {
+    "top3_recall": 0.5561,
+    "top3_recall_consensus": 0.625,
+    "full_recall_by_issue": 0.8027,
+    "full_recall_consensus": 0.9375,
+    "full_recall_weighted_by_n_reviewers": 0.8731,
+    "precision_full": 0.7708,
+    "precision_top3": 1.0
+   },
+   "Y4_sens_partial_0": {
+    "top3_recall": 0.5314,
+    "top3_recall_consensus": 0.625,
+    "full_recall_by_issue": 0.7043,
+    "full_recall_consensus": 0.875,
+    "full_recall_weighted_by_n_reviewers": 0.8006,
+    "precision_full": 0.625,
+    "precision_top3": 1.0
+   },
+   "Y4_sens_partial_1": {
+    "top3_recall": 0.5808,
+    "top3_recall_consensus": 0.625,
+    "full_recall_by_issue": 0.9011,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.9456,
+    "precision_full": 0.9167,
+    "precision_top3": 1.0
+   }
+  }
+ },
+ "summary": {
+  "Y1": {
+   "top3_recall": 0.5714,
+   "top3_recall_consensus": 0.625,
+   "full_recall": 0.8214,
+   "full_recall_weighted": 0.84,
+   "precision": 0.8889,
+   "n_weaknesses": 9
+  },
+  "Y2": {
+   "top3_recall": 0.4286,
+   "top3_recall_consensus": 0.5625,
+   "full_recall": 0.8571,
+   "full_recall_weighted": 0.88,
+   "precision": 0.8,
+   "n_weaknesses": 10
+  },
+  "Y3": {
+   "top3_recall": 0.6071,
+   "top3_recall_consensus": 0.6875,
+   "full_recall": 0.75,
+   "full_recall_weighted": 0.84,
+   "precision": 0.6875,
+   "n_weaknesses": 8
+  },
+  "Y4": {
+   "top3_recall": 0.5357,
+   "top3_recall_consensus": 0.625,
+   "full_recall": 0.75,
+   "full_recall_weighted": 0.84,
+   "precision": 0.8125,
+   "n_weaknesses": 8
+  }
+ }
+}

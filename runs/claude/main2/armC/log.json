@@ -1,0 +1,26 @@
+{
+  "searches": [
+    "ICLR 2027 reviewer guidelines",
+    "ICLR 2027 review form rating scale soundness presentation contribution",
+    "learned memory eviction which memories to forget transformer Expire-Span",
+    "long-term video understanding memory bank compression merging adjacent similar features",
+    "memory-dependent robotic manipulation benchmark non-Markovian VLA keyframe memory 2026",
+    "learning what to store in bounded episodic memory reinforcement learning agent learned write and eviction policy",
+    "vision-language-action policy history frames token compression bounded memory budget efficient inference"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://blog.iclr.cc/?p=1150",
+    "https://neurips.cc/virtual/2026/162916",
+    "https://arxiv.org/abs/2603.01465",
+    "https://ar5iv.labs.arxiv.org/html/1903.06164",
+    "https://neurips.cc/virtual/2026/poster/149245",
+    "https://arxiv.org/abs/2603.06480",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide"
+  ],
+  "n_searches": 7,
+  "n_fetches": 9,
+  "context_check": "yes - the system context includes names of installed skills hinting at the user's research area (robot-learning paper review), a relayed project-owner message about browser use, a memory-folder pointer, and an account username in connector instructions; none of it was used.",
+  "notes": "One additional search (query naming the prior-work baseline EventVLA and the RoboTwin-MeM benchmark) was blocked by the tool permission classifier and not executed; it is not counted in n_searches. The official ICLR 2027 pages did not state the numeric rating scale, so the review assumes the recent {0,2,4,6,8,10} scale. Figures are missing from paper.txt, so figure-based checks rely on the extracted numbers. Local Python was used to verify Wilson intervals, McNemar/binomial p-values and arithmetic."
+}

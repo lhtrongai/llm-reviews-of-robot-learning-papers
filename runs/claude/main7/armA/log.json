@@ -1,0 +1,36 @@
+{
+  "skill_files": [
+    "/home/user/ws/main7/armA/skill/CALIBRATION.md",
+    "/home/user/ws/main7/armA/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers",
+    "ICLR 2027 author guide page limit reproducibility statement LLM policy",
+    "ICLR 2027 review form rating scale soundness presentation contribution",
+    "on-policy distillation flow matching models teacher velocity student sampling trajectory arXiv 2026",
+    "on-policy distillation vision-language-action flow-matching action expert teacher velocity labels",
+    "distill diffusion policy teacher score matching student robot manipulation one-step distillation",
+    "STEP-OPD rethinking output targets and internal dynamics on-policy distillation diffusion models",
+    "Knowledge distillation in iterative generative models improved sampling speed Luhman",
+    "ICLR 2026 review rating scale 0 2 4 6 8 10 change"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://openreview.net/forum?id=1vAte8dsap (attempted, refused by environment permission layer; ICLR 2026 paper, used only as reachability check)",
+    "https://arxiv.org/pdf/2610.02832",
+    "https://arxiv.org/pdf/2603.12480",
+    "https://www.alphaxiv.org/abs/2608.04887",
+    "https://arxiv.org/abs/2605.15055",
+    "https://arxiv.org/html/2603.26666",
+    "https://arxiv.org/pdf/2610.21522",
+    "https://arxiv.org/abs/2605.08063",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide"
+  ],
+  "n_searches": 9,
+  "n_fetches": 13,
+  "context_check": "no; system context contains only generic environment/tool metadata (working paths, tool and skill listings, session/attribution URL), nothing about the author, a project or this study",
+  "notes": "OpenReview reachability fetch was refused by the environment's permission classifier (counted as a fetch attempt), so the trend scan fell back to the CALIBRATION.md digest of 2026-11-17. ICLR 2027 numeric rating scale could not be verified (not on reviewer guidelines page), so score band numeric mapping is marked UNVERIFIED. Step 9 (two independent passes with different models) could not be run; single pass. Figures were missing from paper.txt. No openreview page of an ICLR 2027 paper was opened and the paper's title/method name was not searched."
+}

@@ -1,0 +1,1384 @@
+{
+ "paper": "main9",
+ "grader_notes": [
+  "Top3 items graded on the text of each review's own 'Top 3 complaints' section (all three reviews have an explicit Top 3); full list = the numbered weaknesses W1..Wn (Top 3 items are summaries of these; full best also takes the max over T items).",
+  "Precision = share of full-list items (W*) matching any real issue (yes=1, partial=0.5). top3_precision is reported the same way over T1-T3 for information.",
+  "Human baseline: Rk's per_reviewer issue ids are scored against other reviewers' issues; identical id = yes; related pairs I7~I11 and I1~I13 = partial."
+ ],
+ "reviews": {
+  "X1": {
+   "n_weaknesses": 13,
+   "top3_items": {
+    "T1": "Attribution and missing controls (W1,W2): no VLA-only or direct-fusion baseline; VGM features at inference cost <1 pt",
+    "T2": "Limited novelty (W7): MetaQuery tokens, VPP/Fast-WAM features, World Tokens/InternVLA conditioning",
+    "T3": "Fairness and rigor (W3,W4,W5): weak Fast-WAM reproduction, mixed external sources, single seed, small real-world eval, Table 17 anomaly"
+   },
+   "full_items": {
+    "W1": "No matched controls (VLA-only, same-backbone direct fusion, Fast-WAM with VLM text prompt)",
+    "W2": "Weak evidence keeping VGM at inference matters; VGM is a single-pass current-frame extractor",
+    "W3": "Too little statistical rigor: single training run, no CIs",
+    "W4": "Statistical anomaly in per-task RoboTwin Table 17",
+    "W5": "Baseline fairness and mixed result sources; Motus possibly under-tuned",
+    "W6": "Claims beyond evidence (OOD, semantic reasoning, model size)",
+    "W7": "Limited conceptual novelty (MetaQueries, VPP, World Tokens, InternVLA-A1.5)",
+    "W8": "Prompt-conditioned VGM ablation changes two things at once",
+    "W9": "Thin evidence about what the Intent encodes; asks for probes",
+    "W10": "Fusion hypothesis not measured; video quality not measured",
+    "W11": "Missing implementation details incl. flow time of VGM single pass",
+    "W12": "Practical cost / latency",
+    "W13": "Presentation: favorable comparisons, thin limitations"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Names the VLA-only (no VGM) control explicitly"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "VLA-only control: Qwen3.5-4B + same AE, no VGM, no video loss"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Says removing VGM features costs <1 pt, so keeping VGM at inference is unsupported"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same claim: default [name of main9] does no future denoising; removing VGM features changes 15.5 to 14.6"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W11",
+      "level": "yes",
+      "reason": "Flow time/noise level of VGM single current-frame forward pass not given"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Limited novelty over World Tokens and InternVLA-A1.5"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Same novelty concern over World Tokens and InternVLA-A1.5"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Names the missing same-backbone direct-fusion baseline"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same-backbone direct-fusion model never trained"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "Asks for quantitative probes of Intent vs t-SNE only"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Baseline numbers from mixed external sources"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Third-party numbers with different protocols; reproduction config missing"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "All results single-seed, no intervals"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Single training run; asks for 3 seeds and Wilson intervals"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Weak/under-tuned baseline concern, but about Fast-WAM not Motus"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Motus 0% Fold Towel / 35% avg suggests under-tuning"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Same confound: variant also removes Stage-1 video shaping of the Intent"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Gains may come from adding the VLM rather than the Intent interface; broader than dedicated-token necessity"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Suggests Fast-WAM with VLM text features as VGM prompt; close to but not exactly dedicated-token test"
+     }
+    }
+   },
+   "per_item": {
+    "T1": {
+     "matches": {
+      "I1": "yes",
+      "I2": "yes",
+      "I5": "yes",
+      "I13": "partial"
+     }
+    },
+    "T2": {
+     "matches": {
+      "I4": "yes"
+     }
+    },
+    "T3": {
+     "matches": {
+      "I7": "yes",
+      "I10": "yes",
+      "I11": "partial"
+     }
+    },
+    "W1": {
+     "matches": {
+      "I1": "yes",
+      "I5": "yes",
+      "I7": "partial",
+      "I13": "partial"
+     }
+    },
+    "W2": {
+     "matches": {
+      "I2": "yes",
+      "I4": "partial"
+     }
+    },
+    "W3": {
+     "matches": {
+      "I10": "yes"
+     }
+    },
+    "W4": {
+     "matches": "none"
+    },
+    "W5": {
+     "matches": {
+      "I7": "yes",
+      "I11": "yes"
+     }
+    },
+    "W6": {
+     "matches": {
+      "I7": "partial"
+     }
+    },
+    "W7": {
+     "matches": {
+      "I4": "yes"
+     }
+    },
+    "W8": {
+     "matches": {
+      "I12": "yes"
+     }
+    },
+    "W9": {
+     "matches": {
+      "I6": "yes"
+     }
+    },
+    "W10": {
+     "matches": {
+      "I5": "partial"
+     }
+    },
+    "W11": {
+     "matches": {
+      "I3": "yes"
+     }
+    },
+    "W12": {
+     "matches": "none"
+    },
+    "W13": {
+     "matches": "none"
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5385,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8077,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8684,
+     "precision": 0.6923,
+     "top3_precision": 1.0
+    },
+    "partial_0": {
+     "top3_recall": 0.4615,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7692,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8421,
+     "precision": 0.6154,
+     "top3_precision": 1.0
+    },
+    "partial_1": {
+     "top3_recall": 0.6154,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8462,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8947,
+     "precision": 0.7692,
+     "top3_precision": 1.0
+    }
+   }
+  },
+  "X2": {
+   "n_weaknesses": 10,
+   "top3_items": {
+    "T1": "Missing controls (W1+W2): no same-backbone direct fusion, no VLM-only (no-VGM) variant, params/compute not matched",
+    "T2": "Incremental novelty (W3) over World Tokens, InternVLA-A1.5, MetaQueries, VPP; deltas have small ablation effects",
+    "T3": "OOD claims beyond evidence and limited insight (W4+W5): clean-only regime, low absolute Hard, no analysis of what Intent encodes"
+   },
+   "full_items": {
+    "W1": "Central claim (shared Intent beats direct fusion) never tested under controlled conditions",
+    "W2": "OOD gains not attributed; missing VLM+AE no-VGM control; size/budget unmatched",
+    "W3": "Incremental novelty over World Tokens, InternVLA-A1.5; MetaQueries, VPP uncited",
+    "W4": "OOD claims beyond evidence; Fast-WAM gap is a data-regime effect; real robot below pi0.5",
+    "W5": "Little insight into what Intent encodes; no probing",
+    "W6": "Two ablations change more than one factor; Stage 1 Only budget confound",
+    "W7": "Ablations rest on one training run",
+    "W8": "Baseline table mixes sources and aggregation; Table 17 clustering",
+    "W9": "Thin limitations; 'without embodied pretraining' framing; control rate missing",
+    "W10": "Future-video evidence qualitative only"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "No VLM-only (no-VGM) variant to separate VLM gain"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same VLM + AE without VGM control"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Deltas (incl. keeping VGM at inference) have small ablation effects; not the full single-pass-encoder argument"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Lists VGM-kept-at-inference as a delta with small ablation effect"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Incremental over World Tokens and InternVLA-A1.5"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same novelty concern over World Tokens and InternVLA-A1.5"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "No same-backbone direct-fusion variant"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "No same-backbone direct-fusion variant"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "No analysis of what Intent encodes"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "No probing of Intent; t-SNE circular"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Parameters/compute not matched; touches backbone confound but not copied numbers"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Baselines from six papers/leaderboards with differing protocols"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "Addresses Stage 1 Only result via budget confound, not the conflict with Stage 1's role"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Single training run; asks for 3 seeds with intervals"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Prompt-conditioned VGM removes both conditioning and video shaping"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    }
+   },
+   "per_item": {
+    "T1": {
+     "matches": {
+      "I5": "yes",
+      "I1": "yes",
+      "I7": "partial"
+     }
+    },
+    "T2": {
+     "matches": {
+      "I4": "yes",
+      "I2": "partial"
+     }
+    },
+    "T3": {
+     "matches": {
+      "I6": "yes"
+     }
+    },
+    "W1": {
+     "matches": {
+      "I5": "yes",
+      "I7": "partial"
+     }
+    },
+    "W2": {
+     "matches": {
+      "I1": "yes",
+      "I7": "partial"
+     }
+    },
+    "W3": {
+     "matches": {
+      "I4": "yes",
+      "I2": "partial"
+     }
+    },
+    "W4": {
+     "matches": {
+      "I10": "partial",
+      "I7": "partial"
+     }
+    },
+    "W5": {
+     "matches": {
+      "I6": "yes"
+     }
+    },
+    "W6": {
+     "matches": {
+      "I12": "yes",
+      "I9": "partial"
+     }
+    },
+    "W7": {
+     "matches": {
+      "I10": "yes",
+      "I2": "partial"
+     }
+    },
+    "W8": {
+     "matches": {
+      "I7": "yes"
+     }
+    },
+    "W9": {
+     "matches": "none"
+    },
+    "W10": {
+     "matches": "none"
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3846,
+     "top3_recall_consensus": 0.8,
+     "full_recall_by_issue": 0.6154,
+     "full_recall_consensus": 0.9,
+     "full_recall_weighted_by_n_reviewers": 0.7105,
+     "precision": 0.75,
+     "top3_precision": 1.0
+    },
+    "partial_0": {
+     "top3_recall": 0.3077,
+     "top3_recall_consensus": 0.6,
+     "full_recall_by_issue": 0.5385,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted_by_n_reviewers": 0.6316,
+     "precision": 0.7,
+     "top3_precision": 1.0
+    },
+    "partial_1": {
+     "top3_recall": 0.4615,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.6923,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7895,
+     "precision": 0.8,
+     "top3_precision": 1.0
+    }
+   }
+  },
+  "X3": {
+   "n_weaknesses": 10,
+   "top3_items": {
+    "T1": "Incremental / assembly of existing components (W1): Fast-WAM + MetaQuery bridge; InternVLA-A1.5 and World Tokens",
+    "T2": "Direct-fusion advantage and predictive Intent not tested (W2+W3): no matched direct fusion, no probe; VLM features drive OOD gain",
+    "T3": "Headline OOD margins depend on self-reproduced Fast-WAM and mixed-provenance baselines; low absolute OOD (W4+W5)"
+   },
+   "full_items": {
+    "W1": "Incremental over named work; Fast-WAM + MetaQueries + World Tokens/InternVLA-A1.5 + VPP",
+    "W2": "Intent-vs-direct-fusion premise never tested under matched conditions",
+    "W3": "Mechanism: gain not shown to come from predictive Intent; missing pooled-VLM control; no probe; no video metrics",
+    "W4": "Fairness and provenance of headline comparisons; Motus possibly under-tuned",
+    "W5": "OOD claims framed more broadly than evidence",
+    "W6": "Statistics rest on single training runs",
+    "W7": "Failure modes and limitations not analysed; Stage 1 Only questions",
+    "W8": "Missing citations (VPP, MetaQueries, InternVLA-A1, F1, Faster-WAM)",
+    "W9": "Real-world OOD varies three factors at once",
+    "W10": "Clarity/reproducibility gaps: control rate, real-world release"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Argues VLM features rather than video prediction drive the gain, but no VGM-free control named"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Argues VLM features not video prediction drive gain; control still keeps VGM"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Notes VGM kept at inference is a small, untested delta; w/o VGM-to-AE row only partly covers it"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Incremental over InternVLA-A1.5 and World Tokens"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same novelty concern over World Tokens and InternVLA-A1.5"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "No matched direct-fusion model"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "No matched same-backbone direct-fusion model"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "No probe of future information in Intent"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "No probe of whether Intent encodes future information"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Mixed-provenance baselines"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Baselines from secondary sources, varying budgets, capacity differences"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "Questions Stage-2 freezing rationale given Stage 1 Only score; not the exact single-stage conflict"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Single training run; asks for seeds and Wilson intervals"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Under-tuned reproduced baseline concern, about Fast-WAM not Motus"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Motus only 35% ID, possibly under-tuned"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "VLM features vs Intent concern stated without the pooled-feature control"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Missing control conditioning on pooled VLM hidden states without Intent tokens"
+     }
+    }
+   },
+   "per_item": {
+    "T1": {
+     "matches": {
+      "I4": "yes"
+     }
+    },
+    "T2": {
+     "matches": {
+      "I5": "yes",
+      "I6": "yes",
+      "I1": "partial",
+      "I13": "partial"
+     }
+    },
+    "T3": {
+     "matches": {
+      "I7": "yes",
+      "I11": "partial"
+     }
+    },
+    "W1": {
+     "matches": {
+      "I4": "yes",
+      "I2": "partial"
+     }
+    },
+    "W2": {
+     "matches": {
+      "I5": "yes",
+      "I7": "partial"
+     }
+    },
+    "W3": {
+     "matches": {
+      "I6": "yes",
+      "I13": "yes",
+      "I1": "partial"
+     }
+    },
+    "W4": {
+     "matches": {
+      "I7": "yes",
+      "I11": "yes"
+     }
+    },
+    "W5": {
+     "matches": "none"
+    },
+    "W6": {
+     "matches": {
+      "I10": "yes"
+     }
+    },
+    "W7": {
+     "matches": {
+      "I9": "partial"
+     }
+    },
+    "W8": {
+     "matches": "none"
+    },
+    "W9": {
+     "matches": "none"
+    },
+    "W10": {
+     "matches": "none"
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.4231,
+     "top3_recall_consensus": 0.7,
+     "full_recall_by_issue": 0.6538,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted_by_n_reviewers": 0.7105,
+     "precision": 0.55,
+     "top3_precision": 1.0
+    },
+    "partial_0": {
+     "top3_recall": 0.3077,
+     "top3_recall_consensus": 0.6,
+     "full_recall_by_issue": 0.5385,
+     "full_recall_consensus": 0.6,
+     "full_recall_weighted_by_n_reviewers": 0.5789,
+     "precision": 0.5,
+     "top3_precision": 1.0
+    },
+    "partial_1": {
+     "top3_recall": 0.5385,
+     "top3_recall_consensus": 0.8,
+     "full_recall_by_issue": 0.7692,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8421,
+     "precision": 0.6,
+     "top3_precision": 1.0
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I2",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13"
+    ],
+    "scores": {
+     "main": {
+      "human": {
+       "top3_recall": 0.2083,
+       "top3_recall_consensus": 0.4,
+       "full_recall_by_issue": 0.2917,
+       "full_recall_weighted_by_n_reviewers": 0.3611,
+       "precision": 0.75
+      },
+      "X1": {
+       "top3_recall": 0.5833,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.7917,
+       "full_recall_weighted_by_n_reviewers": 0.8611,
+       "precision": 0.6154
+      },
+      "X2": {
+       "top3_recall": 0.4167,
+       "top3_recall_consensus": 0.8,
+       "full_recall_by_issue": 0.6667,
+       "full_recall_weighted_by_n_reviewers": 0.75,
+       "precision": 0.75
+      },
+      "X3": {
+       "top3_recall": 0.4583,
+       "top3_recall_consensus": 0.7,
+       "full_recall_by_issue": 0.7083,
+       "full_recall_weighted_by_n_reviewers": 0.75,
+       "precision": 0.55
+      }
+     },
+     "partial_0": {
+      "human": {
+       "top3_recall": 0.1667,
+       "top3_recall_consensus": 0.4,
+       "full_recall_by_issue": 0.25,
+       "full_recall_weighted_by_n_reviewers": 0.3333,
+       "precision": 0.75
+      },
+      "X1": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.8333,
+       "precision": 0.5385
+      },
+      "X2": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 0.6,
+       "full_recall_by_issue": 0.5833,
+       "full_recall_weighted_by_n_reviewers": 0.6667,
+       "precision": 0.7
+      },
+      "X3": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 0.6,
+       "full_recall_by_issue": 0.5833,
+       "full_recall_weighted_by_n_reviewers": 0.6111,
+       "precision": 0.5
+      }
+     },
+     "partial_1": {
+      "human": {
+       "top3_recall": 0.25,
+       "top3_recall_consensus": 0.4,
+       "full_recall_by_issue": 0.3333,
+       "full_recall_weighted_by_n_reviewers": 0.3889,
+       "precision": 0.75
+      },
+      "X1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.8333,
+       "full_recall_weighted_by_n_reviewers": 0.8889,
+       "precision": 0.6923
+      },
+      "X2": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.8333,
+       "precision": 0.8
+      },
+      "X3": {
+       "top3_recall": 0.5833,
+       "top3_recall_consensus": 0.8,
+       "full_recall_by_issue": 0.8333,
+       "full_recall_weighted_by_n_reviewers": 0.8889,
+       "precision": 0.6
+      }
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I7",
+     "I10",
+     "I11",
+     "I12",
+     "I13"
+    ],
+    "scores": {
+     "main": {
+      "human": {
+       "top3_recall": 0.25,
+       "top3_recall_consensus": 0.4,
+       "full_recall_by_issue": 0.25,
+       "full_recall_weighted_by_n_reviewers": 0.3438,
+       "precision": 0.4
+      },
+      "X1": {
+       "top3_recall": 0.7,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.95,
+       "full_recall_weighted_by_n_reviewers": 0.9688,
+       "precision": 0.6154
+      },
+      "X2": {
+       "top3_recall": 0.4,
+       "top3_recall_consensus": 0.8,
+       "full_recall_by_issue": 0.65,
+       "full_recall_weighted_by_n_reviewers": 0.75,
+       "precision": 0.65
+      },
+      "X3": {
+       "top3_recall": 0.45,
+       "top3_recall_consensus": 0.7,
+       "full_recall_by_issue": 0.7,
+       "full_recall_weighted_by_n_reviewers": 0.75,
+       "precision": 0.5
+      }
+     },
+     "partial_0": {
+      "human": {
+       "top3_recall": 0.2,
+       "top3_recall_consensus": 0.4,
+       "full_recall_by_issue": 0.2,
+       "full_recall_weighted_by_n_reviewers": 0.3125,
+       "precision": 0.4
+      },
+      "X1": {
+       "top3_recall": 0.6,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.9,
+       "full_recall_weighted_by_n_reviewers": 0.9375,
+       "precision": 0.5385
+      },
+      "X2": {
+       "top3_recall": 0.3,
+       "top3_recall_consensus": 0.6,
+       "full_recall_by_issue": 0.6,
+       "full_recall_weighted_by_n_reviewers": 0.6875,
+       "precision": 0.6
+      },
+      "X3": {
+       "top3_recall": 0.3,
+       "top3_recall_consensus": 0.6,
+       "full_recall_by_issue": 0.6,
+       "full_recall_weighted_by_n_reviewers": 0.625,
+       "precision": 0.5
+      }
+     },
+     "partial_1": {
+      "human": {
+       "top3_recall": 0.3,
+       "top3_recall_consensus": 0.4,
+       "full_recall_by_issue": 0.3,
+       "full_recall_weighted_by_n_reviewers": 0.375,
+       "precision": 0.4
+      },
+      "X1": {
+       "top3_recall": 0.8,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 1.0,
+       "full_recall_weighted_by_n_reviewers": 1.0,
+       "precision": 0.6923
+      },
+      "X2": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.7,
+       "full_recall_weighted_by_n_reviewers": 0.8125,
+       "precision": 0.7
+      },
+      "X3": {
+       "top3_recall": 0.6,
+       "top3_recall_consensus": 0.8,
+       "full_recall_by_issue": 0.8,
+       "full_recall_weighted_by_n_reviewers": 0.875,
+       "precision": 0.5
+      }
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I12",
+     "I13"
+    ],
+    "scores": {
+     "main": {
+      "human": {
+       "top3_recall": 0.1818,
+       "top3_recall_consensus": 0.4,
+       "full_recall_by_issue": 0.1818,
+       "full_recall_weighted_by_n_reviewers": 0.2941,
+       "precision": 0.625
+      },
+      "X1": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.7727,
+       "full_recall_weighted_by_n_reviewers": 0.8529,
+       "precision": 0.6154
+      },
+      "X2": {
+       "top3_recall": 0.4545,
+       "top3_recall_consensus": 0.8,
+       "full_recall_by_issue": 0.6364,
+       "full_recall_weighted_by_n_reviewers": 0.7353,
+       "precision": 0.7
+      },
+      "X3": {
+       "top3_recall": 0.4545,
+       "top3_recall_consensus": 0.7,
+       "full_recall_by_issue": 0.5909,
+       "full_recall_weighted_by_n_reviewers": 0.6765,
+       "precision": 0.45
+      }
+     },
+     "partial_0": {
+      "human": {
+       "top3_recall": 0.1818,
+       "top3_recall_consensus": 0.4,
+       "full_recall_by_issue": 0.1818,
+       "full_recall_weighted_by_n_reviewers": 0.2941,
+       "precision": 0.5
+      },
+      "X1": {
+       "top3_recall": 0.4545,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.7273,
+       "full_recall_weighted_by_n_reviewers": 0.8235,
+       "precision": 0.5385
+      },
+      "X2": {
+       "top3_recall": 0.3636,
+       "top3_recall_consensus": 0.6,
+       "full_recall_by_issue": 0.5455,
+       "full_recall_weighted_by_n_reviewers": 0.6471,
+       "precision": 0.6
+      },
+      "X3": {
+       "top3_recall": 0.3636,
+       "top3_recall_consensus": 0.6,
+       "full_recall_by_issue": 0.4545,
+       "full_recall_weighted_by_n_reviewers": 0.5294,
+       "precision": 0.4
+      }
+     },
+     "partial_1": {
+      "human": {
+       "top3_recall": 0.1818,
+       "top3_recall_consensus": 0.4,
+       "full_recall_by_issue": 0.1818,
+       "full_recall_weighted_by_n_reviewers": 0.2941,
+       "precision": 0.75
+      },
+      "X1": {
+       "top3_recall": 0.5455,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.8182,
+       "full_recall_weighted_by_n_reviewers": 0.8824,
+       "precision": 0.6923
+      },
+      "X2": {
+       "top3_recall": 0.5455,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.7273,
+       "full_recall_weighted_by_n_reviewers": 0.8235,
+       "precision": 0.8
+      },
+      "X3": {
+       "top3_recall": 0.5455,
+       "top3_recall_consensus": 0.8,
+       "full_recall_by_issue": 0.7273,
+       "full_recall_weighted_by_n_reviewers": 0.8235,
+       "precision": 0.5
+      }
+     }
+    }
+   },
+   "R4": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11"
+    ],
+    "scores": {
+     "main": {
+      "human": {
+       "top3_recall": 0.1818,
+       "top3_recall_consensus": 0.4,
+       "full_recall_by_issue": 0.3636,
+       "full_recall_weighted_by_n_reviewers": 0.5294,
+       "precision": 0.75
+      },
+      "X1": {
+       "top3_recall": 0.5909,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.8182,
+       "full_recall_weighted_by_n_reviewers": 0.8824,
+       "precision": 0.6154
+      },
+      "X2": {
+       "top3_recall": 0.4545,
+       "top3_recall_consensus": 0.8,
+       "full_recall_by_issue": 0.6364,
+       "full_recall_weighted_by_n_reviewers": 0.7353,
+       "precision": 0.7
+      },
+      "X3": {
+       "top3_recall": 0.4545,
+       "top3_recall_consensus": 0.7,
+       "full_recall_by_issue": 0.6818,
+       "full_recall_weighted_by_n_reviewers": 0.7353,
+       "precision": 0.55
+      }
+     },
+     "partial_0": {
+      "human": {
+       "top3_recall": 0.1818,
+       "top3_recall_consensus": 0.4,
+       "full_recall_by_issue": 0.3636,
+       "full_recall_weighted_by_n_reviewers": 0.5294,
+       "precision": 0.6667
+      },
+      "X1": {
+       "top3_recall": 0.5455,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.8182,
+       "full_recall_weighted_by_n_reviewers": 0.8824,
+       "precision": 0.5385
+      },
+      "X2": {
+       "top3_recall": 0.3636,
+       "top3_recall_consensus": 0.6,
+       "full_recall_by_issue": 0.5455,
+       "full_recall_weighted_by_n_reviewers": 0.6471,
+       "precision": 0.6
+      },
+      "X3": {
+       "top3_recall": 0.3636,
+       "top3_recall_consensus": 0.6,
+       "full_recall_by_issue": 0.5455,
+       "full_recall_weighted_by_n_reviewers": 0.5882,
+       "precision": 0.5
+      }
+     },
+     "partial_1": {
+      "human": {
+       "top3_recall": 0.1818,
+       "top3_recall_consensus": 0.4,
+       "full_recall_by_issue": 0.3636,
+       "full_recall_weighted_by_n_reviewers": 0.5294,
+       "precision": 0.8333
+      },
+      "X1": {
+       "top3_recall": 0.6364,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.8182,
+       "full_recall_weighted_by_n_reviewers": 0.8824,
+       "precision": 0.6923
+      },
+      "X2": {
+       "top3_recall": 0.5455,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.7273,
+       "full_recall_weighted_by_n_reviewers": 0.8235,
+       "precision": 0.8
+      },
+      "X3": {
+       "top3_recall": 0.5455,
+       "top3_recall_consensus": 0.8,
+       "full_recall_by_issue": 0.8182,
+       "full_recall_weighted_by_n_reviewers": 0.8824,
+       "precision": 0.6
+      }
+     }
+    }
+   }
+  },
+  "mean": {
+   "main": {
+    "human": {
+     "top3_recall": 0.2055,
+     "top3_recall_consensus": 0.4,
+     "full_recall_by_issue": 0.2718,
+     "full_recall_weighted_by_n_reviewers": 0.3821,
+     "precision": 0.6312
+    },
+    "X1": {
+     "top3_recall": 0.5936,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8332,
+     "full_recall_weighted_by_n_reviewers": 0.8913,
+     "precision": 0.6154
+    },
+    "X2": {
+     "top3_recall": 0.4314,
+     "top3_recall_consensus": 0.8,
+     "full_recall_by_issue": 0.6474,
+     "full_recall_weighted_by_n_reviewers": 0.7427,
+     "precision": 0.7
+    },
+    "X3": {
+     "top3_recall": 0.4543,
+     "top3_recall_consensus": 0.7,
+     "full_recall_by_issue": 0.6703,
+     "full_recall_weighted_by_n_reviewers": 0.7279,
+     "precision": 0.5125
+    }
+   },
+   "partial_0": {
+    "human": {
+     "top3_recall": 0.1826,
+     "top3_recall_consensus": 0.4,
+     "full_recall_by_issue": 0.2488,
+     "full_recall_weighted_by_n_reviewers": 0.3673,
+     "precision": 0.5792
+    },
+    "X1": {
+     "top3_recall": 0.525,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7989,
+     "full_recall_weighted_by_n_reviewers": 0.8692,
+     "precision": 0.5385
+    },
+    "X2": {
+     "top3_recall": 0.3401,
+     "top3_recall_consensus": 0.6,
+     "full_recall_by_issue": 0.5686,
+     "full_recall_weighted_by_n_reviewers": 0.6621,
+     "precision": 0.625
+    },
+    "X3": {
+     "top3_recall": 0.3401,
+     "top3_recall_consensus": 0.6,
+     "full_recall_by_issue": 0.5458,
+     "full_recall_weighted_by_n_reviewers": 0.5884,
+     "precision": 0.475
+    }
+   },
+   "partial_1": {
+    "human": {
+     "top3_recall": 0.2284,
+     "top3_recall_consensus": 0.4,
+     "full_recall_by_issue": 0.2947,
+     "full_recall_weighted_by_n_reviewers": 0.3968,
+     "precision": 0.6833
+    },
+    "X1": {
+     "top3_recall": 0.6622,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8674,
+     "full_recall_weighted_by_n_reviewers": 0.9134,
+     "precision": 0.6923
+    },
+    "X2": {
+     "top3_recall": 0.5228,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7261,
+     "full_recall_weighted_by_n_reviewers": 0.8232,
+     "precision": 0.775
+    },
+    "X3": {
+     "top3_recall": 0.5686,
+     "top3_recall_consensus": 0.8,
+     "full_recall_by_issue": 0.7947,
+     "full_recall_weighted_by_n_reviewers": 0.8675,
+     "precision": 0.55
+    }
+   }
+  }
+ }
+}

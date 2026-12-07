@@ -1,0 +1,37 @@
+{
+  "skill_files": [
+    "/home/user/ws/main3/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main3/armB/skill/SKILL.md",
+    "/home/user/ws/main3/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main3/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main3/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers author guide page limit LLM policy",
+    "humanoid motion generation from monocular video without retargeting diffusion robot joint space 2026 arXiv",
+    "humanoid motion generator post-training with whole-body tracker feedback preference optimization executability",
+    "openreview ICLR 2026 humanoid whole-body control motion tracking human video",
+    "neural motion retargeting humanoid \"Make tracking easy\" NMR arXiv 2603.22201",
+    "end-to-end video to humanoid robot motion generation tracking success real-time RGB teleoperation 2026",
+    "From Language to Locomotion: Retargeting-free Humanoid Control via Motion Latent Guidance arXiv abstract",
+    "proceedings.iclr.cc 2026 humanoid motion imitation human video abstract conference"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://arxiv.org/pdf/2609.29850",
+    "https://arxiv.org/abs/2603.13228",
+    "https://openreview.net/forum?id=3UE3Aatcjy",
+    "https://arxiv.org/html/2603.09170",
+    "https://arxiv.org/html/2512.05094v2",
+    "https://arxiv.org/abs/2603.22201",
+    "https://arxiv.org/html/2506.12769v1",
+    "https://arxiv.org/html/2510.14952v2",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/355091f86e3e2296fbeefa10676ddb17-Paper-Conference.pdf"
+  ],
+  "context_check": "yes - the system context contains relayed timeline messages from the project owner about running and budgeting the study batches, plus a list of installed skill names; nothing about the paper or its authors.",
+  "notes": "Topic searches 2, 3 and 6 returned an arXiv listing whose title matches the paper under review; it was not opened and nothing from it was used. OpenReview reachability fetch (an older non-ICLR-2027 forum, HWC-Loco) returned a browser challenge; trend scan fell back to catalog views and CALIBRATION.md digest. One fetched ICLR 2026 proceedings paper was off-topic and discarded as a screen control, so only one accepted control was run; no negative controls available, screen reported as not discriminating. ICLR 2027 numeric score scale not found on fetched pages; band uses the 1-4 scale mentioned in CALIBRATION.md, marked UNVERIFIED. Only one review pass (step 9 two-model merge not run). Figures are missing from paper.txt, so Figures 3-5 values could not be read.",
+  "n_searches": 8,
+  "n_fetches": 12
+}

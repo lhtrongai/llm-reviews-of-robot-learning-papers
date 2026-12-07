@@ -1,0 +1,36 @@
+{
+ "skill_files": [
+  "/home/user/ws/main3/armA/skill/CALIBRATION.md",
+  "/home/user/ws/main3/armA/skill/SKILL.md"
+ ],
+ "searches": [
+  "ICLR 2027 call for papers page limit deadline",
+  "ICLR 2027 review form rating scale \"marginally below\" reviewers",
+  "openreview ICLR 2026 humanoid motion generation from video whole-body tracking reviews",
+  "directly predict humanoid robot joint motion from monocular human video without retargeting arXiv 2026",
+  "preference optimization motion diffusion humanoid tracking controller feedback executability DPO 2026",
+  "real-time humanoid teleoperation from single RGB camera monocular video latency Unitree G1",
+  "ICLR 2027 reviewer guide contemporaneous work four months prior arXiv not required to compare",
+  "humanoid robot-space motion generator fine-tuned with tracking success reward from whole-body tracker, text-to-humanoid motion, 2026",
+  "Make Tracking Easy: Neural Motion Retargeting for Humanoid Whole-Body Control arXiv",
+  "RoboMirror understand before you imitate video to humanoid locomotion"
+ ],
+ "fetches": [
+  "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+  "https://iclr.cc/Conferences/2027/CallForPapers",
+  "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+  "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+  "https://prismix.dev/news/06803887a0b1",
+  "https://openreview.net/forum?id=OCJmVjyzN7",
+  "https://arxiv.org/pdf/2609.29850",
+  "https://arxiv.org/abs/2603.13228",
+  "https://arxiv.org/pdf/2603.15603",
+  "https://arxiv.org/html/2602.11321",
+  "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+  "https://arxiv.org/html/2506.12769v1"
+ ],
+ "n_searches": 10,
+ "n_fetches": 12,
+ "context_check": "yes - the system context outside the prompt contains operator/study-side information (a connected account username, installed skill names including one matching this skill, and relayed owner messages about running study batches and budget); none of it concerns this paper or its authors.",
+ "notes": "OpenReview reachability fetch (an ICLR 2026 forum) hit a browser challenge, so the public-review trend scan fell back to the CALIBRATION.md complaint digest. Search 4 (topic-level) returned this paper's own arXiv listing among results; it was not opened. The ICLR 2027 rating scale was not on the official pages; a secondhand 4-point scale was used and marked UNVERIFIED. Figures were missing from paper.txt, so Figs. 3-5 could not be read numerically. Only one blind pass was run (no second-model pass per skill step 9). ICLR 2027 reviewer-guideline pages fetched are official iclr.cc pages, not paper pages."
+}

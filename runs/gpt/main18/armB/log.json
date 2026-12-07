@@ -1,0 +1,47 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main18\\armB\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main18\\armB\\skill\\references\\catalog-views.md",
+    "<WORKDIR>\\gpt_runs\\main18\\armB\\skill\\references\\complaint-catalog.md",
+    "<WORKDIR>\\gpt_runs\\main18\\armB\\skill\\references\\venue-review-criteria.md",
+    "<WORKDIR>\\gpt_runs\\main18\\armB\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc/Conferences/2027 ICLR call for papers reviewer guidelines review form ratings checklist author AI policy rebuttal",
+    "ICLR 2026 accepted papers vision language action visual token pruning robotic manipulation efficient inference reviews ICLR 2026 OpenReview",
+    "ICLR 2026 desk rejected submissions public examples anonymized aggregate methodology desk rejection Area Chair",
+    "site:iclr.cc/virtual/2026 vision language action efficient inference visual token pruning manipulation ICLR 2026",
+    "site:iclr.cc/virtual/2026 vision language action robot manipulation dynamic token action efficient ICLR 2026 poster",
+    "site:iclr.cc/Conferences/2027 ICLR 2027 submission checklist mandatory reproducibility author guidelines review form rating scale discussion revisions",
+    "site:proceedings.iclr.cc/paper_files/paper/2026 vision language action efficient robotic manipulation token pruning inference",
+    "ICLR 2026 RwdGIIjPlC efficient vision language action model ICLR proceedings paper",
+    "site:iclr.cc ICLR 2027 official review recommendation scale rating strong reject lean reject lean accept strong accept review questions",
+    "site:proceedings.iclr.cc/paper_files/paper/2026 Pei Chen Xu dynamic pruning efficient vision language action manipulation paper",
+    "ICLR 2027 four point review rating scale weak accept weak reject official review form site:iclr.cc OR site:blog.iclr.cc OR site:docs.openreview.net",
+    "site:arxiv.org Pei Chen robotic manipulation adaptive visual token pruning end effector velocity vision language action policy",
+    "2509.22093 Pei dynamic pruning robotic manipulation published ICLR 2026 proceedings PDF figure 1",
+    "robot policy vision language action mechanistic interpretability activation steering action intentions feed forward layers Haon CoRL proceedings",
+    "LIBERO Meta-World robot manipulation benchmark official documentation GitHub evaluation initial states success rollout LIBERO-Plus perturbations"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://openreview.net/forum?id=RwdGIIjPlC",
+    "https://openreview.net/challenge?redirect=/forum?id%3DRwdGIIjPlC",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/4072543747a14bbed76284cf2c04b9e9-Paper-Conference.pdf",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review&expired=true",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/4072543747a14bbed76284cf2c04b9e9-Paper-Conference.pdf#page=1",
+    "https://arxiv.org/pdf/2509.22093",
+    "https://openreview.net/pdf/48f9fa477d1583fe18a09b31740ee879b071d672.pdf#page=1",
+    "https://arxiv.org/abs/2509.12594",
+    "https://metaworld.farama.org/benchmark/benchmark_descriptions/"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "no",
+  "notes": "A generic topic search surfaced an unsolicited third-party snippet with held-out review metadata for the target paper. The page was not opened. The metadata was excluded from the analysis and the review is marked NOT BLIND because of the exposure. OpenReview challenged the single ICLR 2026 review-forum probe. The venue-level official review form was inaccessible, and a separate submission checklist and exact score anchors could not be verified. The ICLR virtual-site searches were blocked by robots.txt. Direct PDF attempts for two controls failed, and indexed published PDFs supplied both control screens. The extract omitted figures and supplementary code. No verified desk-rejected controls were available. This was one pass, as requested. Official ICLR guidance disagreed on dates and the contemporaneous-work window. One local read call had a scripting typo and was retried successfully."
+}

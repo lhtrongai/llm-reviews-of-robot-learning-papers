@@ -1,0 +1,1764 @@
+{
+ "paper_folder": "g2b_gpt/main1",
+ "rubric": "RUBRIC.md",
+ "scoring": {
+  "yes": 1,
+  "partial": 0.5,
+  "no": 0
+ },
+ "n_issues": 19,
+ "consensus_issue_ids": [
+  "I1",
+  "I4",
+  "I6",
+  "I11",
+  "I13",
+  "I14"
+ ],
+ "reviews": {
+  "Z1": {
+   "top3_extraction_note": "Explicit Top 3 in section 5; T1-T3 restate W1, W2, W3.",
+   "n_weaknesses": 9,
+   "top3_items": {
+    "T1": "Stage comparison does not isolate the source of failure; a sequential policy may never reach a stage its isolated counterpart starts ready for (=W1)",
+    "T2": "Workflow claim rests on one sequence at the floor (=W2)",
+    "T3": "Novelty claims miss direct comparators (Labimus, MATTERIX) in Table 1 (=W3)"
+   },
+   "full_items": {
+    "W1": "Isolated stages use replayed prefixes; stage reach, grasp/object-state errors and memory entangled; report unconditional and reached-stage success",
+    "W2": "Hierarchy framed as evidence about long-horizon work but only one fixed workflow at floor; scope claims and limitations; add a second composition",
+    "W3": "Novelty: first-of-kind claims and Table 1 understate overlap with Labimus, MATTERIX, LabUtopia, DexVerse",
+    "W4": "Success thresholds, real-world measurements and label checks unspecified; distractor conditions confounded, target identifiability undocumented",
+    "W5": "Baselines differ in inputs, pretraining, budgets and chunk sizes; DP zero progress needs sanity check; two dexterous VLAs lack checkpoints and scores",
+    "W6": "Cross-platform: 200 real vs 50 sim demos; only six sim atomic tasks and two compositions, no sim workflow; task-level reversals",
+    "W7": "No dataset access, license, split manifest, evaluator; segmentation/replay relationship matters for leakage; give parent-episode IDs and held-out splits",
+    "W8": "50 trials per cell, no seeds, intervals or paired counts; Tables 6-7 task-selection rationale missing",
+    "W9": "Table 3 averages over nine tasks vs Table 10 over ten; use full-set averages"
+   },
+   "issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Same: DP near-zero needs sanity check, extra VLAs unreported"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Asks to locate the source of failures in stages, partly a failure-mode analysis"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Seeks to separate failure causes, partly a failure-mode analysis"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Points at under-documented distractor experiment setup, but a different gap than unnamed tasks/model"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same missing per-task success criteria and tolerances"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "Questions the sim component evidence, but as cross-platform agreement, not whether sim data helps real"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Questions whether the hierarchy distinguishes policies, but via the single workflow, not the general value of the hierarchy"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Says the hierarchy gives little evidence, but tied to the single workflow"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Asks to scope limitations, but no general limitations/future-work complaint"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "Statistical significance concern, but without the first-subtask variance evidence"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Same: sim results for only 6 atomic tasks, no longer-horizon sim result"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Same confound: chunk sizes, pretraining, training budgets differ"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Same problem: claimed distinctiveness over prior lab benchmarks not established"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same novelty/distinctiveness problem, names LabUtopia"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same point: only one long-horizon workflow"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same: one long-horizon workflow cannot establish generalization"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same confound: sequential success mixes stage reach/upstream failure and starting state with capability"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same confound and same requested stage-reach/conditional rates"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Same: segmented fragments may cross train/test, need parent IDs"
+     }
+    }
+   },
+   "item_matches": {
+    "top3": {
+     "T1": [
+      {
+       "issue": "I18",
+       "level": "yes"
+      },
+      {
+       "issue": "I2",
+       "level": "partial"
+      }
+     ],
+     "T2": [
+      {
+       "issue": "I17",
+       "level": "yes"
+      },
+      {
+       "issue": "I6",
+       "level": "partial"
+      }
+     ],
+     "T3": [
+      {
+       "issue": "I14",
+       "level": "yes"
+      }
+     ]
+    },
+    "full": {
+     "W1": [
+      {
+       "issue": "I18",
+       "level": "yes"
+      },
+      {
+       "issue": "I2",
+       "level": "partial"
+      }
+     ],
+     "W2": [
+      {
+       "issue": "I17",
+       "level": "yes"
+      },
+      {
+       "issue": "I6",
+       "level": "partial"
+      },
+      {
+       "issue": "I7",
+       "level": "partial"
+      }
+     ],
+     "W3": [
+      {
+       "issue": "I14",
+       "level": "yes"
+      }
+     ],
+     "W4": [
+      {
+       "issue": "I4",
+       "level": "yes"
+      },
+      {
+       "issue": "I3",
+       "level": "partial"
+      }
+     ],
+     "W5": [
+      {
+       "issue": "I1",
+       "level": "yes"
+      },
+      {
+       "issue": "I13",
+       "level": "yes"
+      }
+     ],
+     "W6": [
+      {
+       "issue": "I12",
+       "level": "yes"
+      },
+      {
+       "issue": "I5",
+       "level": "partial"
+      }
+     ],
+     "W7": [
+      {
+       "issue": "I19",
+       "level": "yes"
+      }
+     ],
+     "W8": [
+      {
+       "issue": "I11",
+       "level": "partial"
+      },
+      {
+       "issue": "I3",
+       "level": "partial"
+      }
+     ],
+     "W9": "none"
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.2105,
+     "top3_recall_consensus": 0.25,
+     "full_recall": 0.5789,
+     "full_recall_consensus": 0.8333,
+     "full_recall_weighted_by_n_reviewers": 0.6667,
+     "precision": 0.8333,
+     "top3_precision": 1.0
+    },
+    "partial_0": {
+     "top3_recall": 0.1579,
+     "top3_recall_consensus": 0.1667,
+     "full_recall": 0.4211,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n_reviewers": 0.5185,
+     "precision": 0.7778,
+     "top3_precision": 1.0
+    },
+    "partial_1": {
+     "top3_recall": 0.2632,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.7368,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8148,
+     "precision": 0.8889,
+     "top3_precision": 1.0
+    }
+   }
+  },
+  "Z2": {
+   "top3_extraction_note": "Explicit Top 3 in section 5; T1-T3 restate W1, W2, W3.",
+   "n_weaknesses": 9,
+   "top3_items": {
+    "T1": "Stage scores do not isolate failure propagation: stage reach, checkpoint and starting-state quality differ between sequential and independent (=W1)",
+    "T2": "Hierarchy needs to demonstrate a distinctive diagnostic result; advantage over established stage assessments untested (=W2)",
+    "T3": "One workflow and an uneven simulator subset support a narrower claim (=W3)"
+   },
+   "full_items": {
+    "W1": "Sequential success conflates reaching a stage with succeeding; ACT first-stage pickup 0.70 seq vs 0.38 indep before any prior failure; report reach and conditional rates with uncertainty",
+    "W2": "Novelty vs SafeLab, RobotArena and cited lab hierarchy; must show what hierarchy diagnoses beyond an ordinary stage-progress report",
+    "W3": "Claims beyond evidence: one arm-hand, one fixed workflow at floor; sim only 2 compositions and 6 atomic tasks; limits left implicit, add limitations paragraph",
+    "W4": "Success predicates underspecified: thresholds, pour measurement, real vs sim checker",
+    "W5": "Baselines differ in pretraining, inputs, compute, action horizons; no feasibility reference; gripper condition if attributing difficulty to multi-finger control",
+    "W6": "No access/license/split manifest; episode-level grouping of clips; held-out start selection and six training objects for Table 8 unclear",
+    "W7": "No seed variation, uncertainty or trial IDs; one-trial differences; nine- vs ten-task aggregates and Table 11 mismatches",
+    "W8": "Scaling and distractor studies on a single grasp; distractor and novel-object conditions confounded",
+    "W9": "Two additional dexterous VLA baselines omitted; exact models, checkpoints and outcomes unidentified"
+   },
+   "issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "Questions how much of the gap reflects implementations, without naming the broken DP baseline"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Seeks causes of stage failure, partly a failure-mode analysis"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Lists competing explanations of failures, partly a failure-mode analysis"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Same: the six training objects/tasks of the novel-object study are unspecified"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same missing per-task success criteria and tolerances"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Sim component evidence is thin, but not about sim data helping real"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Sim evidence partial, but not about sim data improving real performance"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same: value of the hierarchy beyond ordinary stage grouping never shown"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same: experiments do not show the hierarchy adds value beyond grouping"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same: limitations not adequately discussed, asks for a limitations paragraph"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Names the same first-subtask gap that cannot come from upstream failure and asks for uncertainty"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Same: simulation evaluated only on a subset"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same: sim covers only six atomic tasks, no sim workflow"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Same confounded configuration/resource differences"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same: distinctiveness over prior evaluation work not established"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same: distinctiveness over prior lab/eval benchmarks"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "Suggests a gripper comparison, but conditionally, not the missing motivation for dexterity"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Same: one long-horizon workflow"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same: single long-horizon workflow"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same confound of upstream failure and different starting states"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same confound and same requested reach/conditional rates"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Same: clips from one source episode may cross splits"
+     }
+    }
+   },
+   "item_matches": {
+    "top3": {
+     "T1": [
+      {
+       "issue": "I18",
+       "level": "yes"
+      },
+      {
+       "issue": "I2",
+       "level": "partial"
+      }
+     ],
+     "T2": [
+      {
+       "issue": "I6",
+       "level": "yes"
+      },
+      {
+       "issue": "I14",
+       "level": "yes"
+      }
+     ],
+     "T3": [
+      {
+       "issue": "I17",
+       "level": "yes"
+      },
+      {
+       "issue": "I12",
+       "level": "yes"
+      },
+      {
+       "issue": "I5",
+       "level": "partial"
+      }
+     ]
+    },
+    "full": {
+     "W1": [
+      {
+       "issue": "I18",
+       "level": "yes"
+      },
+      {
+       "issue": "I11",
+       "level": "yes"
+      },
+      {
+       "issue": "I2",
+       "level": "partial"
+      }
+     ],
+     "W2": [
+      {
+       "issue": "I14",
+       "level": "yes"
+      },
+      {
+       "issue": "I6",
+       "level": "yes"
+      }
+     ],
+     "W3": [
+      {
+       "issue": "I17",
+       "level": "yes"
+      },
+      {
+       "issue": "I12",
+       "level": "yes"
+      },
+      {
+       "issue": "I7",
+       "level": "yes"
+      },
+      {
+       "issue": "I5",
+       "level": "partial"
+      }
+     ],
+     "W4": [
+      {
+       "issue": "I4",
+       "level": "yes"
+      }
+     ],
+     "W5": [
+      {
+       "issue": "I13",
+       "level": "yes"
+      },
+      {
+       "issue": "I16",
+       "level": "partial"
+      },
+      {
+       "issue": "I1",
+       "level": "partial"
+      }
+     ],
+     "W6": [
+      {
+       "issue": "I19",
+       "level": "yes"
+      },
+      {
+       "issue": "I3",
+       "level": "yes"
+      },
+      {
+       "issue": "I4",
+       "level": "partial"
+      }
+     ],
+     "W7": [
+      {
+       "issue": "I11",
+       "level": "partial"
+      }
+     ],
+     "W8": [
+      {
+       "issue": "I3",
+       "level": "partial"
+      }
+     ],
+     "W9": [
+      {
+       "issue": "I1",
+       "level": "partial"
+      }
+     ]
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3158,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.6842,
+     "full_recall_consensus": 0.9167,
+     "full_recall_weighted_by_n_reviewers": 0.7407,
+     "precision": 0.8333,
+     "top3_precision": 1.0
+    },
+    "partial_0": {
+     "top3_recall": 0.2632,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.5789,
+     "full_recall_consensus": 0.8333,
+     "full_recall_weighted_by_n_reviewers": 0.6296,
+     "precision": 0.6667,
+     "top3_precision": 1.0
+    },
+    "partial_1": {
+     "top3_recall": 0.3684,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.7895,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8519,
+     "precision": 1.0,
+     "top3_precision": 1.0
+    }
+   }
+  },
+  "Z3": {
+   "top3_extraction_note": "Explicit Top 3 in section 4; T1 combines W1/W5/W6, T2 combines W2/W3, T3 restates W4.",
+   "n_weaknesses": 14,
+   "top3_items": {
+    "T1": "Reproducing scores requires task-specific success predicates, reset and labeling details and an evaluation package",
+    "T2": "Composition evidence limited to one workflow at floor and standalone vs sequence comparisons under different starting states",
+    "T3": "Paired-platform evaluation shown only on a small subset with different training budgets and a large task discrepancy"
+   },
+   "full_items": {
+    "W1": "Scoring protocol underspecified: goal thresholds, measurements, timeouts, adjudication",
+    "W2": "Isolated vs sequential confounds failure causes; report stage-reach counts and conditional success",
+    "W3": "Single fixed-order workflow at floor; reuse and recombination untested",
+    "W4": "Unified real/sim benchmark only partly substantiated: 6 atomic + 2 compositions in sim, 50 vs 200 demos, 0.90 vs 0.02 discrepancy",
+    "W5": "Benchmark access (dataset, assets, evaluation package) unverified",
+    "W6": "Dataset lineage and splits unclear; parent trajectory IDs; when arm/hand/object poses are randomized",
+    "W7": "Baseline configurations need validation: DP 0.02 and zero progress; verify DP; identify two extra VLA baselines",
+    "W8": "Aggregates across Tables 3, 10, 11 need reconciliation",
+    "W9": "Novelty vs LabUtopia and Labimus; frame priority claim precisely",
+    "W10": "Need for multi-finger dexterity unmeasured; compare with restricted fingers or parallel-jaw gripper",
+    "W11": "Uncertainty: no intervals, independent training runs, pairing of resets",
+    "W12": "Narrow ablations; six training grasps in novel-object experiment unspecified; distractor placement",
+    "W13": "Explanations need direct evidence (pressing, ACT position sensitivity); show failures by reset region or contact",
+    "W14": "Task labels and references imprecise (LeFranX/LeVR, VLA survey citation)"
+   },
+   "issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Same: DP near-zero needs validation, extra VLAs unreported"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Seeks causes of failure, partly a failure-mode analysis"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W12",
+      "level": "yes",
+      "reason": "Same: six grasping tasks of the novel-object study unnamed"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same: per-task success criteria and reset details missing"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same missing per-task success criteria and tolerances"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Sim component under-substantiated, but not whether sim data helps real"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Sim component evidence weak, but not about sim data helping real"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Composition/hierarchy evidence thin, but not the general value of the hierarchy"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Composition value of the hierarchy untested, narrower than I6"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W11",
+      "level": "partial",
+      "reason": "Statistical significance concern without the first-subtask evidence"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Same: sim results only on a small subset"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same: sim covers only six atomic tasks, no sim workflow"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "Configuration details (chunk execution) questioned, but not as a confound across models"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "Same novelty problem, names LabUtopia"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W10",
+      "level": "partial",
+      "reason": "Dexterity-specific analysis missing, but not generic lab metrics"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Same: need for dexterity, gripper comparison"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same: one long-horizon workflow"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same: one long-horizon workflow"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same: sequential vs standalone confounded by different starting states"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same confound and same requested reach/conditional rates"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Same: overlapping clips and split grouping by parent trajectory"
+     }
+    }
+   },
+   "item_matches": {
+    "top3": {
+     "T1": [
+      {
+       "issue": "I4",
+       "level": "yes"
+      }
+     ],
+     "T2": [
+      {
+       "issue": "I17",
+       "level": "yes"
+      },
+      {
+       "issue": "I18",
+       "level": "yes"
+      },
+      {
+       "issue": "I6",
+       "level": "partial"
+      }
+     ],
+     "T3": [
+      {
+       "issue": "I12",
+       "level": "yes"
+      },
+      {
+       "issue": "I5",
+       "level": "partial"
+      }
+     ]
+    },
+    "full": {
+     "W1": [
+      {
+       "issue": "I4",
+       "level": "yes"
+      }
+     ],
+     "W2": [
+      {
+       "issue": "I18",
+       "level": "yes"
+      },
+      {
+       "issue": "I2",
+       "level": "partial"
+      }
+     ],
+     "W3": [
+      {
+       "issue": "I17",
+       "level": "yes"
+      },
+      {
+       "issue": "I6",
+       "level": "partial"
+      }
+     ],
+     "W4": [
+      {
+       "issue": "I12",
+       "level": "yes"
+      },
+      {
+       "issue": "I5",
+       "level": "partial"
+      }
+     ],
+     "W5": "none",
+     "W6": [
+      {
+       "issue": "I19",
+       "level": "yes"
+      },
+      {
+       "issue": "I4",
+       "level": "partial"
+      }
+     ],
+     "W7": [
+      {
+       "issue": "I1",
+       "level": "yes"
+      },
+      {
+       "issue": "I13",
+       "level": "partial"
+      }
+     ],
+     "W8": "none",
+     "W9": [
+      {
+       "issue": "I14",
+       "level": "yes"
+      }
+     ],
+     "W10": [
+      {
+       "issue": "I16",
+       "level": "yes"
+      },
+      {
+       "issue": "I15",
+       "level": "partial"
+      }
+     ],
+     "W11": [
+      {
+       "issue": "I11",
+       "level": "partial"
+      }
+     ],
+     "W12": [
+      {
+       "issue": "I3",
+       "level": "yes"
+      }
+     ],
+     "W13": [
+      {
+       "issue": "I2",
+       "level": "partial"
+      }
+     ],
+     "W14": "none"
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.2632,
+     "top3_recall_consensus": 0.25,
+     "full_recall": 0.6316,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.6852,
+     "precision": 0.7143,
+     "top3_precision": 1.0
+    },
+    "partial_0": {
+     "top3_recall": 0.2105,
+     "top3_recall_consensus": 0.1667,
+     "full_recall": 0.4737,
+     "full_recall_consensus": 0.5,
+     "full_recall_weighted_by_n_reviewers": 0.5185,
+     "precision": 0.6429,
+     "top3_precision": 1.0
+    },
+    "partial_1": {
+     "top3_recall": 0.3158,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.7895,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8519,
+     "precision": 0.7857,
+     "top3_precision": 1.0
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "method": "For each reviewer Rk, targets = union of issues raised by the other reviewers (shared issues included). Rk top3 = first three of per_reviewer[Rk], full = all of Rk. Rk items match a target at yes if same id, partial for these predefined related pairs: I1-I13, I11-I18, I12-I17, I15-I16, I2-I18, I3-I4, I5-I12, I6-I15. AI reviews scored against the same targets with the matches above.",
+  "per_k": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I4",
+     "I6",
+     "I11",
+     "I13",
+     "I14",
+     "I15",
+     "I16",
+     "I17",
+     "I18",
+     "I19"
+    ],
+    "n_targets": 11,
+    "human": {
+     "main": {
+      "top3_recall": 0.2273,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.5909,
+      "full_recall_consensus": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.7105,
+      "precision": 0.5,
+      "top3_precision": 0.6667
+     },
+     "partial_0": {
+      "top3_recall": 0.0909,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.4545,
+      "full_recall_consensus": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.6316,
+      "precision": 0.3846,
+      "top3_precision": 0.3333
+     },
+     "partial_1": {
+      "top3_recall": 0.3636,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.7273,
+      "full_recall_consensus": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.7895,
+      "precision": 0.6154,
+      "top3_precision": 1.0
+     }
+    },
+    "Z1": {
+     "main": {
+      "top3_recall": 0.3182,
+      "top3_recall_consensus": 0.25,
+      "full_recall": 0.7273,
+      "full_recall_consensus": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.7895,
+      "precision": 0.7222,
+      "top3_precision": 1.0
+     },
+     "partial_0": {
+      "top3_recall": 0.2727,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.6364,
+      "full_recall_consensus": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.6842,
+      "precision": 0.6667,
+      "top3_precision": 1.0
+     },
+     "partial_1": {
+      "top3_recall": 0.3636,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.8182,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8947,
+      "precision": 0.7778,
+      "top3_precision": 1.0
+     }
+    },
+    "Z2": {
+     "main": {
+      "top3_recall": 0.3636,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.8182,
+      "full_recall_consensus": 0.9167,
+      "full_recall_weighted_by_n_reviewers": 0.8421,
+      "precision": 0.7778,
+      "top3_precision": 1.0
+     },
+     "partial_0": {
+      "top3_recall": 0.3636,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.7273,
+      "full_recall_consensus": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.7368,
+      "precision": 0.6667,
+      "top3_precision": 1.0
+     },
+     "partial_1": {
+      "top3_recall": 0.3636,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.9091,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.9474,
+      "precision": 0.8889,
+      "top3_precision": 1.0
+     }
+    },
+    "Z3": {
+     "main": {
+      "top3_recall": 0.3182,
+      "top3_recall_consensus": 0.25,
+      "full_recall": 0.8182,
+      "full_recall_consensus": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.8158,
+      "precision": 0.5357,
+      "top3_precision": 0.6667
+     },
+     "partial_0": {
+      "top3_recall": 0.2727,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.6364,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.6316,
+      "precision": 0.5,
+      "top3_precision": 0.6667
+     },
+     "partial_1": {
+      "top3_recall": 0.3636,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0,
+      "precision": 0.5714,
+      "top3_precision": 0.6667
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I17",
+     "I18",
+     "I19"
+    ],
+    "n_targets": 17,
+    "human": {
+     "main": {
+      "top3_recall": 0.0882,
+      "top3_recall_consensus": 0.25,
+      "full_recall": 0.3529,
+      "full_recall_consensus": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.52,
+      "precision": 0.75,
+      "top3_precision": 0.5
+     },
+     "partial_0": {
+      "top3_recall": 0.0588,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.2353,
+      "full_recall_consensus": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.4,
+      "precision": 0.6667,
+      "top3_precision": 0.3333
+     },
+     "partial_1": {
+      "top3_recall": 0.1176,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.4706,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.64,
+      "precision": 0.8333,
+      "top3_precision": 0.6667
+     }
+    },
+    "Z1": {
+     "main": {
+      "top3_recall": 0.2353,
+      "top3_recall_consensus": 0.25,
+      "full_recall": 0.6471,
+      "full_recall_consensus": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.72,
+      "precision": 0.8333,
+      "top3_precision": 1.0
+     },
+     "partial_0": {
+      "top3_recall": 0.1765,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.4706,
+      "full_recall_consensus": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.56,
+      "precision": 0.7778,
+      "top3_precision": 1.0
+     },
+     "partial_1": {
+      "top3_recall": 0.2941,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.8235,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.88,
+      "precision": 0.8889,
+      "top3_precision": 1.0
+     }
+    },
+    "Z2": {
+     "main": {
+      "top3_recall": 0.3529,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.7353,
+      "full_recall_consensus": 0.9167,
+      "full_recall_weighted_by_n_reviewers": 0.78,
+      "precision": 0.8333,
+      "top3_precision": 1.0
+     },
+     "partial_0": {
+      "top3_recall": 0.2941,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.6471,
+      "full_recall_consensus": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.68,
+      "precision": 0.6667,
+      "top3_precision": 1.0
+     },
+     "partial_1": {
+      "top3_recall": 0.4118,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.8235,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.88,
+      "precision": 1.0,
+      "top3_precision": 1.0
+     }
+    },
+    "Z3": {
+     "main": {
+      "top3_recall": 0.2941,
+      "top3_recall_consensus": 0.25,
+      "full_recall": 0.6176,
+      "full_recall_consensus": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.68,
+      "precision": 0.6429,
+      "top3_precision": 1.0
+     },
+     "partial_0": {
+      "top3_recall": 0.2353,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.4706,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.52,
+      "precision": 0.5714,
+      "top3_precision": 1.0
+     },
+     "partial_1": {
+      "top3_recall": 0.3529,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.7647,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.84,
+      "precision": 0.7143,
+      "top3_precision": 1.0
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I15",
+     "I16"
+    ],
+    "n_targets": 16,
+    "human": {
+     "main": {
+      "top3_recall": 0.1875,
+      "top3_recall_consensus": 0.4167,
+      "full_recall": 0.4688,
+      "full_recall_consensus": 0.9167,
+      "full_recall_weighted_by_n_reviewers": 0.625,
+      "precision": 0.75,
+      "top3_precision": 0.8333
+     },
+     "partial_0": {
+      "top3_recall": 0.125,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.3125,
+      "full_recall_consensus": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "precision": 0.625,
+      "top3_precision": 0.6667
+     },
+     "partial_1": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.625,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.75,
+      "precision": 0.875,
+      "top3_precision": 1.0
+     }
+    },
+    "Z1": {
+     "main": {
+      "top3_recall": 0.125,
+      "top3_recall_consensus": 0.25,
+      "full_recall": 0.5,
+      "full_recall_consensus": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.625,
+      "precision": 0.6111,
+      "top3_precision": 0.6667
+     },
+     "partial_0": {
+      "top3_recall": 0.0625,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.3125,
+      "full_recall_consensus": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.4583,
+      "precision": 0.4444,
+      "top3_precision": 0.3333
+     },
+     "partial_1": {
+      "top3_recall": 0.1875,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.6875,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.7917,
+      "precision": 0.7778,
+      "top3_precision": 1.0
+     }
+    },
+    "Z2": {
+     "main": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.625,
+      "full_recall_consensus": 0.9167,
+      "full_recall_weighted_by_n_reviewers": 0.7083,
+      "precision": 0.8333,
+      "top3_precision": 0.8333
+     },
+     "partial_0": {
+      "top3_recall": 0.1875,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.5,
+      "full_recall_consensus": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.5833,
+      "precision": 0.6667,
+      "top3_precision": 0.6667
+     },
+     "partial_1": {
+      "top3_recall": 0.3125,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.75,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8333,
+      "precision": 1.0,
+      "top3_precision": 1.0
+     }
+    },
+    "Z3": {
+     "main": {
+      "top3_recall": 0.1875,
+      "top3_recall_consensus": 0.25,
+      "full_recall": 0.5625,
+      "full_recall_consensus": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.6458,
+      "precision": 0.6071,
+      "top3_precision": 0.8333
+     },
+     "partial_0": {
+      "top3_recall": 0.125,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.375,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.4583,
+      "precision": 0.4286,
+      "top3_precision": 0.6667
+     },
+     "partial_1": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.75,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8333,
+      "precision": 0.7857,
+      "top3_precision": 1.0
+     }
+    }
+   }
+  },
+  "mean_over_k": {
+   "human": {
+    "main": {
+     "top3_recall": 0.1677,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.4709,
+     "full_recall_consensus": 0.8611,
+     "full_recall_weighted_by_n_reviewers": 0.6185,
+     "precision": 0.6667,
+     "top3_precision": 0.6667
+    },
+    "partial_0": {
+     "top3_recall": 0.0916,
+     "top3_recall_consensus": 0.2222,
+     "full_recall": 0.3341,
+     "full_recall_consensus": 0.7778,
+     "full_recall_weighted_by_n_reviewers": 0.5105,
+     "precision": 0.5588,
+     "top3_precision": 0.4444
+    },
+    "partial_1": {
+     "top3_recall": 0.2437,
+     "top3_recall_consensus": 0.4444,
+     "full_recall": 0.6076,
+     "full_recall_consensus": 0.9444,
+     "full_recall_weighted_by_n_reviewers": 0.7265,
+     "precision": 0.7746,
+     "top3_precision": 0.8889
+    }
+   },
+   "Z1": {
+    "main": {
+     "top3_recall": 0.2262,
+     "top3_recall_consensus": 0.25,
+     "full_recall": 0.6248,
+     "full_recall_consensus": 0.8333,
+     "full_recall_weighted_by_n_reviewers": 0.7115,
+     "precision": 0.7222,
+     "top3_precision": 0.8889
+    },
+    "partial_0": {
+     "top3_recall": 0.1706,
+     "top3_recall_consensus": 0.1667,
+     "full_recall": 0.4732,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n_reviewers": 0.5675,
+     "precision": 0.6296,
+     "top3_precision": 0.7778
+    },
+    "partial_1": {
+     "top3_recall": 0.2817,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.7764,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8555,
+     "precision": 0.8148,
+     "top3_precision": 1.0
+    }
+   },
+   "Z2": {
+    "main": {
+     "top3_recall": 0.3222,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.7262,
+     "full_recall_consensus": 0.9167,
+     "full_recall_weighted_by_n_reviewers": 0.7768,
+     "precision": 0.8148,
+     "top3_precision": 0.9444
+    },
+    "partial_0": {
+     "top3_recall": 0.2817,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.6248,
+     "full_recall_consensus": 0.8333,
+     "full_recall_weighted_by_n_reviewers": 0.6667,
+     "precision": 0.6667,
+     "top3_precision": 0.8889
+    },
+    "partial_1": {
+     "top3_recall": 0.3626,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.8275,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8869,
+     "precision": 0.963,
+     "top3_precision": 1.0
+    }
+   },
+   "Z3": {
+    "main": {
+     "top3_recall": 0.2666,
+     "top3_recall_consensus": 0.25,
+     "full_recall": 0.6661,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.7139,
+     "precision": 0.5952,
+     "top3_precision": 0.8333
+    },
+    "partial_0": {
+     "top3_recall": 0.211,
+     "top3_recall_consensus": 0.1667,
+     "full_recall": 0.494,
+     "full_recall_consensus": 0.5,
+     "full_recall_weighted_by_n_reviewers": 0.5366,
+     "precision": 0.5,
+     "top3_precision": 0.7778
+    },
+    "partial_1": {
+     "top3_recall": 0.3222,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.8382,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8911,
+     "precision": 0.6905,
+     "top3_precision": 0.8889
+    }
+   }
+  }
+ }
+}

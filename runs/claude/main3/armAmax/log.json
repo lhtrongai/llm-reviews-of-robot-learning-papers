@@ -1,0 +1,37 @@
+{
+  "skill_files": [
+    "/home/user/ws/main3/armAmax/skill/CALIBRATION.md",
+    "/home/user/ws/main3/armAmax/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit author guide",
+    "ICLR 2027 review form rating scale soundness presentation contribution confidence AI policy for authors",
+    "openreview ICLR 2026 humanoid whole-body motion generation tracking reviews retargeting-free",
+    "RL from physical feedback aligning large motion models humanoid control; PhysMoDPO physically-plausible humanoid motion preference optimization",
+    "Morph motion-free physics optimization framework human motion generation; PhysDiff physics-guided human motion diffusion model motion imitation simulator",
+    "monocular human video directly to humanoid robot joint motion without retargeting diffusion Unitree G1 2026 arXiv",
+    "real-time humanoid whole-body teleoperation shadowing from a single RGB camera human pose estimation retargeting",
+    "GMR general motion retargeting github issues foot sliding self-collision initialization unitree g1",
+    "ICLR 2026 reviews rating scale 0 2 4 6 8 10 score distribution statistics"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://blog.iclr.cc/?p=1150",
+    "https://api2.openreview.net/notes/search?term=humanoid%20motion%20retargeting&type=terms&content=all&group=ICLR.cc%2F2026%2FConference&source=forum&limit=25",
+    "https://arxiv.org/pdf/2608.01410",
+    "https://arxiv.org/abs/2603.17927",
+    "https://arxiv.org/abs/2604.17335",
+    "https://arxiv.org/html/2511.07820v1",
+    "https://arxiv.org/pdf/2609.29850",
+    "https://arxiv.org/html/2603.19709",
+    "https://arxiv.org/abs/2411.14951v2",
+    "https://arxiv.org/pdf/2608.13555",
+    "https://papercopilot.com/statistics/iclr-statistics/iclr-2026-statistics/"
+  ],
+  "n_searches": 9,
+  "n_fetches": 14,
+  "context_check": "yes - outside this prompt the system context contains relayed chat messages from the project owner about running this study (progress, budget, which accounts/API to use), connector account metadata (an account username) and lists of installed skills and connectors; none concerns this paper's content or authors, and none was used.",
+  "notes": "Fetch 5 (OpenReview API, an ICLR 2026 group query, not an ICLR 2027 page) was made with curl and was refused by the network proxy (CONNECT 403); per SKILL.md step 3.3 it was not retried. The proxy help file lies outside the workspace and was not read. The trend scan fell back to the CALIBRATION.md digest. All other fetches used WebFetch. The paper's own arXiv listing appeared in the results of topical searches 6 and 8; it was not opened, and no author information was seen. Figures are missing from paper.txt, so figure-only claims were checked through captions, text and surviving axis labels. The ICLR 2027 rating scale was not found on the fetched pages, and the AI Policy for Authors was not fetched; both are marked UNVERIFIED in the review. This was a single pass; SKILL.md step 9 (two passes with different models) was not possible. No installed skill, plugin, connector, MCP or memory tool was invoked. ToolSearch was used only to load the built-in WebSearch and WebFetch tools. Only files inside /home/user/ws/main3/armAmax were read."
+}

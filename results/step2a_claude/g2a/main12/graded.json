@@ -1,0 +1,1341 @@
+{
+ "paper": "main12",
+ "grader_notes": [
+  "Top-3 items are the reviews' own explicit Top 3 sections; each Top-3 statement is read with its cited weaknesses as context, but content that appears only in a cited weakness (not reflected in the Top-3 statement) is downgraded one level.",
+  "All three reviews have an explicit Top 3.",
+  "Human baseline: each reviewer's issue list is scored against issues raised by the other reviewers; an issue a reviewer shares (I3, R2 and R3) counts as yes. R1 has only two issues, R3 two."
+ ],
+ "issues": [
+  "I1",
+  "I2",
+  "I3",
+  "I4",
+  "I5",
+  "I6",
+  "I7",
+  "I8",
+  "I9",
+  "I10",
+  "I11"
+ ],
+ "consensus_issues": [
+  "I3"
+ ],
+ "reviews": {
+  "X1": {
+   "n_weaknesses": 11,
+   "top3_items": [
+    {
+     "id": "X1-T1",
+     "text": "Unfair simulation comparison: GT correspondences in RLBench, results do not reflect deployed system (W1)",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Sim uses GT correspondences so effect of imperfect correspondences untested; W1 asks for noise/outlier sweep"
+      }
+     ]
+    },
+    {
+     "id": "X1-T2",
+     "text": "Questionable Instant Policy baseline numbers: copied vs reproduced, OOD-Hard zeros (W2, part of W5)",
+     "matches": "none"
+    },
+    {
+     "id": "X1-T3",
+     "text": "Missing ablations isolating explicit correspondences/architecture/dataset, and limited novelty over Instant Policy (W3, W4)",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "No ablation isolating correspondences vs architecture vs dataset"
+      },
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "Method largely reuses Instant Policy machinery"
+      },
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Retargeting baseline appears only in cited W4 fix, not in the Top-3 statement"
+      }
+     ]
+    }
+   ],
+   "full_items": [
+    {
+     "id": "X1-W1",
+     "text": "Sim results use privileged GT correspondences; fix: deployed pipeline in sim and corruption sweep",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "GT correspondences in sim; proposes outlier/noise/missing-match robustness sweep"
+      }
+     ]
+    },
+    {
+     "id": "X1-W2",
+     "text": "Inconsistent baseline evaluation; implausible OOD-Hard zeros for Instant Policy",
+     "matches": "none"
+    },
+    {
+     "id": "X1-W3",
+     "text": "No ablation isolates decoupling or architectural components or dataset",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Same missing ablation; gains could come from dataset, GT correspondences or architecture"
+      }
+     ]
+    },
+    {
+     "id": "X1-W4",
+     "text": "Incremental novelty over Instant Policy; compare against correspondence + trajectory-transfer baseline",
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "Graph diffusion, action representation, synthetic pretraining all from Instant Policy"
+      },
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Asks for DINOBot-style align-and-replay baseline to show the learned policy adds value beyond warping"
+      }
+     ]
+    },
+    {
+     "id": "X1-W5",
+     "text": "Real-world evaluation small: 4 tasks, 10 trials, no CIs; cross-category rests on one qualitative example",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Four tasks, 10 trials per cell"
+      },
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "Cross-category claim rests on one qualitative example (Fig. 9)"
+      }
+     ]
+    },
+    {
+     "id": "X1-W6",
+     "text": "Hidden manual steps: how SAM masks/task-relevant objects chosen, keypoint allocation in multi-object tasks; matching confidence undefined",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Same question on mask selection, multi-object handling and human input"
+      }
+     ]
+    },
+    {
+     "id": "X1-W7",
+     "text": "OOD task split unjustified, possible selection bias",
+     "matches": "none"
+    },
+    {
+     "id": "X1-W8",
+     "text": "Reproducibility details and release plans missing",
+     "matches": "none"
+    },
+    {
+     "id": "X1-W9",
+     "text": "Runtime not reported; three calibrated cameras with 360 coverage, test fewer views",
+     "matches": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "No latency/control frequency reported"
+      },
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Three-camera 360-degree dependence; asks for fewer views"
+      }
+     ]
+    },
+    {
+     "id": "X1-W10",
+     "text": "Only 2-shot; no 1-shot or demo-count scaling",
+     "matches": "none"
+    },
+    {
+     "id": "X1-W11",
+     "text": "Inconsistencies, citations and presentation",
+     "matches": "none"
+    }
+   ],
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "X1-W5",
+      "level": "yes",
+      "reason": "Cross-category claim rests on one qualitative example (Fig. 9)"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "X1-T3",
+      "level": "yes",
+      "reason": "No ablation isolating correspondences vs architecture vs dataset"
+     },
+     "full": {
+      "item": "X1-W3",
+      "level": "yes",
+      "reason": "Same missing ablation; gains could come from dataset, GT correspondences or architecture"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "X1-T3",
+      "level": "partial",
+      "reason": "Retargeting baseline appears only in cited W4 fix, not in the Top-3 statement"
+     },
+     "full": {
+      "item": "X1-W4",
+      "level": "yes",
+      "reason": "Asks for DINOBot-style align-and-replay baseline to show the learned policy adds value beyond warping"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "X1-T1",
+      "level": "yes",
+      "reason": "Sim uses GT correspondences so effect of imperfect correspondences untested; W1 asks for noise/outlier sweep"
+     },
+     "full": {
+      "item": "X1-W1",
+      "level": "yes",
+      "reason": "GT correspondences in sim; proposes outlier/noise/missing-match robustness sweep"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "X1-W9",
+      "level": "yes",
+      "reason": "Three-camera 360-degree dependence; asks for fewer views"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "X1-W6",
+      "level": "yes",
+      "reason": "Same question on mask selection, multi-object handling and human input"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "X1-W5",
+      "level": "yes",
+      "reason": "Four tasks, 10 trials per cell"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "X1-W9",
+      "level": "yes",
+      "reason": "No latency/control frequency reported"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "X1-T3",
+      "level": "yes",
+      "reason": "Method largely reuses Instant Policy machinery"
+     },
+     "full": {
+      "item": "X1-W4",
+      "level": "yes",
+      "reason": "Graph diffusion, action representation, synthetic pretraining all from Instant Policy"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3182,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8182,
+     "full_recall_weighted_by_n_reviewers": 0.8333,
+     "full_recall_consensus": 1.0,
+     "precision": 0.5455
+    },
+    "partial_0": {
+     "top3_recall": 0.2727,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8182,
+     "full_recall_weighted_by_n_reviewers": 0.8333,
+     "full_recall_consensus": 1.0,
+     "precision": 0.5455
+    },
+    "partial_1": {
+     "top3_recall": 0.3636,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8182,
+     "full_recall_weighted_by_n_reviewers": 0.8333,
+     "full_recall_consensus": 1.0,
+     "precision": 0.5455
+    }
+   }
+  },
+  "X2": {
+   "n_weaknesses": 10,
+   "top3_items": [
+    {
+     "id": "X2-T1",
+     "text": "Simulation comparison not fair/informative: oracle correspondences, copied/relabelled IP numbers, broken OOD-Hard harness (W1)",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Sim uses oracle correspondences; matching pipeline (with its errors) never evaluated in sim"
+      }
+     ]
+    },
+    {
+     "id": "X2-T2",
+     "text": "Incremental over Instant Policy, gain not attributed: no ablations of correspondence edges, keypoints, refinement, data (W2, W6)",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Same missing ablation incl. data confound"
+      },
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "Architecture, action representation and data recipe follow Instant Policy"
+      }
+     ]
+    },
+    {
+     "id": "X2-T3",
+     "text": "Obvious SVD align-and-replay baseline missing; cross-category/reliable generalization overclaimed on one anecdote and 4 tasks x 10 trials (W3, W4)",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Training-free trajectory transfer with same correspondences"
+      },
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "Cross-category rests on one anecdote"
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Four real tasks x 10 trials named as thin evidence"
+      }
+     ]
+    }
+   ],
+   "full_items": [
+    {
+     "id": "X2-W1",
+     "text": "Headline sim comparison uses oracle correspondences, copied IP numbers, harness failure on OOD-Hard",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "GT correspondences in sim; deployed matching never evaluated, asks for VFM-estimated correspondences"
+      }
+     ]
+    },
+    {
+     "id": "X2-W2",
+     "text": "Incremental over Instant Policy; source of gain never isolated (ablation list)",
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "Much of method shared with Instant Policy"
+      },
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "No ablation of correspondence edges, data vs architecture, sham correspondences"
+      }
+     ]
+    },
+    {
+     "id": "X2-W3",
+     "text": "Simplest correspondence + SVD trajectory-transfer baseline missing",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Same baseline with same correspondences"
+      }
+     ]
+    },
+    {
+     "id": "X2-W4",
+     "text": "Claims beyond evidence: cross-category one example, 4 tasks x 10 trials, one 3-camera 360 rig",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "Cross-category is one qualitative example"
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "4 tasks x 10 trials per setting"
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "Notes the three-camera 360 rig as scope limit but asks no fewer-camera test"
+      }
+     ]
+    },
+    {
+     "id": "X2-W5",
+     "text": "Real-world baseline fairness; how SAM prompted and who selects task-relevant objects",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Same: mask/object selection and human input at test time"
+      }
+     ]
+    },
+    {
+     "id": "X2-W6",
+     "text": "Positioning omits DINOBot, DenseMatcher, recent ICIL work",
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "Novelty area but about missing related work rather than closeness to Instant Policy"
+      }
+     ]
+    },
+    {
+     "id": "X2-W7",
+     "text": "Table 2 baselines weak and selectively evaluated",
+     "matches": "none"
+    },
+    {
+     "id": "X2-W8",
+     "text": "Statistical reporting: no CIs, single seed, Table 4 overlaps",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "partial",
+       "reason": "Small-sample real-world area, but focus on intervals and Table 4 rather than 4 tasks x 10 trials"
+      }
+     ]
+    },
+    {
+     "id": "X2-W9",
+     "text": "Reproducibility and practical cost; inference latency not reported",
+     "matches": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Latency not reported"
+      }
+     ]
+    },
+    {
+     "id": "X2-W10",
+     "text": "Clarity and presentation; one-shot results missing",
+     "matches": "none"
+    }
+   ],
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "X2-T3",
+      "level": "yes",
+      "reason": "Cross-category rests on one anecdote"
+     },
+     "full": {
+      "item": "X2-W4",
+      "level": "yes",
+      "reason": "Cross-category is one qualitative example"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "X2-T2",
+      "level": "yes",
+      "reason": "Same missing ablation incl. data confound"
+     },
+     "full": {
+      "item": "X2-W2",
+      "level": "yes",
+      "reason": "No ablation of correspondence edges, data vs architecture, sham correspondences"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "X2-T3",
+      "level": "yes",
+      "reason": "Training-free trajectory transfer with same correspondences"
+     },
+     "full": {
+      "item": "X2-W3",
+      "level": "yes",
+      "reason": "Same baseline with same correspondences"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "X2-T1",
+      "level": "yes",
+      "reason": "Sim uses oracle correspondences; matching pipeline (with its errors) never evaluated in sim"
+     },
+     "full": {
+      "item": "X2-W1",
+      "level": "yes",
+      "reason": "GT correspondences in sim; deployed matching never evaluated, asks for VFM-estimated correspondences"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "X2-W4",
+      "level": "partial",
+      "reason": "Notes the three-camera 360 rig as scope limit but asks no fewer-camera test"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "X2-W5",
+      "level": "yes",
+      "reason": "Same: mask/object selection and human input at test time"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "X2-T3",
+      "level": "yes",
+      "reason": "Four real tasks x 10 trials named as thin evidence"
+     },
+     "full": {
+      "item": "X2-W4",
+      "level": "yes",
+      "reason": "4 tasks x 10 trials per setting"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "X2-W9",
+      "level": "yes",
+      "reason": "Latency not reported"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "X2-T2",
+      "level": "yes",
+      "reason": "Architecture, action representation and data recipe follow Instant Policy"
+     },
+     "full": {
+      "item": "X2-W2",
+      "level": "yes",
+      "reason": "Much of method shared with Instant Policy"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5455,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7727,
+     "full_recall_weighted_by_n_reviewers": 0.7917,
+     "full_recall_consensus": 1.0,
+     "precision": 0.7
+    },
+    "partial_0": {
+     "top3_recall": 0.5455,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7273,
+     "full_recall_weighted_by_n_reviewers": 0.75,
+     "full_recall_consensus": 1.0,
+     "precision": 0.6
+    },
+    "partial_1": {
+     "top3_recall": 0.5455,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8182,
+     "full_recall_weighted_by_n_reviewers": 0.8333,
+     "full_recall_consensus": 1.0,
+     "precision": 0.8
+    }
+   }
+  },
+  "X3": {
+   "n_weaknesses": 10,
+   "top3_items": [
+    {
+     "id": "X3-T1",
+     "text": "Incremental over Instant Policy and missing correspondence-based prior art (W3)",
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "Architecture, decoding, encoder and data recipe follow Instant Policy"
+      }
+     ]
+    },
+    {
+     "id": "X3-T2",
+     "text": "Unfair/privileged sim comparison: oracle GT correspondences, mixed-source IP numbers with zero floor (W1, W2)",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Oracle GT correspondences in sim; W1 asks for estimated correspondences or noise/dropout sweeps"
+      }
+     ]
+    },
+    {
+     "id": "X3-T3",
+     "text": "Decoupling claim not isolated; no ablation removes correspondence at fixed data; align-and-replay baseline missing (W4, W5)",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Same missing ablation incl. data confound"
+      },
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Align-and-replay with the same correspondences"
+      }
+     ]
+    }
+   ],
+   "full_items": [
+    {
+     "id": "X3-W1",
+     "text": "Sim results use oracle correspondences; not like-for-like; fix with estimated correspondences or noise/dropout sweeps",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "GT correspondences in sim; proposes noise/dropout sweeps"
+      }
+     ]
+    },
+    {
+     "id": "X3-W2",
+     "text": "Baseline numbers mixed-source and implausibly floored",
+     "matches": "none"
+    },
+    {
+     "id": "X3-W3",
+     "text": "Incremental over Instant Policy; correspondence prior art unpositioned",
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "Same closeness to Instant Policy"
+      }
+     ]
+    },
+    {
+     "id": "X3-W4",
+     "text": "Central decoupling hypothesis never isolated; data confound",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Same missing ablation"
+      }
+     ]
+    },
+    {
+     "id": "X3-W5",
+     "text": "Simplest align-and-replay baseline with same correspondences missing",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Same baseline"
+      }
+     ]
+    },
+    {
+     "id": "X3-W6",
+     "text": "Claims beyond evidence: cross-category one example, 4 tasks x 10 trials, 3-camera rig, unseen tasks",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "Cross-category on one qualitative example"
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "4 tasks x 10 trials"
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "Mentions three-camera 360 rig as scope limit, no fewer-camera test asked"
+      }
+     ]
+    },
+    {
+     "id": "X3-W7",
+     "text": "Thin statistics: 10 trials per real cell, single seed, no intervals",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "10 trials per real cell too few"
+      }
+     ]
+    },
+    {
+     "id": "X3-W8",
+     "text": "Deployment dependencies and failure modes: SAM prompting, runtime, matching vs policy error attribution, 3 calibrated cameras",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "How SAM masks are prompted, manual selection"
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Runtime not reported"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Asks to split real failures into matching vs policy errors"
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "Lists the three calibrated 360 cameras as a dependency without asking for fewer cameras"
+      }
+     ]
+    },
+    {
+     "id": "X3-W9",
+     "text": "Reproducibility details missing",
+     "matches": "none"
+    },
+    {
+     "id": "X3-W10",
+     "text": "Table 2 baselines selected and weakly matched",
+     "matches": "none"
+    }
+   ],
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "X3-W6",
+      "level": "yes",
+      "reason": "Cross-category on one qualitative example"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "X3-T3",
+      "level": "yes",
+      "reason": "Same missing ablation incl. data confound"
+     },
+     "full": {
+      "item": "X3-W4",
+      "level": "yes",
+      "reason": "Same missing ablation"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "X3-T3",
+      "level": "yes",
+      "reason": "Align-and-replay with the same correspondences"
+     },
+     "full": {
+      "item": "X3-W5",
+      "level": "yes",
+      "reason": "Same baseline"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "X3-T2",
+      "level": "yes",
+      "reason": "Oracle GT correspondences in sim; W1 asks for estimated correspondences or noise/dropout sweeps"
+     },
+     "full": {
+      "item": "X3-W1",
+      "level": "yes",
+      "reason": "GT correspondences in sim; proposes noise/dropout sweeps"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "X3-W6",
+      "level": "partial",
+      "reason": "Mentions three-camera 360 rig as scope limit, no fewer-camera test asked"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "X3-W8",
+      "level": "yes",
+      "reason": "How SAM masks are prompted, manual selection"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "X3-W6",
+      "level": "yes",
+      "reason": "4 tasks x 10 trials"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "X3-W8",
+      "level": "yes",
+      "reason": "Runtime not reported"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "X3-T1",
+      "level": "yes",
+      "reason": "Architecture, decoding, encoder and data recipe follow Instant Policy"
+     },
+     "full": {
+      "item": "X3-W3",
+      "level": "yes",
+      "reason": "Same closeness to Instant Policy"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3636,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7727,
+     "full_recall_weighted_by_n_reviewers": 0.7917,
+     "full_recall_consensus": 1.0,
+     "precision": 0.7
+    },
+    "partial_0": {
+     "top3_recall": 0.3636,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7273,
+     "full_recall_weighted_by_n_reviewers": 0.75,
+     "full_recall_consensus": 1.0,
+     "precision": 0.7
+    },
+    "partial_1": {
+     "top3_recall": 0.3636,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8182,
+     "full_recall_weighted_by_n_reviewers": 0.8333,
+     "full_recall_consensus": 1.0,
+     "precision": 0.7
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11"
+    ],
+    "own_issues": [
+     "I1",
+     "I2"
+    ],
+    "human": {
+     "main": {
+      "top3_recall": 0.0,
+      "full_recall": 0.0,
+      "top3_recall_consensus": 0.0
+     },
+     "partial_0": {
+      "top3_recall": 0.0,
+      "full_recall": 0.0,
+      "top3_recall_consensus": 0.0
+     },
+     "partial_1": {
+      "top3_recall": 0.0,
+      "full_recall": 0.0,
+      "top3_recall_consensus": 0.0
+     }
+    },
+    "ai": {
+     "X1": {
+      "main": {
+       "top3_recall": 0.3889,
+       "full_recall": 0.8889,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_0": {
+       "top3_recall": 0.3333,
+       "full_recall": 0.8889,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_1": {
+       "top3_recall": 0.4444,
+       "full_recall": 0.8889,
+       "top3_recall_consensus": 1.0
+      }
+     },
+     "X2": {
+      "main": {
+       "top3_recall": 0.5556,
+       "full_recall": 0.8333,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_0": {
+       "top3_recall": 0.5556,
+       "full_recall": 0.7778,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_1": {
+       "top3_recall": 0.5556,
+       "full_recall": 0.8889,
+       "top3_recall_consensus": 1.0
+      }
+     },
+     "X3": {
+      "main": {
+       "top3_recall": 0.4444,
+       "full_recall": 0.8333,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_0": {
+       "top3_recall": 0.4444,
+       "full_recall": 0.7778,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_1": {
+       "top3_recall": 0.4444,
+       "full_recall": 0.8889,
+       "top3_recall_consensus": 1.0
+      }
+     }
+    },
+    "human_matches": {}
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I11"
+    ],
+    "own_issues": [
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10"
+    ],
+    "human": {
+     "main": {
+      "top3_recall": 0.375,
+      "full_recall": 0.375,
+      "top3_recall_consensus": 1.0
+     },
+     "partial_0": {
+      "top3_recall": 0.25,
+      "full_recall": 0.25,
+      "top3_recall_consensus": 1.0
+     },
+     "partial_1": {
+      "top3_recall": 0.5,
+      "full_recall": 0.5,
+      "top3_recall_consensus": 1.0
+     }
+    },
+    "ai": {
+     "X1": {
+      "main": {
+       "top3_recall": 0.5,
+       "full_recall": 0.75,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_0": {
+       "top3_recall": 0.5,
+       "full_recall": 0.75,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_1": {
+       "top3_recall": 0.5,
+       "full_recall": 0.75,
+       "top3_recall_consensus": 1.0
+      }
+     },
+     "X2": {
+      "main": {
+       "top3_recall": 0.75,
+       "full_recall": 0.75,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_0": {
+       "top3_recall": 0.75,
+       "full_recall": 0.75,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_1": {
+       "top3_recall": 0.75,
+       "full_recall": 0.75,
+       "top3_recall_consensus": 1.0
+      }
+     },
+     "X3": {
+      "main": {
+       "top3_recall": 0.5,
+       "full_recall": 0.75,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_0": {
+       "top3_recall": 0.5,
+       "full_recall": 0.75,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_1": {
+       "top3_recall": 0.5,
+       "full_recall": 0.75,
+       "top3_recall_consensus": 1.0
+      }
+     }
+    },
+    "human_matches": {
+     "I3": {
+      "item": "I3",
+      "level": "yes",
+      "reason": "Own issue I3, shared with R3"
+     },
+     "I11": {
+      "item": "I3",
+      "level": "partial",
+      "reason": "Missing ablation vs Instant Policy partly bears on unclear contribution over Instant Policy"
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10"
+    ],
+    "own_issues": [
+     "I11",
+     "I3"
+    ],
+    "human": {
+     "main": {
+      "top3_recall": 0.1,
+      "full_recall": 0.1,
+      "top3_recall_consensus": 1.0
+     },
+     "partial_0": {
+      "top3_recall": 0.1,
+      "full_recall": 0.1,
+      "top3_recall_consensus": 1.0
+     },
+     "partial_1": {
+      "top3_recall": 0.1,
+      "full_recall": 0.1,
+      "top3_recall_consensus": 1.0
+     }
+    },
+    "ai": {
+     "X1": {
+      "main": {
+       "top3_recall": 0.25,
+       "full_recall": 0.8,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_0": {
+       "top3_recall": 0.2,
+       "full_recall": 0.8,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_1": {
+       "top3_recall": 0.3,
+       "full_recall": 0.8,
+       "top3_recall_consensus": 1.0
+      }
+     },
+     "X2": {
+      "main": {
+       "top3_recall": 0.5,
+       "full_recall": 0.75,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_0": {
+       "top3_recall": 0.5,
+       "full_recall": 0.7,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_1": {
+       "top3_recall": 0.5,
+       "full_recall": 0.8,
+       "top3_recall_consensus": 1.0
+      }
+     },
+     "X3": {
+      "main": {
+       "top3_recall": 0.3,
+       "full_recall": 0.75,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_0": {
+       "top3_recall": 0.3,
+       "full_recall": 0.7,
+       "top3_recall_consensus": 1.0
+      },
+      "partial_1": {
+       "top3_recall": 0.3,
+       "full_recall": 0.8,
+       "top3_recall_consensus": 1.0
+      }
+     }
+    },
+    "human_matches": {
+     "I3": {
+      "item": "I3",
+      "level": "yes",
+      "reason": "Own issue I3, shared with R2"
+     }
+    }
+   }
+  },
+  "mean_over_reviewers": {
+   "main": {
+    "human": {
+     "top3_recall": 0.1583,
+     "full_recall": 0.1583,
+     "top3_recall_consensus": 0.6667
+    },
+    "X1": {
+     "top3_recall": 0.3796,
+     "full_recall": 0.813,
+     "top3_recall_consensus": 1.0
+    },
+    "X2": {
+     "top3_recall": 0.6019,
+     "full_recall": 0.7778,
+     "top3_recall_consensus": 1.0
+    },
+    "X3": {
+     "top3_recall": 0.4148,
+     "full_recall": 0.7778,
+     "top3_recall_consensus": 1.0
+    }
+   },
+   "partial_0": {
+    "human": {
+     "top3_recall": 0.1167,
+     "full_recall": 0.1167,
+     "top3_recall_consensus": 0.6667
+    },
+    "X1": {
+     "top3_recall": 0.3444,
+     "full_recall": 0.813,
+     "top3_recall_consensus": 1.0
+    },
+    "X2": {
+     "top3_recall": 0.6019,
+     "full_recall": 0.7426,
+     "top3_recall_consensus": 1.0
+    },
+    "X3": {
+     "top3_recall": 0.4148,
+     "full_recall": 0.7426,
+     "top3_recall_consensus": 1.0
+    }
+   },
+   "partial_1": {
+    "human": {
+     "top3_recall": 0.2,
+     "full_recall": 0.2,
+     "top3_recall_consensus": 0.6667
+    },
+    "X1": {
+     "top3_recall": 0.4148,
+     "full_recall": 0.813,
+     "top3_recall_consensus": 1.0
+    },
+    "X2": {
+     "top3_recall": 0.6019,
+     "full_recall": 0.813,
+     "top3_recall_consensus": 1.0
+    },
+    "X3": {
+     "top3_recall": 0.4148,
+     "full_recall": 0.813,
+     "top3_recall_consensus": 1.0
+    }
+   }
+  }
+ }
+}

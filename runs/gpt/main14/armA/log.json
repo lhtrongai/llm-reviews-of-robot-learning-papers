@@ -1,0 +1,51 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>/gpt_runs/main14/armA/skill/CALIBRATION.md",
+                        "<WORKDIR>/gpt_runs/main14/armA/skill/SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc ICLR 2027 main conference call for papers reviewer guidelines review form paper checklist AI policy rebuttal public reviews",
+                     "site:openreview.net ICLR 2026 accepted robot learning robotic manipulation human teleoperation correction demonstration collection imitation learning official review",
+                     "ICLR 2027 official review form rating recommendation score scale confidence soundness presentation contribution OpenReview venue reviewer guide",
+                     "ICLR 2026 conference robotic manipulation interactive imitation learning human corrective action demonstrations data collection site:openreview.net/forum",
+                     "ICLR 2027 October reviewer form rating scale strong reject weak reject weak accept strong accept 1 2 3 4 rating -site:openreview.net",
+                     "site:arxiv.org 2026 robot manipulation imitation learning teleoperation disturbance injection human recovery demonstration collection residual shared control",
+                     "site:arxiv.org 2026 real world robot learning corrective demonstrations human intervention recovery imitation offline reinforcement learning teleoperation",
+                     "site:iclr.cc/virtual/2026 robot manipulation policy learning teleoperation human intervention demonstration collection correction reinforcement learning",
+                     "site:proceedings.iclr.cc/paper_files/paper/2026 robot manipulation human demonstration corrections recovery imitation learning real world",
+                     "site:arxiv.org real robot manipulation adaptive noise injection expert demonstrations imitation learning recovery teleoperation after:2025-12-06 before:2026-10-01",
+                     "Franka Panda Cartesian impedance controller teleoperation action timing control delay rate limit GitHub SERL robot manipulation",
+                     "site:arxiv.org robot manipulation corrective teleoperation demonstration coverage off-nominal state policy learning after:2026-10-29",
+                     "site:iclr.cc/Conferences/2027 main conference paper submission checklist reproducibility statement required manuscript ICLR 2027",
+                     "robot imitation learning disturbance injection estimate supervisor error covariance adaptive disturbance collect corrective demonstrations robot manipulation before:2026-10-01",
+                     "site:arxiv.org robot manipulation human intervention learning recovery from failure corrective demonstrations teleoperation autonomous collection after:2026-09-25"
+                 ],
+    "fetches":  [
+                    "https://openreview.net/forum?id=vPKy3qQG3W",
+                    "https://openreview.net/challenge?redirect=/forum?id%3DvPKy3qQG3W",
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+                    "https://www.reddit.com/r/MachineLearning/comments/1wwqzxy/iclr_2027_reviewing_scores_d/",
+                    "https://arxiv.org/abs/2503.11646",
+                    "https://arxiv.org/abs/2603.17016",
+                    "https://arxiv.org/abs/2609.30023",
+                    "https://github.com/rail-berkeley/serl_franka_controllers",
+                    "https://arxiv.org/html/2503.11646v1"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No. Workspace metadata only.",
+    "notes":  [
+                  "The ICLR 2026 forum returned a browser challenge. The requested forum URL and the reported redirect are both counted. The scan used the supplied calibration digest.",
+                  "The ICLR virtual site path was blocked by robots.txt for one search. The scan used indexed pages from the official 2026 proceedings.",
+                  "The venue-level 2027 review-form endpoint was inaccessible. The overall scale was corroborated from secondary sources. The full live form, standalone checklist and exact rebuttal-comment cap were unverified.",
+                  "General topic searches surfaced an apparently matching preprint in snippets. The result was excluded without opening it or using it as evidence.",
+                  "The supplied text lacks figure images, hidden PDF metadata and submission-form fields. One batched local paper read timed out and was recovered by reading smaller ranges.",
+                  "The requested single-pass design did not include a second independent review."
+              ]
+}

@@ -1,0 +1,50 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>/gpt_runs/main7/armA/skill/CALIBRATION.md",
+                        "<WORKDIR>/gpt_runs/main7/armA/skill/SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc ICLR 2027 main track call for papers author guide submission checklist AI policy",
+                     "site:iclr.cc ICLR 2027 reviewer guidelines review form rating scale author response revision public reviews",
+                     "site:openreview.net/forum ICLR 2026 robot policy imitation flow matching few step generation manipulation",
+                     "ICLR 2027 official review form overall recommendation rating score scale 2 4 6 8 10 reviewer confidence",
+                     "ICLR 2027 main track submission paper checklist reproducibility statement review form site:iclr.cc OR site:blog.iclr.cc",
+                     "site:arxiv.org robot policy flow matching vision language action teacher distillation online imitation velocity supervision 2026 manipulation",
+                     "ICLR 2026 proceedings flow matching on policy distillation velocity teacher student sampling states robotics diffusion policy few step",
+                     "ManiSkill3 pick place success once success at end evaluation seed reproducibility documentation GitHub issues GPU simulation",
+                     "Meta-World MT50 benchmark official evaluation time limit success episodes seed GitHub Farama",
+                     "CALVIN ABC-D official benchmark sequence evaluation first failure 1000 initial states GitHub documentation",
+                     "ICLR 2027 official review rating four point scale clear reject leaning accept paper checklist site:iclr.cc OR site:blog.iclr.cc OR site:openreview.net",
+                     "2026 ICML PMLR robot policy distillation expressive generative teacher online imitation action chunk regression manipulation",
+                     "site:github.com/mees/calvin evaluate_policy evaluation 1000 sequences rollout max steps",
+                     "site:rlinf.readthedocs.io ManiSkill CALVIN Meta-World simulator evaluation success metrics action horizon rollout checkpoints",
+                     "ICLR 2027 four point overall rating official review form reviewer checklist leaning reject strong reject OpenReview"
+                 ],
+    "fetches":  [
+                    "https://openreview.net/forum?id=FqDmvMZish",
+                    "https://openreview.net/challenge?redirect=/forum?id%3DFqDmvMZish",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://arxiv.org/abs/2610.21522",
+                    "https://arxiv.org/abs/2611.12286",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/hash/f593c9c251d4d7cf14d4ab9861dfb7eb-Abstract-Conference.html",
+                    "https://arxiv.org/html/2610.21522v2",
+                    "https://arxiv.org/html/2611.12286v1",
+                    "https://arxiv.org/html/2610.21522v2",
+                    "https://arxiv.org/html/2611.12286v1",
+                    "https://iclr.cc/Conferences/2027/CallForPapers"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No. None.",
+    "notes":  [
+                  "The ICLR 2026 OpenReview reachability request redirected to a browser verification page. The redirect is counted as a fetched URL. The review trend scan uses the local calibration digest.",
+                  "No individual public reviews were available for the trend scan. Only one blind pass was run, as requested.",
+                  "The exact ICLR 2027 review form and standalone paper checklist were unverified. The 1–4 rating was corroborated from two dated public sources returned by search.",
+                  "The supplied extraction omits figures and suppresses links. PDF formatting, linked-material anonymity and submission-form compliance could not be audited.",
+                  "Counts include every explicit search string and every requested open, including repeated URLs, plus the observed automatic OpenReview challenge redirect. Search result previews are counted under searches."
+              ]
+}

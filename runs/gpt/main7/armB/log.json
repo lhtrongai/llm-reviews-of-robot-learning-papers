@@ -1,0 +1,58 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main7\\armB\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main7\\armB\\skill\\references\\catalog-views.md",
+    "<WORKDIR>\\gpt_runs\\main7\\armB\\skill\\references\\complaint-catalog.md",
+    "<WORKDIR>\\gpt_runs\\main7\\armB\\skill\\references\\venue-review-criteria.md",
+    "<WORKDIR>\\gpt_runs\\main7\\armB\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 main track call for papers author guide submission desk rejection site:iclr.cc",
+    "ICLR 2027 reviewer guide review form rating score scale discussion rebuttal checklist public reviews site:iclr.cc",
+    "ICLR 2027 generative AI policy authors disclosure and reviewers site:iclr.cc",
+    "ICLR 2027 official review form rating score scale 1 2 3 4 reviewer confidence ICLR Program Chairs OpenReview invitation",
+    "ICLR 2027 paper submission checklist mandatory reproducibility statement initial review score scale site:iclr.cc",
+    "ICLR 2026 accepted conference paper robot manipulation diffusion flow matching policy distillation efficiency OpenReview",
+    "ICLR 2026 proceedings robot manipulation generative diffusion flow policy action chunk imitation learning ICLR 2026 accepted poster Skill Mixture of Experts",
+    "ICLR 2026 desk rejection OpenReview verified desk reject decision robot learning or machine learning paper",
+    "ICLR 2026 first page abstract figure Abstracting Robot Manipulation Skills via Mixture-of-Experts Diffusion Policies PL0tJOfm7I robot action chunk representation",
+    "few step flow matching generation imitation distillation student visited states teacher velocity ICLR 2026 proceedings",
+    "robot manipulation flow based teacher on policy distillation teacher trajectory imitation vision language action 2026 arXiv ICML proceedings",
+    "ManiSkill3 RLinf evaluation success_once success_at_end determinism GPU environment pick place ManiSkill documentation GitHub issues",
+    "flow matching student trajectory velocity distillation few step generator imitation arxiv 2026 teacher field robot VLA one step training trajectory",
+    "Meta-World MT50 ML45 task split 50 training tasks CALVIN ABC-D official 1000 chains RLinf benchmark GitHub evaluation",
+    "robot flow action policy distillation teacher student identical initialization endpoint action trajectory labels solver steps 2026 site:arxiv.org OR site:proceedings.iclr.cc OR site:proceedings.mlr.press"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://www.iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://openreview.net/forum?id=VSWjHIveqZ",
+    "https://openreview.net/challenge?redirect=/forum?id%3DVSWjHIveqZ",
+    "https://www.iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc/2027/Conference/-/Official_Review",
+    "https://openreview.net/pdf?id=VSWjHIveqZ#page=1",
+    "https://openreview.net/challenge?redirect=/pdf?id%3DVSWjHIveqZ",
+    "https://openreview.net/pdf?id=PL0tJOfm7I#page=1",
+    "https://openreview.net/challenge?redirect=/pdf?id%3DPL0tJOfm7I",
+    "https://openreview.net/submissions?page=18&venue=ICLR.cc%2F2026%2FConference",
+    "https://openreview.net/challenge?redirect=/submissions?venue%3DICLR.cc%252F2026%252FConference%26page%3D18"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No",
+  "notes": [
+    "The ICLR 2026 OpenReview review probe returned a browser challenge. The visible redirect is counted, and the review-page probe was not retried.",
+    "The ICLR 2027 conference-level official review invitation was inaccessible.",
+    "The two accepted-control PDF requests and the generic ICLR 2026 desk-rejection listing returned browser challenges. All visible redirect URLs are counted.",
+    "Only indexed page-one and first-figure excerpts were available for the two accepted ICLR 2026 controls. The generic control search yielded no desk-rejected submission with a verified decision and usable first-page materials.",
+    "No individual public reviews were available under the run constraints. The trend scan used the bundled catalog views. Prior-art and benchmark documentation results are from the search index.",
+    "The full official ICLR 2027 OpenReview form and any standalone paper checklist remained unverified. Two current aggregate sources independently reported the four-point scale.",
+    "The reviewer guide cites a September 16 full-paper deadline in its related-work FAQ, while the call and author guide state September 25. The review uses September 25 for the schedule and does not penalize contemporaneous comparisons.",
+    "The manuscript extract omitted figures and redacted some URLs. PDF layout, figure content, link targets, supplemental metadata, and submission-form answers were unavailable.",
+    "One blinded review was run as requested. The log counts every search string and explicit URL request, including the repeated author guide request, the failed invitation request, and the four visible redirect destinations.",
+    "An initial combined save exceeded the Windows command-line limit. The deliverables were saved separately."
+  ]
+}

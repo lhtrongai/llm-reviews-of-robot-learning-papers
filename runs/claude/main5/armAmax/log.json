@@ -1,0 +1,39 @@
+{
+  "skill_files": [
+    "/home/user/ws/main5/armAmax/skill/CALIBRATION.md",
+    "/home/user/ws/main5/armAmax/skill/SKILL.md"
+  ],
+  "searches": [
+    "SimpleVLA-RL scaling VLA training via reinforcement learning ICLR 2026 openreview",
+    "Dichotomous diffusion policy optimization ICLR 2026 forum reviews",
+    "offline reinforcement learning post-training flow-matching vision-language-action model critic pi0 2026 arXiv",
+    "policy agnostic reinforcement learning sample candidate actions re-rank with critic distill into diffusion policy OpenVLA fine-tuning",
+    "value-guided policy steering generalist robot policies re-rank sampled actions offline Q-function V-GPS",
+    "group relative policy optimization flow-based VLA learned Q critic as reward offline dataset candidate action chunks 2026",
+    "steering diffusion policy latent noise space reinforcement learning DSRL pi0 offline",
+    "ICLR 2027 review form rating scale soundness presentation contribution confidence",
+    "ICLR 2026 reviewer guide rating scale strong reject marginally below acceptance threshold 0 2 4 6 8 10",
+    "RoboTwin 2.0 reinforcement learning post-training pi0.5 success rate improvement rollouts critic 2026",
+    "implicit diffusion Q-learning in-sample IQL critic resampling actions from diffusion behavior policy offline RL",
+    "reinforcement learning with action chunking chunked critic best-of-N sampling behavior flow policy offline-to-online"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://openreview.net/forum?id=wuncwN7iZN",
+    "https://arxiv.org/html/2602.12691v1",
+    "https://arxiv.org/html/2606.04968v1",
+    "https://arxiv.org/html/2509.04063",
+    "https://arxiv.org/abs/2412.06685v1",
+    "https://arxiv.org/html/2507.15073",
+    "https://www.iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide",
+    "https://arxiv.org/html/2506.18088v2",
+    "https://huggingface.co/datasets/insomnia7/iclr2026_stats/viewer/default/train"
+  ],
+  "n_searches": 12,
+  "n_fetches": 13,
+  "context_check": "no - outside this prompt my system context holds only generic tool and skill definitions, environment details (working directory, platform, date, model name) and a commit-attribution session link; nothing about the author, a project or this study.",
+  "notes": "(1) The OpenReview reachability fetch (fetch 4, an ICLR 2026 forum, not ICLR 2027) returned a browser challenge. Following the skill, I did not retry, and the trend scan used the CALIBRATION.md complaint digest of 2026-11-17. That digest covers VLA evaluation and robustness papers rather than method papers, so it served only as a weak prior. (2) One further search attempt was denied by the permission system and never executed, so it is not counted or listed above: 'OGPO sample efficient full-finetuning of generative control policies off-policy critic', between searches 8 and 9. From then on I used only topic queries. Searches 1 and 2 had included titles of works cited by the paper (SimpleVLA-RL; Dichotomous diffusion policy optimization), only to find an ICLR 2026 review page for the reachability check. (3) Topical searches 3 and 6 returned an arXiv entry with the submission's exact title (arXiv 2611.30477). I did not open it, saw no author information, and used nothing from it. No openreview.net page of an ICLR 2027 paper was opened. (4) I did not open the paper's cited building blocks (OGPO, RankQ, Flash-GRPO, LWD/DIVL); the review refers to them by the arXiv IDs in the paper's bibliography. (5) No official 2027 page states the ICLR 2027 numeric score scale. I checked the reviewer, author and area-chair guidelines and the CFP, plus the 2026 reviewer guide. The ICLR 2026 rating values come from a third-party Hugging Face dataset preview, and the 2027 scale is marked UNVERIFIED in the review. (6) In paper.txt the figures are missing or garbled and URLs read '[link removed]', so URL anonymity and code availability are UNVERIFIED. (7) Skill step 9, two independent passes with different models, was not possible; this is a single pass. (8) WebFetch answers are summaries written by a smaller model. The RoboTwin 2.0 single-task pi0 Easy reference numbers cited in W6 come from such a summary of the benchmark paper's Table 5. (9) Remaining budget unused: 3 searches and 2 fetches."
+}

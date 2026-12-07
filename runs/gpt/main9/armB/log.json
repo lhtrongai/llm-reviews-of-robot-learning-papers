@@ -1,0 +1,47 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main9\\armB\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main9\\armB\\skill\\references\\catalog-views.md",
+    "<WORKDIR>\\gpt_runs\\main9\\armB\\skill\\references\\complaint-catalog.md",
+    "<WORKDIR>\\gpt_runs\\main9\\armB\\skill\\references\\venue-review-criteria.md",
+    "<WORKDIR>\\gpt_runs\\main9\\armB\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc ICLR 2027 call for papers author guide submission main track desk rejection AI policy dual submission",
+    "site:iclr.cc ICLR 2027 reviewer guide review form rating criteria author response review public",
+    "site:iclr.cc ICLR 2027 main track paper checklist LLM policy reviewer guidelines deadlines",
+    "site:iclr.cc ICLR 2027 main track paper checklist review form rating scale 1 2 3 4 official review",
+    "ICLR 2026 accepted robot manipulation policy video prediction world model action vision language proceedings ICLR 2026",
+    "site:iclr.cc ICLR main track triage desk rejected accepted negative control anonymized protocol desk rejection template AI policy",
+    "site:iclr.cc/Conferences/2027 (\"review form\" OR \"accept\" OR \"rating\") \"weak accept\" \"weak reject\" ICLR review rating",
+    "site:iclr.cc/Conferences/2027/AIPolicyForAuthors \"disclose\" \"paper\" template no use declaration",
+    "site:iclr.cc/Conferences/2027/AreaChairGuidelines desk reject checklist triage form AI detect flags",
+    "robot video prediction policy continuous control bimanual real world synthetic simulation LIBERO ICLR 2026 arxiv ViPRA Cosmos Policy first page arxiv",
+    "robot manipulation arxiv 2026 vision-language video diffusion policy shared latent tokens condition video and action frozen pretrained video prediction",
+    "video prediction robot manipulation 2026 world action model inference current observations no future denoising matched ablations RoboTwin LIBERO arxiv proceedings",
+    "RoboTwin 2.0 official documentation GitHub issues clean randomized hard evaluation seeds domain randomization task success",
+    "LIBERO-Plus benchmark official GitHub issues evaluation protocol seed perturbation camera robot instruction success check 2026",
+    "LIBERO-Plus official benchmark GitHub CVF seven perturbations paper 10030 issue evaluation protocol task initial states"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://openreview.net/forum?id=w3Ik8HUyTT",
+    "https://openreview.net/pdf?id=w3Ik8HUyTT#page=1",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/748becc400a57c0e31cfe6a2e7951467-Paper-Conference.pdf",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review&expired=true",
+    "https://iclr.cc/public/CodeOfEthics",
+    "https://arxiv.org/pdf/2511.07732",
+    "https://arxiv.org/pdf/2601.16163",
+    "https://arxiv.org/html/2601.16163v1",
+    "https://arxiv.org/abs/2608.09730"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No. Workspace metadata only.",
+  "notes": "Full mode, one blind pass as requested. The first-page screen used a text extract and two accepted ICLR 2026 controls, without a verified desk-rejection control. The OpenReview review-page reachability check hit a browser challenge, so the trend scan used aggregate local catalog views. The ViPRA PDF on OpenReview also returned a challenge in the same batch. The Cosmos Policy proceedings and arXiv PDF requests and the 2027 venue-wide review invitation were inaccessible. The accepted-control text was recovered from arXiv. Figures and supplements were not supplied. The exact OpenReview form labels and a standalone ICLR 2027 checklist were unverified. Fetch counts include each requested URL once, including failures. The two browser-challenge redirects were automatic."
+}

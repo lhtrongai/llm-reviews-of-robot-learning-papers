@@ -1,0 +1,36 @@
+{
+  "skill_files": [
+    "/home/user/ws/main14/armA/skill/CALIBRATION.md",
+    "/home/user/ws/main14/armA/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit submission deadline",
+    "openreview ICLR 2026 interactive imitation learning human corrections data collection robot",
+    "noise injection demonstrations robustness imitation learning ICLR 2026 forum (allowed_domains: openreview.net)",
+    "learned residual perturbation during teleoperation data collection elicit recovery demonstrations imitation learning",
+    "DiscoDemo discovering efficient and diverse robot demonstrations imitation learning",
+    "adaptive disturbance injection teleoperation demonstrations policy-aware noise robust imitation learning 2025 2026",
+    "ICLR 2027 review form rating scale recommendation soundness presentation contribution",
+    "residual reinforcement learning copilot assists human teleoperator online training real robot data collection 2026",
+    "human-in-the-loop data collection recovery and correction demonstrations improves offline RL value function robot manipulation 2026",
+    "learned adversary perturbs expert during demonstration collection robust imitation learning robot recovery 2025"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://openreview.net/forum?id=zrT3HcsWSAt",
+    "https://arxiv.org/html/2506.16685v2",
+    "https://arxiv.org/pdf/2610.32093",
+    "https://arxiv.org/abs/2205.04195",
+    "https://arxiv.org/html/2508.03129v1",
+    "https://arxiv.org/html/2503.11646v1",
+    "https://ar5iv.labs.arxiv.org/html/2210.02343",
+    "https://arxiv.org/pdf/2502.03698v3"
+  ],
+  "n_searches": 10,
+  "n_fetches": 12,
+  "context_check": "no - system context contains only generic environment/tool information (working directory, platform, date, available tools/skills), nothing about the author, a project or this study",
+  "notes": "OpenReview reachability fetch hit a browser challenge (an older, non-ICLR-2027 forum was used for the check); trend scan fell back to the CALIBRATION.md digest. Two topical prior-art searches (queries 4 and 8) returned an arXiv preprint titled 'Robotic Data Inoculation' (arXiv 2610.39054) that is likely this paper; it was not opened or used. ICLR 2027 numeric score scale could not be verified; band given on recent-ICLR 0-10 scale marked UNVERIFIED. Step 9 (two independent passes with different models) not possible in this run. scipy unavailable; Welch/paired t-tests computed with a small hand-written script from the paper's per-seed tables. Search 5 (DiscoDemo) and fetch of 2502.03698 turned out not relevant."
+}

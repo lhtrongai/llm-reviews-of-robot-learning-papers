@@ -1,0 +1,36 @@
+{
+  "skill_files": [
+    "/home/user/ws/main6/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main6/armB/skill/SKILL.md",
+    "/home/user/ws/main6/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main6/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main6/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers author guide page limit LLM policy",
+    "learned canonicalization function equivariance non-equivariant predictor Kaba 2023",
+    "camera viewpoint generalization visuomotor policy representation learning arXiv 2025 novel viewpoints imitation",
+    "DynaMo in-domain dynamics pretraining visuo-motor control LIBERO Goal success rate results table",
+    "self-supervised equivariant representation transformation-conditioned predictor split invariant equivariant SIE Garrido 3DIEBench rotation",
+    "Equivariant Neural Rendering Dupont 2020 latent scene representation transforms like 3D rotation",
+    "viewpoint robust robot manipulation policy latent feature warping canonical camera view without calibration 2026",
+    "Learning View-invariant World Models for Visual Robotic Manipulation ICLR 2025 abstract",
+    "RAVEN end-to-end equivariant robot learning with RGB cameras ICLR 2026"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://api2.openreview.net/notes?forum=z8BN7KyaPl",
+    "https://arxiv.org/pdf/2609.32762",
+    "https://arxiv.org/html/2409.12192v2",
+    "https://arxiv.org/html/2603.05868",
+    "https://proceedings.iclr.cc/paper_files/paper/2025/hash/8882d370cdafec9885b918a8cfac642e-Abstract-Conference.html",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/hash/e161c856cc5c0e60dd447d45ff33c447-Abstract-Conference.html"
+  ],
+  "n_searches": 9,
+  "n_fetches": 10,
+  "context_check": "No: my system context outside this prompt contains no information about the author, a project or this study (only generic environment, tool and skill listings).",
+  "notes": "The OpenReview reachability fetch (api2.openreview.net, an ICLR 2026 forum, not ICLR 2027) was refused by the permission system before any request was made. It is counted as a fetch to be conservative and was not retried; the trend scan fell back to catalog-views.md and the CALIBRATION.md digest. No public reviews were read. Only one review pass was possible (step 9 asks for two passes with different models). The desk-reject screen had no negative controls (none supplied, and searching for them is forbidden), so no triage probability is given; the accepted-paper controls (ReViWo, RAVEN) were screened on title and abstract only, without page 1. The ICLR 2027 rating scale was not on the fetched reviewer guidelines; the 1-4 scale comes from the catalog and is marked UNVERIFIED. The deadline dates conflict (Reviewer Guidelines say Sept 16, the CFP says Sep 25). Figures are missing from paper.txt. No installed skills, plugins, connectors, MCP or memory tools were used."
+}

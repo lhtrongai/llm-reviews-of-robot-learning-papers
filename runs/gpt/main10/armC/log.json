@@ -1,0 +1,38 @@
+{
+  "searches": [
+    "ICLR 2027 main track official reviewer guide review form rating scale site:iclr.cc",
+    "ICLR 2027 conference official review form recommendation rating scale OpenReview invitation weak reject",
+    "constrained reinforcement learning variational inference KL regularized expected safety cost closed form policy improvement Lagrange multipliers ICML",
+    "constrained reinforcement learning trust region average KL discounted occupancy performance difference constraint guarantees PMLR",
+    "robotics vision language action safety constrained reinforcement learning long horizon mobile manipulation object robot safety benchmark NeurIPS",
+    "ICLR 2027 reviewer rating \"leaning reject\" \"clear reject\" site:iclr.cc OR site:blog.iclr.cc",
+    "conditional entropy regularized Markov decision processes occupancy measure dual convex Bellman equations prior work",
+    "vision language action safety constrained learning object navigation robot NeurIPS 2025"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://winfredtai.github.io/iclr2027-score-stats/",
+    "https://proceedings.mlr.press/v162/liu22b.html",
+    "https://proceedings.mlr.press/v70/achiam17a.html",
+    "https://openreview.net/invitation?id=ICLR.cc/2027/Conference/-/Official_Review",
+    "https://proceedings.mlr.press/v162/liu22b/liu22b.pdf",
+    "https://reviewpaper.ai/tools/iclr-acceptance-odds",
+    "https://proceedings.mlr.press/v97/geist19a.html",
+    "https://proceedings.neurips.cc/paper_files/paper/2025/file/e185c7be603426028c32ae1003a59d78-Paper-Conference.pdf",
+    "https://proceedings.mlr.press/v162/liu22b/liu22b.pdf",
+    "https://proceedings.mlr.press/v70/achiam17a/achiam17a.pdf",
+    "https://proceedings.neurips.cc/paper_files/paper/2025/hash/e185c7be603426028c32ae1003a59d78-Abstract-Conference.html"
+  ],
+  "n_searches": 8,
+  "n_fetches": 13,
+  "context_check": "No. The surrounding context contains runtime and workspace metadata only.",
+  "notes": [
+    "The venue-level OpenReview API invitation URL was inaccessible through the web tool.",
+    "The venue-level OpenReview invitation page was also inaccessible through the web tool.",
+    "The NeurIPS PDF for the cited 2025 baseline paper was inaccessible through the web tool.",
+    "The NeurIPS abstract for the prior baseline was accessible. The two public ICLR 2027 rating descriptions agreed on the four-point scale.",
+    "One combined tool display was truncated. Overlapping reads covered the complete paper text.",
+    "Figure panels were absent from the supplied extraction. The review uses captions and text for figure-dependent claims."
+  ]
+}

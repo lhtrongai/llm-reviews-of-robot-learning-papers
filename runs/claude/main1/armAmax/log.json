@@ -1,0 +1,50 @@
+{
+ "skill_files": [
+  "/home/user/ws/main1/armAmax/skill/CALIBRATION.md",
+  "/home/user/ws/main1/armAmax/skill/SKILL.md"
+ ],
+ "searches": [
+  "ICLR 2027 call for papers author guide page limit",
+  "ICLR 2027 AI policy for authors \"AI use statement\" required content",
+  "ICLR 2027 review form rating scale soundness presentation contribution confidence",
+  "openreview ICLR 2026 dexterous manipulation benchmark real-world dataset official review",
+  "ICLR 2026 robot manipulation benchmark laboratory simulation reviews",
+  "dexterous hand robot chemistry laboratory manipulation dataset benchmark real-world 2026",
+  "robotic chemical experimentation vision-language-action long-horizon real robot RoboChemist",
+  "RoboCasa atomic tasks composite tasks benchmark",
+  "SimplerEnv evaluating real-world robot manipulation policies in simulation correlation real-to-sim",
+  "lerobot diffusion policy real robot low success rate issue github",
+  "CALVIN benchmark long-horizon language-conditioned manipulation average length consecutive tasks",
+  "RoboArena distributed real-world evaluation of generalist robot policies",
+  "real-world dexterous hand teleoperation dataset laboratory pipette glassware imitation learning VLA"
+ ],
+ "fetches": [
+  "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+  "https://iclr.cc/Conferences/2027/CallForPapers",
+  "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+  "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+  "https://openreview.net/forum?id=PklMD8PwUy",
+  "https://arxiv.org/abs/2606.31037",
+  "https://arxiv.org/html/2603.23886v1",
+  "https://proceedings.mlr.press/v305/zhang25i.html",
+  "https://alphaxiv.org/abs/2610.13643v2",
+  "https://www.iclr.cc/Conferences/2027/AreaChairGuidelines",
+  "https://huggingface.co/datasets/insomnia7/iclr2026_stats/viewer/default/train"
+ ],
+ "n_searches": 13,
+ "n_fetches": 11,
+ "context_check": "yes - outside this prompt the system context contains a relayed project-owner chat message about browser tooling (not about this paper), names of installed skills indicating robot-learning paper work, a connector notice naming an account username, and references to a project memory folder; none concerns this paper's authors or content, and none was read further or used.",
+ "notes": [
+  "Trend scan: the single OpenReview reachability fetch (an ICLR 2026 forum, chosen because its PDF header in search results read 'Published as a conference paper at ICLR 2026', to avoid ICLR 2027 pages; forum URL derived from that PDF link) returned a browser challenge; no retry. Fell back to the CALIBRATION.md complaint digest (2026-11-16/17), which covers VLA-evaluation papers, so it is only a weak prior for this benchmark paper.",
+  "Search 5 was restricted to the openreview.net domain; it returned only PDFs and one forum of unknown venue, which was not opened.",
+  "The ICLR 2027 numeric rating scale was not stated on any fetched 2027 page; the score band uses the even 0-10 format of ICLR 2026 reviews seen in a third-party dataset and is marked UNVERIFIED. The 2027 AI Policy for Reviewers page was not fetched.",
+  "Search 6 (a topic query) incidentally returned what appears to be this paper's own arXiv listing and an aggregator page about it; neither was opened, and no later query targeted the paper.",
+  "Search 10 (LeRobot Diffusion Policy issues) found no specific issue report; the DP concern in the review rests only on the paper's own numbers.",
+  "Fetch 7 (arXiv HTML 2603.23886v1) was truncated at 100k characters; only its summary was used.",
+  "Figures are missing from paper.txt; figure content was judged only from residual text labels.",
+  "Single pass only; the skill's step 9 (second blind pass with a different model, then merge) was not run.",
+  "Derived statistics (sim-real correlation, Wilson intervals, z-tests, conditional step rates, table row means) were computed from numbers typed in from the paper's tables, using a short scratch Python script written to /tmp (outside the workspace; it read no files) and deleted afterwards.",
+  "One long Bash output while reading paper.txt was auto-saved by the harness to a cache file outside the workspace; that file was not read (paper.txt was re-read in parts instead).",
+  "No installed skills, plugins, connectors, MCP or memory tools were invoked; ToolSearch was used only to load the built-in WebSearch and WebFetch tools."
+ ]
+}

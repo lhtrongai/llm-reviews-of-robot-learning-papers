@@ -1,0 +1,56 @@
+{
+  "skill_files": [
+    "skill\\CALIBRATION.md",
+    "skill\\references\\catalog-views.md",
+    "skill\\references\\complaint-catalog.md",
+    "skill\\references\\venue-review-criteria.md",
+    "skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc ICLR 2027 Call for Papers author guide main track submissions page limit",
+    "site:iclr.cc ICLR 2027 Reviewer Guide review form rating scale AI policy checklist rebuttal review visibility",
+    "site:iclr.cc ICLR 2027 submission quotas concurrent submission prior publication LLM policy main track reviewing",
+    "ICLR 2026 accepted robot learning LIBERO vision language action empirical evaluation robustness OpenReview ICLR 2026",
+    "site:iclr.cc/virtual/2026 robot learning vision language action LIBERO generalization robustness benchmark poster",
+    "site:openreview.net/forum \"ICLR 2026 Poster\" LIBERO vision language action evaluation robustness robot learning",
+    "ICLR 2027 OpenReview main track review form overall rating scale score author response author discussion official reviews public reproducibility checklist",
+    "\"RobotArena\" ICLR 2026 OpenReview forum accepted robot benchmarking policy evaluation PDF",
+    "ICLR 2026 accepted comparison robot manipulation policy robustness evaluation LIBERO OpenReview proceedings camera ready PDF",
+    "robot manipulation choose among multiple pretrained policies contextual bandit policy selection initial observation robot ensemble checkpoint expert selection 2026 arXiv",
+    "robotics policy selection portfolio initial state complementarity manipulation policy routing multimodal VLA reinforcement learning multiple policies 2025 2026 arXiv",
+    "ICLR 2027 official reviewer evaluation form overall rating 1 clear reject 2 leaning reject 3 leaning accept 4 clear accept soundness novelty reproducibility checklist -site:openreview.net",
+    "LIBERO official GitHub fixed initial states init_states 50 robosuite deterministic reset OpenVLA evaluation initial states issue",
+    "\"Compose Your Policies!\" ICLR 2026 published conference paper PDF diffusion flow robot policies figures",
+    "RobotArena real-to-sim scalable robot benchmarking Jangir ICLR 2026 arXiv PDF \"Figure 1\""
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://openreview.net/forum?id=OutljIofvS",
+    "https://openreview.net/challenge?redirect=/forum?id%3DOutljIofvS",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review&expired=true",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/2aa3da3c1463ee2cdaaee94be4f8ba3f-Paper-Conference.pdf",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/f7fc38fdd95fd146a471791b93ff9f12-Paper-Conference.pdf",
+    "https://iclr.cc/public/CodeOfEthics",
+    "https://arxiv.org/pdf/2510.23571",
+    "https://github.com/openvla/openvla/issues/342"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No",
+  "notes": [
+    "No original PDF figures, supplemental artifacts, submission form, or known desk-rejected controls were supplied. The screen uses extracted figure text and gives no pass probability.",
+    "One blind reviewer pass was requested and run. GPT-6 differs from the calibrated reviewer model.",
+    "The ICLR virtual-program search was blocked by robots.txt. The ICLR 2026 OpenReview forum redirected to a browser challenge, counted as a fetch, so the live scan used the supplied catalog fallback.",
+    "The public exact-year review-invitation endpoint was inaccessible. Rating anchors came from public aggregate reporting. The official form and a standalone mandatory paper checklist were unverified.",
+    "The RobotArena∞ proceedings PDF path was inaccessible. The arXiv PDF and proceedings listing supplied the control inputs and acceptance status.",
+    "The Reviewer Guide FAQ's September 16 deadline conflicts with the September 25 author-facing deadline. The review uses the latter.",
+    "No ICLR 2027 paper forum was opened, and no query targeted the submission by title, distinctive phrase, or method name.",
+    "The first combined file write exceeded the Windows command-line length limit. The review and log were written separately."
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "issues": [
+    {
+      "id": "I1",
+      "issue": "The components are validated in separate studies, so the integrated persistent-adaptation loop across sequential deployment windows, and its claimed deployment value, is never tested.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "A claimed consequence or downstream benefit that is never tested",
+      "reviewers": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 3,
+      "severity": "major",
+      "quote": "The central mechanisms are evaluated independently rather than within a unified persistent-adaptation system.",
+      "quote_by": "R2"
+    },
+    {
+      "id": "I2",
+      "issue": "All evidence comes from synthetic or simulated settings (known window boundaries, simulator features, kinematic replay, a saturated Shadow Hand diagnostic) with no real-robot or validated high-fidelity deployment.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "Simulation only while the claims concern deployment, safety or real sensors",
+      "reviewers": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 3,
+      "severity": "major",
+      "quote": "The paper did not provide quantitative real-device adaptation verification for [name of main19]",
+      "quote_by": "R3"
+    },
+    {
+      "id": "I3",
+      "issue": "The finite-step guarantee relies on gradient-error and smoothness/curvature bounds that are never calibrated from noisy finite data (experiments use analytic gradients), so certificate decisions are not shown to be trustworthy in deployment.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "Claim true by definition, or evidence of the wrong kind",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "The certificate’s gradient-error assumption is not operationalized.",
+      "quote_by": "R1"
+    },
+    {
+      "id": "I4",
+      "issue": "Loop burden and certificate decisions depend on the choice of anchor and macro-state discretization, with no operational rule, invariance check or sensitivity analysis.",
+      "group": "(g) Measurement design and validity",
+      "kind": "Metric thresholds, weights or exclusion rules chosen by hand without sensitivity analysis",
+      "reviewers": [
+        "R1",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "minor",
+      "quote": "How sensitive are the loop-to-scope certification outcomes to macro-state discretization",
+      "quote_by": "R3"
+    },
+    {
+      "id": "I5",
+      "issue": "The certificate guarantees descent in loop losses rather than task failure risk, and the contact experiments lack explicit failure checks and do not instantiate the certified-set theorem.",
+      "group": "(g) Measurement design and validity",
+      "kind": "The metric does not measure what the paper says",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "the contact veto lacks explicit task-failure checks and does not instantiate the certified-set theorem",
+      "quote_by": "R1"
+    },
+    {
+      "id": "I6",
+      "issue": "The AI-use disclosure may be incomplete because it does not say whether generative AI was used for the figures.",
+      "group": "(f) Venue compliance",
+      "kind": "A section the venue requires (for example a limitations section at CoRL or RSS) missing or inadequate",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Were generative AI tools used to create or materially edit Figures 1–2?",
+      "quote_by": "R1"
+    },
+    {
+      "id": "I7",
+      "issue": "The main metric, absence of loop regression, is expected by construction because MGDA common-descent directions avoid regression under exact gradients and small steps.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "Claim true by definition, or evidence of the wrong kind",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "absence of loop regression, is largely aligned with the construction of the proposed method",
+      "quote_by": "R2"
+    },
+    {
+      "id": "I8",
+      "issue": "The certificate is essentially classical MGDA, and the experiments validate known multiobjective-optimization properties without showing an advantage of the loop-to-scope framework over standard MGDA.",
+      "group": "(e) Novelty and prior art",
+      "kind": "Incremental over named work, or an assembly of existing components, without a matched comparison",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "these experiments mainly validate established multiobjective optimization properties rather than the novel loop-to-scope certification framework",
+      "quote_by": "R2"
+    },
+    {
+      "id": "I9",
+      "issue": "The gain over PCGrad is small in the 8-dimensional setting and the 2-dimensional gain partly comes from abstaining rather than repairing.",
+      "group": "(a) Scope, insight and practical value",
+      "kind": "Net benefit not shown",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the improvement over PCGrad is modest in the 8-dimensional setting (100% versus 96.9%)",
+      "quote_by": "R2"
+    },
+    {
+      "id": "I10",
+      "issue": "Scope selection always picks the largest scope, so the claimed adaptation-cost savings relative to fixed-scope baselines are never shown.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "A claimed consequence or downstream benefit that is never tested",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "consistently selects the largest scope, providing no evidence of adaptation-cost savings",
+      "quote_by": "R2"
+    },
+    {
+      "id": "I11",
+      "issue": "The presentation is poorly organized and Figures 1 and 2 are too blurry to convey the ideas.",
+      "group": "(o) Clarity, reproducibility and technical errors",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the figures, like Fig 1/2, seem quite blurry",
+      "quote_by": "R3"
+    },
+    {
+      "id": "I12",
+      "issue": "Comparisons with other representative multi-objective optimization methods such as CAGrad are missing.",
+      "group": "(b) Baselines, controls and ablations",
+      "kind": "The closest current method or benchmark is missing",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "Experimental comparisons of other representative multi-objective optimization methods are still insufficient, such as CAGrad",
+      "quote_by": "R3"
+    },
+    {
+      "id": "I13",
+      "issue": "No practical rule is given for choosing the trust-region metric M and radius rmax.",
+      "group": "(g) Measurement design and validity",
+      "kind": "Metric thresholds, weights or exclusion rules chosen by hand without sensitivity analysis",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "In practical operation, how to select the trust-region metric M and the radius rmax?",
+      "quote_by": "R3"
+    }
+  ],
+  "per_reviewer": {
+    "R1": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6"
+    ],
+    "R2": [
+      "I1",
+      "I2",
+      "I7",
+      "I8",
+      "I3",
+      "I9",
+      "I10"
+    ],
+    "R3": [
+      "I11",
+      "I2",
+      "I1",
+      "I12",
+      "I4",
+      "I13"
+    ]
+  },
+  "n_reviews": 3,
+  "ratings": {
+    "R1": {
+      "rating": 1,
+      "confidence": 2
+    },
+    "R2": {
+      "rating": 2,
+      "confidence": 3
+    },
+    "R3": {
+      "rating": 2,
+      "confidence": 3
+    }
+  },
+  "notes": [
+    "Severity rule: points listed under critical_weaknesses were coded major (all three reviewers rate 1-2 and list few weaknesses); points raised only in questions were coded minor.",
+    "Integration (I1) and realism/real-robot (I2) were kept separate although R1 W2, R2's summary and R3 W2 mention both in one breath; each of those reviewers was credited with both.",
+    "R1's summary criticism (16.1% disagreement from synthetic routing with known boundaries) was coded under I1 and I2. R1's note that the Shadow Hand diagnostic was excluded at 100% success (a ceiling effect) was folded into I2 rather than coded as a separate floor/ceiling issue.",
+    "I3 merges R1 W1 with the part of R2 W2 on uncalibrated gradient-error/curvature bounds and R2 Q2 on estimated gradients and calibrated uncertainty.",
+    "I9 (modest gain over PCGrad, 2-D gain via abstention) fits no kind cleanly; coded as (a) Net benefit not shown, could also be read as (d) evidence of the wrong kind.",
+    "I6 (AI-use disclosure possibly incomplete for figures) is a compliance point not covered by the catalog's examples; coded as (f) required section inadequate. Possibly a new kind: undisclosed generative-AI use.",
+    "R2 gave presentation 1 but wrote no presentation complaint; only R3's text was coded for I11.",
+    "Field quote_by added to show which reviewer the quote comes from."
+  ]
+}

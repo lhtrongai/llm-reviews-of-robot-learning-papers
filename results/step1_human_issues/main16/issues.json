@@ -1,0 +1,214 @@
+{
+  "issues": [
+    {
+      "id": "I1",
+      "issue": "The paper lacks a substantive methodological contribution: the smoothing variants are engineering choices and no new, generalizable smoothing method is proposed.",
+      "group": "(e) Novelty and prior art",
+      "kind": "Incremental over named work, or an assembly of existing components, without a matched comparison",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "The proposed technical contributions (e.g. SW(4), SG(4)) are more like engineering choices"
+    },
+    {
+      "id": "I2",
+      "issue": "The paper is poorly structured and written, and the proposed filter designs are not explained clearly.",
+      "group": "(o) Clarity, reproducibility and technical errors",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "The paper is not well-structured and written."
+    },
+    {
+      "id": "I3",
+      "issue": "The experimental scope is too narrow (essentially one policy family and one simulated benchmark), so the findings may not generalize across policies.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "One model, one benchmark, one simulator or a few tasks generalized",
+      "reviewers": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 3,
+      "severity": "major",
+      "quote": "The evaluations are restricted to OpenVLA-OFT, which limits the generalizability of the conclusions."
+    },
+    {
+      "id": "I4",
+      "issue": "Evaluation is simulation-only for closed-loop results; the real robot is used only for action replay, although smoothing matters mostly on real hardware.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "Simulation only while the claims concern deployment, safety or real sensors",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "the real-robot experiments are limited to action replay rather than closed-loop policy inference"
+    },
+    {
+      "id": "I5",
+      "issue": "The proposed smoothing strategies have small effects and sometimes reduce task success.",
+      "group": "(a) Scope, insight and practical value",
+      "kind": "Net benefit not shown",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the paper's method has limited effect, and sometimes even decreasing the performance."
+    },
+    {
+      "id": "I6",
+      "issue": "The main finding is intuitive and largely established in prior work (aggregation vs. smoothing distinction, filtering harming learned controllers).",
+      "group": "(e) Novelty and prior art",
+      "kind": "The effect is already known or expected",
+      "reviewers": [
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "this observation is largely intuitive"
+    },
+    {
+      "id": "I7",
+      "issue": "The paper accumulates empirical results without in-depth analysis of why or when temporal reweighting causes failures (phase, transients, feedback, task conditions left unresolved).",
+      "group": "(a) Scope, insight and practical value",
+      "kind": "Shows the effect without explaining the mechanism",
+      "reviewers": [
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "an accumulation of empirical evidence without sufficient critical discussion or in-depth analysis."
+    },
+    {
+      "id": "I8",
+      "issue": "Smoothing is not evaluated together with asynchronous inference, the main setting in which action smoothing is used.",
+      "group": "(a) Scope, insight and practical value",
+      "kind": "Unrealistic premise or a framing that does not match the content",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Have the authors conducted any real-robot experiments that combine action smoothing with asynchronous inference?"
+    },
+    {
+      "id": "I9",
+      "issue": "The second controlled study changes both the checkpoint and the task suite, confounding the replication.",
+      "group": "(g) Measurement design and validity",
+      "kind": "Two factors changed at once",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "The second study changes both the checkpoint and task suite"
+    },
+    {
+      "id": "I10",
+      "issue": "Jerk is defined with third differences but the reported 'Sent/Observed jerk' appears to be computed with second differences.",
+      "group": "(g) Measurement design and validity",
+      "kind": "Mislabeled variable",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "appears to compute second differences for both “Sent jerk” and “Observed jerk.”"
+    },
+    {
+      "id": "I11",
+      "issue": "Calibration records needed to reproduce parameter selection are missing, contradicting the paper's availability statement.",
+      "group": "(o) Clarity, reproducibility and technical errors",
+      "kind": "Missing parameters, protocols, code, checkpoints or per-episode results",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "the original calibration traces, specification, and amendment record are not included"
+    },
+    {
+      "id": "I12",
+      "issue": "Failures are not broken down into running out of action budget versus failed manipulation, so the success gap may reflect slower completion.",
+      "group": "(a) Scope, insight and practical value",
+      "kind": "Failure modes or operating limits not analysed",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "distinguish failures caused by exhausting the action budget from failures involving an unsuccessful manipulation"
+    }
+  ],
+  "per_reviewer": {
+    "R1": [
+      "I5",
+      "I1",
+      "I2",
+      "I3",
+      "I4"
+    ],
+    "R2": [
+      "I6",
+      "I7",
+      "I1",
+      "I3",
+      "I4",
+      "I8"
+    ],
+    "R3": [
+      "I7",
+      "I6",
+      "I3",
+      "I9",
+      "I10",
+      "I11",
+      "I12"
+    ]
+  },
+  "n_reviews": 3,
+  "ratings": {
+    "R1": {
+      "rating": 1,
+      "confidence": 4,
+      "presentation": 1,
+      "informativeness": 1,
+      "soundness": 1
+    },
+    "R2": {
+      "rating": 1,
+      "confidence": 3,
+      "presentation": 2,
+      "informativeness": 1,
+      "soundness": 2
+    },
+    "R3": {
+      "rating": 2,
+      "confidence": 3,
+      "presentation": 3,
+      "informativeness": 2,
+      "soundness": 2
+    }
+  },
+  "notes": [
+    "R1 describes the experiments as two Octo streams on SIMPLER, R2 as OpenVLA-OFT on LIBERO, R3 as both (OpenVLA-OFT main study plus Octo and other policies); all three narrow-scope complaints were merged into I3.",
+    "I1 merges R1's 'engineering choices rather than extensible research methods' with R2's 'no new smoothing method proposed' (weakness 3 and Q3); a stricter coder could split them (R1 -> e incremental, R2 -> a 'so what').",
+    "R3's 'contribution remains primarily empirical' was coded under I6 (prior work) and I7 (limited explanation) rather than as its own issue.",
+    "R3's summary mentions the single-trace xArm hardware replay neutrally; it was not counted as R3 raising I4.",
+    "R1's summary ('effectiveness ... seems not to be significant') counted as R1's first mention of I5.",
+    "Severity: R1 explicitly says its three weaknesses lead to rejection, so I1, I2, I3, I4, I5 are major; R2's numbered weaknesses (rating 1) make I6 and I7 major; R3's question-derived points and the confound sub-point (I9) are minor.",
+    "I8 (asynchronous inference not tested) fits no catalog kind well; coded as unrealistic premise/framing mismatch. Possible new kind: the method's main use setting is not evaluated.",
+    "I10 could alternatively be coded as (o) technical error / inconsistent numbers."
+  ]
+}

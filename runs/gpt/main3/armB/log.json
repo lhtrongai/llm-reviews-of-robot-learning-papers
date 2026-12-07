@@ -1,0 +1,56 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>\\gpt_runs\\main3\\armB\\skill\\CALIBRATION.md",
+                        "<WORKDIR>\\gpt_runs\\main3\\armB\\skill\\references\\catalog-views.md",
+                        "<WORKDIR>\\gpt_runs\\main3\\armB\\skill\\references\\complaint-catalog.md",
+                        "<WORKDIR>\\gpt_runs\\main3\\armB\\skill\\references\\venue-review-criteria.md",
+                        "<WORKDIR>\\gpt_runs\\main3\\armB\\skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "ICLR 2027 main track call for papers submission deadline reviewer guidelines review rating scale rebuttal discussion author guide paper checklist quotas",
+                     "ICLR 2027 author guide AI policy disclosure paper first page reviewer policy public reviews checklist dual submission revision",
+                     "ICLR 2026 accepted humanoid whole body motion tracking video retargeting teleoperation sim to real poster",
+                     "ICLR 2027 reviewer guidelines review form soundness presentation contribution rating recommendation conference review form instructions",
+                     "site:iclr.cc/virtual/2026 humanoid robot motion tracking control whole body poster ICLR 2026",
+                     "site:iclr.cc ICLR 2026 accepted humanoid motion retargeting teleoperation whole body human video humanoid poster",
+                     "ICLR 2027 official review form presentation informativeness soundness rating 1 2 3 4 weak reject weak accept confidence checklist paper 2027",
+                     "site:iclr.cc/Conferences/2027 mandatory paper checklist reproducibility statement ethics statement desk rejection AI disclosure author rebuttal",
+                     "site:proceedings.iclr.cc/paper_files/paper/2026 humanoid control human motion tracking retargeting locomotion paper",
+                     "site:arxiv.org humanoid robot monocular video real time motion teleoperation retargeting 2026 whole body camera human 2026",
+                     "site:arxiv.org humanoid robot reference motion refinement physics feasibility controller rollout feedback learned trajectory generation 2026",
+                     "ICLR 2027 OpenReview official review form invitation rating confidence informativeness soundness presentation clear rejection weak acceptance 2027",
+                     "ICLR 2026 accepted whole body humanoid locomotion control motion tracking figure 1 arXiv PDF whole body humanoid robot proceedings",
+                     "ICLR 2027 OpenReview reviewing form rating \"Clear rejection\" \"Weak rejection\" \"Informativeness\" confidence 2027 ICLR conference instructions",
+                     "(humanoid motion generation physics based tracking feedback direct preference optimization 2026 arXiv) OR (MuJoCo documentation GitHub foot ground slip humanoid contact friction)"
+                 ],
+    "fetches":  [
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+                    "https://openreview.net/forum?id=9HvkIcMJhj",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/d1ef0be5d288aba023664aa96a510486-Paper-Conference.pdf",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/80b677bb4d17f77220be88e1d1fdebde-Paper-Conference.pdf",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/8c854e7870dc67e0b410a266cd45e0ad-Paper-Conference.pdf",
+                    "https://openreview.net/pdf/06f85a53fac2078de1fb8834a93746a646ca6078.pdf#page=1"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "no",
+    "notes":  [
+                  "The ICLR 2026 OpenReview forum redirected to https://openreview.net/challenge?redirect=/forum?id%3D9HvkIcMJhj, which returned a browser challenge. The redirect was automatic within the one requested fetch.",
+                  "The official BFM-Zero proceedings PDF fetch returned an internal error; another accepted humanoid-control paper was used for the second control.",
+                  "The HWC-Loco proceedings PDF returned an internal error. An independent camera-ready PDF URL on OpenReview redirected to https://openreview.net/challenge?redirect=/pdf/06f85a53fac2078de1fb8834a93746a646ca6078.pdf. Its indexed page-one excerpt and official proceedings abstract were used for a partial positive control.",
+                  "The search engine reported a robots.txt block for the ICLR virtual 2026 pages. The official proceedings and previously indexed PDF excerpts supplied the control evidence.",
+                  "The topic-only prior-art search surfaced indexed copies of the submission. They were discarded without opening or citing them. The only requested OpenReview paper URLs were for ICLR 2026.",
+                  "Each requested web open, including failures and repeated opens at different page locations, counts as one fetch. The web client\u0027s automatic challenge redirects are recorded in these notes.",
+                  "The current reviewer guide was verified. The native ICLR 2027 review form, submission-form fields and any separate checklist remained unverified. The score anchors use indexed secondary descriptions.",
+                  "The submitted paper is a text extraction with missing artwork and no supplementary website, videos or original PDF. The HWC-Loco screen used indexed first-page material. No eligible negative controls or independent second pass were supplied for the one-pass run."
+              ]
+}

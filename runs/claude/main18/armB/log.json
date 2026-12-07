@@ -1,0 +1,38 @@
+{
+  "skill_files": [
+    "/home/user/ws/main18/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main18/armB/skill/SKILL.md",
+    "/home/user/ws/main18/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main18/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main18/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "vision-language-action visual token pruning arXiv 2026",
+    "trainable visual token pruning VLA LIBERO OpenVLA-OFT action-aware 2026",
+    "FFN value vectors guide visual token pruning multimodal model key-value memories",
+    "LIBERO benchmark saturated VLA robustness LIBERO-Plus LIBERO-PRO perturbation",
+    "ICLR 2026 poster efficient vision-language-action model token pruning OR token caching",
+    "ICLR 2026 accepted paper vision-language-action efficient inference visual tokens LIBERO poster",
+    "interpretability-guided token selection vision-language-action internal representations action relevance pruning 2026",
+    "\"The Better You Learn, The Smarter You Prune\" LightVLA conference 2026"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://arxiv.org/pdf/2511.16449",
+    "https://arxiv.org/pdf/2605.11817",
+    "https://arxiv.org/html/2602.00247",
+    "https://arxiv.org/abs/2510.13626v1",
+    "https://iclr.cc/virtual/2026/poster/10009455",
+    "https://openreview.net/forum?id=RwdGIIjPlC",
+    "https://arxiv.org/html/2509.05614v2",
+    "https://arxiv.org/html/2602.20566",
+    "https://arxiv.org/html/2509.12594v2"
+  ],
+  "n_searches": 8,
+  "n_fetches": 13,
+  "context_check": "no: the system context outside this prompt contains only generic tool, environment and skill listings, with no information about the author, a project or this study.",
+  "notes": "OpenReview reachability fetch (an ICLR 2026 forum, not ICLR 2027) hit a browser challenge; trend scan fell back to catalog views and the CALIBRATION.md digest. A topic search returned an arXiv preprint (Nov 2026) whose title closely resembles the paper's method name; it was not opened, to keep the review blind. Search 8 used the title of a cited baseline (LightVLA), not of the paper under review, to check its venue. No negative controls were available for the desk-reject screen (none supplied; searching for them is disallowed), so no triage probability was given. ICLR 2027 rating scale not found on fetched official pages; 1-4 scale taken from CALIBRATION.md and marked UNVERIFIED. Reviewer Guidelines page states a Sept 16 2026 full-paper deadline while the CFP states Sept 25 2026; flagged. Step 9 (second independent pass with another model) not run. Figures were missing from paper.txt. No skills, plugins, connectors, MCP or memory tools were used."
+}

@@ -1,0 +1,265 @@
+{
+  "issues": [
+    {
+      "id": "I1",
+      "issue": "The core idea (regressing the student onto the teacher's velocity at student solver states) is close to existing flow-distillation work such as pi-Flow and Shallow-pi, so the new insight beyond moving it to VLAs is unclear.",
+      "group": "e",
+      "kind": "Incremental over named work, or an assembly of existing components, without a matched comparison",
+      "reviewers": [
+        "R1",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "The core idea is very close to existing flow-distillation methods like $\\pi$-flow"
+    },
+    {
+      "id": "I2",
+      "issue": "The paper is oversold: the general '[name of main7]' framing suggests a broad conclusion while the evidence is a narrow, project-level empirical comparison.",
+      "group": "d",
+      "kind": "One model, one benchmark, one simulator or a few tasks generalized",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "framing suggest the general conclusion, but the actual evidence is much narrower."
+    },
+    {
+      "id": "I3",
+      "issue": "PVD's advantage depends strongly on the solver setup: it shrinks at four steps, degrades when the solver grid changes, and collapses below the base model and DAgger at two steps.",
+      "group": "d",
+      "kind": "One model, one benchmark, one simulator or a few tasks generalized",
+      "reviewers": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 3,
+      "severity": "major",
+      "quote": "PVD is quite sensitive to the solver setup."
+    },
+    {
+      "id": "I4",
+      "issue": "The two-step comparison is confounded: PVD was trained against a collapsed two-step teacher while DAgger used a working four-step teacher, so the failure cannot be attributed to PVD.",
+      "group": "g",
+      "kind": "Two factors changed at once",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "PVD was trained against a 2 step teacher that also collapsed"
+    },
+    {
+      "id": "I5",
+      "issue": "Trajectory-aligned query placement is presented as the core novelty, but the paper's own ablation (Table 3) shows the gain comes from velocity supervision itself.",
+      "group": "d",
+      "kind": "A claim contradicted by the paper's own results",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the primary performance benefit comes from velocity supervision itself instead of action chunks"
+    },
+    {
+      "id": "I6",
+      "issue": "At the best setting for both methods (four solver steps) the PVD-DAgger difference is negligible and within cross-node evaluation variance.",
+      "group": "c",
+      "kind": "Rank flips inside the noise",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the difference is negligible and within the reported cross-node evaluation variance"
+    },
+    {
+      "id": "I7",
+      "issue": "Seeds are few and vary across experiments (e.g. the trajectory-placement benefit rests on a single-seed ManiSkill result), so confidence in each result is unclear.",
+      "group": "c",
+      "kind": "Single run, no seeds, no intervals, too few trials for the claimed difference",
+      "reviewers": [
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "minor",
+      "quote": "The number of seeds also varies, so it is hard to follow which results hold"
+    },
+    {
+      "id": "I8",
+      "issue": "PVD needs more training GPU-hours than DAgger despite batched teacher queries, and the source of the overhead is not explained.",
+      "group": "a",
+      "kind": "Net benefit not shown",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "PVD requires more GPU-hours than standard DAgger across the three benchmarks"
+    },
+    {
+      "id": "I9",
+      "issue": "Practical benefit is unclear: the student is the same size as the teacher, so there is no compression, inference gain or saving over RL training, and online rollouts are still needed.",
+      "group": "a",
+      "kind": "\"So what\"",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the benefit of training this student instead of deploying the teacher is unclear"
+    },
+    {
+      "id": "I10",
+      "issue": "The theoretical result (Proposition 1) is standard one-step solver error propagation, related flow-matching error bounds are not discussed, and its link to the experiments is unclear.",
+      "group": "e",
+      "kind": "The effect is already known or expected",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "clarify what, if anything, Proposition 1 adds beyond applying established stability arguments"
+    },
+    {
+      "id": "I11",
+      "issue": "There are no real-robot experiments, so it is not shown that the advantage holds on hardware.",
+      "group": "d",
+      "kind": "Simulation only while the claims concern deployment, safety or real sensors",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "there are no real-robot experiments"
+    },
+    {
+      "id": "I12",
+      "issue": "The multiple-teacher-sample estimate of the conditional-mean target proposed in Section 3.3 is not evaluated, leaving out a stronger action-supervision comparison.",
+      "group": "b",
+      "kind": "The simplest baseline or control a reviewer thinks of first is missing",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Section 3.3 proposes, but does not evaluate, a multiple-teacher-sample estimate"
+    },
+    {
+      "id": "I13",
+      "issue": "Rollout noise is fixed and deterministic only on ManiSkill, while other benchmarks and evaluation use Gaussian noise, and this discrepancy is not justified.",
+      "group": "o",
+      "kind": "Missing parameters, protocols, code, checkpoints or per-episode results",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "The paper specifies this discrepancy without motivating it."
+    },
+    {
+      "id": "I14",
+      "issue": "The short predicted action horizons in Table 7 are not explained, and it is unclear whether they were inherited from the released checkpoints or changed and validated.",
+      "group": "o",
+      "kind": "Missing parameters, protocols, code, checkpoints or per-episode results",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Table 7 also gives short predicted action horizons without explaining their rationale"
+    },
+    {
+      "id": "I15",
+      "issue": "The exposition is hard to follow: unnecessary stop-gradient notation, an overlong derivation, and the DAgger parameter beta left undefined and reused for AdamW betas.",
+      "group": "o",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "makes the paper hard to follow despite careful reading"
+    },
+    {
+      "id": "I16",
+      "issue": "The paper does not state the limitation that PVD needs a queryable, compatible teacher velocity field, whereas action supervision works with any teacher that outputs action chunks.",
+      "group": "a",
+      "kind": "Failure modes or operating limits not analysed",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "PVD needs a queryable, compatible teacher velocity field"
+    },
+    {
+      "id": "I17",
+      "issue": "The very extensive (disclosed) use of AI tools is visible in the paper and increases review effort (raised as an ethics flag).",
+      "group": "other",
+      "kind": "other",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "the paper's very extensive use of AI tools is clearly visible"
+    }
+  ],
+  "per_reviewer": {
+    "R1": [
+      "I1",
+      "I2",
+      "I3"
+    ],
+    "R2": [
+      "I5",
+      "I3",
+      "I8",
+      "I6",
+      "I4",
+      "I7"
+    ],
+    "R3": [
+      "I3",
+      "I1",
+      "I10",
+      "I11",
+      "I9",
+      "I7",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+    ]
+  },
+  "n_reviews": 3,
+  "ratings": {
+    "R1": {
+      "rating": 1,
+      "confidence": 2
+    },
+    "R2": {
+      "rating": 3,
+      "confidence": 2
+    },
+    "R3": {
+      "rating": 1,
+      "confidence": 3
+    }
+  },
+  "notes": [
+    "Paper: path-wise velocity distillation (PVD) vs action-chunk DAgger for distilling flow-matching VLA policies; topic closest to the manipulation-methods catalog (VLA training).",
+    "per_reviewer order counts the paper summary when it criticises: R2's summary raises I5, I3 and I8 before its weaknesses; R3's summary raises solver sensitivity (I3).",
+    "I3 (solver sensitivity) and I4 (two-step comparison confounded by teacher asymmetry) are kept apart: I3 says the result is narrow, I4 says the two-step test itself is flawed. I6 (R2: four-step gap within noise) is kept apart from I3 because it is a statistical point; R3's note that the four-step advantage falls to 2.2 points is coded under I3.",
+    "Severity: major for points R1 calls its main objections, for R2's two numbered critical weaknesses, and for R3's first weakness bullet (novelty, theory, practical benefit, real robot) which R3 says together do not support acceptance; R3 also calls missing real-robot evidence a major limitation.",
+    "I3 has no exact catalog kind (the paper reports the solver failures itself); coded as narrow evidence generalized (d). I17 (AI-tool use, ethics flag) fits no catalog kind and could be a new kind under venue compliance or ethics.",
+    "R1 gave no questions beyond 'See above weaknesses' and listed no strengths. Presentation scores were low (R1 1, R2 2, R3 1); only R3 gives text on clarity (I15).",
+    "Ratings are on the ICLR 2027 scale as given; R3 flagged for ethics review."
+  ]
+}

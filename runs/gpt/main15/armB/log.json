@@ -1,0 +1,54 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main15\\armB\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main15\\armB\\skill\\references\\catalog-views.md",
+    "<WORKDIR>\\gpt_runs\\main15\\armB\\skill\\references\\complaint-catalog.md",
+    "<WORKDIR>\\gpt_runs\\main15\\armB\\skill\\references\\venue-review-criteria.md",
+    "<WORKDIR>\\gpt_runs\\main15\\armB\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc ICLR 2027 call for papers main conference dates desk rejection authors paper checklist",
+    "site:iclr.cc ICLR 2027 reviewer guide reviewer form rating soundness presentation contribution",
+    "site:iclr.cc ICLR 2027 AI policy disclosure submissions first page author guide large language models",
+    "site:iclr.cc ICLR 2027 author reviewer discussion rebuttal policy public reviews review scale",
+    "ICLR 2026 accepted robot manipulation method diffusion policy real robot learning from trajectories abstracts OpenReview ICLR 2026",
+    "ICLR 2026 accepted robotic manipulation outcome conditioned imitation learning failure data OpenReview paper ICLR 2026 proceedings",
+    "site:iclr.cc \"ICLR 2027\" \"rating\" \"weak accept\" official review score scale review form",
+    "site:iclr.cc/Conferences/2027 \"ICLR 2027\" paper checklist required AI statement desk reject co-author quota page limit",
+    "site:proceedings.iclr.cc/paper_files/paper/2026/file \"ABSTRACT\" diffusion \"robot manipulation\" \"Published as a conference paper at ICLR 2026\"",
+    "ICLR 2027 reviewer score scale \"accept\" \"reject\" \"1-4\" rating guidelines -site:openreview.net -site:acceptodds.com",
+    "site:arxiv.org robot manipulation 2026 generative policy training unsuccessful demonstrations trajectory outcome conditioned sampling inference imitation learning real robot",
+    "robot learning from unsuccessful demonstrations local error temporal attribution offline imitation manipulation arXiv 2026 RSS CoRL",
+    "site:proceedings.iclr.cc/paper_files/paper/2026 \"visuomotor\" control real-world robot policy diffusion pdf",
+    "(site:arxiv.org OR site:proceedings.iclr.cc) robot manipulation diffusion flow matching success failure trajectories negative guidance policy improvement action generation 2026 offline binary labels pretrained",
+    "robotics assembly teleoperation failed insertion retry episode segmentation release documentation REASSEMBLE robomimic LIBERO RoboCasa benchmark github success termination"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://openreview.net/forum?id=PL0tJOfm7I",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/748becc400a57c0e31cfe6a2e7951467-Paper-Conference.pdf#page=1",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/b6d67c380f8bde2adc4247d0036c0c73-Paper-Conference.pdf#page=1",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://arxiv.org/pdf/2601.16163#page=1",
+    "https://openreview.net/pdf?id=PL0tJOfm7I#page=1",
+    "https://proceedings.iclr.cc/paper_files/paper/2025/file/e538b85e58030aabb69945990b7f4139-Paper-Conference.pdf#page=1",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/1214d67bb7fa38d40e0b3c2be677e39b-Paper-Conference.pdf#page=1"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No",
+  "notes": [
+    "OpenReview returned a browser challenge for the ICLR 2026 public-review probe. The separately attempted ICLR 2026 control PDF was also challenged. Used the workspace catalog for trends.",
+    "Venue-level OpenReview form-invitation endpoint was inaccessible. The reported 1–4 rating scale was corroborated only by secondary material and the workspace calibration; the primary form remains UNVERIFIED.",
+    "Three candidate control-PDF URLs were inaccessible. Used two accepted first-page texts, one from the adjacent world-model topic, and one accepted first-page search excerpt. The target PDF figures and negative triage controls were unavailable.",
+    "The source is a text extraction without figure images, PDF link metadata, or supplementary files. The study requested one review, so there was no independent second-model pass.",
+    "The Author Guide and Call for Papers use November 18 for the end of public discussion and revisions. The AC FAQ lists November 27. A standalone paper checklist and a native issue documenting the audited benchmark effect could not be verified.",
+    "Counts use explicit search queries and requested web opens, including blocked and repeated requests. OpenReview challenge redirects were handled automatically by the web tool; there were no separate follow-up requests to those challenge pages."
+  ]
+}

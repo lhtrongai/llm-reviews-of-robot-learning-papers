@@ -1,0 +1,49 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>\\gpt_runs\\main8\\armA\\skill\\CALIBRATION.md",
+                        "<WORKDIR>\\gpt_runs\\main8\\armA\\skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "ICLR 2027 main conference call for papers author guide submission checklist public reviews rebuttal",
+                     "ICLR 2027 reviewer guidelines reviewer form rating scale AI policy author response discussion",
+                     "ICLR 2026 meta reinforcement learning partially observable control context history public reviews OpenReview",
+                     "ICLR 2027 official review form rating scale confidence checklist reviewer instructions",
+                     "ICLR 2026 Guided Actor-Critic off-policy partially observable reinforcement learning privileged information forum",
+                     "ICLR 2026 offline meta reinforcement learning task representation out of distribution generalization Meta-World forum",
+                     "2026 meta reinforcement learning task inference latent goal generalization Meta-World online continuous control",
+                     "2026 partially observable reinforcement learning short long history memory recurrent continuous control privileged state training",
+                     "Meta-World 3.1.1 ML10 goal hidden observation dense reward success random reset benchmark issue Farama",
+                     "ICLR 2026 official review rating legend 0 2 4 6 8 10 borderline scale OpenReview aggregate analysis conference",
+                     "\"ICLR 2027\" \"weak reject\" \"weak accept\" reviewer rating scale confidence form -site:openreview.net",
+                     "\"Meta-World\" \"meta-reinforcement learning\" ICLR 2026 improve generalization task distribution",
+                     "meta reinforcement learning cross episode context memory hidden task online adaptation hierarchical temporal horizons 2026",
+                     "ICLR 2027 author guide paper submission checklist reproducibility ethics author response page limit checklist",
+                     "\"Rg8PBd9Ow2\" ICLR 2026 Meta-World meta reinforcement learning generalization task distribution"
+                 ],
+    "fetches":  [
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+                    "https://openreview.net/forum?id=Rg8PBd9Ow2",
+                    "https://openreview.net/challenge?redirect=/forum?id%3DRg8PBd9Ow2",
+                    "https://arxiv.org/html/2611.40199v1",
+                    "https://arxiv.org/abs/2610.25758",
+                    "https://github.com/Farama-Foundation/Metaworld/blob/main/docs/benchmark/benchmark_descriptions.md",
+                    "https://arxiv.org/abs/1905.06424",
+                    "https://proceedings.mlr.press/v144/akuzawa21a.html",
+                    "https://arxiv.org/abs/2610.31656",
+                    "https://github.com/Farama-Foundation/Metaworld/issues/393"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No. Workspace and tool configuration only.",
+    "notes":  [
+                  "The ICLR 2026 forum redirected to a browser verification challenge. Review trends use the workspace complaint digest dated 2026-11-17.",
+                  "The ICLR 2027 conference-level official review form endpoint was inaccessible. Public reporting corroborates the 1–4 score scale. The full form and a standalone mandatory checklist remain unverified.",
+                  "The paper extraction omits figures and PDF metadata and redacts links. The study requested a single pass.",
+                  "Fetches count explicit URL attempts and the redirect URL reported by the web tool. Search-result snippets are covered by their search queries."
+              ]
+}

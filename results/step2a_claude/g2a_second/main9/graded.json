@@ -1,0 +1,1008 @@
+{
+ "note": "Matching of human reviewers uses exact issue ids (same issue = yes, else no).",
+ "papers": {
+  "X1": {
+   "top3_note": "Top 3 = (W1,W2), W7, (W3,W4,W5)",
+   "n_ai_weaknesses": 13,
+   "top3_items": [
+    "W1",
+    "W2",
+    "W7",
+    "W3",
+    "W4",
+    "W5"
+   ],
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "W1 asks for VLA-only Qwen3.5-4B+AE with no VGM/video loss"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "W1 asks for VLA-only Qwen3.5-4B+AE with no VGM/video loss"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "W2: VGM at inference is a single-pass encoder; removing VGM-to-AE features changes little"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "W2: VGM at inference is a single-pass encoder; removing VGM-to-AE features changes little"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W11",
+      "level": "yes",
+      "reason": "W11: flow time/noise level for the single VGM forward pass unspecified"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "W7: limited novelty vs World Tokens/InternVLA-A1.5 (plus MetaQueries, VPP)"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "W7: limited novelty vs World Tokens/InternVLA-A1.5 (plus MetaQueries, VPP)"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "W1/W10: no matched same-backbone direct-fusion model; fusion hypothesis untested"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "W1/W10: no matched same-backbone direct-fusion model; fusion hypothesis untested"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "W9: no quantitative probe of what Intent encodes"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "W5: mixed third-party sources, baseline fairness"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "W5: mixed third-party sources, baseline fairness"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "W3: single training run, no CIs"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "W3: single training run, no CIs"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "W5: Motus appears under-tuned (0% ID on Fold Towel, 35% avg)"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "W5: Motus appears under-tuned (0% ID on Fold Towel, 35% avg)"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "W8: prompt-conditioned ablation changes two things"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "W1 fix (c): Fast-WAM with VLM text features as prompt; related but not Intent-token necessity"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "W1 fix (c): Fast-WAM with VLM text features as prompt; related but not Intent-token necessity"
+     }
+    }
+   },
+   "per_item": {
+    "W1": {
+     "matched_issues": {
+      "I1": "yes",
+      "I5": "yes",
+      "I13": "partial"
+     }
+    },
+    "W2": {
+     "matched_issues": {
+      "I2": "yes"
+     }
+    },
+    "W3": {
+     "matched_issues": {
+      "I10": "yes"
+     }
+    },
+    "W4": {
+     "matched_issues": "none"
+    },
+    "W5": {
+     "matched_issues": {
+      "I7": "yes",
+      "I11": "yes"
+     }
+    },
+    "W6": {
+     "matched_issues": "none"
+    },
+    "W7": {
+     "matched_issues": {
+      "I4": "yes"
+     }
+    },
+    "W8": {
+     "matched_issues": {
+      "I12": "yes"
+     }
+    },
+    "W9": {
+     "matched_issues": {
+      "I6": "yes"
+     }
+    },
+    "W10": {
+     "matched_issues": {
+      "I5": "yes"
+     }
+    },
+    "W11": {
+     "matched_issues": {
+      "I3": "yes"
+     }
+    },
+    "W12": {
+     "matched_issues": "none"
+    },
+    "W13": {
+     "matched_issues": "none"
+    }
+   },
+   "metrics": {
+    "partial=0": {
+     "top3_recall": 0.5384615384615384,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.7692307692307693,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8421052631578947,
+     "precision": 0.6923076923076923
+    },
+    "partial=0.5": {
+     "top3_recall": 0.5769230769230769,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8076923076923077,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.868421052631579,
+     "precision": 0.6923076923076923
+    },
+    "partial=1": {
+     "top3_recall": 0.6153846153846154,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8461538461538461,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8947368421052632,
+     "precision": 0.6923076923076923
+    }
+   },
+   "human_baseline": {
+    "per_reviewer": {
+     "R1": {
+      "targets": [
+       "I1",
+       "I10",
+       "I11",
+       "I12",
+       "I13",
+       "I2",
+       "I4",
+       "I5",
+       "I6",
+       "I7",
+       "I8",
+       "I9"
+      ],
+      "ai_top3_recall": 0.625,
+      "ai_full_recall": 0.7916666666666666,
+      "human_top3_recall": 0.16666666666666666,
+      "human_full_recall": 0.25
+     },
+     "R2": {
+      "targets": [
+       "I1",
+       "I10",
+       "I11",
+       "I12",
+       "I13",
+       "I2",
+       "I3",
+       "I4",
+       "I5",
+       "I7"
+      ],
+      "ai_top3_recall": 0.75,
+      "ai_full_recall": 0.95,
+      "human_top3_recall": 0.2,
+      "human_full_recall": 0.2
+     },
+     "R3": {
+      "targets": [
+       "I1",
+       "I12",
+       "I13",
+       "I2",
+       "I3",
+       "I4",
+       "I5",
+       "I6",
+       "I7",
+       "I8",
+       "I9"
+      ],
+      "ai_top3_recall": 0.5,
+      "ai_full_recall": 0.7727272727272727,
+      "human_top3_recall": 0.18181818181818182,
+      "human_full_recall": 0.18181818181818182
+     },
+     "R4": {
+      "targets": [
+       "I1",
+       "I10",
+       "I11",
+       "I2",
+       "I3",
+       "I4",
+       "I5",
+       "I6",
+       "I7",
+       "I8",
+       "I9"
+      ],
+      "ai_top3_recall": 0.6363636363636364,
+      "ai_full_recall": 0.8181818181818182,
+      "human_top3_recall": 0.18181818181818182,
+      "human_full_recall": 0.36363636363636365
+     }
+    },
+    "mean_ai_top3_recall": 0.6278409090909091,
+    "mean_ai_full_recall": 0.8331439393939394,
+    "mean_human_top3_recall": 0.18257575757575759,
+    "mean_human_full_recall": 0.24886363636363637
+   }
+  },
+  "X2": {
+   "top3_note": "Top 3 = (W1,W2), W3, (W4,W5)",
+   "n_ai_weaknesses": 10,
+   "top3_items": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5"
+   ],
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "W2: VLM+AE with no VGM control missing"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "W2: VLM+AE with no VGM control missing"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "W7 notes 15.5 vs 14.6 w/o VGM-to-AE rests on one run; does not argue the claim is unsupported"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "W3: incremental over World Tokens/InternVLA-A1.5 (plus MetaQueries, VPP)"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "W3: incremental over World Tokens/InternVLA-A1.5 (plus MetaQueries, VPP)"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "W1: no same-backbone direct-fusion baseline"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "W1: no same-backbone direct-fusion baseline"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "W5: no probing of what Intent encodes"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "W5: no probing of what Intent encodes"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "W8 mixed sources/protocols (top3: W1/W2 third-party Motus numbers, unmatched size/compute)"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "W8 mixed sources/protocols (top3: W1/W2 third-party Motus numbers, unmatched size/compute)"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "W6: Stage 1 Only has a smaller budget (confound); touches the Stage-1-only anomaly"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "W7 single training run (top3: W4 fix asks for CIs on Table 3)"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "W7 single training run (top3: W4 fix asks for CIs on Table 3)"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "W6: prompt-conditioned ablation changes more than one factor"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    }
+   },
+   "per_item": {
+    "W1": {
+     "matched_issues": {
+      "I5": "yes",
+      "I7": "partial"
+     }
+    },
+    "W2": {
+     "matched_issues": {
+      "I1": "yes",
+      "I7": "partial"
+     }
+    },
+    "W3": {
+     "matched_issues": {
+      "I4": "yes"
+     }
+    },
+    "W4": {
+     "matched_issues": {
+      "I7": "partial",
+      "I10": "partial"
+     }
+    },
+    "W5": {
+     "matched_issues": {
+      "I6": "yes"
+     }
+    },
+    "W6": {
+     "matched_issues": {
+      "I12": "yes",
+      "I9": "partial"
+     }
+    },
+    "W7": {
+     "matched_issues": {
+      "I10": "yes",
+      "I2": "partial"
+     }
+    },
+    "W8": {
+     "matched_issues": {
+      "I7": "yes"
+     }
+    },
+    "W9": {
+     "matched_issues": "none"
+    },
+    "W10": {
+     "matched_issues": "none"
+    }
+   },
+   "metrics": {
+    "partial=0": {
+     "top3_recall": 0.3076923076923077,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.5384615384615384,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted_by_n_reviewers": 0.631578947368421,
+     "precision": 0.7
+    },
+    "partial=0.5": {
+     "top3_recall": 0.38461538461538464,
+     "top3_recall_consensus": 0.7,
+     "full_recall": 0.6153846153846154,
+     "full_recall_consensus": 0.9,
+     "full_recall_weighted_by_n_reviewers": 0.7105263157894737,
+     "precision": 0.75
+    },
+    "partial=1": {
+     "top3_recall": 0.46153846153846156,
+     "top3_recall_consensus": 0.8,
+     "full_recall": 0.6923076923076923,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7894736842105263,
+     "precision": 0.8
+    }
+   },
+   "human_baseline": {
+    "per_reviewer": {
+     "R1": {
+      "targets": [
+       "I1",
+       "I10",
+       "I11",
+       "I12",
+       "I13",
+       "I2",
+       "I4",
+       "I5",
+       "I6",
+       "I7",
+       "I8",
+       "I9"
+      ],
+      "ai_top3_recall": 0.4166666666666667,
+      "ai_full_recall": 0.6666666666666666,
+      "human_top3_recall": 0.16666666666666666,
+      "human_full_recall": 0.25
+     },
+     "R2": {
+      "targets": [
+       "I1",
+       "I10",
+       "I11",
+       "I12",
+       "I13",
+       "I2",
+       "I3",
+       "I4",
+       "I5",
+       "I7"
+      ],
+      "ai_top3_recall": 0.4,
+      "ai_full_recall": 0.65,
+      "human_top3_recall": 0.2,
+      "human_full_recall": 0.2
+     },
+     "R3": {
+      "targets": [
+       "I1",
+       "I12",
+       "I13",
+       "I2",
+       "I3",
+       "I4",
+       "I5",
+       "I6",
+       "I7",
+       "I8",
+       "I9"
+      ],
+      "ai_top3_recall": 0.4090909090909091,
+      "ai_full_recall": 0.6363636363636364,
+      "human_top3_recall": 0.18181818181818182,
+      "human_full_recall": 0.18181818181818182
+     },
+     "R4": {
+      "targets": [
+       "I1",
+       "I10",
+       "I11",
+       "I2",
+       "I3",
+       "I4",
+       "I5",
+       "I6",
+       "I7",
+       "I8",
+       "I9"
+      ],
+      "ai_top3_recall": 0.45454545454545453,
+      "ai_full_recall": 0.6363636363636364,
+      "human_top3_recall": 0.18181818181818182,
+      "human_full_recall": 0.36363636363636365
+     }
+    },
+    "mean_ai_top3_recall": 0.4200757575757576,
+    "mean_ai_full_recall": 0.6473484848484848,
+    "mean_human_top3_recall": 0.18257575757575759,
+    "mean_human_full_recall": 0.24886363636363637
+   }
+  },
+  "X3": {
+   "top3_note": "Top 3 = W1, (W2,W3), (W4,W5)",
+   "n_ai_weaknesses": 10,
+   "top3_items": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5"
+   ],
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "W1 fix notes variant with VGM dropped at inference only partly covered by w/o VGM-to-AE row"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "W1 fix notes variant with VGM dropped at inference only partly covered by w/o VGM-to-AE row"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "W1: assembly of existing components; World Tokens/InternVLA-A1.5 precedents"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "W1: assembly of existing components; World Tokens/InternVLA-A1.5 precedents"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "W2: no matched direct-fusion model"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "W2: no matched direct-fusion model"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "W3: no probe of Intent for future information"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "W3: no probe of Intent for future information"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "W4: mixed-provenance baselines, unmatched capacity, unreported budgets"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "W4: mixed-provenance baselines, unmatched capacity, unreported budgets"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "W7 asks why freezing Intent in Stage 2 helps given weak Stage 1 only; loose"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "W6: single training runs, no intervals"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "W4: Motus 35% ID suggests under-tuned"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "W4: Motus 35% ID suggests under-tuned"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "W3 reinterprets prompt vs Intent ablation but not the confound"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "W3 reinterprets prompt vs Intent ablation but not the confound"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "W3: pooled VLM-feature conditioning control without Intent tokens"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "W3: pooled VLM-feature conditioning control without Intent tokens"
+     }
+    }
+   },
+   "per_item": {
+    "W1": {
+     "matched_issues": {
+      "I4": "yes",
+      "I2": "partial"
+     }
+    },
+    "W2": {
+     "matched_issues": {
+      "I5": "yes"
+     }
+    },
+    "W3": {
+     "matched_issues": {
+      "I13": "yes",
+      "I6": "yes",
+      "I12": "partial"
+     }
+    },
+    "W4": {
+     "matched_issues": {
+      "I7": "yes",
+      "I11": "yes"
+     }
+    },
+    "W5": {
+     "matched_issues": "none"
+    },
+    "W6": {
+     "matched_issues": {
+      "I10": "yes"
+     }
+    },
+    "W7": {
+     "matched_issues": {
+      "I9": "partial"
+     }
+    },
+    "W8": {
+     "matched_issues": {
+      "I4": "partial"
+     }
+    },
+    "W9": {
+     "matched_issues": "none"
+    },
+    "W10": {
+     "matched_issues": "none"
+    }
+   },
+   "metrics": {
+    "partial=0": {
+     "top3_recall": 0.46153846153846156,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.5384615384615384,
+     "full_recall_consensus": 0.6,
+     "full_recall_weighted_by_n_reviewers": 0.5789473684210527,
+     "precision": 0.5
+    },
+    "partial=0.5": {
+     "top3_recall": 0.5384615384615384,
+     "top3_recall_consensus": 0.7,
+     "full_recall": 0.6538461538461539,
+     "full_recall_consensus": 0.7,
+     "full_recall_weighted_by_n_reviewers": 0.6842105263157895,
+     "precision": 0.6
+    },
+    "partial=1": {
+     "top3_recall": 0.6153846153846154,
+     "top3_recall_consensus": 0.8,
+     "full_recall": 0.7692307692307693,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted_by_n_reviewers": 0.7894736842105263,
+     "precision": 0.7
+    }
+   },
+   "human_baseline": {
+    "per_reviewer": {
+     "R1": {
+      "targets": [
+       "I1",
+       "I10",
+       "I11",
+       "I12",
+       "I13",
+       "I2",
+       "I4",
+       "I5",
+       "I6",
+       "I7",
+       "I8",
+       "I9"
+      ],
+      "ai_top3_recall": 0.5833333333333334,
+      "ai_full_recall": 0.7083333333333334,
+      "human_top3_recall": 0.16666666666666666,
+      "human_full_recall": 0.25
+     },
+     "R2": {
+      "targets": [
+       "I1",
+       "I10",
+       "I11",
+       "I12",
+       "I13",
+       "I2",
+       "I3",
+       "I4",
+       "I5",
+       "I7"
+      ],
+      "ai_top3_recall": 0.6,
+      "ai_full_recall": 0.7,
+      "human_top3_recall": 0.2,
+      "human_full_recall": 0.2
+     },
+     "R3": {
+      "targets": [
+       "I1",
+       "I12",
+       "I13",
+       "I2",
+       "I3",
+       "I4",
+       "I5",
+       "I6",
+       "I7",
+       "I8",
+       "I9"
+      ],
+      "ai_top3_recall": 0.5454545454545454,
+      "ai_full_recall": 0.5909090909090909,
+      "human_top3_recall": 0.18181818181818182,
+      "human_full_recall": 0.18181818181818182
+     },
+     "R4": {
+      "targets": [
+       "I1",
+       "I10",
+       "I11",
+       "I2",
+       "I3",
+       "I4",
+       "I5",
+       "I6",
+       "I7",
+       "I8",
+       "I9"
+      ],
+      "ai_top3_recall": 0.5,
+      "ai_full_recall": 0.6363636363636364,
+      "human_top3_recall": 0.18181818181818182,
+      "human_full_recall": 0.36363636363636365
+     }
+    },
+    "mean_ai_top3_recall": 0.5571969696969696,
+    "mean_ai_full_recall": 0.6589015151515152,
+    "mean_human_top3_recall": 0.18257575757575759,
+    "mean_human_full_recall": 0.24886363636363637
+   }
+  }
+ }
+}

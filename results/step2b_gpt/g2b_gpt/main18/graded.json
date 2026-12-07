@@ -1,0 +1,1141 @@
+{
+ "paper": "main18",
+ "grader_notes": "Top-3 items are each review's explicit 'Top 3' complaints; each is graded together with the weakness(es) it cites (Z1, Z2 by 'See weakness N'; Z3 by the sections it cites: T1->W1+W3, T2->W2, T3->W5). Full list = numbered weaknesses W1..Wn. Precision = mean over full-list items of best level (yes=1, partial=0.5).",
+ "reviews": {
+  "Z1": {
+   "top3_items": {
+    "T1": {
+     "cites": [
+      "W1"
+     ],
+     "matches": {
+      "I7": "yes",
+      "I6": "partial"
+     }
+    },
+    "T2": {
+     "cites": [
+      "W2"
+     ],
+     "matches": {
+      "I10": "yes",
+      "I6": "partial",
+      "I11": "partial"
+     }
+    },
+    "T3": {
+     "cites": [
+      "W3"
+     ],
+     "matches": {
+      "I9": "partial"
+     }
+    }
+   },
+   "full_items": {
+    "W1": {
+     "I7": "yes",
+     "I6": "partial"
+    },
+    "W2": {
+     "I10": "yes",
+     "I6": "partial",
+     "I11": "partial"
+    },
+    "W3": {
+     "I9": "partial"
+    },
+    "W4": {
+     "I5": "yes"
+    },
+    "W5": {
+     "I6": "partial",
+     "I11": "partial"
+    },
+    "W6": {
+     "I8": "yes"
+    },
+    "W7": "none",
+    "W8": {
+     "I3": "partial"
+    },
+    "W9": "none",
+    "W10": {
+     "I2": "partial"
+    },
+    "W11": "none",
+    "W12": "none"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W10",
+      "level": "partial",
+      "reason": "asks which suites/seeds chose layer and anchor count; does not flag tuning-evaluation overlap"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "transfer/robustness claims exceed four tabletop tasks; not backbone/embodiment robustness of the design"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "30 binary trials per physical task, no intervals; asks paired intervals"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "W1: questions whether a generic high-variance prior explains gains; touches but does not name the correlational-evidence/mechanism point"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "questions whether a generic high-variance prior explains gains; touches but does not name the correlational-evidence/mechanism point"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W1: FFN-specific benefit unclear: deep PCA vs learned queries small gap, retention differs, random-noise anchors"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "FFN-specific benefit unclear: deep PCA vs learned queries small gap, retention differs, random-noise anchors"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "speedup measured only on LIBERO-Long/OFT; asks pi0.5 timings"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "W3: LightVLA comparison concerns in simulation (single operating point), not the missing trainable baseline on real robot"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "LightVLA comparison concerns in simulation (single operating point), not the missing trainable baseline on real robot"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "W2: Lemma 1 span can be whole residual space; theory does not validate PCA ranking vs action sensitivity"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Lemma 1 span can be whole residual space; theory does not validate PCA ranking vs action sensitivity"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "W2: notes finite token removal modeled via one deep state; asks local approximation error, not large-subset predictiveness directly"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "notes finite token removal modeled via one deep state; asks local approximation error, not large-subset predictiveness directly"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.3182,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.5909,
+    "full_recall_consensus": 0.5,
+    "full_recall_weighted_by_n_reviewers": 0.5769,
+    "precision": 0.5,
+    "n_items": 12
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.1818,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.3636,
+     "full_recall_consensus": 0.0,
+     "full_recall_weighted_by_n_reviewers": 0.3077,
+     "precision": 0.3333,
+     "n_items": 12
+    },
+    "partial_1": {
+     "top3_recall": 0.4545,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8182,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8462,
+     "precision": 0.6667,
+     "n_items": 12
+    }
+   }
+  },
+  "Z2": {
+   "top3_items": {
+    "T1": {
+     "cites": [
+      "W1",
+      "W2"
+     ],
+     "matches": {
+      "I6": "yes",
+      "I11": "partial",
+      "I10": "yes"
+     }
+    },
+    "T2": {
+     "cites": [
+      "W3"
+     ],
+     "matches": {
+      "I7": "yes"
+     }
+    },
+    "T3": {
+     "cites": [
+      "W4",
+      "W5"
+     ],
+     "matches": {
+      "I9": "partial",
+      "I4": "yes",
+      "I8": "yes",
+      "I3": "partial",
+      "I5": "partial"
+     }
+    }
+   },
+   "full_items": {
+    "W1": {
+     "I6": "partial",
+     "I11": "partial"
+    },
+    "W2": {
+     "I10": "yes",
+     "I6": "yes",
+     "I11": "partial"
+    },
+    "W3": {
+     "I7": "yes"
+    },
+    "W4": {
+     "I9": "partial"
+    },
+    "W5": {
+     "I4": "yes",
+     "I8": "yes",
+     "I3": "partial",
+     "I5": "partial"
+    },
+    "W6": {
+     "I2": "yes"
+    },
+    "W7": {
+     "I5": "yes"
+    },
+    "W8": {
+     "I1": "yes"
+    },
+    "W9": "none"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "code availability inconsistent (supplement vs will be submitted); identify released code"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "layer 27 and K=50 chosen on LIBERO-Long which is also reported; no held-out split"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "W5: plug-and-play claims from one arm/four tasks; not backbone/design robustness specifically"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "plug-and-play claims from one arm/four tasks; not backbone/design robustness specifically"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "W5: Meta-World trade-off (46.0 vs 54.0 Very Hard) contradicts broad claims; scope claims"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Meta-World trade-off (46.0 vs 54.0 Very Hard) contradicts broad claims; scope claims"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "W5: notes only four physical tasks; not the statistical-reporting point"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Table 3 means not from 30 binary trials; asks counts and paired intervals"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W2: Sec 5 'intrinsic manipulation intents' claim not supported; conditional bound only"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Sec 5 'intrinsic manipulation intents' claim not supported; conditional bound only"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "W3: isolate FFN prior vs learned queries (94.6 vs 93.4), retention and layout confounds"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "isolate FFN prior vs learned queries (94.6 vs 93.4), retention and layout confounds"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "W5: timing only single LIBERO-Long forward passes; pi0.5 robot loop latency unreported"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "timing only single LIBERO-Long forward passes; pi0.5 robot loop latency unreported"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "W4: LightVLA single native point in simulation; not the real-robot baseline gap"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "LightVLA single native point in simulation; not the real-robot baseline gap"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W2: span may be entire residual space; no evidence leading weight-PCA directions align with action Jacobian"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "span may be entire residual space; no evidence leading weight-PCA directions align with action Jacobian"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "W1: asks whether agreement predicts closed-loop success with deployed masks; near large-subset predictiveness"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "asks whether agreement predicts closed-loop success with deployed masks; near large-subset predictiveness"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.6364,
+    "top3_recall_consensus": 1.0,
+    "full_recall": 0.8636,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.8846,
+    "precision": 0.7778,
+    "n_items": 9
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.4545,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.7273,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7692,
+     "precision": 0.6667,
+     "n_items": 9
+    },
+    "partial_1": {
+     "top3_recall": 0.8182,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 1.0,
+     "precision": 0.8889,
+     "n_items": 9
+    }
+   }
+  },
+  "Z3": {
+   "top3_items": {
+    "T1": {
+     "cites": [
+      "W1",
+      "W3"
+     ],
+     "matches": {
+      "I10": "yes",
+      "I6": "yes",
+      "I11": "yes"
+     }
+    },
+    "T2": {
+     "cites": [
+      "W2"
+     ],
+     "matches": {
+      "I7": "yes",
+      "I9": "partial"
+     }
+    },
+    "T3": {
+     "cites": [
+      "W5"
+     ],
+     "matches": {
+      "I8": "yes",
+      "I3": "yes"
+     }
+    }
+   },
+   "full_items": {
+    "W1": {
+     "I10": "yes",
+     "I6": "yes",
+     "I11": "partial"
+    },
+    "W2": {
+     "I7": "yes",
+     "I9": "partial"
+    },
+    "W3": {
+     "I11": "yes",
+     "I6": "partial"
+    },
+    "W4": {
+     "I2": "yes"
+    },
+    "W5": {
+     "I8": "yes",
+     "I3": "yes"
+    },
+    "W6": {
+     "I7": "partial"
+    },
+    "W7": {
+     "I5": "yes"
+    },
+    "W8": {
+     "I6": "partial"
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "layer 27 and 50 anchors justified on LIBERO-Long with no independent tuning split"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "W5: Appendix A variation across architectures/embodiments vs plug-and-play claim; scope to evaluated settings"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Appendix A variation across architectures/embodiments vs plug-and-play claim; scope to evaluated settings"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "physical 2.5-point advantage over 30 trials; no intervals, aggregation unspecified"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W1: no empirical bridge from PCA directions/scorer to action sensitivity; the review's Top-3 #1 frames this as the claimed action-specific mechanism lacking direct validation"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "no empirical bridge from PCA directions/scorer to action sensitivity; the review's Top-3 #1 frames this as the claimed action-specific mechanism lacking direct validation"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "W2: FFN initialization benefit unclear; Table 4 learned-query comparison retention shifts"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "FFN initialization benefit unclear; Table 4 learned-query comparison retention shifts"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "W5: Table 9 times only LIBERO-Long forward pass; robot (pi0.5) timing unmeasured"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Table 9 times only LIBERO-Long forward pass; robot (pi0.5) timing unmeasured"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "W2: LightVLA matched comparison asked in simulation, not real robot"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "LightVLA matched comparison asked in simulation, not real robot"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W1: lemma span full-rank; no bridge from PCA directions to assumed action-sensitive subspace"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "lemma span full-rank; no bridge from PCA directions to assumed action-sensitive subspace"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W3: single-token/dense-state diagnostics; need to check which jointly retained tokens preserve action"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "single-token/dense-state diagnostics; need to check which jointly retained tokens preserve action"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.5909,
+    "top3_recall_consensus": 1.0,
+    "full_recall": 0.7727,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.8077,
+    "precision": 0.875,
+    "n_items": 8
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.5455,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.7273,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7692,
+     "precision": 0.75,
+     "n_items": 8
+    },
+    "partial_1": {
+     "top3_recall": 0.6364,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8182,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8462,
+     "precision": 1.0,
+     "n_items": 8
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11"
+    ],
+    "top3": [
+     "I1",
+     "I2",
+     "I3"
+    ],
+    "full": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6"
+    ],
+    "main": {
+     "human": {
+      "top3_recall": 0.0833,
+      "full_recall": 0.25,
+      "precision": 0.25
+     },
+     "Z1": {
+      "top3_recall": 0.5833,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.75,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.6875,
+      "precision": 0.3333,
+      "n_items": 12
+     },
+     "Z2": {
+      "top3_recall": 0.8333,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.8333,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.875,
+      "precision": 0.4444,
+      "n_items": 9
+     },
+     "Z3": {
+      "top3_recall": 0.9167,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.9167,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.9375,
+      "precision": 0.625,
+      "n_items": 8
+     }
+    },
+    "partial_0": {
+     "human": {
+      "top3_recall": 0.0,
+      "full_recall": 0.1667,
+      "precision": 0.1667
+     },
+     "Z1": {
+      "top3_recall": 0.3333,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.5,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.375,
+      "precision": 0.25,
+      "n_items": 12
+     },
+     "Z2": {
+      "top3_recall": 0.6667,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.6667,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.75,
+      "precision": 0.3333,
+      "n_items": 9
+     },
+     "Z3": {
+      "top3_recall": 0.8333,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.8333,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.875,
+      "precision": 0.5,
+      "n_items": 8
+     }
+    },
+    "partial_1": {
+     "human": {
+      "top3_recall": 0.1667,
+      "full_recall": 0.3333,
+      "precision": 0.3333
+     },
+     "Z1": {
+      "top3_recall": 0.8333,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0,
+      "precision": 0.4167,
+      "n_items": 12
+     },
+     "Z2": {
+      "top3_recall": 1.0,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0,
+      "precision": 0.5556,
+      "n_items": 9
+     },
+     "Z3": {
+      "top3_recall": 1.0,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0,
+      "precision": 0.75,
+      "n_items": 8
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I10",
+     "I11"
+    ],
+    "top3": [
+     "I7",
+     "I6",
+     "I8"
+    ],
+    "full": [
+     "I7",
+     "I6",
+     "I8",
+     "I9"
+    ],
+    "main": {
+     "human": {
+      "top3_recall": 0.1875,
+      "full_recall": 0.1875,
+      "precision": 0.5
+     },
+     "Z1": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.5,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "precision": 0.3333,
+      "n_items": 12
+     },
+     "Z2": {
+      "top3_recall": 0.5625,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.875,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.9,
+      "precision": 0.6111,
+      "n_items": 9
+     },
+     "Z3": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.75,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8,
+      "precision": 0.6875,
+      "n_items": 8
+     }
+    },
+    "partial_0": {
+     "human": {
+      "top3_recall": 0.125,
+      "full_recall": 0.125,
+      "precision": 0.25
+     },
+     "Z1": {
+      "top3_recall": 0.125,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.25,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.2,
+      "precision": 0.1667,
+      "n_items": 12
+     },
+     "Z2": {
+      "top3_recall": 0.375,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.75,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8,
+      "precision": 0.5556,
+      "n_items": 9
+     },
+     "Z3": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.75,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8,
+      "precision": 0.625,
+      "n_items": 8
+     }
+    },
+    "partial_1": {
+     "human": {
+      "top3_recall": 0.25,
+      "full_recall": 0.25,
+      "precision": 0.75
+     },
+     "Z1": {
+      "top3_recall": 0.375,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.75,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8,
+      "precision": 0.5,
+      "n_items": 12
+     },
+     "Z2": {
+      "top3_recall": 0.75,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0,
+      "precision": 0.6667,
+      "n_items": 9
+     },
+     "Z3": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.75,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8,
+      "precision": 0.75,
+      "n_items": 8
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9"
+    ],
+    "top3": [
+     "I10",
+     "I6",
+     "I11"
+    ],
+    "full": [
+     "I10",
+     "I6",
+     "I11"
+    ],
+    "main": {
+     "human": {
+      "top3_recall": 0.1111,
+      "full_recall": 0.1111,
+      "precision": 0.5
+     },
+     "Z1": {
+      "top3_recall": 0.2222,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.5556,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.5455,
+      "precision": 0.4583,
+      "n_items": 12
+     },
+     "Z2": {
+      "top3_recall": 0.6111,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.8889,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.9091,
+      "precision": 0.7778,
+      "n_items": 9
+     },
+     "Z3": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.7222,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.7727,
+      "precision": 0.8125,
+      "n_items": 8
+     }
+    },
+    "partial_0": {
+     "human": {
+      "top3_recall": 0.1111,
+      "full_recall": 0.1111,
+      "precision": 0.3333
+     },
+     "Z1": {
+      "top3_recall": 0.1111,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.3333,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.2727,
+      "precision": 0.25,
+      "n_items": 12
+     },
+     "Z2": {
+      "top3_recall": 0.4444,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.7778,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8182,
+      "precision": 0.6667,
+      "n_items": 9
+     },
+     "Z3": {
+      "top3_recall": 0.4444,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.6667,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.7273,
+      "precision": 0.625,
+      "n_items": 8
+     }
+    },
+    "partial_1": {
+     "human": {
+      "top3_recall": 0.1111,
+      "full_recall": 0.1111,
+      "precision": 0.6667
+     },
+     "Z1": {
+      "top3_recall": 0.3333,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.7778,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8182,
+      "precision": 0.6667,
+      "n_items": 12
+     },
+     "Z2": {
+      "top3_recall": 0.7778,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0,
+      "precision": 0.8889,
+      "n_items": 9
+     },
+     "Z3": {
+      "top3_recall": 0.5556,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.7778,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8182,
+      "precision": 1.0,
+      "n_items": 8
+     }
+    }
+   }
+  },
+  "note": "Targets = issues raised by the other reviewers. Rk's own issues match a target at yes if identical id, else via listed cross matches.",
+  "mean_over_reviewers": {
+   "main": {
+    "human": {
+     "top3_recall": 0.1273,
+     "full_recall": 0.1829,
+     "precision": 0.4167
+    },
+    "Z1": {
+     "top3_recall": 0.3518,
+     "full_recall": 0.6019,
+     "precision": 0.375
+    },
+    "Z2": {
+     "top3_recall": 0.669,
+     "full_recall": 0.8657,
+     "precision": 0.6111
+    },
+    "Z3": {
+     "top3_recall": 0.6389,
+     "full_recall": 0.7963,
+     "precision": 0.7083
+    }
+   },
+   "partial_0": {
+    "human": {
+     "top3_recall": 0.0787,
+     "full_recall": 0.1343,
+     "precision": 0.25
+    },
+    "Z1": {
+     "top3_recall": 0.1898,
+     "full_recall": 0.3611,
+     "precision": 0.2222
+    },
+    "Z2": {
+     "top3_recall": 0.4954,
+     "full_recall": 0.7315,
+     "precision": 0.5185
+    },
+    "Z3": {
+     "top3_recall": 0.5926,
+     "full_recall": 0.75,
+     "precision": 0.5833
+    }
+   },
+   "partial_1": {
+    "human": {
+     "top3_recall": 0.1759,
+     "full_recall": 0.2315,
+     "precision": 0.5833
+    },
+    "Z1": {
+     "top3_recall": 0.5139,
+     "full_recall": 0.8426,
+     "precision": 0.5278
+    },
+    "Z2": {
+     "top3_recall": 0.8426,
+     "full_recall": 1.0,
+     "precision": 0.7037
+    },
+    "Z3": {
+     "top3_recall": 0.6852,
+     "full_recall": 0.8426,
+     "precision": 0.8333
+    }
+   }
+  }
+ }
+}

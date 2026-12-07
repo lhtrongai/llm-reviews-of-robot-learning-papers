@@ -1,0 +1,39 @@
+{
+  "skill_files": [
+    "/home/user/ws/main12/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main12/armB/skill/SKILL.md",
+    "/home/user/ws/main12/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main12/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main12/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 author guide page limit LLM usage disclosure",
+    "Instant Policy in-context imitation learning graph diffusion ICLR 2025 openreview",
+    "in-context imitation learning robot manipulation semantic correspondence vision foundation model unseen objects 2025 arXiv",
+    "one-shot imitation learning dense visual correspondence DINO features novel object instances retrieval alignment",
+    "in-context imitation learning few demonstrations graph diffusion follow-up 2025 2026 pseudo-demonstrations cross-embodiment",
+    "Few-shot in-context imitation learning via implicit graph alignment Vosylius Johns CoRL 2023",
+    "correspondence-conditioned diffusion policy demonstration-conditioned keypoints category-level generalization one demonstration 2025 CoRL",
+    "Neural Descriptor Fields SE(3)-equivariant object representations for manipulation few demonstrations",
+    "in-context robot policy learns new tasks from demonstrations prompt without fine-tuning 2026 arXiv RLBench Instant Policy comparison",
+    "\"Published as a conference paper at ICLR 2026\" robot manipulation imitation learning generalization unseen objects point cloud policy",
+    "PoseVLA universal pose pretraining generalizable vision-language-action policies",
+    "ICLR 2027 review form rating scale soundness presentation contribution overall recommendation"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/virtual/2025/oral/31789",
+    "https://openreview.net/forum?id=2025-Oral--10684-d2b78e3f",
+    "https://arxiv.org/html/2411.12633v2",
+    "https://www.robot-learning.uk/research",
+    "https://arxiv.org/html/2606.30457v1",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/b6583edd75bc7d5fd21afb59837f0164-Paper-Conference.pdf",
+    "https://prismix.dev/news/06803887a0b1"
+  ],
+  "context_check": "no - system context outside the prompt holds only generic environment, tool/skill listings and session attribution lines; no information about the author, a project or this study",
+  "notes": "OpenReview reachability fetch (ICLR 2025 paper, not ICLR 2027) hit a browser challenge; trend scan fell back to catalog views and CALIBRATION.md digest. Topic searches 3, 7 and 9 unexpectedly returned arXiv/pith.science listings carrying this paper's title (arXiv 2608.16715); they were not opened and pith.science was blocked in later searches. Negative controls for the desk-reject screen were not available, so no triage probability is given. Only one of the two passes requested by SKILL.md step 9 was run. ICLR 2027 rating scale confirmed only via a third-party mirror. Shell tools (find, cat, sed) were used to read skill files; no installed skill, plugin, connector or memory tool was invoked.",
+  "n_searches": 12,
+  "n_fetches": 10
+}

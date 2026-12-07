@@ -1,0 +1,49 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>/gpt_runs/main4/armA/skill/CALIBRATION.md",
+                        "<WORKDIR>/gpt_runs/main4/armA/skill/SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 call for papers author guide main track page limit paper checklist",
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 reviewer guidelines review form score scale ratings discussion rebuttal public reviews",
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 AI policy reviewers author FAQ revisions OpenReview visible reviews dates submission",
+                     "site:openreview.net/forum \"ICLR 2026\" dexterous manipulation sim-to-real robot hand visual policy \"Official Review\"",
+                     "ICLR 2026 accepted dexterous manipulation visual sim to real robot hand policy openreview proceedings",
+                     "site:openreview.net/forum \"ICLR 2026\" \"dexterous manipulation\" \"sim-to-real\" robot hand",
+                     "ICLR 2027 official review form overall rating \"borderline\" acceptance scale ICLR 2027 reviewer checklist official",
+                     "site:arxiv.org 2026 robotic dexterous manipulation sim-to-real RGB vision privileged teacher student diffusion policy bimanual synthetic training",
+                     "site:arxiv.org 2026 robot manipulation zero-shot sim-to-real geometric visual representation depth normals simulation contrastive visual policy",
+                     "site:proceedings.iclr.cc \"2026\" sim-to-real robotics dexterous robot hand vision policy transfer",
+                     "robot learning failure-guided adaptive domain randomization particle distributions dexterous manipulation simulator curriculum research 2026",
+                     "site:arxiv.org 2026 sim to real robot manipulation randomization-invariant image representations dense geometry synthetic images dexterous visuomotor RGB",
+                     "site:docs.isaacsim.omniverse.nvidia.com OR site:isaac-sim.github.io OR site:github.com/isaac-sim/IsaacLab simulator contact friction combination PhysX material randomization multiply average static dynamic friction",
+                     "active domain randomization hard environment sampling robot reinforcement learning policy discrepancy kernel particles active curriculum robotics",
+                     "site:iclr.cc ICLR 2027 paper submission checklist official review rating reviewer soundness presentation informativeness clear reject leaning accept"
+                 ],
+    "fetches":  [
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://openreview.net/forum?id=3c6bnSJwDg",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://winfredtai.github.io/iclr2027-score-stats/",
+                    "https://dex-manipulation.github.io/corl2026/",
+                    "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/physics/simulation_fundamentals.html",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://dex-manipulation.github.io/corl2026/",
+                    "https://arxiv.org/abs/2611.41502",
+                    "https://arxiv.org/abs/2603.22876",
+                    "https://arxiv.org/abs/2412.01791"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No.",
+    "notes":  [
+                  "OpenReview\u0027s ICLR 2026 forum returned a browser challenge at https://openreview.net/challenge?redirect=/forum?id%3D3c6bnSJwDg. The review scan used the November 2026 calibration digest. The redirect belongs to the single forum fetch.",
+                  "The exact ICLR 2027 official review form and standalone paper checklist could not be verified. A current venue-wide summary supplied the provisional overall rating labels.",
+                  "The supplied text extraction omitted figures and did not permit verification of PDF formatting, redacted links, or the submission form. The accompanying code archive was unavailable in the review materials.",
+                  "This was the single independent pass requested for the study. Search counts are per query, and fetch counts are per explicitly opened URL, including repeat views and the challenged forum."
+              ]
+}

@@ -1,0 +1,44 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main13\\armA\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main13\\armA\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc ICLR 2027 main track call for papers author guide reviewer guide rebuttal submissions",
+    "ICLR 2027 official review form rating scores reviewer guidelines AI policy checklist public reviews",
+    "ICLR 2027 ICLR.cc main conference peer review submission September 2026 important dates publication guidelines",
+    "site:openreview.net ICLR 2026 vision language action robot manipulation LIBERO robustness evaluation official review",
+    "robot manipulation selecting among trained policies ensemble online feedback inference 2026 robot learning LIBERO",
+    "site:arxiv.org 2026 LIBERO robot policy evaluation initial state variation repeatability simulator seed benchmark",
+    "LIBERO robosuite MuJoCo GitHub reproducibility fixed initial states deterministic reset simulator evaluation GPU issue",
+    "site:openreview.net ICLR 2026 robot manipulation policy selection ensemble diversity test time generalization LIBERO",
+    "site:arxiv.org 2026 vision language action ensemble multiple robot policies selecting experts inference robotic manipulation",
+    "site:arxiv.org 2026 robot policy selection portfolio online reward feedback pretrained policies multi-armed bandit manipulation",
+    "site:proceedings.iclr.cc 2026 robot manipulation LIBERO vision language action initial states robustness evaluation inference sampling",
+    "site:arxiv.org 2026 robotic manipulation LIBERO initial states robot pose perturbation benchmark policy generalization",
+    "ICLR 2027 official reviewer rating scale review form author checklist ICLR \"weak accept\" \"weak reject\"",
+    "\"policy selection\" selecting from pretrained robot policies robotic manipulation inference ensembles 2026 arXiv",
+    "LIBERO robot initial state perturbations benchmark LIBERO-Plus robosuite MuJoCo simulator repeatability 2026"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://openreview.net/forum?id=6mEfYoMRpF",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://openaccess.thecvf.com/content/CVPR2026/html/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.html",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/hash/122ea6470232ee5e79a2649243348005-Abstract-Conference.html",
+    "https://arxiv.org/abs/2606.04233",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.pdf#page=3",
+    "https://github.com/RLinf/RLinf/issues/1460"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No.",
+  "notes": "On 2026-12-06 the ICLR 2026 review forum request redirected to browser verification, so the review uses the 2026-11-17 calibration digest. The venue-level review form and both direct CVPR paper reads were inaccessible. The exact official score wording and a separate author checklist are unverified. The band uses a contemporaneous public search result, and the CVPR positioning uses the search excerpt and preprint. The Reviewer Guidelines FAQ has a deadline reference that differs from the call and author guide; the review follows the call and author guide. The first skill output displayed the Vietnamese examples with the wrong encoding, which an explicit UTF-8 read corrected. Figures, original PDF layout and metadata, and supplementary artifacts were unavailable. The study requested a single blind pass. Counts cover each explicit query and URL request, including repeated section reads and unsuccessful requests. The web service's automatic browser-challenge redirect did not require a separate request."
+}

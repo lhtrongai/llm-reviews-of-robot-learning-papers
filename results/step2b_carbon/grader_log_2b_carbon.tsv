@@ -1,0 +1,6 @@
+paper	grader	agent_id	tokens	duration_ms	tool_uses
+main1	opus	a21d4a3ec05227f3d	127010	253168	9
+main2	opus	aaf9bbfee8965b0cb	112192	221805	8
+main3	opus	a2879a41ad2fe94b1	92441	180956	8
+main4	opus	acf038c9b59ed0df0	130274	225313	7
+main5	opus	ab8bbe158a9ce0a08	115489	229588	10

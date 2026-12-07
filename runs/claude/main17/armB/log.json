@@ -1,0 +1,38 @@
+{
+  "skill_files": [
+    "/home/user/ws/main17/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main17/armB/skill/SKILL.md",
+    "/home/user/ws/main17/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main17/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main17/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers author guide page limit LLM use disclosure",
+    "training-free VLA inference acceleration action reuse when actions stable token pruning arXiv 2025",
+    "EfficientVLA training-free acceleration compression vision-language-action CogACT SIMPLER speedup FLOPs 28.9%",
+    "SP-VLA joint model scheduling spatio-temporal token pruning VLA acceleration",
+    "structured pruning vision-language-action model channel importance action sensitivity 2026 arXiv",
+    "openreview.net forum SP-VLA joint model scheduling token pruning ICLR 2026",
+    "Importance estimation for neural network pruning first-order Taylor expansion Molchanov",
+    "VLA-Pruner temporal-aware dual-level visual token pruning vision-language-action",
+    "ICLR 2027 review form rating scale recommendation soundness presentation contribution"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://arxiv.org/abs/2505.21200v1",
+    "https://arxiv.org/abs/2506.10100v1",
+    "https://arxiv.org/abs/2506.12723v2",
+    "https://arxiv.org/html/2602.00780v1",
+    "https://mlanthology.org/iclr/2026/li2026iclr-spvla/",
+    "https://openreview.net/forum?id=RwdGIIjPlC",
+    "https://arxiv.org/abs/2602.03782v1",
+    "https://arxiv.org/abs/2511.16449v2",
+    "https://www.iclr.cc/Conferences/2027/AreaChairGuidelines"
+  ],
+  "n_searches": 9,
+  "n_fetches": 12,
+  "context_check": "No: the system context outside this prompt contains only generic tool, skill-listing and environment configuration plus a session attribution link, with no information about the author, a project or this study.",
+  "notes": "OpenReview reachability fetch (ICLR 2026 forum, not ICLR 2027) hit a browser challenge, so the trend scan fell back to the skill's catalog views and digest. ICLR 2027 rating scale could not be verified (used the 1-4 scale recorded in CALIBRATION.md, marked UNVERIFIED). Desk-reject screen had no negative controls (none supplied; searching for others' rejected papers is forbidden), so it is reported as not discriminating; accepted-paper controls were screened at abstract level only. Step 9 second independent pass with a different model not possible in this single run. Figures were missing from paper.txt. No installed skills, connectors, memory or files outside the workspace were used."
+}

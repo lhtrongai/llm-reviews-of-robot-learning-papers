@@ -1,0 +1,39 @@
+{
+  "skill_files": [
+    "/home/user/ws/main13/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main13/armB/skill/SKILL.md",
+    "/home/user/ws/main13/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main13/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main13/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "online policy selection bandit among multiple robot policies per episode manipulation",
+    "LIBERO evaluation nondeterminism different GPU results vary OpenVLA issue",
+    "VLA models memorize LIBERO initial states benchmark perturbation LIBERO-PRO LIBERO-Plus",
+    "test-time scaling vision-language-action sampling verifier select action RoboMonkey value-guided policy steering",
+    "ensemble of robot policies trained with different seeds complementary failures switching policies imitation learning",
+    "per-instance algorithm selection reinforcement learning policies portfolio online learning which policy to deploy",
+    "Monte Carlo tree search preference optimization VLA OpenVLA LIBERO DPO",
+    "seed variance VLA fine-tuning LIBERO success rate per-episode variability evaluation reliability 2026",
+    "selecting among multiple pretrained policies at deployment robot multi-armed bandit policy library adaptation",
+    "LLM routing bandit select model per query online feedback contextual bandit router"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://api2.openreview.net/notes/search?term=vision-language-action%20policy&group=ICLR.cc/2026/Conference&limit=10",
+    "https://api2.openreview.net/notes/search?term=VLA%20test-time%20selection%20LIBERO&group=ICLR.cc/2026/Conference&limit=15",
+    "https://api2.openreview.net/notes?forum=o3HYrfai5D",
+    "https://api2.openreview.net/notes?forum=UD4Rw8MOEK",
+    "https://raw.githubusercontent.com/moojink/openvla-oft/main/LIBERO.md",
+    "https://arxiv.org/pdf/1701.08810",
+    "https://arxiv.org/pdf/2608.17929",
+    "https://api2.openreview.net/notes/search?term=VLA%20test-time%20selection%20LIBERO&group=ICLR.cc/2026/Conference&limit=15"
+  ],
+  "context_check": "no - system context outside the prompt holds only generic environment/tool information (working directory, date, platform, commit-attribution template, tool instructions), no information about the author, a project or this study",
+  "notes": "OpenReview per-forum review notes (ICLR 2026 forums only) returned client_error on 2 of 2 attempts; per skill, stopped retrying and fell back to catalog views and CALIBRATION digest. The ICLR 2026 search URL was fetched twice (second time to read control abstracts), counted as 2 fetches. No ICLR 2027 OpenReview page was opened. ICLR 2027 numeric rating scale not found on fetched pages; 1-4 scale taken from CALIBRATION.md and marked UNVERIFIED. Desk-reject screen had no negative controls (none supplied, searching others' desk rejections forbidden), so reported as not discriminating. Step 9 (two independent passes) not possible in a single run. Figures missing from paper.txt so figure content could not be checked.",
+  "n_searches": 10,
+  "n_fetches": 12
+}

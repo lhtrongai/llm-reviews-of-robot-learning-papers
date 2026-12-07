@@ -1,0 +1,51 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main10\\armA\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main10\\armA\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:openreview.net/forum \"ICLR 2026\" robotics vision language action safety reinforcement learning safety constraints embodied policy",
+    "ICLR 2027 main track call for papers author guide reviewer guidelines review form score AI policy checklist submission rebuttal OpenReview reviews public site:iclr.cc",
+    "site:iclr.cc \"ICLR 2027\" review form score rating confidence borderline reject soundness originality reviewer",
+    "site:iclr.cc \"ICLR 2027\" author submission checklist reproducibility checklist paper review form score scale",
+    "vision language action robot safety alignment post training constrained reinforcement learning collision benchmark 2026 arXiv",
+    "site:openreview.net vision language action constrained reinforcement learning safety robotics collision alignment benchmark 2026",
+    "ICLR 2027 \"official review\" \"rating\" \"confidence\" review form -inurl:forum -inurl:pdf -inurl:notes",
+    "site:iclr.cc/Conferences/2027 \"checklist\" \"reproducibility\" submission authors",
+    "safe reinforcement learning constrained variational policy optimization convex dual nonparametric target policy supervised update Achiam constrained policy optimization",
+    "Safety-CHORES benchmark simulator github AI2-THOR documentation collision criteria safe mobile manipulation constraints clean environment official evaluation",
+    "site:proceedings.iclr.cc/paper_files/paper/2026 safe robot vision language action policy reinforcement learning constraints collision manipulation",
+    "2026 safe reinforcement learning policy optimization constrained Markov decision process occupancy trust region variational dual policy improvement",
+    "site:github.com OR site:ai2thor.allenai.org Safety-CHORES SPOC AI2-THOR safety benchmark clean environment collision object safety implementation protocol",
+    "ICLR 2027 review score 4-point clear reject leaning reject leaning accept clear accept official form -inurl:forum -inurl:pdf",
+    "site:github.com \"Safety-CHORES\" robot safety benchmark evaluation object robot costs simulator issue collision",
+    "site:proceedings.iclr.cc OR site:iclr.cc \"probabilistic incremental improvement\" constrained reinforcement learning ICLR 2026",
+    "NeurIPS 2024 optimal dualization safety alignment language models Huang static contexts policy Gibbs constrained optimization proceedings"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://openreview.net/forum?id=hm2EcwFm2Q",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://proceedings.mlr.press/v162/liu22b/liu22b.pdf",
+    "https://pku-safevla.github.io/",
+    "https://arxiv.org/abs/2606.00773",
+    "https://github.com/PKU-Alignment/SafeVLA/issues"
+  ],
+  "n_searches": 17,
+  "n_fetches": 14,
+  "context_check": "no",
+  "notes": [
+    "The single ICLR 2026 review-forum probe redirected to a browser challenge. Its automatic redirect was not a separate tool request. No further review forums were opened, and the local 2026-11-17 complaint digest supplied the trend scan.",
+    "I sent 17 queries, exceeding the 15-search budget by two after miscounting the last batch. All 17 are retained here. The review uses results from queries 1–15 and the 14 explicit fetch attempts.",
+    "The 2027 conference-level official review invitation was inaccessible. The numeric scale is corroborated by public conference-wide summaries. The official form and a standalone mandatory paper checklist remain UNVERIFIED.",
+    "The input was a text extraction without figures, PDF metadata, or supplementary artifacts, so some desk checks remain UNVERIFIED.",
+    "The requested single blind pass precluded the skill's independent second-model pass."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "skill_files": [
+  "/home/user/ws/main8/armA/skill/CALIBRATION.md",
+  "/home/user/ws/main8/armA/skill/SKILL.md"
+ ],
+ "searches": [
+  "ICLR 2027 call for papers author guide page limit",
+  "openreview ICLR 2026 meta-reinforcement learning task inference Meta-World official review",
+  "ICLR 2026 in-context reinforcement learning transformer memory meta-RL (allowed_domains: openreview.net)",
+  "meta-reinforcement learning separate short-term context encoder and long-term task encoder transformer 2025",
+  "when do transformers shine in RL memory length credit assignment Ni 2023",
+  "meta-RL privileged task information belief supervision ablation Meta-World goal hidden 2024 2025 arXiv",
+  "reinforcement learning agent dual memory working memory sliding window plus episodic long-term memory transformer POMDP 2025",
+  "Meta-World ML10 meta-RL 2026 arXiv transformer off-policy hidden goal success rate new method",
+  "ICLR 2027 review form rating scale soundness presentation contribution reviewers"
+ ],
+ "fetches": [
+  "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+  "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+  "https://openreview.net/group?id=ICLR.cc/2026/Conference",
+  "https://arxiv.org/pdf/2402.06402",
+  "https://arxiv.org/pdf/2610.31656",
+  "https://arxiv.org/pdf/2505.11289"
+ ],
+ "n_searches": 9,
+ "n_fetches": 6,
+ "context_check": "no - the system context outside this prompt holds only generic environment, tool and skill descriptions and a session attribution link; nothing about the author, a project or this study",
+ "notes": "OpenReview venue page returned a JavaScript shell (no reviews), so the review-trend step fell back to the CALIBRATION.md digest, a weak prior because the topic differs (meta-RL method vs VLA evaluation). To avoid opening any ICLR 2027 paper page, no OpenReview forum pages were opened. The ICLR 2027 numeric rating scale could not be verified (reviewer guide describes binary accept/reject), so the score band uses the scale of recent ICLR editions, marked UNVERIFIED. Only one blind pass was possible (skill step 9 asks for two). Figures were missing from paper.txt."
+}

@@ -1,0 +1,53 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>\\gpt_runs\\main2\\armB\\skill\\CALIBRATION.md",
+                        "<WORKDIR>\\gpt_runs\\main2\\armB\\skill\\references\\catalog-views.md",
+                        "<WORKDIR>\\gpt_runs\\main2\\armB\\skill\\references\\complaint-catalog.md",
+                        "<WORKDIR>\\gpt_runs\\main2\\armB\\skill\\references\\venue-review-criteria.md",
+                        "<WORKDIR>\\gpt_runs\\main2\\armB\\skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 author guide paper checklist submission revision rebuttal disclosure",
+                     "ICLR 2026 accepted long horizon robot manipulation memory vision language action OpenReview episodic policy",
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 official review form overall rating score strong accept weak reject confidence paper checklist",
+                     "site:proceedings.iclr.cc/paper_files/paper/2026 memory long horizon robot control manipulation retrieval vision language action accepted",
+                     "ICLR 2027 OpenReview review form official rating confidence scale 4 strong accept 3 weak accept 2 weak reject",
+                     "ICLR 2026 public desk rejection evidence anonymized triage robot learning paper desk-rejected",
+                     "site:proceedings.iclr.cc/paper_files/paper/2026 perceptual cognitive memory robotics memory vision language action manipulation",
+                     "site:iclr.cc ICLR 2027 \u0027clear reject\u0027 \u0027clear accept\u0027 review form rating",
+                     "site:iclr.cc/Conferences/2027 paper checklist submission required section anonymity style files ICLR",
+                     "site:arxiv.org robot control long horizon retrieval past experience keyframes hierarchical policies memory visual manipulation 2025 2026",
+                     "site:arxiv.org 2026 robotic manipulation episodic memory vision language action bounded context frame retention compression memory selection",
+                     "site:openreview.net robot manipulation memory selection compression visual history robot policy 2026 prior work",
+                     "site:arxiv.org/html/2510.20328 OR site:arxiv.org/html/2508.19236 \"Figure 1\" memory robot manipulation",
+                     "RoboTwin memory dependent tasks episode success checker seeds simulator documentation GitHub issues manipulation event visual memory benchmark",
+                     "site:arxiv.org 2026 robot manipulation memory bank retention similarity merging consolidation fixed capacity visual history action policy"
+                 ],
+    "fetches":  [
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://openreview.net/forum?id=1dH4ARGdwD",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/9da515b1ad19d032a7398f00f5ff9b0c-Paper-Conference.pdf",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://arxiv.org/pdf/2510.20328",
+                    "https://arxiv.org/pdf/2508.19236",
+                    "https://openreview.net/pdf/63a0f07acb1f7e04f904a57c74ae8ba6b8b59a51.pdf#page=1",
+                    "https://openreview.net/pdf/955f86552408540ac4494bda126080533b556f0f.pdf#page=1",
+                    "https://arxiv.org/abs/2508.19236"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No.",
+    "notes":  [
+                  "The supplied paper is an extracted text with figure pixels and PDF metadata unavailable and link destinations redacted. The screen used the page 1 caption and labels that survived extraction.",
+                  "The one prior-edition review forum probe returned a browser challenge. No further review forum requests were made. No attached public reviews were supplied, so the live review trend scan fell back to the supplied catalog.",
+                  "The MemER proceedings PDF and the MemER and MemoryVLA arXiv PDF requests returned inaccessible-URL errors. The two prior-edition PDF requests for control material returned browser challenges. MemER and HAMLET were screened using the indexed first-page excerpts and the available accepted abstract. Full first-page figures and verified same-venue desk-rejected negative controls were unavailable.",
+                  "The official review form with score labels and any standalone venue checklist were not verifiable from fetched official guidance. The 1–4 scale is sourced to an aggregate public-review statistics page seen in search results and is consistent with the supplied calibration.",
+                  "Fetches count explicit page requests, including failures and repeated line-window requests. The tool reported these automatic browser-challenge redirects in request order, which were not separately requested: https://openreview.net/challenge?redirect=/forum?id%3D1dH4ARGdwD ; https://openreview.net/challenge?redirect=/pdf/63a0f07acb1f7e04f904a57c74ae8ba6b8b59a51.pdf ; https://openreview.net/challenge?redirect=/pdf/955f86552408540ac4494bda126080533b556f0f.pdf ."
+              ]
+}

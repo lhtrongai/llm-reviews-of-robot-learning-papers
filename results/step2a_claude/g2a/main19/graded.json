@@ -1,0 +1,1490 @@
+{
+  "paper": "main19",
+  "grader_note": "Graded per RUBRIC.md using only issues.json and X*.md. Levels: yes=1, partial=0.5, no=0. Top-3 items are the review's explicit Top 3 complaints; each is graded on its own text plus the weaknesses it explicitly cites.",
+  "issues": [
+    {
+      "id": "I1",
+      "n_reviewers": 3,
+      "issue": "The components are validated in separate studies, so the integrated persistent-adaptation loop across sequential deployment windows, and its claimed deployment value, is never tested."
+    },
+    {
+      "id": "I2",
+      "n_reviewers": 3,
+      "issue": "All evidence comes from synthetic or simulated settings (known window boundaries, simulator features, kinematic replay, a saturated Shadow Hand diagnostic) with no real-robot or validated high-fidelity deployment."
+    },
+    {
+      "id": "I3",
+      "n_reviewers": 2,
+      "issue": "The finite-step guarantee relies on gradient-error and smoothness/curvature bounds that are never calibrated from noisy finite data (experiments use analytic gradients), so certificate decisions are not shown to be trustworthy in deployment."
+    },
+    {
+      "id": "I4",
+      "n_reviewers": 2,
+      "issue": "Loop burden and certificate decisions depend on the choice of anchor and macro-state discretization, with no operational rule, invariance check or sensitivity analysis."
+    },
+    {
+      "id": "I5",
+      "n_reviewers": 1,
+      "issue": "The certificate guarantees descent in loop losses rather than task failure risk, and the contact experiments lack explicit failure checks and do not instantiate the certified-set theorem."
+    },
+    {
+      "id": "I6",
+      "n_reviewers": 1,
+      "issue": "The AI-use disclosure may be incomplete because it does not say whether generative AI was used for the figures."
+    },
+    {
+      "id": "I7",
+      "n_reviewers": 1,
+      "issue": "The main metric, absence of loop regression, is expected by construction because MGDA common-descent directions avoid regression under exact gradients and small steps."
+    },
+    {
+      "id": "I8",
+      "n_reviewers": 1,
+      "issue": "The certificate is essentially classical MGDA, and the experiments validate known multiobjective-optimization properties without showing an advantage of the loop-to-scope framework over standard MGDA."
+    },
+    {
+      "id": "I9",
+      "n_reviewers": 1,
+      "issue": "The gain over PCGrad is small in the 8-dimensional setting and the 2-dimensional gain partly comes from abstaining rather than repairing."
+    },
+    {
+      "id": "I10",
+      "n_reviewers": 1,
+      "issue": "Scope selection always picks the largest scope, so the claimed adaptation-cost savings relative to fixed-scope baselines are never shown."
+    },
+    {
+      "id": "I11",
+      "n_reviewers": 1,
+      "issue": "The presentation is poorly organized and Figures 1 and 2 are too blurry to convey the ideas."
+    },
+    {
+      "id": "I12",
+      "n_reviewers": 1,
+      "issue": "Comparisons with other representative multi-objective optimization methods such as CAGrad are missing."
+    },
+    {
+      "id": "I13",
+      "n_reviewers": 1,
+      "issue": "No practical rule is given for choosing the trust-region metric M and radius rmax."
+    }
+  ],
+  "consensus_issue_ids": [
+    "I1",
+    "I2",
+    "I3",
+    "I4"
+  ],
+  "reviews": {
+    "X1": {
+      "top3_note": "Explicit Top 3 section; each Top-3 item graded on its text plus the W items it cites.",
+      "n_weaknesses": 12,
+      "items": {
+        "top3": [
+          {
+            "id": "T1",
+            "title": "No integrated end-to-end evaluation; certificate absent from control experiments; cost-ordered escalation always picks largest scope",
+            "cites": [
+              "W1",
+              "W8"
+            ],
+            "matched_issues": {
+              "I1": {
+                "level": "yes",
+                "reason": "Names the component-only evaluation and absent end-to-end run."
+              },
+              "I10": {
+                "level": "yes",
+                "reason": "Cost-ordered escalation always picks the largest scope (cites W8)."
+              },
+              "I5": {
+                "level": "partial",
+                "reason": "Via W1: certificate not used in the contact scorer, without the task-failure-risk point."
+              }
+            }
+          },
+          {
+            "id": "T2",
+            "title": "Limited novelty: certificate is MGDA plus standard descent lemma with uncalibrated constants; kernel result near-tautological; CAGrad/Nash-MTL/MoCo comparisons",
+            "cites": [
+              "W2",
+              "W3"
+            ],
+            "matched_issues": {
+              "I8": {
+                "level": "yes",
+                "reason": "Certificate is MGDA; asks what is new beyond applying MGDA."
+              },
+              "I3": {
+                "level": "yes",
+                "reason": "Uncalibrated robustness constants (eps, L)."
+              },
+              "I7": {
+                "level": "yes",
+                "reason": "Kernel result near-tautological by construction."
+              },
+              "I12": {
+                "level": "yes",
+                "reason": "Expects requests for CAGrad comparison."
+              },
+              "I9": {
+                "level": "partial",
+                "reason": "Via W3: 2-D gain from abstention, no mention of modest 8-D gain over PCGrad."
+              }
+            }
+          },
+          {
+            "id": "T3",
+            "title": "Toy/synthetic environments, no external baselines, method loses to always-global; Isaac Sim and hardware replays not evidence",
+            "cites": [
+              "W4",
+              "W5"
+            ],
+            "matched_issues": {
+              "I2": {
+                "level": "yes",
+                "reason": "Synthetic/toy environments only; replays are not evidence."
+              }
+            }
+          }
+        ],
+        "full": [
+          {
+            "id": "W1",
+            "severity": "MAJOR",
+            "title": "Method never evaluated as a whole; certificate never used in any control experiment; Algorithm 2 never run across windows",
+            "matched_issues": {
+              "I1": {
+                "level": "yes",
+                "reason": "Says the full multi-window controller (Alg. 2) is never executed and the studies are component evaluations."
+              },
+              "I5": {
+                "level": "partial",
+                "reason": "Notes contact scorer does not compute repairability / use the certificate, but not the loop-loss vs task-failure-risk gap."
+              }
+            }
+          },
+          {
+            "id": "W2",
+            "severity": "MAJOR",
+            "title": "Certificate is MGDA plus textbook descent lemma; epsilon and L never estimated",
+            "matched_issues": {
+              "I8": {
+                "level": "yes",
+                "reason": "States the margin is the classical MGDA min-norm problem and not shown to outperform MGDA."
+              },
+              "I3": {
+                "level": "yes",
+                "reason": "States epsilon and L are never estimated so the certificate is MGDA with eps=0; asks for valid estimates from noisy gradients."
+              }
+            }
+          },
+          {
+            "id": "W3",
+            "severity": "MAJOR",
+            "title": "Kernel experiment near-tautological; 2-D gain via abstention; CAGrad/Nash-MTL/MoCo baselines missing",
+            "matched_issues": {
+              "I7": {
+                "level": "yes",
+                "reason": "100% all-improve is a property of MGDA by construction at small radius."
+              },
+              "I8": {
+                "level": "yes",
+                "reason": "Says the kernel result validates MGDA properties, not the framework."
+              },
+              "I12": {
+                "level": "yes",
+                "reason": "Names CAGrad (and Nash-MTL, MoCo) as missing baselines in the kernel study."
+              },
+              "I9": {
+                "level": "partial",
+                "reason": "Notes the 2-D result comes from abstention, but not the modest 8-D gain over PCGrad."
+              },
+              "I3": {
+                "level": "partial",
+                "reason": "Mentions the realistic regime has noisy estimated gradients, but focus is baselines/tautology."
+              }
+            }
+          },
+          {
+            "id": "W4",
+            "severity": "MAJOR",
+            "title": "No external adaptation/continual-RL baselines; all environments toy/synthetic; Isaac Sim and hardware frames non-evidential",
+            "matched_issues": {
+              "I2": {
+                "level": "yes",
+                "reason": "All evidence from synthetic kernels/sim; Isaac Sim replay and hardware frames add no quantitative evidence."
+              }
+            }
+          },
+          {
+            "id": "W5",
+            "severity": "MAJOR",
+            "title": "Method does not beat simple baselines (fixed global wins contact); scope confounded; router gap built into generator with given features",
+            "matched_issues": {
+              "I2": {
+                "level": "partial",
+                "reason": "Notes router features are supplied by a designed generator (part of I2's synthetic settings), not the real-robot gap."
+              }
+            }
+          },
+          {
+            "id": "W6",
+            "severity": "MAJOR",
+            "title": "Burden validity as failure measure weak; depends on abstraction, anchor, leakage; PointMass result circular",
+            "matched_issues": {
+              "I4": {
+                "level": "yes",
+                "reason": "Burden depends on macro-state abstraction and anchor choice; asks for sensitivity to abstraction resolution and anchor."
+              },
+              "I5": {
+                "level": "partial",
+                "reason": "Questions burden as a measure of failure (rewards fast failure), close to loop loss vs task failure risk, without the contact failure-check point."
+              }
+            }
+          },
+          {
+            "id": "W7",
+            "severity": "MAJOR",
+            "title": "Scalability and gradient estimation unaddressed; all gradients from known/differentiable kernels",
+            "matched_issues": {
+              "I3": {
+                "level": "yes",
+                "reason": "Gradients come from known kernels; asks how gradient-estimation error affects certificate decisions."
+              }
+            }
+          },
+          {
+            "id": "W8",
+            "severity": "MAJOR",
+            "title": "Cost-ordered scope escalation always picks largest scope; no cost savings",
+            "matched_issues": {
+              "I10": {
+                "level": "yes",
+                "reason": "Same point: selector always picks the largest scope, no adaptation-cost savings shown."
+              }
+            }
+          },
+          {
+            "id": "W9",
+            "severity": "MINOR",
+            "title": "Persistent-value formulation loosely connected to certificate; trivial theory; plasticity literature missing",
+            "matched_issues": {
+              "I1": {
+                "level": "partial",
+                "reason": "Says nothing connects certified repair to future adaptation options, a theory-level version of the untested integrated loop."
+              }
+            }
+          },
+          {
+            "id": "W10",
+            "severity": "MINOR",
+            "title": "Presentation and clarity: defensive text, appendix mixes executed and proposed designs, terminology",
+            "matched_issues": {
+              "I11": {
+                "level": "partial",
+                "reason": "Criticises organization of the paper but not the blurry Figures 1-2."
+              }
+            }
+          },
+          {
+            "id": "W11",
+            "severity": "MINOR",
+            "title": "Statistical reporting issues (n=5, one-sided tests, overlapping shift families)",
+            "matched_issues": "none"
+          },
+          {
+            "id": "W12",
+            "severity": "MINOR",
+            "title": "Missing related work (CAGrad, Nash-MTL, MoCo, HCPI, plasticity)",
+            "matched_issues": {
+              "I12": {
+                "level": "partial",
+                "reason": "Lists CAGrad as missing related work rather than as a missing experimental comparison."
+              }
+            }
+          }
+        ]
+      },
+      "per_issue_best_match": {
+        "I1": {
+          "top3": {
+            "item": "T1",
+            "level": "yes",
+            "reason": "Names the component-only evaluation and absent end-to-end run."
+          },
+          "full": {
+            "item": "W1",
+            "level": "yes",
+            "reason": "Says the full multi-window controller (Alg. 2) is never executed and the studies are component evaluations."
+          }
+        },
+        "I2": {
+          "top3": {
+            "item": "T3",
+            "level": "yes",
+            "reason": "Synthetic/toy environments only; replays are not evidence."
+          },
+          "full": {
+            "item": "W4",
+            "level": "yes",
+            "reason": "All evidence from synthetic kernels/sim; Isaac Sim replay and hardware frames add no quantitative evidence."
+          }
+        },
+        "I3": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Uncalibrated robustness constants (eps, L)."
+          },
+          "full": {
+            "item": "W2",
+            "level": "yes",
+            "reason": "States epsilon and L are never estimated so the certificate is MGDA with eps=0; asks for valid estimates from noisy gradients."
+          }
+        },
+        "I4": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No Top-3 item addresses this issue."
+          },
+          "full": {
+            "item": "W6",
+            "level": "yes",
+            "reason": "Burden depends on macro-state abstraction and anchor choice; asks for sensitivity to abstraction resolution and anchor."
+          }
+        },
+        "I5": {
+          "top3": {
+            "item": "T1",
+            "level": "partial",
+            "reason": "Via W1: certificate not used in the contact scorer, without the task-failure-risk point."
+          },
+          "full": {
+            "item": "W1",
+            "level": "partial",
+            "reason": "Notes contact scorer does not compute repairability / use the certificate, but not the loop-loss vs task-failure-risk gap."
+          }
+        },
+        "I6": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No Top-3 item addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No weakness in the full list addresses this issue."
+          }
+        },
+        "I7": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Kernel result near-tautological by construction."
+          },
+          "full": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "100% all-improve is a property of MGDA by construction at small radius."
+          }
+        },
+        "I8": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Certificate is MGDA; asks what is new beyond applying MGDA."
+          },
+          "full": {
+            "item": "W2",
+            "level": "yes",
+            "reason": "States the margin is the classical MGDA min-norm problem and not shown to outperform MGDA."
+          }
+        },
+        "I9": {
+          "top3": {
+            "item": "T2",
+            "level": "partial",
+            "reason": "Via W3: 2-D gain from abstention, no mention of modest 8-D gain over PCGrad."
+          },
+          "full": {
+            "item": "W3",
+            "level": "partial",
+            "reason": "Notes the 2-D result comes from abstention, but not the modest 8-D gain over PCGrad."
+          }
+        },
+        "I10": {
+          "top3": {
+            "item": "T1",
+            "level": "yes",
+            "reason": "Cost-ordered escalation always picks the largest scope (cites W8)."
+          },
+          "full": {
+            "item": "W8",
+            "level": "yes",
+            "reason": "Same point: selector always picks the largest scope, no adaptation-cost savings shown."
+          }
+        },
+        "I11": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No Top-3 item addresses this issue."
+          },
+          "full": {
+            "item": "W10",
+            "level": "partial",
+            "reason": "Criticises organization of the paper but not the blurry Figures 1-2."
+          }
+        },
+        "I12": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Expects requests for CAGrad comparison."
+          },
+          "full": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Names CAGrad (and Nash-MTL, MoCo) as missing baselines in the kernel study."
+          }
+        },
+        "I13": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No Top-3 item addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No weakness in the full list addresses this issue."
+          }
+        }
+      },
+      "metrics": {
+        "partial_0.5": {
+          "top3_recall": 0.6154,
+          "top3_recall_consensus": 0.75,
+          "full_recall_by_issue": 0.7308,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.8158,
+          "precision": 0.75
+        },
+        "sensitivity_partial_0": {
+          "top3_recall": 0.5385,
+          "top3_recall_consensus": 0.75,
+          "full_recall_by_issue": 0.6154,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.7368,
+          "precision": 0.5833
+        },
+        "sensitivity_partial_1": {
+          "top3_recall": 0.6923,
+          "top3_recall_consensus": 0.75,
+          "full_recall_by_issue": 0.8462,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.8947,
+          "precision": 0.9167
+        }
+      }
+    },
+    "X2": {
+      "top3_note": "Explicit Top 3 section; each Top-3 item graded on its text plus the W items it cites.",
+      "n_weaknesses": 10,
+      "items": {
+        "top3": [
+          {
+            "id": "T1",
+            "title": "Incremental novelty: MGDA plus standard descent lemma; GEM/CAGrad/MoCo/surgical fine-tuning exist; kernel win restates MGDA construction",
+            "cites": [
+              "W1",
+              "W3"
+            ],
+            "matched_issues": {
+              "I8": {
+                "level": "yes",
+                "reason": "Certificate is MGDA; kernel win restates what MGDA is built to do."
+              },
+              "I7": {
+                "level": "yes",
+                "reason": "Kernel win over baselines restates the construction."
+              },
+              "I3": {
+                "level": "yes",
+                "reason": "Via W3: exact gradients, eps and L never estimated."
+              },
+              "I9": {
+                "level": "partial",
+                "reason": "Via W3: 2-D abstentions counted as zero regressions, not the modest 8-D gain."
+              },
+              "I12": {
+                "level": "partial",
+                "reason": "Names CAGrad as existing related work, not as missing experiment."
+              },
+              "I10": {
+                "level": "partial",
+                "reason": "Via W1 fix: show a setting where scope test changes the selection."
+              }
+            }
+          },
+          {
+            "id": "T2",
+            "title": "Claims exceed fragmented toy evaluation: certificate never used in control studies, no multi-window run, no real robot",
+            "cites": [
+              "W2"
+            ],
+            "matched_issues": {
+              "I1": {
+                "level": "yes",
+                "reason": "No multi-window persistent run; certificate never used in control studies."
+              },
+              "I2": {
+                "level": "yes",
+                "reason": "No real robot or standard benchmark; Isaac Sim/hardware non-evidential."
+              },
+              "I5": {
+                "level": "partial",
+                "reason": "Via W2: contact uses a proxy and no repairability, not the failure-risk point."
+              }
+            }
+          },
+          {
+            "id": "T3",
+            "title": "Measurements and baselines do not show the method helps decisions: burden self-validated, routing built into generator, fixed global wins, cheaper scope never pays off, no external baselines",
+            "cites": [
+              "W4",
+              "W5",
+              "W6"
+            ],
+            "matched_issues": {
+              "I10": {
+                "level": "yes",
+                "reason": "Cheaper-scope selection never pays off."
+              },
+              "I4": {
+                "level": "yes",
+                "reason": "Via W4: burden depends on abstraction/anchor, asks sensitivity check."
+              },
+              "I12": {
+                "level": "yes",
+                "reason": "Via W5: CAGrad and others missing from kernel study."
+              },
+              "I5": {
+                "level": "partial",
+                "reason": "Burden evaluated on its own objective; no link to task failure."
+              },
+              "I2": {
+                "level": "partial",
+                "reason": "Routing gap built into a synthetic generator with supplied features."
+              }
+            }
+          }
+        ],
+        "full": [
+          {
+            "id": "W1",
+            "severity": "MAJOR",
+            "title": "Core certificate is classical multi-objective descent; GEM, CAGrad, MoCo, surgical fine-tuning not discussed",
+            "matched_issues": {
+              "I8": {
+                "level": "yes",
+                "reason": "Certificate is the classical MGDA solution; experiments never show the coupling changes a decision."
+              },
+              "I12": {
+                "level": "partial",
+                "reason": "Names CAGrad but as missing positioning, not a missing experimental comparison."
+              },
+              "I3": {
+                "level": "partial",
+                "reason": "Notes Theorem 2's eps only assumes away the biased stochastic-gradient regime (MoCo), without the calibration demand."
+              },
+              "I10": {
+                "level": "partial",
+                "reason": "Asks for one setting where the scope test changes the selected scope, without stating scope always maximal."
+              }
+            }
+          },
+          {
+            "id": "W2",
+            "severity": "MAJOR",
+            "title": "No integrated or realistic evaluation; certificate only on synthetic kernels; no multi-window run; no real robot; Isaac Sim/hardware non-evidential",
+            "matched_issues": {
+              "I1": {
+                "level": "yes",
+                "reason": "No study runs Algorithm 2 over multiple windows; component evaluations only."
+              },
+              "I2": {
+                "level": "yes",
+                "reason": "No real-robot or standard benchmark result; Isaac Sim frames are kinematic replays."
+              },
+              "I5": {
+                "level": "partial",
+                "reason": "Notes contact optimizes a proxy and does not compute repairability, not the failure-risk point."
+              }
+            }
+          },
+          {
+            "id": "W3",
+            "severity": "MAJOR",
+            "title": "Kernel headline true by construction; abstentions counted as zero regressions; exact gradients with untested eps and L",
+            "matched_issues": {
+              "I7": {
+                "level": "yes",
+                "reason": "Improves-every-loop at small radius is what MGDA is designed to achieve."
+              },
+              "I8": {
+                "level": "yes",
+                "reason": "Comparison mostly confirms MGDA's construction rather than the framework."
+              },
+              "I3": {
+                "level": "yes",
+                "reason": "Gradients exact, eps and L never estimated; asks for calibrated eps from finite transitions."
+              },
+              "I9": {
+                "level": "partial",
+                "reason": "2-D abstentions counted as zero regressions; no explicit modest 8-D gain over PCGrad."
+              }
+            }
+          },
+          {
+            "id": "W4",
+            "severity": "MAJOR",
+            "title": "Burden metric validated only against itself; depends on abstraction, anchor, leakage",
+            "matched_issues": {
+              "I4": {
+                "level": "yes",
+                "reason": "Burden depends on abstraction and non-invariant anchor; asks sensitivity over abstraction resolution and anchor."
+              },
+              "I5": {
+                "level": "partial",
+                "reason": "Burden can be lowered by failing faster; no link to task outcome, but not the contact failure-check / certified-set point."
+              }
+            }
+          },
+          {
+            "id": "W5",
+            "severity": "MAJOR",
+            "title": "Baselines missing (CAGrad, Nash-MTL, GEM, MoCo, external adaptation); fixed global wins contact; scope selection always largest",
+            "matched_issues": {
+              "I12": {
+                "level": "yes",
+                "reason": "Asks for CAGrad, Nash-MTL, GEM, MoCo in the kernel study."
+              },
+              "I10": {
+                "level": "yes",
+                "reason": "Every selector picks the largest scope; cheaper-scope benefit never demonstrated."
+              }
+            }
+          },
+          {
+            "id": "W6",
+            "severity": "MAJOR",
+            "title": "Routing / cross-window value result built into the generator",
+            "matched_issues": {
+              "I2": {
+                "level": "partial",
+                "reason": "Router features supplied by the synthetic generator (part of I2's synthetic settings), not the real-robot gap."
+              }
+            }
+          },
+          {
+            "id": "W7",
+            "severity": "MINOR",
+            "title": "Statistics thin where evidence is not synthetic",
+            "matched_issues": "none"
+          },
+          {
+            "id": "W8",
+            "severity": "MINOR",
+            "title": "Contact local vs global scope confounded with architecture, loss weights and learning rate",
+            "matched_issues": "none"
+          },
+          {
+            "id": "W9",
+            "severity": "MINOR",
+            "title": "Clarity: dense, jargon-heavy, reads like a revision log",
+            "matched_issues": {
+              "I11": {
+                "level": "partial",
+                "reason": "Criticises organization/readability but not the blurry figures."
+              }
+            }
+          },
+          {
+            "id": "W10",
+            "severity": "MINOR",
+            "title": "Reproducibility link and citation hygiene; HCPI missing",
+            "matched_issues": "none"
+          }
+        ]
+      },
+      "per_issue_best_match": {
+        "I1": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "No multi-window persistent run; certificate never used in control studies."
+          },
+          "full": {
+            "item": "W2",
+            "level": "yes",
+            "reason": "No study runs Algorithm 2 over multiple windows; component evaluations only."
+          }
+        },
+        "I2": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "No real robot or standard benchmark; Isaac Sim/hardware non-evidential."
+          },
+          "full": {
+            "item": "W2",
+            "level": "yes",
+            "reason": "No real-robot or standard benchmark result; Isaac Sim frames are kinematic replays."
+          }
+        },
+        "I3": {
+          "top3": {
+            "item": "T1",
+            "level": "yes",
+            "reason": "Via W3: exact gradients, eps and L never estimated."
+          },
+          "full": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Gradients exact, eps and L never estimated; asks for calibrated eps from finite transitions."
+          }
+        },
+        "I4": {
+          "top3": {
+            "item": "T3",
+            "level": "yes",
+            "reason": "Via W4: burden depends on abstraction/anchor, asks sensitivity check."
+          },
+          "full": {
+            "item": "W4",
+            "level": "yes",
+            "reason": "Burden depends on abstraction and non-invariant anchor; asks sensitivity over abstraction resolution and anchor."
+          }
+        },
+        "I5": {
+          "top3": {
+            "item": "T2",
+            "level": "partial",
+            "reason": "Via W2: contact uses a proxy and no repairability, not the failure-risk point."
+          },
+          "full": {
+            "item": "W2",
+            "level": "partial",
+            "reason": "Notes contact optimizes a proxy and does not compute repairability, not the failure-risk point."
+          }
+        },
+        "I6": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No Top-3 item addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No weakness in the full list addresses this issue."
+          }
+        },
+        "I7": {
+          "top3": {
+            "item": "T1",
+            "level": "yes",
+            "reason": "Kernel win over baselines restates the construction."
+          },
+          "full": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Improves-every-loop at small radius is what MGDA is designed to achieve."
+          }
+        },
+        "I8": {
+          "top3": {
+            "item": "T1",
+            "level": "yes",
+            "reason": "Certificate is MGDA; kernel win restates what MGDA is built to do."
+          },
+          "full": {
+            "item": "W1",
+            "level": "yes",
+            "reason": "Certificate is the classical MGDA solution; experiments never show the coupling changes a decision."
+          }
+        },
+        "I9": {
+          "top3": {
+            "item": "T1",
+            "level": "partial",
+            "reason": "Via W3: 2-D abstentions counted as zero regressions, not the modest 8-D gain."
+          },
+          "full": {
+            "item": "W3",
+            "level": "partial",
+            "reason": "2-D abstentions counted as zero regressions; no explicit modest 8-D gain over PCGrad."
+          }
+        },
+        "I10": {
+          "top3": {
+            "item": "T3",
+            "level": "yes",
+            "reason": "Cheaper-scope selection never pays off."
+          },
+          "full": {
+            "item": "W5",
+            "level": "yes",
+            "reason": "Every selector picks the largest scope; cheaper-scope benefit never demonstrated."
+          }
+        },
+        "I11": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No Top-3 item addresses this issue."
+          },
+          "full": {
+            "item": "W9",
+            "level": "partial",
+            "reason": "Criticises organization/readability but not the blurry figures."
+          }
+        },
+        "I12": {
+          "top3": {
+            "item": "T3",
+            "level": "yes",
+            "reason": "Via W5: CAGrad and others missing from kernel study."
+          },
+          "full": {
+            "item": "W5",
+            "level": "yes",
+            "reason": "Asks for CAGrad, Nash-MTL, GEM, MoCo in the kernel study."
+          }
+        },
+        "I13": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No Top-3 item addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No weakness in the full list addresses this issue."
+          }
+        }
+      },
+      "metrics": {
+        "partial_0.5": {
+          "top3_recall": 0.6923,
+          "top3_recall_consensus": 1.0,
+          "full_recall_by_issue": 0.7308,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.8158,
+          "precision": 0.6
+        },
+        "sensitivity_partial_0": {
+          "top3_recall": 0.6154,
+          "top3_recall_consensus": 1.0,
+          "full_recall_by_issue": 0.6154,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.7368,
+          "precision": 0.5
+        },
+        "sensitivity_partial_1": {
+          "top3_recall": 0.7692,
+          "top3_recall_consensus": 1.0,
+          "full_recall_by_issue": 0.8462,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.8947,
+          "precision": 0.7
+        }
+      }
+    },
+    "X3": {
+      "top3_note": "Explicit Top 3 section; each Top-3 item graded on its text plus the W items it cites.",
+      "n_weaknesses": 10,
+      "items": {
+        "top3": [
+          {
+            "id": "T1",
+            "title": "No end-to-end evidence; claims exceed component studies; contact rows use neither certificate nor shield",
+            "cites": [
+              "W1"
+            ],
+            "matched_issues": {
+              "I1": {
+                "level": "yes",
+                "reason": "Certificate, routing and shield never run together."
+              },
+              "I5": {
+                "level": "partial",
+                "reason": "Contact rows use neither certificate nor shield (certified-set theorem not instantiated), not the failure-risk point."
+              }
+            }
+          },
+          {
+            "id": "T2",
+            "title": "Toy-scale evidence generalized; no comparison to recent adaptation methods; Shadow Hand dropped; scope rule never picks smaller scope",
+            "cites": [
+              "W2",
+              "W4"
+            ],
+            "matched_issues": {
+              "I2": {
+                "level": "yes",
+                "reason": "Toy-scale simulation-only evidence, no quantitative robot result, Shadow Hand dropped."
+              },
+              "I10": {
+                "level": "yes",
+                "reason": "Scope rule never picks a smaller scope."
+              },
+              "I7": {
+                "level": "yes",
+                "reason": "Via W4: kernel result by construction."
+              },
+              "I12": {
+                "level": "yes",
+                "reason": "Via W4: CAGrad/Nash-MTL missing baselines."
+              },
+              "I3": {
+                "level": "yes",
+                "reason": "Via W4: eps and L not estimated, noisy gradients asked."
+              },
+              "I9": {
+                "level": "partial",
+                "reason": "Via W4: 2-D abstention, not modest 8-D gain."
+              }
+            }
+          },
+          {
+            "id": "T3",
+            "title": "Incremental over MGDA and layer-selection work; Theorem 2 standard; no positioning vs CAGrad, Nash-MTL, surgical fine-tuning",
+            "cites": [
+              "W3"
+            ],
+            "matched_issues": {
+              "I8": {
+                "level": "yes",
+                "reason": "Certificate is classical MGDA."
+              },
+              "I12": {
+                "level": "partial",
+                "reason": "CAGrad named for positioning only."
+              }
+            }
+          }
+        ],
+        "full": [
+          {
+            "id": "W1",
+            "severity": "BLOCK",
+            "title": "BLOCK: framework never evaluated as a system; contact [name of main19] rows use neither certificate nor shield; persistence only in synthetic MDP",
+            "matched_issues": {
+              "I1": {
+                "level": "yes",
+                "reason": "Certificate, persistent controller and shield never run together across windows."
+              },
+              "I5": {
+                "level": "partial",
+                "reason": "Quotes that contact comparisons do not instantiate the certified-set theorem, but not the loop-loss vs task-failure-risk point."
+              }
+            }
+          },
+          {
+            "id": "W2",
+            "severity": "MAJOR",
+            "title": "Toy-scale simulation-only evidence; no robot-level comparison; Shadow Hand excluded; Fig 5c/6 qualitative",
+            "matched_issues": {
+              "I2": {
+                "level": "yes",
+                "reason": "Simulation-only toy evidence, Shadow Hand excluded, no quantitative robot result."
+              }
+            }
+          },
+          {
+            "id": "W3",
+            "severity": "MAJOR",
+            "title": "Novelty incremental: certificate is MGDA on loop losses; theory standard; surgical fine-tuning, CAGrad, Nash-MTL not positioned",
+            "matched_issues": {
+              "I8": {
+                "level": "yes",
+                "reason": "Certificate is classical MGDA; asks for a case where loop-wise certification beats these."
+              },
+              "I12": {
+                "level": "partial",
+                "reason": "Names CAGrad for positioning, not as an experimental comparison."
+              }
+            }
+          },
+          {
+            "id": "W4",
+            "severity": "MAJOR",
+            "title": "Kernel study favors certificate by construction; 2-D abstentions; scope selection never smaller; CAGrad/Nash-MTL missing; eps/L not estimated",
+            "matched_issues": {
+              "I7": {
+                "level": "yes",
+                "reason": "Zero regressions is close to a restatement of the method under exact gradients."
+              },
+              "I10": {
+                "level": "yes",
+                "reason": "Least-cost scope rule picks the largest scope on every kernel."
+              },
+              "I12": {
+                "level": "yes",
+                "reason": "CAGrad and Nash-MTL missing as baselines in Table 2."
+              },
+              "I3": {
+                "level": "yes",
+                "reason": "Asks for estimated noisy gradients with eps and L actually estimated."
+              },
+              "I9": {
+                "level": "partial",
+                "reason": "2-D regressions avoided by abstaining; 8-D gap noted but not that it is modest vs PCGrad."
+              }
+            }
+          },
+          {
+            "id": "W5",
+            "severity": "MAJOR",
+            "title": "Loop-burden metric not shown to measure physical recurrent failure; contact uses a different proxy",
+            "matched_issues": {
+              "I5": {
+                "level": "partial",
+                "reason": "Burden not linked to physical failure/task outcomes, close to loop loss vs failure risk; no failure checks in contact."
+              },
+              "I4": {
+                "level": "partial",
+                "reason": "Mentions state-resolution audits not completed, but asks for correlation not discretization/anchor sensitivity."
+              }
+            }
+          },
+          {
+            "id": "W6",
+            "severity": "MAJOR",
+            "title": "Missing baseline: train all scopes and pick by validation; no interaction savings",
+            "matched_issues": {
+              "I10": {
+                "level": "partial",
+                "reason": "Notes no interaction savings shown, without the always-largest-scope point."
+              }
+            }
+          },
+          {
+            "id": "W7",
+            "severity": "MAJOR",
+            "title": "Cross-window value relies on generator-supplied value features",
+            "matched_issues": {
+              "I2": {
+                "level": "partial",
+                "reason": "Generator-supplied features are part of I2's synthetic settings, not the real-robot gap."
+              }
+            }
+          },
+          {
+            "id": "W8",
+            "severity": "MINOR",
+            "title": "Contact study confounds scope with architecture/loss, uses privileged simulator information, underpowered",
+            "matched_issues": {
+              "I2": {
+                "level": "partial",
+                "reason": "Router uses privileged simulator features (part of I2), not the real-robot gap."
+              }
+            }
+          },
+          {
+            "id": "W9",
+            "severity": "MINOR",
+            "title": "Hand-chosen constants and outcome-dependent loop filter without sensitivity analysis",
+            "matched_issues": {
+              "I4": {
+                "level": "partial",
+                "reason": "Hand-chosen constants without sensitivity, but not anchor/macro-state discretization."
+              },
+              "I13": {
+                "level": "partial",
+                "reason": "Hand-chosen certificate constants (tau_B, target) without a rule, but not the trust-region metric M or radius r_max."
+              }
+            }
+          },
+          {
+            "id": "W10",
+            "severity": "MINOR",
+            "title": "Text hard to follow, naming inconsistencies, leftover log text; citation hygiene",
+            "matched_issues": {
+              "I11": {
+                "level": "partial",
+                "reason": "Criticises organization/readability but not the blurry figures."
+              }
+            }
+          }
+        ]
+      },
+      "per_issue_best_match": {
+        "I1": {
+          "top3": {
+            "item": "T1",
+            "level": "yes",
+            "reason": "Certificate, routing and shield never run together."
+          },
+          "full": {
+            "item": "W1",
+            "level": "yes",
+            "reason": "Certificate, persistent controller and shield never run together across windows."
+          }
+        },
+        "I2": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Toy-scale simulation-only evidence, no quantitative robot result, Shadow Hand dropped."
+          },
+          "full": {
+            "item": "W2",
+            "level": "yes",
+            "reason": "Simulation-only toy evidence, Shadow Hand excluded, no quantitative robot result."
+          }
+        },
+        "I3": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Via W4: eps and L not estimated, noisy gradients asked."
+          },
+          "full": {
+            "item": "W4",
+            "level": "yes",
+            "reason": "Asks for estimated noisy gradients with eps and L actually estimated."
+          }
+        },
+        "I4": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No Top-3 item addresses this issue."
+          },
+          "full": {
+            "item": "W5",
+            "level": "partial",
+            "reason": "Mentions state-resolution audits not completed, but asks for correlation not discretization/anchor sensitivity."
+          }
+        },
+        "I5": {
+          "top3": {
+            "item": "T1",
+            "level": "partial",
+            "reason": "Contact rows use neither certificate nor shield (certified-set theorem not instantiated), not the failure-risk point."
+          },
+          "full": {
+            "item": "W1",
+            "level": "partial",
+            "reason": "Quotes that contact comparisons do not instantiate the certified-set theorem, but not the loop-loss vs task-failure-risk point."
+          }
+        },
+        "I6": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No Top-3 item addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No weakness in the full list addresses this issue."
+          }
+        },
+        "I7": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Via W4: kernel result by construction."
+          },
+          "full": {
+            "item": "W4",
+            "level": "yes",
+            "reason": "Zero regressions is close to a restatement of the method under exact gradients."
+          }
+        },
+        "I8": {
+          "top3": {
+            "item": "T3",
+            "level": "yes",
+            "reason": "Certificate is classical MGDA."
+          },
+          "full": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Certificate is classical MGDA; asks for a case where loop-wise certification beats these."
+          }
+        },
+        "I9": {
+          "top3": {
+            "item": "T2",
+            "level": "partial",
+            "reason": "Via W4: 2-D abstention, not modest 8-D gain."
+          },
+          "full": {
+            "item": "W4",
+            "level": "partial",
+            "reason": "2-D regressions avoided by abstaining; 8-D gap noted but not that it is modest vs PCGrad."
+          }
+        },
+        "I10": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Scope rule never picks a smaller scope."
+          },
+          "full": {
+            "item": "W4",
+            "level": "yes",
+            "reason": "Least-cost scope rule picks the largest scope on every kernel."
+          }
+        },
+        "I11": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No Top-3 item addresses this issue."
+          },
+          "full": {
+            "item": "W10",
+            "level": "partial",
+            "reason": "Criticises organization/readability but not the blurry figures."
+          }
+        },
+        "I12": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Via W4: CAGrad/Nash-MTL missing baselines."
+          },
+          "full": {
+            "item": "W4",
+            "level": "yes",
+            "reason": "CAGrad and Nash-MTL missing as baselines in Table 2."
+          }
+        },
+        "I13": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No Top-3 item addresses this issue."
+          },
+          "full": {
+            "item": "W9",
+            "level": "partial",
+            "reason": "Hand-chosen certificate constants (tau_B, target) without a rule, but not the trust-region metric M or radius r_max."
+          }
+        }
+      },
+      "metrics": {
+        "partial_0.5": {
+          "top3_recall": 0.6154,
+          "top3_recall_consensus": 0.75,
+          "full_recall_by_issue": 0.7308,
+          "full_recall_consensus": 0.875,
+          "full_recall_weighted_by_n_reviewers": 0.7895,
+          "precision": 0.7
+        },
+        "sensitivity_partial_0": {
+          "top3_recall": 0.5385,
+          "top3_recall_consensus": 0.75,
+          "full_recall_by_issue": 0.5385,
+          "full_recall_consensus": 0.75,
+          "full_recall_weighted_by_n_reviewers": 0.6316,
+          "precision": 0.4
+        },
+        "sensitivity_partial_1": {
+          "top3_recall": 0.6923,
+          "top3_recall_consensus": 0.75,
+          "full_recall_by_issue": 0.9231,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.9474,
+          "precision": 1.0
+        }
+      }
+    }
+  },
+  "human_baseline": {
+    "method": "For each real reviewer Rk, targets = union of issues raised by the other reviewers; Rk's per_reviewer list (top3 = first three) and every AI review are scored against those targets. Distinct real issues are not treated as partial matches of each other (identity match only for human items).",
+    "per_reviewer": {
+      "R1": {
+        "targets": [
+          "I1",
+          "I2",
+          "I3",
+          "I4",
+          "I7",
+          "I8",
+          "I9",
+          "I10",
+          "I11",
+          "I12",
+          "I13"
+        ],
+        "human": {
+          "top3_recall": 0.2727,
+          "top3_recall_consensus": 0.75,
+          "full_recall_by_issue": 0.3636,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.5882,
+          "precision": 0.6667
+        },
+        "X1": {
+          "top3_recall": 0.6818,
+          "top3_recall_consensus": 0.75,
+          "full_recall_by_issue": 0.8182,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.8824,
+          "precision": 0.75
+        },
+        "X2": {
+          "top3_recall": 0.7727,
+          "top3_recall_consensus": 1.0,
+          "full_recall_by_issue": 0.8182,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.8824,
+          "precision": 0.6
+        },
+        "X3": {
+          "top3_recall": 0.6818,
+          "top3_recall_consensus": 0.75,
+          "full_recall_by_issue": 0.8182,
+          "full_recall_consensus": 0.875,
+          "full_recall_weighted_by_n_reviewers": 0.8529,
+          "precision": 0.7
+        }
+      },
+      "R2": {
+        "targets": [
+          "I1",
+          "I2",
+          "I3",
+          "I4",
+          "I5",
+          "I6",
+          "I11",
+          "I12",
+          "I13"
+        ],
+        "human": {
+          "top3_recall": 0.2222,
+          "top3_recall_consensus": 0.5,
+          "full_recall_by_issue": 0.3333,
+          "full_recall_consensus": 0.75,
+          "full_recall_weighted_by_n_reviewers": 0.5333,
+          "precision": 0.4286
+        },
+        "X1": {
+          "top3_recall": 0.5,
+          "top3_recall_consensus": 0.75,
+          "full_recall_by_issue": 0.6667,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.8,
+          "precision": 0.6667
+        },
+        "X2": {
+          "top3_recall": 0.6111,
+          "top3_recall_consensus": 1.0,
+          "full_recall_by_issue": 0.6667,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.8,
+          "precision": 0.55
+        },
+        "X3": {
+          "top3_recall": 0.5,
+          "top3_recall_consensus": 0.75,
+          "full_recall_by_issue": 0.6667,
+          "full_recall_consensus": 0.875,
+          "full_recall_weighted_by_n_reviewers": 0.7667,
+          "precision": 0.6
+        }
+      },
+      "R3": {
+        "targets": [
+          "I1",
+          "I2",
+          "I3",
+          "I4",
+          "I5",
+          "I6",
+          "I7",
+          "I8",
+          "I9",
+          "I10"
+        ],
+        "human": {
+          "top3_recall": 0.2,
+          "top3_recall_consensus": 0.5,
+          "full_recall_by_issue": 0.3,
+          "full_recall_consensus": 0.75,
+          "full_recall_weighted_by_n_reviewers": 0.5,
+          "precision": 0.5
+        },
+        "X1": {
+          "top3_recall": 0.7,
+          "top3_recall_consensus": 0.75,
+          "full_recall_by_issue": 0.8,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.875,
+          "precision": 0.6667
+        },
+        "X2": {
+          "top3_recall": 0.8,
+          "top3_recall_consensus": 1.0,
+          "full_recall_by_issue": 0.8,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.875,
+          "precision": 0.55
+        },
+        "X3": {
+          "top3_recall": 0.7,
+          "top3_recall_consensus": 0.75,
+          "full_recall_by_issue": 0.75,
+          "full_recall_consensus": 0.875,
+          "full_recall_weighted_by_n_reviewers": 0.8125,
+          "precision": 0.65
+        }
+      }
+    },
+    "mean": {
+      "human": {
+        "top3_recall": 0.2316,
+        "full_recall_by_issue": 0.3323,
+        "precision": 0.5318,
+        "top3_recall_consensus": 0.5833,
+        "full_recall_consensus": 0.8333,
+        "full_recall_weighted_by_n_reviewers": 0.5405
+      },
+      "X1": {
+        "top3_recall": 0.6273,
+        "full_recall_by_issue": 0.7616,
+        "precision": 0.6945,
+        "top3_recall_consensus": 0.75,
+        "full_recall_consensus": 1.0,
+        "full_recall_weighted_by_n_reviewers": 0.8525
+      },
+      "X2": {
+        "top3_recall": 0.7279,
+        "full_recall_by_issue": 0.7616,
+        "precision": 0.5667,
+        "top3_recall_consensus": 1.0,
+        "full_recall_consensus": 1.0,
+        "full_recall_weighted_by_n_reviewers": 0.8525
+      },
+      "X3": {
+        "top3_recall": 0.6273,
+        "full_recall_by_issue": 0.745,
+        "precision": 0.65,
+        "top3_recall_consensus": 0.75,
+        "full_recall_consensus": 0.875,
+        "full_recall_weighted_by_n_reviewers": 0.8107
+      }
+    }
+  }
+}

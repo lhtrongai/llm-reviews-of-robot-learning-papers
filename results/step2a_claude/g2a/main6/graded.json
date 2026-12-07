@@ -1,0 +1,1053 @@
+{
+ "paper": "main6",
+ "notes": "Top-3 items are graded on their own text; referenced W items are used only to identify which named works/objects the top-3 item means. Partial=0.5 in primary metrics. Consensus issues: I1 only. All three reviews have an explicit Top 3.",
+ "per_issue": {
+  "I1": {
+   "X1": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    }
+   },
+   "X2": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": "9",
+     "level": "yes",
+     "reason": "Requires a canonical camera in the pool and one scene per dataset, limiting applicability"
+    }
+   },
+   "X3": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": "W7",
+     "level": "yes",
+     "reason": "Requires canonical camera labels and one internally consistent dataset per benchmark, limiting settings"
+    }
+   }
+  },
+  "I2": {
+   "X1": {
+    "top3": {
+     "item": "T2",
+     "level": "yes",
+     "reason": "Missing NVS-to-canonical and multi-view augmentation baselines (W2 names VISTA)"
+    },
+    "full": {
+     "item": "W2",
+     "level": "yes",
+     "reason": "Names VISTA and multi-view/viewpoint augmentation as missing baselines"
+    }
+   },
+   "X2": {
+    "top3": {
+     "item": "T2",
+     "level": "partial",
+     "reason": "Augmentation-based baseline missing, but no NVS-based augmentation method named"
+    },
+    "full": {
+     "item": "2",
+     "level": "partial",
+     "reason": "Asks for viewpoint-augmentation baseline (crops/perspective warps) but not RoViAug/VISTA or NVS-based augmentation"
+    }
+   },
+   "X3": {
+    "top3": {
+     "item": "T3",
+     "level": "partial",
+     "reason": "Augmentation baseline missing, no RoViAug/VISTA"
+    },
+    "full": {
+     "item": "W3",
+     "level": "partial",
+     "reason": "Missing view augmentation baselines, but not RoViAug/VISTA"
+    }
+   }
+  },
+  "I3": {
+   "X1": {
+    "top3": {
+     "item": "T1",
+     "level": "partial",
+     "reason": "Mentions one-seed robot study with 20 trials per split as part of thin evidence"
+    },
+    "full": {
+     "item": "W7",
+     "level": "yes",
+     "reason": "Real-robot study has one seed and 10 trials per camera, too thin for claims"
+    }
+   },
+   "X2": {
+    "top3": {
+     "item": "T1",
+     "level": "partial",
+     "reason": "Notes evidence rests on a small real-robot study"
+    },
+    "full": {
+     "item": "6",
+     "level": "yes",
+     "reason": "One seed, 10 trials per camera; asks for more trials"
+    }
+   },
+   "X3": {
+    "top3": {
+     "item": "T1",
+     "level": "partial",
+     "reason": "Single-seed real-robot study noted"
+    },
+    "full": {
+     "item": "W8",
+     "level": "yes",
+     "reason": "One policy seed, 20 trials per split; claims sit within noise"
+    }
+   }
+  },
+  "I4": {
+   "X1": {
+    "top3": {
+     "item": "T2",
+     "level": "partial",
+     "reason": "Benchmark-specific settings imply tuning, not framed as stability"
+    },
+    "full": {
+     "item": "W6",
+     "level": "partial",
+     "reason": "Fragility to VICReg/detach settings needing per-scene re-tuning, framed as generality"
+    }
+   },
+   "X2": {
+    "top3": {
+     "item": "T3",
+     "level": "partial",
+     "reason": "Per-benchmark tuning, not framed as stability"
+    },
+    "full": {
+     "item": "4",
+     "level": "partial",
+     "reason": "Encoder VICReg / detach choices change results drastically"
+    }
+   },
+   "X3": {
+    "top3": {
+     "item": "T1",
+     "level": "partial",
+     "reason": "Tuned per-benchmark variant, not framed as stability"
+    },
+    "full": {
+     "item": "W2",
+     "level": "partial",
+     "reason": "Benchmark-specific objective changes, not framed as stability"
+    }
+   }
+  },
+  "I5": {
+   "X1": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": "W6",
+     "level": "partial",
+     "reason": "Selection on a headline test camera; asks for held-out validation camera, not full protocol spec"
+    }
+   },
+   "X2": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": "4",
+     "level": "partial",
+     "reason": "Design choices selected on headline eval camera; asks held-out validation camera"
+    }
+   },
+   "X3": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": "W2",
+     "level": "partial",
+     "reason": "Canonical choices tuned on a headline eval camera; asks held-out validation camera"
+    }
+   }
+  },
+  "I6": {
+   "X1": {
+    "top3": {
+     "item": "T2",
+     "level": "yes",
+     "reason": "Baselines run at defaults while Canonical has benchmark-specific settings"
+    },
+    "full": {
+     "item": "W6",
+     "level": "yes",
+     "reason": "LIBERO-specific Canonical settings vs ReViWo/VILA at defaults with no per-benchmark search"
+    }
+   },
+   "X2": {
+    "top3": {
+     "item": "T2",
+     "level": "yes",
+     "reason": "Multi-view baselines (ReViWo/VILA) untuned"
+    },
+    "full": {
+     "item": "4",
+     "level": "yes",
+     "reason": "LIBERO-specific adjustments vs ReViWo/VILA defaults; asks matched tuning budget"
+    }
+   },
+   "X3": {
+    "top3": {
+     "item": "T3",
+     "level": "yes",
+     "reason": "Baselines untuned while Canonical tuned per benchmark"
+    },
+    "full": {
+     "item": "W2",
+     "level": "yes",
+     "reason": "ReViWo/VILA defaults vs Canonical benchmark-specific changes; VILA interface"
+    }
+   }
+  },
+  "I7": {
+   "X1": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": "W5",
+     "level": "partial",
+     "reason": "Suspects warp is a generic 'translate to canonical appearance' map, but no state-mismatch test"
+    }
+   },
+   "X2": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    }
+   },
+   "X3": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": "W5",
+     "level": "yes",
+     "reason": "Warped feature as similar to a different random state's canonical feature as to the matched state"
+    }
+   }
+  },
+  "I8": {
+   "X1": {
+    "top3": {
+     "item": "T3",
+     "level": "partial",
+     "reason": "Uncited close work but different works than Sharma 2022 / Canonical Policy"
+    },
+    "full": {
+     "item": "W4",
+     "level": "partial",
+     "reason": "Uncited close work and unclear novelty, but names SIE/Kaba/Maniwhere, not Sharma 2022 or Canonical Policy"
+    }
+   },
+   "X2": {
+    "top3": {
+     "item": "T3",
+     "level": "partial",
+     "reason": "Learned canonicalization not discussed; specific works not named in top-3 text"
+    },
+    "full": {
+     "item": "3",
+     "level": "yes",
+     "reason": "Names Canonical Policy (arXiv 2505.18474) and canonicalization work not discussed; novelty modest"
+    }
+   },
+   "X3": {
+    "top3": {
+     "item": "T2",
+     "level": "partial",
+     "reason": "Uncited close work, different works than Sharma 2022 / Canonical Policy"
+    },
+    "full": {
+     "item": "W4",
+     "level": "partial",
+     "reason": "Uncited close work, different works than Sharma 2022 / Canonical Policy"
+    }
+   }
+  },
+  "I9": {
+   "X1": {
+    "top3": {
+     "item": "T3",
+     "level": "yes",
+     "reason": "Warp does not compose; SO(3) rotation modeling not shown"
+    },
+    "full": {
+     "item": "W5",
+     "level": "yes",
+     "reason": "Warp is not a group action; reframe SO(3) as rotation-conditioned latent canonicalization"
+    }
+   },
+   "X2": {
+    "top3": {
+     "item": "T3",
+     "level": "yes",
+     "reason": "Warp not a group action; equivariance overclaimed"
+    },
+    "full": {
+     "item": "3",
+     "level": "yes",
+     "reason": "Warp does not compose, no SO(3) group action; drop equivariant language"
+    }
+   },
+   "X3": {
+    "top3": {
+     "item": "T1",
+     "level": "partial",
+     "reason": "SO(3) claim not supported, not the composition point"
+    },
+    "full": {
+     "item": "W4",
+     "level": "yes",
+     "reason": "Warp not a group action, so SO(3) framing is only a parameterization"
+    }
+   }
+  },
+  "I10": {
+   "X1": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    }
+   },
+   "X2": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    }
+   },
+   "X3": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    }
+   }
+  },
+  "I11": {
+   "X1": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": "W10",
+     "level": "partial",
+     "reason": "Presentation issues, but not unmarked viewpoints in figure or inconsistent naming across figures"
+    }
+   },
+   "X2": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": "12",
+     "level": "yes",
+     "reason": "Benchmark-specific config only in appendix and figure notation inconsistent with text"
+    }
+   },
+   "X3": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "reason": "no AI item addresses this issue"
+    },
+    "full": {
+     "item": "W10",
+     "level": "partial",
+     "reason": "Benchmark-specific variant only in appendix and inconsistent task set, but not figure viewpoint marking or naming"
+    }
+   }
+  }
+ },
+ "per_item": {
+  "X1": {
+   "top3": {
+    "T1": {
+     "summary": "Evidence does not measure visual viewpoint robustness broadly (W1+W8; robot one seed, 20 trials/split)",
+     "matches": {
+      "I3": "partial"
+     }
+    },
+    "T2": {
+     "summary": "Obvious baselines/controls missing or unequal (W2+W3; baselines at defaults vs benchmark-specific Canonical, W6)",
+     "matches": {
+      "I2": "yes",
+      "I6": "yes",
+      "I4": "partial"
+     }
+    },
+    "T3": {
+     "summary": "Limited novelty (SIE, Kaba, Maniwhere) and unclear mechanism; warp does not compose (W4+W5)",
+     "matches": {
+      "I8": "partial",
+      "I9": "yes"
+     }
+    }
+   },
+   "full": {
+    "W1": {
+     "summary": "MetaWorld headline measures mostly proprioception",
+     "matches": "none"
+    },
+    "W2": {
+     "summary": "Missing NVS-to-canonical (AnyCamVLA, VISTA), multi-view BC/augmentation, camera-conditioned baselines",
+     "matches": {
+      "I2": "yes"
+     }
+    },
+    "W3": {
+     "summary": "Feature-interface confound (spatial tokens for Canonical vs pooled vector for baselines)",
+     "matches": {
+      "I6": "partial"
+     }
+    },
+    "W4": {
+     "summary": "Novelty positioned against wrong neighbours: SIE, Kaba et al., Maniwhere uncited",
+     "matches": {
+      "I8": "partial"
+     }
+    },
+    "W5": {
+     "summary": "Mechanism does not support SO(3) framing; warp not a group action; xArm angle head sees two rotations",
+     "matches": {
+      "I9": "yes",
+      "I7": "partial"
+     }
+    },
+    "W6": {
+     "summary": "Three benchmark-specific variants; LIBERO choices selected on a test camera; baselines at defaults",
+     "matches": {
+      "I6": "yes",
+      "I5": "partial",
+      "I4": "partial"
+     }
+    },
+    "W7": {
+     "summary": "Real-robot evidence thin (one seed, 10 trials/camera) and odd ID/OOD geometry",
+     "matches": {
+      "I3": "yes"
+     }
+    },
+    "W8": {
+     "summary": "OOD splits mostly azimuth interpolation; LIBERO goal image at 0 deg favours canonicalization",
+     "matches": "none"
+    },
+    "W9": {
+     "summary": "Uncertainty reporting (camera std, single-seed controls) does not support claims",
+     "matches": {
+      "I3": "partial",
+      "I5": "partial"
+     }
+    },
+    "W10": {
+     "summary": "Clarity and reproducibility: dense, appendix-heavy, name collision, code on acceptance",
+     "matches": {
+      "I11": "partial"
+     }
+    }
+   }
+  },
+  "X2": {
+   "top3": {
+    "T1": {
+     "summary": "MetaWorld dominated by proprioception; evidence rests on LIBERO and a small real-robot study",
+     "matches": {
+      "I3": "partial"
+     }
+    },
+    "T2": {
+     "summary": "Missing multi-view BC, augmentation, pose-conditioned baselines; multi-view baselines untuned; low training-view numbers",
+     "matches": {
+      "I2": "partial",
+      "I6": "yes"
+     }
+    },
+    "T3": {
+     "summary": "Limited novelty and overclaimed equivariance; warp not group action; per-benchmark tuning; canonicalization/SSL links not discussed",
+     "matches": {
+      "I9": "yes",
+      "I8": "partial",
+      "I6": "partial",
+      "I4": "partial"
+     }
+    }
+   },
+   "full": {
+    "1": {
+     "summary": "MetaWorld protocol dominated by proprioception",
+     "matches": "none"
+    },
+    "2": {
+     "summary": "Missing multi-view BC, viewpoint-augmentation and pose-conditioned baselines",
+     "matches": {
+      "I2": "partial"
+     }
+    },
+    "3": {
+     "summary": "Modest novelty, oversold SO(3) equivariance (no composition); Kaba, SIE, Canonical Policy not discussed",
+     "matches": {
+      "I8": "yes",
+      "I9": "yes"
+     }
+    },
+    "4": {
+     "summary": "Per-benchmark instantiations, tuning on headline camera; ReViWo/VILA at defaults",
+     "matches": {
+      "I6": "yes",
+      "I5": "partial",
+      "I4": "partial"
+     }
+    },
+    "5": {
+     "summary": "Baseline numbers at training camera surprisingly low (implementation concerns)",
+     "matches": {
+      "I6": "partial"
+     }
+    },
+    "6": {
+     "summary": "Real-robot evidence thin (one seed, 10 trials/camera); xArm rotation unverified",
+     "matches": {
+      "I3": "yes"
+     }
+    },
+    "7": {
+     "summary": "Statistical reporting: camera std not seed CIs; single-seed ablations",
+     "matches": {
+      "I3": "partial",
+      "I5": "partial"
+     }
+    },
+    "8": {
+     "summary": "Placement-over-count claim weakly supported",
+     "matches": "none"
+    },
+    "9": {
+     "summary": "Practical requirements understated: synchronized rigs, canonical camera in pool, single scene per dataset",
+     "matches": {
+      "I1": "yes"
+     }
+    },
+    "10": {
+     "summary": "Policy interface and capacity confounds",
+     "matches": {
+      "I6": "partial"
+     }
+    },
+    "11": {
+     "summary": "MetaWorld OOD split easier by construction; ID/OOD terminology confusing",
+     "matches": "none"
+    },
+    "12": {
+     "summary": "Presentation: dense, key results and per-benchmark config in appendix, Figure 1 notation mismatch",
+     "matches": {
+      "I11": "yes"
+     }
+    }
+   }
+  },
+  "X3": {
+   "top3": {
+    "T1": {
+     "summary": "Evidence does not support central claim (W1+W6): MetaWorld proprioceptive, single-seed robot, tuned LIBERO variant, narrow OOD",
+     "matches": {
+      "I3": "partial",
+      "I6": "partial",
+      "I4": "partial",
+      "I9": "partial"
+     }
+    },
+    "T2": {
+     "summary": "Incremental over named uncited work: SIE, learned canonicalization (W4)",
+     "matches": {
+      "I8": "partial"
+     }
+    },
+    "T3": {
+     "summary": "Unfair or missing baselines (W2+W3): collapse at training camera, no multi-view BC/augmentation/wrist, untuned baselines vs tuned Canonical",
+     "matches": {
+      "I6": "yes",
+      "I2": "partial",
+      "I4": "partial"
+     }
+    }
+   },
+   "full": {
+    "W1": {
+     "summary": "MetaWorld does not measure central claim; SO(3) carried by benchmark where vision barely matters",
+     "matches": {
+      "I9": "partial"
+     }
+    },
+    "W2": {
+     "summary": "Baseline harness and budgets favour Canonical; baselines collapse at training camera; defaults vs tuned",
+     "matches": {
+      "I6": "yes",
+      "I5": "partial",
+      "I4": "partial"
+     }
+    },
+    "W3": {
+     "summary": "Simplest baselines missing: multi-view BC/view augmentation, wrist camera, GT pose, pixel homography",
+     "matches": {
+      "I2": "partial"
+     }
+    },
+    "W4": {
+     "summary": "Incremental over uncited SIE, Kaba, Dupont, RVT, AnyCamVLA; SO(3) only a parameterization",
+     "matches": {
+      "I8": "partial",
+      "I9": "yes"
+     }
+    },
+    "W5": {
+     "summary": "Mechanism not established; probes cannot separate state-specific canonicalization from canonical-view prior",
+     "matches": {
+      "I7": "yes"
+     }
+    },
+    "W6": {
+     "summary": "Unseen-viewpoint splits narrow; OOD not harder than ID",
+     "matches": "none"
+    },
+    "W7": {
+     "summary": "Practical value unclear: needs synchronized views labelled relative to chosen canonical camera, one dataset per benchmark",
+     "matches": {
+      "I1": "yes"
+     }
+    },
+    "W8": {
+     "summary": "Thin statistics: robot one seed 20 trials/split; single-seed ablations; no CIs",
+     "matches": {
+      "I3": "yes",
+      "I5": "partial"
+     }
+    },
+    "W9": {
+     "summary": "Claims overreach: no pose info, consistent advantages, SO(3) wording despite no composition",
+     "matches": {
+      "I9": "yes"
+     }
+    },
+    "W10": {
+     "summary": "Clarity and reproducibility: dense, LIBERO variant only in appendix, inconsistent task set, code",
+     "matches": {
+      "I11": "partial"
+     }
+    }
+   }
+  }
+ },
+ "metrics": {
+  "X1": {
+   "top3_recall": 0.4091,
+   "top3_recall_consensus": 0.0,
+   "full_recall": 0.5909,
+   "full_recall_consensus": 0.0,
+   "full_recall_weighted_by_n_reviewers": 0.5417,
+   "precision": 0.6,
+   "n_weaknesses": 10,
+   "n_targets": 11
+  },
+  "X2": {
+   "top3_recall": 0.3636,
+   "top3_recall_consensus": 0.0,
+   "full_recall": 0.6818,
+   "full_recall_consensus": 1.0,
+   "full_recall_weighted_by_n_reviewers": 0.7083,
+   "precision": 0.5833,
+   "n_weaknesses": 12,
+   "n_targets": 11
+  },
+  "X3": {
+   "top3_recall": 0.3182,
+   "top3_recall_consensus": 0.0,
+   "full_recall": 0.6818,
+   "full_recall_consensus": 1.0,
+   "full_recall_weighted_by_n_reviewers": 0.7083,
+   "precision": 0.75,
+   "n_weaknesses": 10,
+   "n_targets": 11
+  }
+ },
+ "sensitivity": {
+  "X1": {
+   "partial_0": {
+    "top3_recall": 0.2727,
+    "top3_recall_consensus": 0.0,
+    "full_recall": 0.3636,
+    "full_recall_consensus": 0.0,
+    "full_recall_weighted_by_n_reviewers": 0.3333,
+    "precision": 0.4,
+    "n_weaknesses": 10,
+    "n_targets": 11
+   },
+   "partial_1": {
+    "top3_recall": 0.5455,
+    "top3_recall_consensus": 0.0,
+    "full_recall": 0.8182,
+    "full_recall_consensus": 0.0,
+    "full_recall_weighted_by_n_reviewers": 0.75,
+    "precision": 0.8,
+    "n_weaknesses": 10,
+    "n_targets": 11
+   }
+  },
+  "X2": {
+   "partial_0": {
+    "top3_recall": 0.1818,
+    "top3_recall_consensus": 0.0,
+    "full_recall": 0.5455,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.5833,
+    "precision": 0.4167,
+    "n_weaknesses": 12,
+    "n_targets": 11
+   },
+   "partial_1": {
+    "top3_recall": 0.5455,
+    "top3_recall_consensus": 0.0,
+    "full_recall": 0.8182,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.8333,
+    "precision": 0.75,
+    "n_weaknesses": 12,
+    "n_targets": 11
+   }
+  },
+  "X3": {
+   "partial_0": {
+    "top3_recall": 0.0909,
+    "top3_recall_consensus": 0.0,
+    "full_recall": 0.4545,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.5,
+    "precision": 0.6,
+    "n_weaknesses": 10,
+    "n_targets": 11
+   },
+   "partial_1": {
+    "top3_recall": 0.5455,
+    "top3_recall_consensus": 0.0,
+    "full_recall": 0.9091,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.9167,
+    "precision": 0.9,
+    "n_weaknesses": 10,
+    "n_targets": 11
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11"
+    ],
+    "own_top3": [
+     "I1",
+     "I3",
+     "I2"
+    ],
+    "own_full": [
+     "I1",
+     "I3",
+     "I2",
+     "I4"
+    ],
+    "matches": {
+     "I1": {
+      "I1": "yes",
+      "I10": "partial"
+     },
+     "I3": {},
+     "I2": {
+      "I8": "partial"
+     },
+     "I4": {}
+    },
+    "reasons": {
+     "I1": "R1's own I1 is the same issue raised by R3",
+     "I8": "R1's I2 (missing RoViAug/VISTA comparison) shares the related-method area of I8, different works",
+     "I10": "R1's I1 (canonical view availability) is the same area as I10 but a different problem"
+    },
+    "human": {
+     "top3_recall": 0.25,
+     "full_recall": 0.25,
+     "top3_recall_consensus": 1.0,
+     "full_recall_consensus": 1.0,
+     "precision": 0.375,
+     "n_items": 4
+    },
+    "X1": {
+     "top3_recall": 0.3125,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.5,
+     "full_recall_consensus": 0.0,
+     "full_recall_weighted_by_n_reviewers": 0.4444,
+     "precision": 0.6,
+     "n_weaknesses": 10,
+     "n_targets": 8
+    },
+    "X2": {
+     "top3_recall": 0.3125,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.6875,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7222,
+     "precision": 0.5833,
+     "n_weaknesses": 12,
+     "n_targets": 8
+    },
+    "X3": {
+     "top3_recall": 0.25,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.6875,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7222,
+     "precision": 0.75,
+     "n_weaknesses": 10,
+     "n_targets": 8
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I8",
+     "I9",
+     "I10",
+     "I11"
+    ],
+    "own_top3": [
+     "I5",
+     "I6",
+     "I7"
+    ],
+    "own_full": [
+     "I5",
+     "I6",
+     "I7"
+    ],
+    "matches": {
+     "I5": {},
+     "I6": {
+      "I4": "partial"
+     },
+     "I7": {}
+    },
+    "reasons": {
+     "I4": "R2's I6 (LIBERO-specific adjustments for Canonical) implies per-benchmark tuning, not framed as stability"
+    },
+    "human": {
+     "top3_recall": 0.0625,
+     "full_recall": 0.0625,
+     "top3_recall_consensus": 0.0,
+     "full_recall_consensus": 0.0,
+     "precision": 0.1667,
+     "n_items": 3
+    },
+    "X1": {
+     "top3_recall": 0.4375,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.5625,
+     "full_recall_consensus": 0.0,
+     "full_recall_weighted_by_n_reviewers": 0.5,
+     "precision": 0.6,
+     "n_weaknesses": 10,
+     "n_targets": 8
+    },
+    "X2": {
+     "top3_recall": 0.375,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.75,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7778,
+     "precision": 0.5833,
+     "n_weaknesses": 12,
+     "n_targets": 8
+    },
+    "X3": {
+     "top3_recall": 0.3125,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.625,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.6667,
+     "precision": 0.75,
+     "n_weaknesses": 10,
+     "n_targets": 8
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7"
+    ],
+    "own_top3": [
+     "I8",
+     "I9",
+     "I10"
+    ],
+    "own_full": [
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I1"
+    ],
+    "matches": {
+     "I8": {
+      "I2": "partial"
+     },
+     "I9": {},
+     "I10": {
+      "I1": "partial"
+     },
+     "I11": {},
+     "I1": {
+      "I1": "yes"
+     }
+    },
+    "reasons": {
+     "I1": "Top3: R3's I10 (no canonical selection criterion) same area as I1; full: R3's own I1",
+     "I2": "R3's I8 (uncited Sharma 2022 / Canonical Policy) shares the related-method area, different works"
+    },
+    "human": {
+     "top3_recall": 0.1429,
+     "full_recall": 0.2143,
+     "top3_recall_consensus": 0.5,
+     "full_recall_consensus": 1.0,
+     "precision": 0.4,
+     "n_items": 5
+    },
+    "X1": {
+     "top3_recall": 0.4286,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.6429,
+     "full_recall_consensus": 0.0,
+     "full_recall_weighted_by_n_reviewers": 0.5625,
+     "precision": 0.6,
+     "n_weaknesses": 10,
+     "n_targets": 7
+    },
+    "X2": {
+     "top3_recall": 0.3571,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.6429,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.6875,
+     "precision": 0.5833,
+     "n_weaknesses": 12,
+     "n_targets": 7
+    },
+    "X3": {
+     "top3_recall": 0.3571,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.7857,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8125,
+     "precision": 0.75,
+     "n_weaknesses": 10,
+     "n_targets": 7
+    }
+   }
+  },
+  "mean": {
+   "human": {
+    "top3_recall": 0.1518,
+    "full_recall": 0.1756,
+    "precision": 0.3139
+   },
+   "X1": {
+    "top3_recall": 0.3929,
+    "full_recall": 0.5685,
+    "precision": 0.6
+   },
+   "X2": {
+    "top3_recall": 0.3482,
+    "full_recall": 0.6935,
+    "precision": 0.5833
+   },
+   "X3": {
+    "top3_recall": 0.3065,
+    "full_recall": 0.6994,
+    "precision": 0.75
+   }
+  }
+ }
+}

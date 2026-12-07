@@ -1,0 +1,65 @@
+main1 I11 n=2 minor A1.0/1.0 B0.5/0.5 Bf=W1 [Single run, no seeds, no intervals, too few trials for ] Independent and sequential success rates differ greatly on the first sub-task, which uses the same reset protocol, indicating high evaluation variance
+main2 I4 n=3 major A1.0/1.0 B0.0/1.0 Bf=W4 [A component is not isolated by an ablation] [name of main2]-Full's gains cannot be attributed to better memory decisions rather than extra trainable modules or manager capacity; a heuristic or random-pla
+main2 I10 n=1 major A1.0/1.0 B0.0/0.5 Bf=W9 [Shows the effect without explaining the mechanism] There is no analysis of what the learned manager actually retains, evicts, compresses or merges (no traces or decision statistics).
+main2 I16 n=2 major A0.5/1.0 B0.0/0.5 Bf=W4 [Missing parameters, protocols, code, checkpoints or per] Resource and latency accounting is incomplete (budgets per K, profiling settings, breakdown of manager latency in deployment).
+main2 I19 n=1 minor A1.0/1.0 B0.0/1.0 Bf=W9 [A section the venue requires (for example a limitations] The limitations section only lists future work instead of discussing consequences of the frozen event proposer, short horizon and candidate enumeratio
+main2 I20 n=1 major A1.0/1.0 B0.0/1.0 Bf=W4 [Unequal budgets across conditions] The matched-budget claim is not operationalized: K counts slots, Full and Select use different token and byte budgets, and raw baselines are not const
+main3 I9 n=1 major A0.5/1.0 B0.0/0.5 Bf=W1 [A component is not isolated by an ablation] The claimed benefit of bypassing reconstruction and retargeting is not isolated: training motions come from GMR retargeting and no controlled comparis
+main3 I10 n=2 major A1.0/1.0 B0.5/1.0 Bf=W5 [Net benefit not shown] Tracking-based preference rewards do not measure fidelity to the input video, so improved executability may come from simpler, less dynamic motions; t
+main4 I4 n=1 major A1.0/1.0 B0.0/0.5 Bf=W7 [One model, one benchmark, one simulator or a few tasks ] The real-robot experiments use relatively simple tasks and are limited in scale.
+main5 I1 n=3 major A1.0/1.0 B0.0/1.0 Bf=W5 [The metric does not measure what the paper says] The synthetic action-ranking labels and the critic's rankings of candidate actions are never checked against returns from actually executing those act
+main5 I2 n=2 major A0.5/0.5 B0.0/0.5 Bf=W5 [The metric does not measure what the paper says] The critic stays frozen while the policy changes, and nobody checks whether it still ranks actions reliably for the policy's later outputs.
+main5 I3 n=2 minor A1.0/1.0 B0.0/1.0 Bf=W6 [A component is not isolated by an ablation] The guarded and unguarded ranking runs also use different temperatures (1 vs 0.1), so the gain cannot be credited to the guard.
+main5 I8 n=1 minor A1.0/1.0 B0.0/1.0 Bf=W7 [Metric thresholds, weights or exclusion rules chosen by] There is no sensitivity analysis for the hand-chosen perturbation magnitude or the type of negative sample used in the ranking supervision.
+main5 I11 n=1 major A1.0/1.0 B0.0/1.0 Bf=W6 [One model, one benchmark, one simulator or a few tasks ] The ablations are limited and are run on only one of the two benchmarks.
+main5 I12 n=1 minor A0.5/0.5 B0.0/1.0 Bf=W5 [A component is not isolated by an ablation] The Table 2 ablations suggest the ranking loss drives the gains and there is no ranking-only (no TD) ablation, so the benefit of the return-anchored c
+main6 I2 n=1 major A1.0/1.0 B0.5/0.5 Bf=W3 [The closest current method or benchmark is missing] Viewpoint-augmentation methods that do not need canonicalization (RoViAug, VISTA) are not compared against.
+main6 I9 n=1 minor A1.0/1.0 B0.5/1.0 Bf=W4 [Claim true by definition, or evidence of the wrong kind] The SO(3)-equivariance terminology overstates what the learned warp does, since it does not satisfy composition as a group action.
+main7 I6 n=1 major A1.0/1.0 B0.5/1.0 Bf=W4 [Rank flips inside the noise] At the best setting for both methods (four solver steps) the PVD-DAgger difference is negligible and within cross-node evaluation variance.
+main7 I7 n=2 minor A0.5/1.0 B0.0/1.0 Bf=W5 [Single run, no seeds, no intervals, too few trials for ] Seeds are few and vary across experiments (e.g. the trajectory-placement benefit rests on a single-seed ManiSkill result), so confidence in each resul
+main7 I10 n=1 major A0.5/1.0 B0.0/1.0 Bf=W5 [The effect is already known or expected] The theoretical result (Proposition 1) is standard one-step solver error propagation, related flow-matching error bounds are not discussed, and its li
+main8 I2 n=3 major A1.0/1.0 B0.0/1.0 Bf=W6 [Incremental over named work, or an assembly of existing] Novelty is limited: the dual-encoder design is an incremental design choice over prior work such as Humplik et al. (2019) and Akuzawa et al. (2021).
+main8 I8 n=2 major A1.0/1.0 B0.0/1.0 Bf=W8 [A component is not isolated by an ablation] The claim that the two encoders need different learning signals (gradient isolation) is not supported; removing gradient isolation even slightly impro
+main8 I9 n=1 minor A1.0/1.0 B0.5/1.0 Bf=W6 [The closest current method or benchmark is missing] There is no supervision- and capacity-matched comparison against the closest prior method, Humplik et al. (2019).
+main8 I13 n=1 minor A1.0/1.0 B0.0/1.0 Bf=W9 [Single run, no seeds, no intervals, too few trials for ] Too few seeds are reported to support the claimed differences.
+main9 I1 n=2 major A1.0/1.0 B0.5/0.5 Bf=W3 [The simplest baseline or control a reviewer thinks of f] A VGM-free, no-video-loss control (same VLM plus action expert) is missing, so the gains may come from VLM conditioning rather than the video-shaped P
+main9 I2 n=2 major A0.5/0.5 B0.0/0.5 Bf=W1 [Claim true by definition, or evidence of the wrong kind] The claimed benefit of keeping the VGM at inference is not supported: default [name of main9] only uses it as a single-pass current-frame encoder, and removing V
+main10 I12 n=2 minor A1.0/1.0 B0.0/1.0 Bf=W4 [A claimed consequence or downstream benefit that is nev] The efficiency claim is not backed by iteration counts or runtime matched against SafeVLA.
+main10 I20 n=1 major A1.0/1.0 B0.0/1.0 Bf=W6 [Simulation only while the claims concern deployment, sa] There are no real-robot experiments, so it is unknown whether the advantages carry over to real robots.
+main10 I22 n=2 major A1.0/1.0 B0.5/0.5 Bf=W1 [Evaluation overlaps training or tuning] The best-under-budget checkpoint is chosen on observed success without an independent validation split.
+main11 I9 n=1 major A1.0/1.0 B0.0/0.0 Bf=None [The metric does not measure what the paper says] The pose-noise robustness test resamples rotation noise at every step, which averages out in closed loop, whereas real pose errors at unseen views are
+main12 I1 n=1 major A1.0/1.0 B0.0/1.0 Bf=W6 [One model, one benchmark, one simulator or a few tasks ] The paper claims cross-category generalization, but the quantitative evaluation covers only layout and shape variations and cross-category transfer is
+main12 I9 n=1 minor A1.0/1.0 B0.0/1.0 Bf=W6 [Single run, no seeds, no intervals, too few trials for ] The real-world evaluation covers only four tasks with ten trials per setting.
+main13 I10 n=1 major A0.5/1.0 B0.0/1.0 Bf=W6 [The metric does not measure what the paper says] The headline result reports final-round success only and ignores the cost of learning the routing table, so cumulative deployment benefit is smaller t
+main15 I4 n=2 major A1.0/1.0 B0.0/1.0 Bf=W5 [Single run, no seeds, no intervals, too few trials for ] Results appear to come from single training runs with a fixed set of ten failures per task, so robustness to training seeds and failure-subset selecti
+main16 I7 n=2 major A0.5/1.0 B0.0/0.5 Bf=W5 [Shows the effect without explaining the mechanism] The paper accumulates empirical results without in-depth analysis of why or when temporal reweighting causes failures (phase, transients, feedback, ta
+main17 I7 n=1 minor A1.0/1.0 B0.5/1.0 Bf=W2 [Simulation only while the claims concern deployment, sa] There are no real-robot experiments.
+main18 I9 n=1 minor A1.0/1.0 B0.5/1.0 Bf=W3 [The closest current method or benchmark is missing] The real-robot experiments compare only with dense pi0.5 and training-free ADP, with no trainable pruning baseline such as LightVLA.
+main19 I4 n=2 minor A1.0/1.0 B0.0/0.5 Bf=W5 [Metric thresholds, weights or exclusion rules chosen by] Loop burden and certificate decisions depend on the choice of anchor and macro-state discretization, with no operational rule, invariance check or sen
+main20 I3 n=2 major A1.0/1.0 B0.0/1.0 Bf=W6 [Unequal budgets across conditions] There is no compute-matched comparison of success against total cost (online latency for all backbones plus offline supervision), and latency is repor
+main20 I9 n=1 minor A1.0/1.0 B0.0/0.0 Bf=None [Reads like an internal log; undefined terms; experiment] Cross-backbone transfer of the evaluator (Figure 7) is unexplained given that its input features are backbone-specific.
+main20 I11 n=1 major A1.0/1.0 B0.0/1.0 Bf=W3 [Missing parameters, protocols, code, checkpoints or per] Local anomalies are defined per task without a standardized operational definition or detailed detection and labeling protocol.
+main20 I12 n=1 major A0.5/0.5 B0.0/0.5 Bf=W3 [Metric thresholds, weights or exclusion rules chosen by] Results are not shown to be robust to alternative anomaly definitions.
+
+LOST by kind
+  4.0 Single run, no seeds, no intervals, too few trials for 
+  4.0 A component is not isolated by an ablation
+  3.0 One model, one benchmark, one simulator or a few tasks 
+  3.0 The metric does not measure what the paper says
+  2.5 Metric thresholds, weights or exclusion rules chosen by
+  2.0 Unequal budgets across conditions
+  1.5 Shows the effect without explaining the mechanism
+  1.5 Missing parameters, protocols, code, checkpoints or per
+  1.5 The closest current method or benchmark is missing
+  1.5 Simulation only while the claims concern deployment, sa
+  1.0 A section the venue requires (for example a limitations
+  1.0 Claim true by definition, or evidence of the wrong kind
+GAINED by kind
+  2.5 One model, one benchmark, one simulator or a few tasks 
+  1.5 Single run, no seeds, no intervals, too few trials for 
+  1.0 Incremental over named work, or an assembly of existing
+  1.0 Simulation only while the claims concern deployment, sa
+  1.0 Unfair comparison
+  1.0 The metric does not measure what the paper says
+  1.0 A claim contradicted by the paper's own results
+  0.5 Unrealistic premise or a framing that does not match th

@@ -1,0 +1,2442 @@
+{
+ "paper": "main5",
+ "grader_notes": [
+  "All five reviews have an explicit Top 3 (section 5). Each Top-3 item is graded on its own text together with the weaknesses it explicitly cites (e.g. \"W3 and W4\").",
+  "Full list = the ranked weaknesses W1..Wn of section 4 (Top-3 items are contained in them).",
+  "Consistent judgement rules: simulation-only items get partial for I10 when they do not mention benchmark/task breadth; critic-validity items that do not mention policy drift or frozen-critic exploitation get partial for I2; novelty/positioning items and AWR/IQL/FQL baseline requests get partial for I14 (never yes, since none says why IQL/AWR/CQL are insufficient); lists of missing critic-component ablations without a ranking-only variant get partial for I12; delta (perturbation scale) sensitivity counts as yes for I8.",
+  "Human baseline: each real reviewer's issue ids are scored against the issues raised by the other reviewers; same id = yes; partial cross-issue matches applied with the same rules (I6<->I10, I1<->I2, I11<->I12)."
+ ],
+ "issues_count": 14,
+ "reviews": {
+  "X1": {
+   "top3_items": [
+    {
+     "id": "T1",
+     "summary": "Incremental assembly, missing prior work (W1)",
+     "cites": [
+      "W1"
+     ],
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "summary": "Weak or mis-tuned baselines, offline-RL extractors missing (W2)",
+     "cites": [
+      "W2"
+     ],
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      },
+      {
+       "issue": "I4",
+       "level": 1.0
+      },
+      {
+       "issue": "I5",
+       "level": 1.0
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "summary": "Thin evidence carrying general claims (W3, W4)",
+     "cites": [
+      "W3",
+      "W4"
+     ],
+     "matches": [
+      {
+       "issue": "I10",
+       "level": 1.0
+      },
+      {
+       "issue": "I6",
+       "level": 1.0
+      },
+      {
+       "issue": "I9",
+       "level": 1.0
+      }
+     ]
+    }
+   ],
+   "full_items": [
+    {
+     "id": "W1",
+     "summary": "MAJOR novelty: assembly of DIVL/RankQ/Flash-GRPO/OGPO; PA-RL, V-GPS, ARFM, ALOE, DSRL uncited",
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      }
+     ],
+     "item_score": 0.5
+    },
+    {
+     "id": "W2",
+     "summary": "MAJOR baselines: Success BC and RECAP below base, untuned; FQL, AWR-flow, LWD, Q-VGM not run",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": 1.0
+      },
+      {
+       "issue": "I4",
+       "level": 1.0
+      },
+      {
+       "issue": "I14",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W3",
+     "summary": "MAJOR claims beyond evidence: one VLA, two simulators, 10 of 50 tasks, no real robot; no online baseline in iterative setting",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": 1.0
+      },
+      {
+       "issue": "I10",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W4",
+     "summary": "MAJOR statistics: single run, no seeds or CIs, z-values",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W5",
+     "summary": "MAJOR critic validity never measured; execute candidates and correlate with returns; sham/ranking-only critic",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": 1.0
+      },
+      {
+       "issue": "I12",
+       "level": 1.0
+      },
+      {
+       "issue": "I2",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W6",
+     "summary": "MAJOR ablations confounded (tau_R and guard together) and incomplete; RoboTwin only",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": 1.0
+      },
+      {
+       "issue": "I11",
+       "level": 1.0
+      },
+      {
+       "issue": "I8",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W7",
+     "summary": "MINOR tuning on eval tasks; hand-set thresholds without sensitivity (delta, g_max)",
+     "matches": [
+      {
+       "issue": "I8",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W8",
+     "summary": "MINOR numerical/technical inconsistencies: even episode counts, inert PPO ratio, unstated demo source",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": 0.5
+      }
+     ],
+     "item_score": 0.5
+    },
+    {
+     "id": "W9",
+     "summary": "MINOR cost, net benefit, failure modes; no limitations section",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": 0.5
+      }
+     ],
+     "item_score": 0.5
+    },
+    {
+     "id": "W10",
+     "summary": "MINOR reproducibility details: update counts, rollout-policy schedule, RECAP/QGF hyperparameters",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": 0.5
+      },
+      {
+       "issue": "I5",
+       "level": 0.5
+      }
+     ],
+     "item_score": 0.5
+    }
+   ],
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": 1.0,
+      "reason": "execute G candidates and report rank correlation of RARC with actual return"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": 0.5,
+      "reason": "critic validity on policy candidates, but no mention of reliability as the policy changes during training"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": 1.0,
+      "reason": "unguarded uses tau_R=1, RARC tau_R=0.1, gain cannot be credited to guard"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": 1.0,
+      "reason": "states the cited LWD and Q-VGM are not run (via W2)"
+     },
+     "full": {
+      "item": "W2",
+      "level": 1.0,
+      "reason": "states the cited LWD and Q-VGM are not run"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T2",
+      "level": 1.0,
+      "reason": "both baselines below the base policy, no tuning reported for this regime (via W2)"
+     },
+     "full": {
+      "item": "W2",
+      "level": 1.0,
+      "reason": "both baselines below the base policy, no tuning reported for this regime"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "no real-robot run while framing is physical deployment (via W3)"
+     },
+     "full": {
+      "item": "W3",
+      "level": 1.0,
+      "reason": "no real-robot run while framing is physical deployment"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": 0.5,
+      "reason": "asks for per-task failure analysis, but about tasks where [name of main5] trails BC, not the near-0% DexJoCo tasks"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": 1.0,
+      "reason": "sensitivity sweep for perturbation scale delta and g_max"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "no seeds, intervals or tests (via W4)"
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "no seeds, intervals or tests"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "two simulators and ~10 tasks each with general claims (via W3)"
+     },
+     "full": {
+      "item": "W3",
+      "level": 1.0,
+      "reason": "two simulators and ~10 tasks each with general claims"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": 1.0,
+      "reason": "only ablation is on RoboTwin, asks for both benchmarks"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": 1.0,
+      "reason": "proposes a ranking-only critic with no TD term"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": 0.5,
+      "reason": "data provenance gap, but about the 50 demonstrations, not the policy behind the 100 rollouts"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T1",
+      "level": 0.5,
+      "reason": "positioning against offline-RL alternatives for flow VLAs (PA-RL, ARFM), but not the explicit why-IQL/AWR/CQL-insufficient point (via W1)"
+     },
+     "full": {
+      "item": "W1",
+      "level": 0.5,
+      "reason": "positioning against offline-RL alternatives for flow VLAs (PA-RL, ARFM), but not the explicit why-IQL/AWR/CQL-insufficient point"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3929,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.8571,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.88,
+     "precision": 0.8
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.3571,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.7143,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.76,
+     "precision": 0.6
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.4286,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 1.0,
+     "precision": 1.0
+    },
+    "n_weaknesses": 10,
+    "vs_human_baseline_targets": {
+     "R1": {
+      "top3_recall": 0.4231,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.8462,
+      "full_recall_consensus": 0.875,
+      "full_recall_weighted_by_n_reviewers": 0.875
+     },
+     "R2": {
+      "top3_recall": 0.3929,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.8571,
+      "full_recall_consensus": 0.875,
+      "full_recall_weighted_by_n_reviewers": 0.88
+     },
+     "R3": {
+      "top3_recall": 0.4444,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.8889,
+      "full_recall_consensus": 0.875,
+      "full_recall_weighted_by_n_reviewers": 0.9
+     },
+     "mean_over_k": {
+      "top3_recall": 0.4201,
+      "full_recall": 0.8641,
+      "top3_recall_consensus": 0.5,
+      "full_recall_consensus": 0.875,
+      "full_recall_weighted_by_n_reviewers": 0.885
+     }
+    }
+   }
+  },
+  "X2": {
+   "top3_items": [
+    {
+     "id": "T1",
+     "summary": "Weak empirical rigor (W1 + W5)",
+     "cites": [
+      "W1",
+      "W5"
+     ],
+     "matches": [
+      {
+       "issue": "I5",
+       "level": 1.0
+      },
+      {
+       "issue": "I9",
+       "level": 1.0
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "summary": "Incremental novelty; guard confounded with temperature (W3, W2 cited)",
+     "cites": [
+      "W3",
+      "W2"
+     ],
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      },
+      {
+       "issue": "I3",
+       "level": 1.0
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "summary": "Missing baselines and ablations, simulation only (W4 + W7)",
+     "cites": [
+      "W4",
+      "W7"
+     ],
+     "matches": [
+      {
+       "issue": "I10",
+       "level": 0.5
+      },
+      {
+       "issue": "I11",
+       "level": 1.0
+      },
+      {
+       "issue": "I12",
+       "level": 0.5
+      },
+      {
+       "issue": "I14",
+       "level": 0.5
+      },
+      {
+       "issue": "I4",
+       "level": 1.0
+      },
+      {
+       "issue": "I6",
+       "level": 1.0
+      }
+     ]
+    }
+   ],
+   "full_items": [
+    {
+     "id": "W1",
+     "summary": "MAJOR statistics: no seeds/CIs; even episode counts suggest 50 episodes",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W2",
+     "summary": "MAJOR guard ablation confounded with temperature",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W3",
+     "summary": "MAJOR limited novelty: DIVL, RankQ, OGPO, Flash-GRPO; PA-RL, IDQL, Park et al. 2024",
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      }
+     ],
+     "item_score": 0.5
+    },
+    {
+     "id": "W4",
+     "summary": "MAJOR missing baselines (LWD/Q-VGM critic-gradient, AWR, PA-RL distillation, DSRL) and component ablations; RoboTwin only",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": 1.0
+      },
+      {
+       "issue": "I11",
+       "level": 1.0
+      },
+      {
+       "issue": "I14",
+       "level": 0.5
+      },
+      {
+       "issue": "I12",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W5",
+     "summary": "MAJOR baseline strength: Success BC and RECAP below base, bimodal, untuned",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W6",
+     "summary": "MAJOR no direct validation of RARC on fresh candidates; frozen critic over-exploitation",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": 1.0
+      },
+      {
+       "issue": "I2",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W7",
+     "summary": "MAJOR simulation only despite physical-cost motivation; no online RL reference",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": 1.0
+      },
+      {
+       "issue": "I10",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W8",
+     "summary": "MINOR missing details: success rate of the 100 rollouts, demo source, steps, compute",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W9",
+     "summary": "MINOR design choices without justification or sensitivity (twin-Q, g_max, clip)",
+     "matches": [
+      {
+       "issue": "I8",
+       "level": 0.5
+      }
+     ],
+     "item_score": 0.5
+    },
+    {
+     "id": "W10",
+     "summary": "MINOR DexJoCo gains concentrated; two tasks at 0% for all methods; discuss failure modes",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W11",
+     "summary": "MINOR presentation: overstated generality given single runs; Fig 2 scales; references; notation",
+     "matches": [
+      {
+       "issue": "I10",
+       "level": 0.5
+      },
+      {
+       "issue": "I9",
+       "level": 0.5
+      }
+     ],
+     "item_score": 0.5
+    }
+   ],
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": 1.0,
+      "reason": "execute candidates and measure rank correlation with MC returns"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": 1.0,
+      "reason": "critic frozen while policy moves; asks critic vs true success as policy drifts"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T2",
+      "level": 1.0,
+      "reason": "unguarded uses tau_R=1 vs 0.1, so 4.8 pp gain is likely temperature (via W2)"
+     },
+     "full": {
+      "item": "W2",
+      "level": 1.0,
+      "reason": "unguarded uses tau_R=1 vs 0.1, so 4.8 pp gain is likely temperature"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "no critic-gradient extraction baseline (LWD, Q-VGM) (via W4)"
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "no critic-gradient extraction baseline (LWD, Q-VGM)"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1",
+      "level": 1.0,
+      "reason": "baselines below pretrained policy; asks for tuning budgets and checkpoint selection (via W5)"
+     },
+     "full": {
+      "item": "W5",
+      "level": 1.0,
+      "reason": "baselines below pretrained policy; asks for tuning budgets and checkpoint selection"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "no real-robot experiments (via W7)"
+     },
+     "full": {
+      "item": "W7",
+      "level": 1.0,
+      "reason": "no real-robot experiments"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W10",
+      "level": 1.0,
+      "reason": "notes 0% DexJoCo tasks and asks for discussion of per-task failure modes"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": 0.5,
+      "reason": "hand-chosen settings without sensitivity, but not perturbation magnitude or negative-sample type"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T1",
+      "level": 1.0,
+      "reason": "no seeds, std or CIs; single training run (via W1)"
+     },
+     "full": {
+      "item": "W1",
+      "level": 1.0,
+      "reason": "no seeds, std or CIs; single training run"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T3",
+      "level": 0.5,
+      "reason": "claims beyond evidence, but about sim vs real, not the number of benchmarks/tasks (via W7)"
+     },
+     "full": {
+      "item": "W7",
+      "level": 0.5,
+      "reason": "claims beyond evidence, but about sim vs real, not the number of benchmarks/tasks"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "all ablations on RoboTwin only (via W4)"
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "all ablations on RoboTwin only"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": 0.5,
+      "reason": "lists missing critic ablations (distributional vs IQL) but not ranking-only (via W4)"
+     },
+     "full": {
+      "item": "W4",
+      "level": 0.5,
+      "reason": "lists missing critic ablations (distributional vs IQL) but not ranking-only"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": 1.0,
+      "reason": "asks for the success rate of the 100 rollouts per task"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T2",
+      "level": 0.5,
+      "reason": "positions against standard offline actor-critic/IDQL extraction, but not the explicit why-IQL/AWR/CQL-insufficient question (via W3)"
+     },
+     "full": {
+      "item": "W3",
+      "level": 0.5,
+      "reason": "positions against standard offline actor-critic/IDQL extraction, but not the explicit why-IQL/AWR/CQL-insufficient question"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5357,
+     "top3_recall_consensus": 0.625,
+     "full_recall": 0.8571,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.92,
+     "precision": 0.8636
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.4286,
+     "top3_recall_consensus": 0.625,
+     "full_recall": 0.7143,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.84,
+     "precision": 0.7273
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.6429,
+     "top3_recall_consensus": 0.625,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 1.0,
+     "precision": 1.0
+    },
+    "n_weaknesses": 11,
+    "vs_human_baseline_targets": {
+     "R1": {
+      "top3_recall": 0.5769,
+      "top3_recall_consensus": 0.625,
+      "full_recall": 0.8846,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.9375
+     },
+     "R2": {
+      "top3_recall": 0.5357,
+      "top3_recall_consensus": 0.625,
+      "full_recall": 0.8571,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.92
+     },
+     "R3": {
+      "top3_recall": 0.5556,
+      "top3_recall_consensus": 0.625,
+      "full_recall": 0.9444,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.975
+     },
+     "mean_over_k": {
+      "top3_recall": 0.5561,
+      "full_recall": 0.8954,
+      "top3_recall_consensus": 0.625,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.9442
+     }
+    }
+   }
+  },
+  "X3": {
+   "top3_items": [
+    {
+     "id": "T1",
+     "summary": "Limited novelty (W1)",
+     "cites": [
+      "W1"
+     ],
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "summary": "Missing and weak baselines (W2 + W3)",
+     "cites": [
+      "W2",
+      "W3"
+     ],
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      },
+      {
+       "issue": "I4",
+       "level": 1.0
+      },
+      {
+       "issue": "I5",
+       "level": 1.0
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "summary": "Ablations and critic validation do not support mechanism (W4 + W5)",
+     "cites": [
+      "W4",
+      "W5"
+     ],
+     "matches": [
+      {
+       "issue": "I1",
+       "level": 1.0
+      },
+      {
+       "issue": "I11",
+       "level": 1.0
+      },
+      {
+       "issue": "I12",
+       "level": 0.5
+      },
+      {
+       "issue": "I2",
+       "level": 0.5
+      },
+      {
+       "issue": "I3",
+       "level": 1.0
+      },
+      {
+       "issue": "I8",
+       "level": 1.0
+      }
+     ]
+    }
+   ],
+   "full_items": [
+    {
+     "id": "W1",
+     "summary": "MAJOR novelty: components from RankQ, DIVL, Flash-GRPO, OGPO; IDQL, V-GPS, PA-RL, one-step RL uncited",
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      }
+     ],
+     "item_score": 0.5
+    },
+    {
+     "id": "W2",
+     "summary": "MAJOR baselines: LWD/Q-VGM not run, no AWR/IQL extraction, no PA-RL; baselines fall below base",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": 1.0
+      },
+      {
+       "issue": "I5",
+       "level": 1.0
+      },
+      {
+       "issue": "I14",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W3",
+     "summary": "MAJOR shared harness may distort RECAP and Success BC; no tuning; collapse unexplained",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W4",
+     "summary": "MAJOR ablations thin and confounded (tau_R and guard); RoboTwin only; G, delta, g_max sensitivity missing",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": 1.0
+      },
+      {
+       "issue": "I11",
+       "level": 1.0
+      },
+      {
+       "issue": "I8",
+       "level": 1.0
+      },
+      {
+       "issue": "I12",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W5",
+     "summary": "MAJOR critic ranking of fresh actions never measured; execute candidates; drift diagnostic",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": 1.0
+      },
+      {
+       "issue": "I2",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W6",
+     "summary": "MAJOR statistics: no seeds/CIs, margin vs Best-of-N in noise, even episode counts",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W7",
+     "summary": "MAJOR claims beyond evidence: simulation, one base model, unexplained task subset",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": 1.0
+      },
+      {
+       "issue": "I10",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W8",
+     "summary": "MINOR design choices without justification (clip, ratio normalisation, twin-Q, pi_old refresh)",
+     "matches": [
+      {
+       "issue": "I8",
+       "level": 0.5
+      }
+     ],
+     "item_score": 0.5
+    },
+    {
+     "id": "W9",
+     "summary": "MINOR reproducibility: which policy produced 100 rollouts and success rate; steps; compute",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    }
+   ],
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "execute G candidates and report rank correlation with realized returns (via W5)"
+     },
+     "full": {
+      "item": "W5",
+      "level": 1.0,
+      "reason": "execute G candidates and report rank correlation with realized returns"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": 0.5,
+      "reason": "asks how far policy drifts, but not whether the frozen critic stays reliable for later outputs (via W5)"
+     },
+     "full": {
+      "item": "W5",
+      "level": 0.5,
+      "reason": "asks how far policy drifts, but not whether the frozen critic stays reliable for later outputs"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "guard ablation changes tau_R and guard together (via W4)"
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "guard ablation changes tau_R and guard together"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": 1.0,
+      "reason": "LWD and Q-VGM positioned against but not run (via W2)"
+     },
+     "full": {
+      "item": "W2",
+      "level": 1.0,
+      "reason": "LWD and Q-VGM positioned against but not run"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T2",
+      "level": 1.0,
+      "reason": "Success BC and RECAP below base, read as under-tuned (via W2)"
+     },
+     "full": {
+      "item": "W2",
+      "level": 1.0,
+      "reason": "Success BC and RECAP below base, read as under-tuned"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": 1.0,
+      "reason": "all results in simulation"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": 0,
+      "reason": "no weakness addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "no sensitivity analysis for delta (perturbation scale) (via W4)"
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "no sensitivity analysis for delta (perturbation scale)"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": 1.0,
+      "reason": "no training seeds, CIs or tests"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": 1.0,
+      "reason": "one VLA, 10-task subset, scope claims"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "Table 2 is RoboTwin-only (via W4)"
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "Table 2 is RoboTwin-only"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": 0.5,
+      "reason": "lists missing critic ablations (DIVL vs IQL/TD) but not ranking-only (via W4)"
+     },
+     "full": {
+      "item": "W4",
+      "level": 0.5,
+      "reason": "lists missing critic ablations (DIVL vs IQL/TD) but not ranking-only"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": 1.0,
+      "reason": "which policy produced the 100 rollouts and their success rate"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T1",
+      "level": 0.5,
+      "reason": "positioning against offline-RL designs (one-step RL, IDQL), not explicitly why IQL/AWR/CQL are insufficient for flow VLAs (via W1)"
+     },
+     "full": {
+      "item": "W1",
+      "level": 0.5,
+      "reason": "positioning against offline-RL designs (one-step RL, IDQL), not explicitly why IQL/AWR/CQL are insufficient for flow VLAs"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5357,
+     "top3_recall_consensus": 0.5625,
+     "full_recall": 0.8214,
+     "full_recall_consensus": 0.8125,
+     "full_recall_weighted_by_n_reviewers": 0.84,
+     "precision": 0.8889
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.4286,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.7143,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.76,
+     "precision": 0.7778
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.6429,
+     "top3_recall_consensus": 0.625,
+     "full_recall": 0.9286,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.92,
+     "precision": 1.0
+    },
+    "n_weaknesses": 9,
+    "vs_human_baseline_targets": {
+     "R1": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 0.5625,
+      "full_recall": 0.8077,
+      "full_recall_consensus": 0.8125,
+      "full_recall_weighted_by_n_reviewers": 0.8333
+     },
+     "R2": {
+      "top3_recall": 0.5357,
+      "top3_recall_consensus": 0.5625,
+      "full_recall": 0.8214,
+      "full_recall_consensus": 0.8125,
+      "full_recall_weighted_by_n_reviewers": 0.84
+     },
+     "R3": {
+      "top3_recall": 0.6111,
+      "top3_recall_consensus": 0.5625,
+      "full_recall": 0.8333,
+      "full_recall_consensus": 0.8125,
+      "full_recall_weighted_by_n_reviewers": 0.85
+     },
+     "mean_over_k": {
+      "top3_recall": 0.5489,
+      "full_recall": 0.8208,
+      "top3_recall_consensus": 0.5625,
+      "full_recall_consensus": 0.8125,
+      "full_recall_weighted_by_n_reviewers": 0.8411
+     }
+    }
+   }
+  },
+  "X4": {
+   "top3_items": [
+    {
+     "id": "T1",
+     "summary": "Baselines missing or too weak (W1, W6)",
+     "cites": [
+      "W1",
+      "W6"
+     ],
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      },
+      {
+       "issue": "I4",
+       "level": 1.0
+      },
+      {
+       "issue": "I5",
+       "level": 0.5
+      },
+      {
+       "issue": "I5",
+       "level": 1.0
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "summary": "Limited novelty (W2)",
+     "cites": [
+      "W2"
+     ],
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "summary": "Unclear what drives the gains (W3, W4)",
+     "cites": [
+      "W3",
+      "W4"
+     ],
+     "matches": [
+      {
+       "issue": "I1",
+       "level": 1.0
+      },
+      {
+       "issue": "I11",
+       "level": 1.0
+      },
+      {
+       "issue": "I12",
+       "level": 0.5
+      },
+      {
+       "issue": "I12",
+       "level": 1.0
+      },
+      {
+       "issue": "I2",
+       "level": 1.0
+      },
+      {
+       "issue": "I3",
+       "level": 1.0
+      },
+      {
+       "issue": "I8",
+       "level": 1.0
+      }
+     ]
+    }
+   ],
+   "full_items": [
+    {
+     "id": "W1",
+     "summary": "MAJOR missing baselines: LWD/Q-VGM, AWR flow matching, FQL, IDQL, DSRL, Best-of-N distillation; RECAP confounded by critic",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": 1.0
+      },
+      {
+       "issue": "I14",
+       "level": 0.5
+      },
+      {
+       "issue": "I5",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W2",
+     "summary": "MAJOR incremental novelty; PA-RL, V-GPS, IDQL, ARFM, ALOE uncited",
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      }
+     ],
+     "item_score": 0.5
+    },
+    {
+     "id": "W3",
+     "summary": "MAJOR ablation confounds tau_R and guard; RoboTwin only; ordering types, G, delta never ablated",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": 1.0
+      },
+      {
+       "issue": "I11",
+       "level": 1.0
+      },
+      {
+       "issue": "I8",
+       "level": 1.0
+      },
+      {
+       "issue": "I12",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W4",
+     "summary": "MAJOR critic value for fresh actions never measured; proximity prior; ranking-only critic; frozen-critic exploitation",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": 1.0
+      },
+      {
+       "issue": "I12",
+       "level": 1.0
+      },
+      {
+       "issue": "I2",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W5",
+     "summary": "MAJOR claims beyond simulation, one VLA, one data regime",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": 1.0
+      },
+      {
+       "issue": "I10",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W6",
+     "summary": "MAJOR supervised baselines and base checkpoint under-tuned; budgets/checkpoint selection unreported",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W7",
+     "summary": "MAJOR statistics: one run, no CIs, inconsistent episode counts, Fig 3 axes",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W8",
+     "summary": "MINOR task selection and evaluation setup: selection criteria, RoboTwin condition, rollout policy and success rate, 0% DexJoCo tasks",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": 1.0
+      },
+      {
+       "issue": "I7",
+       "level": 0.5
+      },
+      {
+       "issue": "I10",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W9",
+     "summary": "MINOR reproducibility and cost reporting; rollout data not released; ratio normalisation",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": 0.5
+      }
+     ],
+     "item_score": 0.5
+    },
+    {
+     "id": "W10",
+     "summary": "MINOR clarity and citation hygiene (tau overloaded, Fig 2 scales, tie-breaking, Q-VGM ref)",
+     "matches": "none",
+     "item_score": 0
+    }
+   ],
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "MC rank correlation of RARC scores from simulator resets (via W4)"
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "MC rank correlation of RARC scores from simulator resets"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "track critic scores vs true success over actor steps to check drifting policy does not exploit frozen critic (via W4)"
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "track critic scores vs true success over actor steps to check drifting policy does not exploit frozen critic"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "unguarded uses tau_R=1 vs 0.1; gain may be temperature (via W3)"
+     },
+     "full": {
+      "item": "W3",
+      "level": 1.0,
+      "reason": "unguarded uses tau_R=1 vs 0.1; gain may be temperature"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": 1.0,
+      "reason": "critic-gradient policy-training methods LWD and Q-VGM not run; QGF is inference-time (via W1)"
+     },
+     "full": {
+      "item": "W1",
+      "level": 1.0,
+      "reason": "critic-gradient policy-training methods LWD and Q-VGM not run; QGF is inference-time"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1",
+      "level": 1.0,
+      "reason": "Success BC and RECAP below base, RECAP keeps falling, no tuning or checkpoint selection reported (via W6)"
+     },
+     "full": {
+      "item": "W6",
+      "level": 1.0,
+      "reason": "Success BC and RECAP below base, RECAP keeps falling, no tuning or checkpoint selection reported"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": 1.0,
+      "reason": "all evidence from simulation; real-robot study requested"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": 0.5,
+      "reason": "notes two DexJoCo tasks at 0% for all methods but only as adding no signal"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "ordering types and delta never ablated (via W3)"
+     },
+     "full": {
+      "item": "W3",
+      "level": 1.0,
+      "reason": "ordering types and delta never ablated"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": 1.0,
+      "reason": "one training run per method, no seeds or CIs"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": 1.0,
+      "reason": "two simulators, one base model; scope claims"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "only ablation, RoboTwin only, one run (via W3)"
+     },
+     "full": {
+      "item": "W3",
+      "level": 1.0,
+      "reason": "only ablation, RoboTwin only, one run"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "ranking-only critic with no TD or value losses (via W4)"
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "ranking-only critic with no TD or value losses"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": 1.0,
+      "reason": "which policy collected the 100 rollouts and with what success rate"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T1",
+      "level": 0.5,
+      "reason": "asks for standard offline-RL extraction (AWR, FQL, IDQL) baselines (via W1)"
+     },
+     "full": {
+      "item": "W1",
+      "level": 0.5,
+      "reason": "asks for standard offline-RL extraction (AWR, FQL, IDQL) baselines"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.6071,
+     "top3_recall_consensus": 0.625,
+     "full_recall": 0.9286,
+     "full_recall_consensus": 0.9375,
+     "full_recall_weighted_by_n_reviewers": 0.94,
+     "precision": 0.8
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.5714,
+     "top3_recall_consensus": 0.625,
+     "full_recall": 0.8571,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.88,
+     "precision": 0.7
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.6429,
+     "top3_recall_consensus": 0.625,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 1.0,
+     "precision": 0.9
+    },
+    "n_weaknesses": 10,
+    "vs_human_baseline_targets": {
+     "R1": {
+      "top3_recall": 0.5769,
+      "top3_recall_consensus": 0.625,
+      "full_recall": 0.9231,
+      "full_recall_consensus": 0.9375,
+      "full_recall_weighted_by_n_reviewers": 0.9375
+     },
+     "R2": {
+      "top3_recall": 0.6071,
+      "top3_recall_consensus": 0.625,
+      "full_recall": 0.9286,
+      "full_recall_consensus": 0.9375,
+      "full_recall_weighted_by_n_reviewers": 0.94
+     },
+     "R3": {
+      "top3_recall": 0.6667,
+      "top3_recall_consensus": 0.625,
+      "full_recall": 0.9444,
+      "full_recall_consensus": 0.9375,
+      "full_recall_weighted_by_n_reviewers": 0.95
+     },
+     "mean_over_k": {
+      "top3_recall": 0.6169,
+      "full_recall": 0.932,
+      "top3_recall_consensus": 0.625,
+      "full_recall_consensus": 0.9375,
+      "full_recall_weighted_by_n_reviewers": 0.9425
+     }
+    }
+   }
+  },
+  "X5": {
+   "top3_items": [
+    {
+     "id": "T1",
+     "summary": "Limited novelty (W1)",
+     "cites": [
+      "W1"
+     ],
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      },
+      {
+       "issue": "I3",
+       "level": 1.0
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "summary": "No real-robot evidence, single VLA (W3)",
+     "cites": [
+      "W3"
+     ],
+     "matches": [
+      {
+       "issue": "I10",
+       "level": 1.0
+      },
+      {
+       "issue": "I6",
+       "level": 1.0
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "summary": "Weak or missing baselines (W4)",
+     "cites": [
+      "W4"
+     ],
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      },
+      {
+       "issue": "I4",
+       "level": 1.0
+      },
+      {
+       "issue": "I5",
+       "level": 1.0
+      }
+     ]
+    }
+   ],
+   "full_items": [
+    {
+     "id": "W1",
+     "summary": "MAJOR assembly of named components; guard gain confounded with temperature; ARFM, ALOE, PA-RL, V-GPS, CQL etc. uncited",
+     "matches": [
+      {
+       "issue": "I14",
+       "level": 0.5
+      },
+      {
+       "issue": "I3",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W2",
+     "summary": "MAJOR critic validity on fresh actions never measured; executed-candidate check; ranking-only critic; frozen-critic exploitation",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": 1.0
+      },
+      {
+       "issue": "I12",
+       "level": 1.0
+      },
+      {
+       "issue": "I2",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W3",
+     "summary": "MAJOR simulation only and one base VLA; 10 of 50 RoboTwin tasks",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": 1.0
+      },
+      {
+       "issue": "I10",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W4",
+     "summary": "MAJOR baselines below starting policy, under-tuned; AWR, PA-RL, DSRL, LWD/Q-VGM missing",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": 1.0
+      },
+      {
+       "issue": "I4",
+       "level": 1.0
+      },
+      {
+       "issue": "I14",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W5",
+     "summary": "MAJOR ablations do not isolate components (tau_R confound, PPO clip inert); ranking-pair design and delta unablated; RoboTwin only",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": 1.0
+      },
+      {
+       "issue": "I11",
+       "level": 1.0
+      },
+      {
+       "issue": "I8",
+       "level": 1.0
+      },
+      {
+       "issue": "I12",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W6",
+     "summary": "MAJOR statistics: single runs, no intervals, conclusions within noise, Table 5 parity",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W7",
+     "summary": "MAJOR evaluation protocol: rollout policy and seeds, task selection, hyperparameter sensitivity, floor tasks",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": 1.0
+      },
+      {
+       "issue": "I8",
+       "level": 1.0
+      },
+      {
+       "issue": "I7",
+       "level": 0.5
+      },
+      {
+       "issue": "I10",
+       "level": 0.5
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W8",
+     "summary": "MINOR efficiency claims untested; training steps, compute, online-RL comparison, code link",
+     "matches": "none",
+     "item_score": 0
+    },
+    {
+     "id": "W9",
+     "summary": "MINOR no limitations section or failure analysis; floor tasks not discussed",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": 1.0
+      }
+     ],
+     "item_score": 1.0
+    },
+    {
+     "id": "W10",
+     "summary": "MINOR clarity, technical details, citation hygiene",
+     "matches": "none",
+     "item_score": 0
+    }
+   ],
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W2",
+      "level": 1.0,
+      "reason": "execute the 8 candidates and test whether RARC ranking predicts realized success"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W2",
+      "level": 1.0,
+      "reason": "check whether actor exploits frozen critic: RARC score vs realized success during training"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": 1.0,
+      "reason": "states the gain attributed to the guard is confounded with a temperature change (via W1)"
+     },
+     "full": {
+      "item": "W1",
+      "level": 1.0,
+      "reason": "states the gain attributed to the guard is confounded with a temperature change"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "value-gradient policy-training method (LWD or Q-VGM) missing; QGF not a substitute (via W4)"
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "value-gradient policy-training method (LWD or Q-VGM) missing; QGF not a substitute"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "Success BC and RECAP below pi0.5, no tuning, steps or early stopping reported (via W4)"
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "Success BC and RECAP below pi0.5, no tuning, steps or early stopping reported"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": 1.0,
+      "reason": "all robot experience simulated, no real-robot study (via W3)"
+     },
+     "full": {
+      "item": "W3",
+      "level": 1.0,
+      "reason": "all robot experience simulated, no real-robot study"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": 1.0,
+      "reason": "asks for failure analysis including the undiscussed floor tasks"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": 1.0,
+      "reason": "which ranking pairs matter and the perturbation scale delta not ablated"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": 1.0,
+      "reason": "single training run, no seeds or CIs"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T2",
+      "level": 1.0,
+      "reason": "two benchmarks, 10 and 11 tasks, one VLA, general claims (via W3)"
+     },
+     "full": {
+      "item": "W3",
+      "level": 1.0,
+      "reason": "two benchmarks, 10 and 11 tasks, one VLA, general claims"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": 1.0,
+      "reason": "ablations RoboTwin only"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W2",
+      "level": 1.0,
+      "reason": "ranking-only critic (no TD learning) control"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": 0,
+      "reason": "no Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": 1.0,
+      "reason": "which policy collected the 100 rollouts and their success rate"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T1",
+      "level": 0.5,
+      "reason": "positioning against offline RL for flow VLAs and CQL-like ideas, not the explicit why-standard-offline-RL-insufficient point (via W1)"
+     },
+     "full": {
+      "item": "W1",
+      "level": 0.5,
+      "reason": "positioning against offline RL for flow VLAs and CQL-like ideas, not the explicit why-standard-offline-RL-insufficient point"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3929,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.9643,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.98,
+     "precision": 0.8
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.3571,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.9286,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.96,
+     "precision": 0.8
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.4286,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 1.0,
+     "precision": 0.8
+    },
+    "n_weaknesses": 10,
+    "vs_human_baseline_targets": {
+     "R1": {
+      "top3_recall": 0.4231,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.9615,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.9792
+     },
+     "R2": {
+      "top3_recall": 0.3929,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.9643,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.98
+     },
+     "R3": {
+      "top3_recall": 0.4444,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0
+     },
+     "mean_over_k": {
+      "top3_recall": 0.4201,
+      "full_recall": 0.9753,
+      "top3_recall_consensus": 0.5,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.9864
+     }
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "R1": {
+   "targets": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I9",
+    "I10",
+    "I11",
+    "I12",
+    "I13",
+    "I14"
+   ],
+   "top3": [
+    "I1",
+    "I2",
+    "I3"
+   ],
+   "full": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8"
+   ],
+   "main": {
+    "top3_recall": 0.2308,
+    "top3_recall_consensus": 0.375,
+    "full_recall": 0.5769,
+    "full_recall_consensus": 0.875,
+    "full_recall_weighted_by_n_reviewers": 0.7292,
+    "precision": 0.875
+   },
+   "sensitivity_partial_0": {
+    "top3_recall": 0.2308,
+    "top3_recall_consensus": 0.375,
+    "full_recall": 0.5385,
+    "full_recall_consensus": 0.875,
+    "full_recall_weighted_by_n_reviewers": 0.7083,
+    "precision": 0.875
+   },
+   "sensitivity_partial_1": {
+    "top3_recall": 0.2308,
+    "top3_recall_consensus": 0.375,
+    "full_recall": 0.6154,
+    "full_recall_consensus": 0.875,
+    "full_recall_weighted_by_n_reviewers": 0.75,
+    "precision": 0.875
+   }
+  },
+  "R2": {
+   "targets": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "I10",
+    "I11",
+    "I12",
+    "I13",
+    "I14"
+   ],
+   "top3": [
+    "I1",
+    "I2",
+    "I3"
+   ],
+   "full": [
+    "I1",
+    "I2",
+    "I3",
+    "I5",
+    "I4",
+    "I6",
+    "I9"
+   ],
+   "main": {
+    "top3_recall": 0.2143,
+    "top3_recall_consensus": 0.375,
+    "full_recall": 0.5357,
+    "full_recall_consensus": 0.875,
+    "full_recall_weighted_by_n_reviewers": 0.7,
+    "precision": 1.0
+   },
+   "sensitivity_partial_0": {
+    "top3_recall": 0.2143,
+    "top3_recall_consensus": 0.375,
+    "full_recall": 0.5,
+    "full_recall_consensus": 0.875,
+    "full_recall_weighted_by_n_reviewers": 0.68,
+    "precision": 1.0
+   },
+   "sensitivity_partial_1": {
+    "top3_recall": 0.2143,
+    "top3_recall_consensus": 0.375,
+    "full_recall": 0.5714,
+    "full_recall_consensus": 0.875,
+    "full_recall_weighted_by_n_reviewers": 0.72,
+    "precision": 1.0
+   }
+  },
+  "R3": {
+   "targets": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8",
+    "I9"
+   ],
+   "top3": [
+    "I14",
+    "I10",
+    "I6"
+   ],
+   "full": [
+    "I14",
+    "I10",
+    "I6",
+    "I11",
+    "I9",
+    "I12",
+    "I5",
+    "I13",
+    "I1",
+    "I7"
+   ],
+   "main": {
+    "top3_recall": 0.1111,
+    "top3_recall_consensus": 0.125,
+    "full_recall": 0.6111,
+    "full_recall_consensus": 0.6875,
+    "full_recall_weighted_by_n_reviewers": 0.7,
+    "precision": 0.55
+   },
+   "sensitivity_partial_0": {
+    "top3_recall": 0.1111,
+    "top3_recall_consensus": 0.125,
+    "full_recall": 0.5556,
+    "full_recall_consensus": 0.625,
+    "full_recall_weighted_by_n_reviewers": 0.65,
+    "precision": 0.5
+   },
+   "sensitivity_partial_1": {
+    "top3_recall": 0.1111,
+    "top3_recall_consensus": 0.125,
+    "full_recall": 0.6667,
+    "full_recall_consensus": 0.75,
+    "full_recall_weighted_by_n_reviewers": 0.75,
+    "precision": 0.6
+   }
+  },
+  "mean_over_k": {
+   "top3_recall": 0.1854,
+   "full_recall": 0.5746,
+   "top3_recall_consensus": 0.2917,
+   "full_recall_consensus": 0.8125,
+   "full_recall_weighted_by_n_reviewers": 0.7097,
+   "precision": 0.8083
+  }
+ },
+ "summary": {
+  "X1": {
+   "top3_recall": 0.3929,
+   "top3_recall_consensus": 0.5,
+   "full_recall": 0.8571,
+   "precision": 0.8,
+   "n_weaknesses": 10,
+   "top3_recall_vs_human_targets_mean": 0.4201,
+   "full_recall_vs_human_targets_mean": 0.8641
+  },
+  "X2": {
+   "top3_recall": 0.5357,
+   "top3_recall_consensus": 0.625,
+   "full_recall": 0.8571,
+   "precision": 0.8636,
+   "n_weaknesses": 11,
+   "top3_recall_vs_human_targets_mean": 0.5561,
+   "full_recall_vs_human_targets_mean": 0.8954
+  },
+  "X3": {
+   "top3_recall": 0.5357,
+   "top3_recall_consensus": 0.5625,
+   "full_recall": 0.8214,
+   "precision": 0.8889,
+   "n_weaknesses": 9,
+   "top3_recall_vs_human_targets_mean": 0.5489,
+   "full_recall_vs_human_targets_mean": 0.8208
+  },
+  "X4": {
+   "top3_recall": 0.6071,
+   "top3_recall_consensus": 0.625,
+   "full_recall": 0.9286,
+   "precision": 0.8,
+   "n_weaknesses": 10,
+   "top3_recall_vs_human_targets_mean": 0.6169,
+   "full_recall_vs_human_targets_mean": 0.932
+  },
+  "X5": {
+   "top3_recall": 0.3929,
+   "top3_recall_consensus": 0.5,
+   "full_recall": 0.9643,
+   "precision": 0.8,
+   "n_weaknesses": 10,
+   "top3_recall_vs_human_targets_mean": 0.4201,
+   "full_recall_vs_human_targets_mean": 0.9753
+  },
+  "human_mean_over_k": {
+   "top3_recall": 0.1854,
+   "full_recall": 0.5746,
+   "top3_recall_consensus": 0.2917,
+   "full_recall_consensus": 0.8125,
+   "full_recall_weighted_by_n_reviewers": 0.7097,
+   "precision": 0.8083
+  }
+ }
+}

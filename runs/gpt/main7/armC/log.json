@@ -1,0 +1,39 @@
+{
+  "searches": [
+    "site:iclr.cc ICLR 2027 main track reviewer guide rating review scale",
+    "site:iclr.cc ICLR 2026 reviewer guide rating scores 0 2 4 6 8 10 review form",
+    "flow matching distillation student sampled states teacher velocity imitation few step generation",
+    "robot manipulation flow matching vision language action knowledge distillation action outputs intermediate teacher trajectories on-policy benchmarks",
+    "ICLR 2027 official review form rating rubric borderline accept borderline reject OpenReview venue invitation",
+    "robot multitask policy distillation conditional flow matching matching expert velocity manipulation teacher linear interpolation Deshmukh",
+    "few step continuous image generation imitation learning velocity regression teacher student generated states ICLR 2026",
+    "ICLR 2027 overall rating four point leaning reject clear accept site:iclr.cc OR site:blog.iclr.cc",
+    "ICLR 2027 four point review scale 'leaning reject' 'leaning accept' official review form",
+    "policy based few step image generation imitation distillation Chen Wetzstein arxiv student query velocity",
+    "robot diffusion flow policy distillation teacher trajectory imitation few step robot control consistency distribution matching 2024 2025",
+    "CALVIN ABC-D evaluation held out environment D vision language action online reinforcement learning simulation training environment split benchmark",
+    "flow matching robot action distillation teacher trajectory state supervised shallow architecture 2026 robot generalist policies",
+    "CALVIN online reinforcement learning flow vision language action benchmark ABC D environment reset training rollout public checkpoint"
+  ],
+  "fetches": [
+    "https://www.iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://blog.iclr.cc/2026/09/02/submission-policies-for-iclr-2027/",
+    "https://winfredtai.github.io/iclr2027-score-stats/",
+    "https://openreview.net/pdf?id=1vAte8dsap",
+    "https://openreview.net/challenge?redirect=/pdf?id%3D1vAte8dsap",
+    "https://arxiv.org/abs/2609.28107",
+    "https://arxiv.org/html/2510.14974",
+    "https://arxiv.org/abs/2605.08063",
+    "https://arxiv.org/abs/2601.20262",
+    "https://github.com/mees/calvin/blob/main/dataset/README.md?plain=1",
+    "https://arxiv.org/abs/2605.08063",
+    "https://arxiv.org/html/2510.14974",
+    "https://arxiv.org/pdf/2601.20262",
+    "https://rlinf.readthedocs.io/en/release-v0.4/rst_source/examples/embodied/calvin.html",
+    "https://arxiv.org/pdf/2601.20262"
+  ],
+  "n_searches": 14,
+  "n_fetches": 15,
+  "context_check": "No. Workspace metadata only.",
+  "notes": "The supplied extraction omitted figure panels, and the run artifacts were unavailable. The ICLR 2026 PDF request redirected to an OpenReview browser check, so the arXiv version was used. A text lookup in one related paper returned no match and succeeded with another term. The official guide gave qualitative guidance, and the numeric scale was checked against public score summaries. The fetch count includes repeated operations and the reported redirect."
+}

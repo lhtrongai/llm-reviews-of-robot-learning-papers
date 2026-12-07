@@ -1,0 +1,27 @@
+{
+  "skill_files": [
+    "/home/user/ws/main12/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main12/armB/skill/SKILL.md",
+    "/home/user/ws/main12/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main12/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main12/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers author guide page limit LLM policy (attempted; not performed - harness reported web search budget used up)"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://api2.openreview.net/notes/search?term=Instant%20Policy%20in-context%20imitation%20learning%20graph%20diffusion&group=ICLR.cc/2025/Conference&source=forum&limit=3",
+    "https://api2.openreview.net/notes?forum=je3GZissZc&limit=50 (attempted; refused by permission system, no content)",
+    "https://arxiv.org/abs/2411.12633",
+    "https://arxiv.org/html/2411.12633v2 (attempted; refused by permission system, no content)"
+  ],
+  "n_searches": 1,
+  "n_fetches": 9,
+  "context_check": "no - system context contains only generic environment/tool information (dates, model name, available tool and skill listings, connector instructions), nothing about the author, a project or this study",
+  "notes": "n_searches counts 1 attempted query that was not executed (harness search budget exhausted), so 0 searches returned results. n_fetches counts 9 attempts: 7 returned content, 2 were refused by the permission classifier (OpenReview forum notes of Instant Policy ICLR 2025, arXiv HTML full text of Instant Policy); after the refusals no further web access was attempted. Trend scan therefore fell back to the catalog views and CALIBRATION.md digest; no public reviews were read. Prior-art checking limited to the Instant Policy abstract and the paper's own bibliography. ICLR 2027 score scale not found on fetched pages; used the 1-4 scale mentioned in CALIBRATION.md, marked UNVERIFIED. Desk-reject screen run with one positive control (Instant Policy abstract) and no negative controls, so no triage probability given. Step 9 second pass not run. A Bash read of a harness-saved tool output outside the workspace was refused; the same content was re-read from the workspace skill file instead. No openreview page of an ICLR 2027 paper was opened; no search for the paper's title or method names was made."
+}

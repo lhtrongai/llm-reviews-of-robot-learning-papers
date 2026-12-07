@@ -1,0 +1,56 @@
+{
+  "mapping": {
+    "main1": {
+      "Y1": "claude/armB",
+      "Y2": "carbon/armA",
+      "Y3": "claude/armA",
+      "Y4": "carbon/armB"
+    },
+    "main2": {
+      "Y1": "claude/armA",
+      "Y2": "claude/armB",
+      "Y3": "carbon/armA",
+      "Y4": "carbon/armB"
+    },
+    "main3": {
+      "Y1": "claude/armA",
+      "Y2": "carbon/armB",
+      "Y3": "carbon/armA",
+      "Y4": "claude/armB"
+    },
+    "main4": {
+      "Y1": "carbon/armB",
+      "Y2": "carbon/armA",
+      "Y3": "claude/armB",
+      "Y4": "claude/armA"
+    },
+    "main5": {
+      "Y1": "claude/armA",
+      "Y2": "claude/armB",
+      "Y3": "carbon/armA",
+      "Y4": "carbon/armB"
+    }
+  },
+  "source_review_sha256": {
+    "main1/carbon/armA": "3ce57e838861d6249505da1d564dbab33d9c0edf7880e79461f5d2a0a03f30af",
+    "main1/carbon/armB": "905ccc624f6f4bc12341fb3f4dba8348bc503730e4bc486111264e3aa9ff4a05",
+    "main1/claude/armA": "a8af5ce1aeb0b502722462666501711092906e1512990eb928c42d3ce7f849ef",
+    "main1/claude/armB": "bdbe79c335dc3c347808b66c7d6f44cadd57bea5b152d8ccabbe9b2315b7cad6",
+    "main2/carbon/armA": "06f8c980d78bfbeb4c5a3aec0f09a8a6f6659bfe710e143e605ca025573c6f2a",
+    "main2/carbon/armB": "9d45f599b0530672120820c88b9c61e324a0a9236f0bdbd68130c9e8db53f6ee",
+    "main2/claude/armA": "5875d723e367b4fd87444a50b22353c5a4b8b41bf317acf566f92b744e6cb704",
+    "main2/claude/armB": "ecbdf713b4a493e023d5387b31ad4f8819cd5f6e08817766f2b8e3f35708c654",
+    "main3/carbon/armA": "99b167685961ae1b5d2b6a4d89a31657c135fa76e9a25bdb124708880fd212ef",
+    "main3/carbon/armB": "a65701eee4e90011045b62075566874a40ef352ebffda7c9e5a40fe6f0f629e8",
+    "main3/claude/armA": "e6d78fa3edfd034423ad79e1694dd8f49c0caf0212ae931316adbfdbfea2647a",
+    "main3/claude/armB": "a73885e550d6c3bab3432d4bd83cf57d11642567e8be06cab03a1b299a384647",
+    "main4/carbon/armA": "be1e22035954839c4c28068812b0c6e6ed15c0c86f7d00b1b040725f5912ed34",
+    "main4/carbon/armB": "8034cff08855428be9978f53929945b0fddb81847016da88cf8aa9f6917715fd",
+    "main4/claude/armA": "ad2a98f92b2443b2e1399b4d2f910dfda72bc13d5392d77b487564999472bd90",
+    "main4/claude/armB": "d0a641ff9c0a2cc63b75ad2407be0ab181fda5603a06d8fe63fbb0a3fd466e2e",
+    "main5/carbon/armA": "8ecc50b2cc4413168a1b016e197cfb2bedb3b2a6ece48520bfd82dbfcfe929ce",
+    "main5/carbon/armB": "3c567dbb5b1faaab575966fb2417ad107ab96b6bc60a5f11a231370e0f3ab5c3",
+    "main5/claude/armA": "45157fd78a7a7e97fcbee6e2f7ec44ddd6b9e905c41f661cb1789449dce20948",
+    "main5/claude/armB": "dbcd247b037e2c56c24b19301f6904834ec9e2a0fb626b94b5441ced52c1a61d"
+  }
+}

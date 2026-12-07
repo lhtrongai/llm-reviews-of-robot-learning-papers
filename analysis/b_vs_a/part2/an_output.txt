@@ -1,0 +1,71 @@
+A vs B (B losses): {'loss_cover': 1.45, 'gain_cover': 1.23, 'loss_rank': 8.9, 'gain_rank': 3.01, 'gain_partial': 0.45, 'loss_partial': 0.86}
+A vs C (C losses): {'loss_rank': 6.88, 'loss_cover': 1.89, 'gain_rank': 5.65, 'gain_partial': 0.38, 'gain_cover': 1.63, 'loss_partial': 0.83}
+C vs B (B losses): {'gain_rank': 3.92, 'gain_cover': 2.05, 'loss_cover': 0.77, 'gain_partial': 0.46, 'loss_rank': 8.81, 'loss_partial': 1.42}
+armA top3 50.1 full 71.1
+armB top3 43.6 full 71.1
+armC top3 48.2 full 71.8
+-- group
+  o                                                            n= 45 top3 A 11.1 B 5.6 C 13.3 | full A 55.6 B 46.7 C 53.3
+  d                                                            n= 35 top3 A 70.0 B 62.9 C 61.4 | full A 84.3 B 84.3 C 80.0
+  b                                                            n= 33 top3 A 78.8 B 68.2 C 77.3 | full A 86.4 B 84.8 C 86.4
+  g                                                            n= 28 top3 A 44.6 B 35.7 C 32.1 | full A 71.4 B 69.6 C 69.6
+  a                                                            n= 24 top3 A 35.4 B 31.2 C 41.7 | full A 50.0 B 68.8 C 58.3
+  (d) Claims beyond the evidence                               n= 19 top3 A 73.7 B 76.3 C 76.3 | full A 86.8 B 89.5 C 86.8
+  e                                                            n= 16 top3 A 62.5 B 62.5 C 75.0 | full A 90.6 B 84.4 C 87.5
+  (b) Baselines, controls and ablations                        n= 15 top3 A 60.0 B 56.7 C 66.7 | full A 73.3 B 80.0 C 86.7
+  (a) Scope, insight and practical value                       n= 14 top3 A 39.3 B 42.9 C 21.4 | full A 53.6 B 60.7 C 46.4
+  (g) Measurement design and validity                          n= 14 top3 A 46.4 B 21.4 C 21.4 | full A 50.0 B 50.0 C 50.0
+  (o) Clarity, reproducibility and technical errors            n= 13 top3 A 19.2 B 19.2 C 23.1 | full A 53.8 B 42.3 C 73.1
+  c                                                            n= 12 top3 A 58.3 B 37.5 C 58.3 | full A 95.8 B 87.5 C 95.8
+  (e) Novelty and prior art                                    n=  6 top3 A 83.3 B 83.3 C 83.3 | full A 83.3 B 83.3 C 83.3
+  (c) Statistics                                               n=  5 top3 A 60.0 B 50.0 C 100.0 | full A 100.0 B 90.0 C 100.0
+  other                                                        n=  3 top3 A 0.0 B 0.0 C 16.7 | full A 16.7 B 33.3 C 16.7
+  (f) Venue compliance                                         n=  2 top3 A 0.0 B 0.0 C 0.0 | full A 0.0 B 0.0 C 0.0
+  f                                                            n=  2 top3 A 50.0 B 0.0 C 0.0 | full A 100.0 B 100.0 C 50.0
+-- consensus
+  single                                                       n=197 top3 A 38.8 B 32.7 C 36.3 | full A 63.7 B 62.9 C 62.9
+  consensus                                                    n= 89 top3 A 71.3 B 63.5 C 71.3 | full A 86.5 B 86.5 C 89.3
+-- severity
+  major                                                        n=164 top3 A 63.7 B 56.4 C 60.1 | full A 79.9 B 78.7 C 78.0
+  minor                                                        n=122 top3 A 29.1 B 23.4 C 29.9 | full A 58.6 B 59.0 C 61.9
+
+==== normalized group, decomposition detail
+{'phrasing (W cited in B Top3, detail dropped)': 3.45, 'A phrasing': 1.62, 'selection (W not cited in B Top3)': 5.45, 'A selection': 1.39}
+phrasing (W cited in B Top3, detail dropped) {'d': 0.98, 'b': 0.83, 'o': 0.52, 'g': 0.41, 'e': 0.36, 'a': 0.21, 'c': 0.15}
+selection (W not cited in B Top3) {'c': 1.67, 'g': 1.5, 'b': 0.89, 'd': 0.81, 'a': 0.23, 'f': 0.2, 'e': 0.15}
+-- normalized group, top3 means and B-A net points contributed
+  o n= 58 top3 A 12.9 B 8.6 C 15.5 | full A 55.2 B 45.7 C 57.8 | B-A contrib -0.93
+  d n= 54 top3 A 71.3 B 67.6 C 66.7 | full A 85.2 B 86.1 C 82.4 | B-A contrib -0.29
+  b n= 48 top3 A 72.9 B 64.6 C 74.0 | full A 82.3 B 83.3 C 86.5 | B-A contrib -1.39
+  g n= 42 top3 A 45.2 B 31.0 C 28.6 | full A 64.3 B 63.1 C 63.1 | B-A contrib -2.06
+  a n= 38 top3 A 36.8 B 35.5 C 34.2 | full A 51.3 B 65.8 C 53.9 | B-A contrib +0.06
+  e n= 22 top3 A 68.2 B 68.2 C 77.3 | full A 88.6 B 84.1 C 86.4 | B-A contrib -0.20
+  c n= 17 top3 A 58.8 B 41.2 C 70.6 | full A 97.1 B 88.2 C 97.1 | B-A contrib -1.49
+  f n=  4 top3 A 25.0 B 0.0 C 0.0 | full A 50.0 B 50.0 C 25.0 | B-A contrib -0.20
+  other n=  3 top3 A 0.0 B 0.0 C 16.7 | full A 16.7 B 33.3 C 16.7 | B-A contrib +0.00
+
+-- per paper
+main1 dT3 +0.0 duW +0 dmeta +89
+main2 dT3 -12.0 duW -1 dmeta +63
+main3 dT3 -9.1 duW -2 dmeta -42
+main4 dT3 -5.6 duW +1 dmeta +0
+main5 dT3 -14.3 duW -3 dmeta +80
+main6 dT3 -9.1 duW -2 dmeta +50
+main7 dT3 -5.9 duW -1 dmeta +23
+main8 dT3 -17.9 duW +1 dmeta +0
+main9 dT3 +3.8 duW +0 dmeta +57
+main10 dT3 -8.0 duW -1 dmeta +0
+main11 dT3 -7.7 duW -1 dmeta +31
+main12 dT3 -18.2 duW +0 dmeta +19
+main13 dT3 -3.8 duW +1 dmeta +0
+main14 dT3 +0.0 duW -1 dmeta +45
+main15 dT3 -7.1 duW +0 dmeta +7
+main16 dT3 -4.2 duW -2 dmeta +158
+main17 dT3 +3.1 duW +1 dmeta +37
+main18 dT3 +18.2 duW -1 dmeta +46
+main19 dT3 -7.7 duW -2 dmeta +24
+main20 dT3 -25.0 duW -2 dmeta +0
+corr dT3~duW 0.22 slope 1.67 intercept -5.26
+corr dT3~dmeta 0.27
+corr CI -0.18 0.62
+within-paper pooled A,B,C: corr 0.14 slope pts per extra W 0.57

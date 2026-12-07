@@ -1,0 +1,58 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main12\\armB\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main12\\armB\\skill\\references\\catalog-views.md",
+    "<WORKDIR>\\gpt_runs\\main12\\armB\\skill\\references\\complaint-catalog.md",
+    "<WORKDIR>\\gpt_runs\\main12\\armB\\skill\\references\\venue-review-criteria.md",
+    "<WORKDIR>\\gpt_runs\\main12\\armB\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc/Conferences/2027 ICLR 2027 Call for Papers Author Guide submission AI policy paper checklist dates",
+    "site:iclr.cc/Conferences/2027 ICLR 2027 Reviewer Guidelines rating review form author response revisions reviews public",
+    "ICLR 2027 main track OpenReview official review recommendation rating 1 2 3 4 review form paper checklist",
+    "ICLR 2026 accepted papers robotic manipulation few-shot imitation visual correspondence robot policy proceedings ICLR virtual",
+    "ICLR 2026 public OpenReview robotic manipulation few-shot demonstration policy official review accepted",
+    "ICLR 2026 desk rejection decision publicly documented submission format anonymization author paper",
+    "ICLR 2027 official rating \"leaning accept\" \"clear accept\" reviewer form site:iclr.cc OR site:blog.iclr.cc",
+    "site:iclr.cc/virtual/2026 robot few-shot imitation manipulation demonstration policy",
+    "site:proceedings.iclr.cc/paper_files/paper/2026 robotic manipulation demonstration correspondence imitation learning",
+    "ICLR 2026 desk reject proof original anonymous submission PDF desk-rejected OpenReview decision without review",
+    "DemoGrasp Universal Dexterous Grasping from a Single Demonstration ICLR 2026 arxiv PDF",
+    "2026 robot manipulation semantic correspondence visual keypoint trajectory transfer few-shot demonstrations arXiv RSS CoRL",
+    "2026 robotic few-shot imitation learning demonstration conditioned visuomotor policy RLBench novel tasks arXiv proceedings",
+    "RLBench official benchmark GitHub documentation issues task variations success conditions example demonstrations camera configuration unseen tasks",
+    "site:arxiv.org 2026 robot manipulation few shot task transfer visual correspondence demonstration object generalization"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://openreview.net/forum?id=ddxq6ACoY3",
+    "https://openreview.net/challenge?redirect=/forum?id%3Dddxq6ACoY3",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/b52ffc1e3ab14f7b423acbb14cdbfe8e-Paper-Conference.pdf#page=1",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/699c5a2bb87a8aa32c4ad541d9997361-Paper-Conference.pdf#page=1",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://openreview.net/pdf/f5bc54afdff059aa094e419afb4101e891f18ee3.pdf#page=1",
+    "https://openreview.net/challenge?redirect=/pdf/f5bc54afdff059aa094e419afb4101e891f18ee3.pdf",
+    "https://iclr.cc/public/CodeOfEthics"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No",
+  "notes": [
+    "The sole OpenReview review-page probe was redirected to a browser challenge. The challenge redirect is counted and no further review pages were requested.",
+    "A broad topic search incidentally returned the target-paper preprint. That result was excluded and its URL was not fetched.",
+    "Search access to the ICLR 2026 virtual-site path was blocked by robots.txt. Proceedings were used for accepted-control selection.",
+    "The first DemoGrasp proceedings PDF attempt was inaccessible to the web tool.",
+    "The archived ICLR 2026 DemoGrasp PDF request, made for the first-page control, also redirected to a challenge. The control used the indexed first-page text and official proceedings abstract.",
+    "No same-venue desk-rejected original with both a verified decision and usable first-page evidence was identified. The triage screen has no negative control.",
+    "The official 2027 guides were accessible, but the live review form and a separate official paper checklist were not verified. The score labels come from the indexed 2027 aggregate and the scale size is corroborated by the local calibration.",
+    "The ICLR 2027 author, reviewer and area-chair guides disagree on some dates and on the contemporaneous-work window. The review records the discrepancies.",
+    "The supplied extraction omits figures, PDF metadata and separate supplements. The study requests one blind pass, so no independent second-model pass was run.",
+    "The first combined file write exceeded the Windows process command-length limit. The review write was retried using a file patch."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "searches": [
+    "chemical laboratory robot manipulation simulation benchmark hierarchical tasks long horizon liquids real robot -site:openreview.net",
+    "dexterous robotic hand benchmark real world simulation matched tasks demonstration replay sim real evaluation -site:openreview.net",
+    "robot imitation learning benchmark long horizon compositional skills evaluation oracle subtask reset success demonstrations -site:openreview.net",
+    "ICLR 2027 main track review form recommendation rating score scale official reviewer guidelines 4 marginally below acceptance -site:openreview.net",
+    "site:proceedings.neurips.cc 2025 laboratory robot simulation hierarchical manipulation tasks scientific embodied agents",
+    "robot imitation learning benchmark language conditioned chain five subtasks mean completed sequence unseen environments -site:openreview.net",
+    "ICLR 2027 review form rating \"Weak rejection\" \"Weak acceptance\" 1 2 3 4 -site:openreview.net"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://arxiv.org/abs/2606.31037",
+    "https://upenn-chem-robotics.github.io/",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/abs/2504.16054",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://proceedings.neurips.cc/paper_files/paper/2025/hash/313d6659e6532e6ba192dfb910d4261e-Abstract-Datasets_and_Benchmarks_Track.html",
+    "https://arxiv.org/abs/2406.08160",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://reviewpaper.ai/tools/iclr-acceptance-odds",
+    "https://openreview.net/invitation?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://reviewpaper.ai/tools/iclr-acceptance-odds"
+  ],
+  "n_searches": 7,
+  "n_fetches": 15,
+  "context_check": "Yes — workspace location metadata only.",
+  "notes": "The supplied extraction omits figure images. A topic search incidentally returned entries for the submission and a project page. Those entries were excluded from the review and neither page was opened. The two venue-level OpenReview invitation URLs and a repeat request to the rating explainer were inaccessible. Those attempts are included in the fetch count. The rating labels were corroborated using public venue-wide scale summaries. A large local verification response could not be parsed. Smaller reads verified the files."
+}

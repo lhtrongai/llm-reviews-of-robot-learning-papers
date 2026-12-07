@@ -1,0 +1,126 @@
+{
+  "issues": [
+    {
+      "id": "I1",
+      "issue": "The specific contribution of DPO is not isolated from the SFT term on preferred motions in the post-training objective (Eq. 12); an SFT-only ablation is missing.",
+      "group": "b",
+      "kind": "A component is not isolated by an ablation",
+      "reviewers": ["R1"],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "do not establish how much DPO adds beyond fitting the selected high-quality samples"
+    },
+    {
+      "id": "I2",
+      "issue": "Post-training gains may reflect the preferences of the single tracker used for feedback; other feedback trackers (e.g. BeyondMimic, GMT) are not tried.",
+      "group": "d",
+      "kind": "One model, one benchmark, one simulator or a few tasks generalized",
+      "reviewers": ["R1"],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the learned improvement may partly reflect tracker preferences"
+    },
+    {
+      "id": "I3",
+      "issue": "Physical evaluation is limited to simulation tracking, with little evidence on disturbances, contact dynamics, energy efficiency or long-horizon stability.",
+      "group": "d",
+      "kind": "Simulation only while the claims concern deployment, safety or real sensors",
+      "reviewers": ["R1"],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "Quantitative results rely mainly on simulation tracking, with little evidence on disturbances"
+    },
+    {
+      "id": "I4",
+      "issue": "The framework addresses motion imitation only, not task-oriented behaviour involving objects, environment reasoning or manipulation.",
+      "group": "a",
+      "kind": "other",
+      "reviewers": ["R1"],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "closer to motion imitation than task-oriented behavior involving objects, environment reasoning, and manipulation"
+    },
+    {
+      "id": "I5",
+      "issue": "Synthetic data are used in training but never in the experimental evaluation.",
+      "group": "d",
+      "kind": "One model, one benchmark, one simulator or a few tasks generalized",
+      "reviewers": ["R1"],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Why are there synthetic data in the training set, but synthetic data is not used"
+    },
+    {
+      "id": "I6",
+      "issue": "Common failure cases on the video-only test set are not analysed.",
+      "group": "a",
+      "kind": "Failure modes or operating limits not analysed",
+      "reviewers": ["R1"],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "on the video-only test set, what are the common failed actions?"
+    },
+    {
+      "id": "I7",
+      "issue": "The action screening applied to RICH and EMDB before evaluation is not documented (how many sequences and which action types were kept).",
+      "group": "g",
+      "kind": "Metric thresholds, weights or exclusion rules chosen by hand without sensitivity analysis",
+      "reviewers": ["R1"],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "How many sequences and which action types were retained before and after the screening?"
+    },
+    {
+      "id": "I8",
+      "issue": "Success rates are computed on short 250-frame segments, so it is unclear whether the 100% success on RICH holds for longer continuous sequences.",
+      "group": "g",
+      "kind": "Metric thresholds, weights or exclusion rules chosen by hand without sensitivity analysis",
+      "reviewers": ["R1"],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Can the 100% success rate on RICH be maintained if longer continuous sequences are used?"
+    },
+    {
+      "id": "I9",
+      "issue": "The claimed benefit of bypassing reconstruction and retargeting is not isolated: training motions come from GMR retargeting and no controlled comparison against human-motion generation plus GMR with the same architecture and data is given.",
+      "group": "b",
+      "kind": "A component is not isolated by an ablation",
+      "reviewers": ["R2"],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "comparisons do not isolate whether the improvement comes from direct robot-space generation"
+    },
+    {
+      "id": "I10",
+      "issue": "Tracking-based preference rewards do not measure fidelity to the input video, so improved executability may come from simpler, less dynamic motions; the fidelity-executability trade-off is not examined, especially for challenging motions and video-only data.",
+      "group": "a",
+      "kind": "Net benefit not shown",
+      "reviewers": ["R2", "R3"],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "may favor simpler, easier-to-track motions at the expense of challenging motion details"
+    },
+    {
+      "id": "I11",
+      "issue": "No compute-matched comparison shows that tracking-feedback DPO beats spending the same extra compute on pre-training.",
+      "group": "g",
+      "kind": "Unequal budgets across conditions",
+      "reviewers": ["R3"],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "how does tracking-feedback-based DPO compare with simply allocating the same additional computational budget"
+    }
+  ],
+  "per_reviewer": {
+    "R1": ["I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8"],
+    "R2": ["I9", "I10"],
+    "R3": ["I10", "I11"]
+  },
+  "n_reviews": 3,
+  "ratings": {
+    "R1": {"rating": 3, "confidence": 3, "presentation": 3, "informativeness": 2, "soundness": 1},
+    "R2": {"rating": 2, "confidence": 3, "presentation": 3, "informativeness": 2, "soundness": 2},
+    "R3": {"rating": 3, "confidence": 2, "presentation": 2, "informativeness": 2, "soundness": 2}
+  },
+  "notes": "Paper: [name of main3], video-to-humanoid (Unitree G1) motion generation with tracking-feedback DPO; topic closest to the catalog's locomotion/whole-body/humanoid row. Severity rule applied: items listed under a reviewer's critical_weaknesses are coded major (the field is framed as critical and all three reviewers score at or below 3); items raised only as questions are minor. R2's questions 1 and 2 restate its weaknesses 1 and 2 and were merged into I9 and I10. R1's weakness 3 was split into I3 (simulation-only physical evaluation) and I4 (no task-oriented behaviour); R1's question 2 was split into I7 (undocumented screening) and I8 (short segments, longer sequences). Close call: I1 (R1, DPO vs SFT-only) and I11 (R3, DPO vs compute-matched pre-training) both question whether DPO adds anything beyond plain supervised training; they were kept separate because they ask for different controls, but merging them would add a second consensus issue. I4 has no fitting catalog kind (task-scope limitation), coded group a, kind other. No summary contains criticism. The only consensus issue (n_reviewers >= 2) is I10, the fidelity-executability trade-off."
+}

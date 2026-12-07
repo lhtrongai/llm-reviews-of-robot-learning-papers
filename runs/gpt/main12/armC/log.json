@@ -1,0 +1,34 @@
+{
+  "searches": [
+    "site:iclr.cc ICLR 2027 reviewer guidelines overall recommendation rating scale",
+    "site:iclr.cc ICLR reviewer guidelines 2026 2027 main track review form overall recommendation confidence",
+    "robot manipulation one shot imitation semantic keypoint correspondence trajectory retargeting learned policy",
+    "robot manipulation in context imitation graph diffusion RLBench synthetic demonstrations baseline",
+    "ICLR 2027 conference reviewer rating scale official review form OpenReview marginally below acceptance threshold weak reject",
+    "site:iclr.cc 2027 review rating score weak reject borderline acceptance OpenReview review form ICLR",
+    "OpenReview ICLR 2027 conference official review invitation rating recommendation scale public",
+    "few shot robot imitation explicit visual correspondence semantic keypoint learned closed loop robotic policy 2025 2026",
+    "site:iclr.cc/Conferences/2027 \"weak rejection\" \"clear acceptance\" review",
+    "site:blog.iclr.cc ICLR 2027 review form four-point rating scale"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://arxiv.org/html/2411.12633",
+    "https://arxiv.org/abs/2603.03278",
+    "https://proceedings.mlr.press/v229/vitiello23a.html",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://reviewpaper.ai/tools/iclr-acceptance-odds",
+    "https://arxiv.org/abs/2605.26649",
+    "https://arxiv.org/abs/2502.11744",
+    "https://arxiv.org/html/2411.12633",
+    "https://openreview.net/invitation?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://www.reddit.com/r/MachineLearning/comments/1wwqzxy/iclr_2027_reviewing_scores_d/",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/html/2603.03278"
+  ],
+  "n_searches": 10,
+  "n_fetches": 14,
+  "context_check": "No.",
+  "notes": "The supplied text omits figure panels and interleaves parts of the Table 2 caption. A topical search surfaced apparent versions of the submission. Their links were skipped and did not inform the review. Fetch requests 6, 7, and 11 returned access errors. The ICLR 2027 score labels were corroborated through public reports because the official review form could not be opened directly. The fetch count includes each page-open request, including repeats and failures."
+}

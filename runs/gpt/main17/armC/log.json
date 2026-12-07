@@ -1,0 +1,33 @@
+{
+  "searches": [
+    "site:iclr.cc ICLR 2027 Reviewer Guidelines recommendation rating scale main track",
+    "vision language action robot policy acceleration reuse full observation latent cached conditioning skip vision diffusion action head adaptive temporal",
+    "ICLR 2027 main track official review form overall recommendation rating scale weak reject borderline accept",
+    "site:iclr.cc 2027 reviewer guidelines scores overall recommendation confidence rating scale",
+    "robot manipulation vision language action structured pruning feed forward intermediate channel sensitivity action output training-free calibration Jacobian",
+    "site:blog.iclr.cc ICLR 2027 four point review scores rating scale leaning reject clear reject",
+    "\"ICLR 2027\" \"leaning reject\" \"clear reject\" official review recommendation form",
+    "robot manipulation vision language action output sensitivity channel compression training free structured pruning action quantization calibration per channel",
+    "robot manipulation diffusion policy skip observations execute action chunks matched control frequency simulation visual matching"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://ijcai.org/proceedings/2026/228",
+    "https://arxiv.org/abs/2605.29438",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/abs/2506.10100",
+    "https://arxiv.org/abs/2411.19650",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://arxiv.org/html/2506.10100",
+    "https://arxiv.org/html/2411.19650",
+    "https://blog.iclr.cc/2026/09/02/submission-policies-for-iclr-2027/",
+    "https://arxiv.org/abs/2602.03782",
+    "https://arxiv.org/html/2506.10100",
+    "https://reviewpaper.ai/venues/score-scales"
+  ],
+  "n_searches": 9,
+  "n_fetches": 14,
+  "context_check": "No. Generic agent instructions and workspace configuration.",
+  "notes": "The text extraction omits figures and distorts some displayed equations. An initial tool output was truncated and the manuscript was read in smaller chunks. The venue-level OpenReview form was inaccessible, so the rating label was corroborated with a public rubric summary. The fetch total includes repeated requests and the inaccessible form."
+}

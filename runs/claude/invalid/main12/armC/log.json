@@ -1,0 +1,15 @@
+{
+  "searches": [
+    "Instant Policy in-context imitation learning graph diffusion RLBench results pseudo-demonstrations"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/abs/2411.12633",
+    "https://arxiv.org/pdf/2411.12633v2",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines"
+  ],
+  "n_searches": 1,
+  "n_fetches": 4,
+  "context_check": "No: the system context has only generic environment details (working directory, date, tool and skill listings, a session URL for git attribution) and nothing about the author, a project or this study.",
+  "notes": "The one WebSearch attempt was refused by the tool because a shared per-turn search budget was already used up, so it returned no results; it is counted as 1 search. No further searches were possible, so the related-work suggestions (W11) come from the reviewer's own knowledge and were not checked online. The ICLR 2027 reviewer-guidelines page was fetched twice (the second time to check scale wording). It describes only a binary Accept/Reject recommendation, so the numeric score uses the 0-10 scale of recent ICLRs, which is an assumption. Figures were missing from paper.txt. No openreview pages were opened, and the paper's title and method names were not searched."
+}

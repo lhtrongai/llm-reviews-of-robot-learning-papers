@@ -1,0 +1,35 @@
+{
+  "skill_files": [
+    "/home/user/ws/main20/armA/skill/CALIBRATION.md",
+    "/home/user/ws/main20/armA/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit author guide",
+    "ICLR 2027 reviewer rating scale soundness presentation contribution review form",
+    "openreview ICLR 2026 vision-language-action test-time scaling verifier action selection",
+    "openreview.net forum \"Verifier-free Test-Time Sampling for Vision-Language-Action Models\"",
+    "VLA action chunk candidate selection failure probability safety cost learned critic 2026 arXiv",
+    "augmented Tchebycheff scalarization minimizers Pareto optimal Steuer Choo proof",
+    "multi-objective best-of-N selection Pareto scalarization reward models test-time alignment",
+    "failure prediction vision-language-action policies runtime failure detector SAFE multitask",
+    "Bidirectional Decoding action chunking closed-loop resampling backward coherence sample selection"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/virtual/2026/poster/10009251",
+    "https://openreview.net/forum?id=UD4Rw8MOEK",
+    "https://arxiv.org/html/2402.19078v3",
+    "https://arxiv.org/pdf/2611.29553",
+    "https://arxiv.org/abs/2602.12281",
+    "https://arxiv.org/pdf/2606.10568",
+    "https://arxiv.org/html/2605.25342",
+    "https://arxiv.org/html/2605.30660",
+    "https://arxiv.org/abs/2408.17355v4"
+  ],
+  "n_searches": 9,
+  "n_fetches": 12,
+  "context_check": "no - the system context holds only generic environment, tool and session/attribution metadata, with no information about the author, a project or this study",
+  "notes": "The OpenReview reachability check (an ICLR 2026 paper, not ICLR 2027) hit a browser challenge, so the trend scan fell back to the CALIBRATION.md complaint digest of 2026-11-17. The ICLR 2027 numeric rating scale could not be verified; the review uses the ICLR 2026 0/2/4/6/8/10 scale and marks it UNVERIFIED. Figures were missing from paper.txt, so Fig. 5b, 7 and 8 values were read from the extracted text and may be imprecise. The skill's step 9 (second independent pass with a different model) was not possible and is noted in the review header. The calibration topic (VLA evaluation and robustness) differs from this method paper; this is noted as a warning. No installed skills, connectors, memory or MCP tools were used."
+}

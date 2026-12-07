@@ -1,0 +1,1797 @@
+{
+ "paper": "main11",
+ "grader_notes": [
+  "Top-3 items are graded as written in each review Top 3 section (each may combine several W items); full list = all W items.",
+  "Partial=0.5 by default; sensitivity recomputes with partial=0 and partial=1.",
+  "Precision: per full-list item, best match level (yes=1, partial=0.5), averaged over items.",
+  "Human baseline: targets for Rk are issues raised by any other reviewer (I5 counts for both R2 and R3 rotations since both raised it).",
+  "No AI review raised I3 (training-label miscalibration), I7 (pi0.5 backbone), or I10 (easy real-world tasks).",
+  "X2.md output was long; all weakness and Top 3 sections were read in full.",
+  "In the human-baseline rotations, precision counts only matches to that rotation's targets (for humans and AIs alike)."
+ ],
+ "issues": [
+  "I1",
+  "I2",
+  "I3",
+  "I4",
+  "I5",
+  "I6",
+  "I7",
+  "I8",
+  "I9",
+  "I10",
+  "I11",
+  "I12",
+  "I13"
+ ],
+ "reviews": {
+  "X1": {
+   "top3_note": "Explicit Top 3 in section 4; T1=W3, T2=W1+W5, T3=W4+W2.",
+   "n_weaknesses": 13,
+   "top3_items": [
+    {
+     "id": "T1",
+     "text": "Limited novelty over OC-VLA; no comparison with OC-VLA, camera-conditioned, NVS/augmentation, view-invariant methods; no auxiliary-loss-only control (W3)",
+     "matched_issues": {
+      "I1": {
+       "level": 1.0,
+       "reason": "Asks for camera-conditioned / OC-VLA baselines, i.e. policies that use explicit camera information."
+      },
+      "I11": {
+       "level": 1.0,
+       "reason": "Names OC-VLA, NVS/augmentation and other view-robust methods as missing comparisons."
+      },
+      "I12": {
+       "level": 1.0,
+       "reason": "Names the missing auxiliary-loss-only (base-frame + extrinsic head) control."
+      },
+      "I2": {
+       "level": 0.5,
+       "reason": "Table 7: nearly all gain from action frame, learned head only replaces calibration; touches but does not state the practical-benefit argument."
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "text": "Weak evidence of view robustness: gains equal on seen views, 5-degree interpolation in sim, max 15-degree yaw real, hand-held not evaluated (W1+W5)",
+     "matched_issues": {
+      "I5": {
+       "level": 1.0,
+       "reason": "Interpolation within training range, at most 15 deg real, hand-held only qualitative."
+      },
+      "I6": {
+       "level": 1.0,
+       "reason": "Gains as large on seen as unseen views, i.e. better multi-view training rather than generalization."
+      }
+     }
+    },
+    {
+     "id": "T3",
+     "text": "Calibration-free only at test time (needs calibrated multi-view training data); self-localization weak, close to stale calibration (W4+W2)",
+     "matched_issues": {
+      "I4": {
+       "level": 1.0,
+       "reason": "Training needs calibrated multi-view data, the cost the paper says it avoids."
+      },
+      "I8": {
+       "level": 1.0,
+       "reason": "Real-world pose regressor barely localizes off training views."
+      },
+      "I1": {
+       "level": 0.5,
+       "reason": "Asks for a stale-calibration baseline, one kind of explicit-calibration baseline, not estimated calibration."
+      },
+      "I2": {
+       "level": 0.5,
+       "reason": "Questions calibration-free value but not that calibration available at training is available at test time."
+      }
+     }
+    }
+   ],
+   "full_items": [
+    {
+     "id": "W1",
+     "text": "Most of the gain is in-distribution; unseen views are small interpolations",
+     "matched_issues": {
+      "I6": {
+       "level": 1.0,
+       "reason": "Seen-view gain equals unseen-view gain; better in-distribution multi-view policy."
+      },
+      "I5": {
+       "level": 1.0,
+       "reason": "Test views at most 5 deg from training views; robustness claims overstated."
+      }
+     }
+    },
+    {
+     "id": "W2",
+     "text": "Geometric Head barely localizes off training views in real world; stale-calibration and off-the-shelf estimator baselines missing",
+     "matched_issues": {
+      "I8": {
+       "level": 1.0,
+       "reason": "Pose regressor error grows with offset, no better than a constant at 5 deg."
+      },
+      "I1": {
+       "level": 1.0,
+       "reason": "Asks for camera-frame policy with extrinsics from off-the-shelf camera-to-robot pose estimators."
+      }
+     }
+    },
+    {
+     "id": "W3",
+     "text": "Limited novelty over OC-VLA; no view-robust baselines; no auxiliary-loss control",
+     "matched_issues": {
+      "I11": {
+       "level": 1.0,
+       "reason": "OC-VLA, AnyCamVLA, NVS/augmentation not compared."
+      },
+      "I12": {
+       "level": 1.0,
+       "reason": "Base-frame policy with same auxiliary extrinsic loss missing."
+      },
+      "I1": {
+       "level": 1.0,
+       "reason": "Extrinsic-requiring baselines with oracle and estimated extrinsics requested."
+      },
+      "I2": {
+       "level": 0.5,
+       "reason": "Learned head substitutes for calibration at about 1 point cost; benefit vs calibration only implied."
+      }
+     }
+    },
+    {
+     "id": "W4",
+     "text": "Depends on calibrated multi-view training data, undercutting motivation and calibration-free framing; single-view Fig. 1 never evaluated",
+     "matched_issues": {
+      "I4": {
+       "level": 1.0,
+       "reason": "Same problem: dense calibrated multi-view data vs motivation, single-view setting not evaluated."
+      },
+      "I2": {
+       "level": 0.5,
+       "reason": "Test-time calibration-free only; does not argue calibration would then be available at test time."
+      }
+     }
+    },
+    {
+     "id": "W5",
+     "text": "Viewpoint perturbations narrow (yaw only, max 15 deg real); hand-held/moving only qualitative",
+     "matched_issues": {
+      "I5": {
+       "level": 1.0,
+       "reason": "Same problem and same evidence."
+      }
+     }
+    },
+    {
+     "id": "W6",
+     "text": "No statistical uncertainty; single seed",
+     "matched_issues": "none"
+    },
+    {
+     "id": "W7",
+     "text": "Internal inconsistencies (Fig. 6 numbers, 10 tasks, head feature source, GR00T citation)",
+     "matched_issues": {
+      "I13": {
+       "level": 1.0,
+       "reason": "Points out Sec. 4.1 vs App. C contradiction on whether the head uses backbone or image-encoder features."
+      }
+     }
+    },
+    {
+     "id": "W8",
+     "text": "Mischaracterizes prior work as all needing extrinsics",
+     "matched_issues": {
+      "I11": {
+       "level": 0.5,
+       "reason": "Says augmentation/NVS/view-invariant methods exist and should be compared, via W3; framing-focused."
+      }
+     }
+    },
+    {
+     "id": "W9",
+     "text": "Simpler-regression and geometric-entanglement arguments unsupported",
+     "matched_issues": "none"
+    },
+    {
+     "id": "W10",
+     "text": "Missing method details (loss targets, chunks, rotation convention, training steps)",
+     "matched_issues": {
+      "I13": {
+       "level": 0.5,
+       "reason": "Generic missing method details; does not name the head attachment point."
+      }
+     }
+    },
+    {
+     "id": "W11",
+     "text": "Possible ArUco visual shortcut",
+     "matched_issues": "none"
+    },
+    {
+     "id": "W12",
+     "text": "Translation regression unjustified",
+     "matched_issues": "none"
+    },
+    {
+     "id": "W13",
+     "text": "Presentation and reproducibility",
+     "matched_issues": "none"
+    }
+   ],
+   "per_issue_best": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": 1.0,
+      "reason": "Asks for camera-conditioned / OC-VLA baselines, i.e. policies that use explicit camera information."
+     },
+     "full": {
+      "item": "W2",
+      "level": 1.0,
+      "reason": "Asks for camera-frame policy with extrinsics from off-the-shelf camera-to-robot pose estimators."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": 0.5,
+      "reason": "Table 7: nearly all gain from action frame, learned head only replaces calibration; touches but does not state the practical-benefit argument."
+     },
+     "full": {
+      "item": "W3",
+      "level": 0.5,
+      "reason": "Learned head substitutes for calibration at about 1 point cost; benefit vs calibration only implied."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "Training needs calibrated multi-view data, the cost the paper says it avoids."
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "Same problem: dense calibrated multi-view data vs motivation, single-view setting not evaluated."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T2",
+      "level": 1.0,
+      "reason": "Interpolation within training range, at most 15 deg real, hand-held only qualitative."
+     },
+     "full": {
+      "item": "W1",
+      "level": 1.0,
+      "reason": "Test views at most 5 deg from training views; robustness claims overstated."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": 1.0,
+      "reason": "Gains as large on seen as unseen views, i.e. better multi-view training rather than generalization."
+     },
+     "full": {
+      "item": "W1",
+      "level": 1.0,
+      "reason": "Seen-view gain equals unseen-view gain; better in-distribution multi-view policy."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "Real-world pose regressor barely localizes off training views."
+     },
+     "full": {
+      "item": "W2",
+      "level": 1.0,
+      "reason": "Pose regressor error grows with offset, no better than a constant at 5 deg."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T1",
+      "level": 1.0,
+      "reason": "Names OC-VLA, NVS/augmentation and other view-robust methods as missing comparisons."
+     },
+     "full": {
+      "item": "W3",
+      "level": 1.0,
+      "reason": "OC-VLA, AnyCamVLA, NVS/augmentation not compared."
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T1",
+      "level": 1.0,
+      "reason": "Names the missing auxiliary-loss-only (base-frame + extrinsic head) control."
+     },
+     "full": {
+      "item": "W3",
+      "level": 1.0,
+      "reason": "Base-frame policy with same auxiliary extrinsic loss missing."
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": "W7",
+      "level": 1.0,
+      "reason": "Points out Sec. 4.1 vs App. C contradiction on whether the head uses backbone or image-encoder features."
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.5769,
+    "top3_recall_consensus": 1.0,
+    "full_recall_by_issue": 0.6538,
+    "full_recall_weighted_by_n_reviewers": 0.6786,
+    "full_recall_consensus": 1.0,
+    "precision": 0.5385
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.5385,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.6154,
+     "full_recall_weighted_by_n_reviewers": 0.6429,
+     "full_recall_consensus": 1.0,
+     "precision": 0.4615
+    },
+    "partial_1": {
+     "top3_recall": 0.6154,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.6923,
+     "full_recall_weighted_by_n_reviewers": 0.7143,
+     "full_recall_consensus": 1.0,
+     "precision": 0.6154
+    }
+   }
+  },
+  "X2": {
+   "top3_note": "Explicit Top 3 in section 5; T1=W1, T2=W5+W4, T3=W2+W3.",
+   "n_weaknesses": 10,
+   "top3_items": [
+    {
+     "id": "T1",
+     "text": "Incremental over OC-VLA, no comparison to camera-aware baselines; pose head relates to known camera-to-robot estimation (W1)",
+     "matched_issues": {
+      "I1": {
+       "level": 1.0,
+       "reason": "Missing camera-aware baselines (OC-VLA with GT or DREAM/CtRNet extrinsics), i.e. explicit-calibration policies."
+      },
+      "I11": {
+       "level": 1.0,
+       "reason": "OC-VLA and camera-aware view-robust methods not compared."
+      },
+      "I2": {
+       "level": 0.5,
+       "reason": "Table 7 shows gain comes from the reparameterization (GT calibration nearly equal); practical-benefit argument not made."
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "text": "Small one-dimensional viewpoint shifts generalized to hand-held/mobile; calibrated multi-view training vs single-view motivation (W5+W4)",
+     "matched_issues": {
+      "I5": {
+       "level": 1.0,
+       "reason": "Interpolation within 5 deg, at most 15 deg real, hand-held unsupported."
+      },
+      "I4": {
+       "level": 1.0,
+       "reason": "Needs calibrated multi-view training data while motivation is single-view brittleness."
+      },
+      "I2": {
+       "level": 0.5,
+       "reason": "Calibration needed at training noted, but not that it makes test-time benefit unclear."
+      }
+     }
+    },
+    {
+     "id": "T3",
+     "text": "Gains appear equally on seen views; auxiliary-supervision control missing (W2+W3)",
+     "matched_issues": {
+      "I6": {
+       "level": 1.0,
+       "reason": "Same seen-view gain argument."
+      },
+      "I12": {
+       "level": 1.0,
+       "reason": "Same missing base-frame + geometric head control."
+      }
+     }
+    }
+   ],
+   "full_items": [
+    {
+     "id": "W1",
+     "text": "Incremental over OC-VLA; no matched comparison to camera-aware methods (OC-VLA with GT and DREAM/CtRNet extrinsics, ray conditioning)",
+     "matched_issues": {
+      "I1": {
+       "level": 1.0,
+       "reason": "OC-VLA with off-the-shelf estimated extrinsics requested."
+      },
+      "I11": {
+       "level": 1.0,
+       "reason": "OC-VLA and ray conditioning not compared."
+      },
+      "I2": {
+       "level": 0.5,
+       "reason": "Nearly all gain matches GT-calibration variant; does not frame as practical-benefit question."
+      }
+     }
+    },
+    {
+     "id": "W2",
+     "text": "Gains not specific to unseen viewpoints",
+     "matched_issues": {
+      "I6": {
+       "level": 1.0,
+       "reason": "Seen-view gain equals unseen gain; better multi-view fitting rather than generalization."
+      }
+     }
+    },
+    {
+     "id": "W3",
+     "text": "Missing controls: base-frame with same head, base-frame conditioned on extrinsics, augmentation baseline",
+     "matched_issues": {
+      "I12": {
+       "level": 1.0,
+       "reason": "Base-frame policy with same geometric head and loss."
+      },
+      "I11": {
+       "level": 0.5,
+       "reason": "Viewpoint-augmentation baseline requested."
+      },
+      "I1": {
+       "level": 0.5,
+       "reason": "Base-frame policy conditioned on GT/predicted extrinsics is a calibration-given control."
+      }
+     }
+    },
+    {
+     "id": "W4",
+     "text": "Framing mismatch: single-view brittleness vs calibrated multi-view training; no comparison with recalibrating",
+     "matched_issues": {
+      "I4": {
+       "level": 1.0,
+       "reason": "Same problem, Fig. 1 single-view regime never evaluated."
+      },
+      "I2": {
+       "level": 1.0,
+       "reason": "Calibration still needed per setup; benefit vs simply recalibrating after a camera moves not shown."
+      }
+     }
+    },
+    {
+     "id": "W5",
+     "text": "Narrow azimuth-only evaluation generalized to broad deployment claims",
+     "matched_issues": {
+      "I5": {
+       "level": 1.0,
+       "reason": "Interpolation, at most 15 deg real, hand-held only qualitative."
+      }
+     }
+    },
+    {
+     "id": "W6",
+     "text": "Geometric-head numbers contradict stable grounding; error grows to 27 cm / 9.39 deg at 15 deg",
+     "matched_issues": {
+      "I8": {
+       "level": 1.0,
+       "reason": "Pose regressor error grows sharply at 15 deg, limited generalization."
+      }
+     }
+    },
+    {
+     "id": "W7",
+     "text": "Statistics: single run, no intervals",
+     "matched_issues": "none"
+    },
+    {
+     "id": "W8",
+     "text": "Inconsistent numbers and labels",
+     "matched_issues": "none"
+    },
+    {
+     "id": "W9",
+     "text": "Reproducibility details missing",
+     "matched_issues": {
+      "I13": {
+       "level": 0.5,
+       "reason": "Generic missing details; does not name head attachment point."
+      }
+     }
+    },
+    {
+     "id": "W10",
+     "text": "AI-use statement inconsistent",
+     "matched_issues": "none"
+    }
+   ],
+   "per_issue_best": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": 1.0,
+      "reason": "Missing camera-aware baselines (OC-VLA with GT or DREAM/CtRNet extrinsics), i.e. explicit-calibration policies."
+     },
+     "full": {
+      "item": "W1",
+      "level": 1.0,
+      "reason": "OC-VLA with off-the-shelf estimated extrinsics requested."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": 0.5,
+      "reason": "Table 7 shows gain comes from the reparameterization (GT calibration nearly equal); practical-benefit argument not made."
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "Calibration still needed per setup; benefit vs simply recalibrating after a camera moves not shown."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": 1.0,
+      "reason": "Needs calibrated multi-view training data while motivation is single-view brittleness."
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "Same problem, Fig. 1 single-view regime never evaluated."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T2",
+      "level": 1.0,
+      "reason": "Interpolation within 5 deg, at most 15 deg real, hand-held unsupported."
+     },
+     "full": {
+      "item": "W5",
+      "level": 1.0,
+      "reason": "Interpolation, at most 15 deg real, hand-held only qualitative."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "Same seen-view gain argument."
+     },
+     "full": {
+      "item": "W2",
+      "level": 1.0,
+      "reason": "Seen-view gain equals unseen gain; better multi-view fitting rather than generalization."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": "W6",
+      "level": 1.0,
+      "reason": "Pose regressor error grows sharply at 15 deg, limited generalization."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T1",
+      "level": 1.0,
+      "reason": "OC-VLA and camera-aware view-robust methods not compared."
+     },
+     "full": {
+      "item": "W1",
+      "level": 1.0,
+      "reason": "OC-VLA and ray conditioning not compared."
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "Same missing base-frame + geometric head control."
+     },
+     "full": {
+      "item": "W3",
+      "level": 1.0,
+      "reason": "Base-frame policy with same geometric head and loss."
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": "W9",
+      "level": 0.5,
+      "reason": "Generic missing details; does not name head attachment point."
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.5,
+    "top3_recall_consensus": 1.0,
+    "full_recall_by_issue": 0.6538,
+    "full_recall_weighted_by_n_reviewers": 0.6786,
+    "full_recall_consensus": 1.0,
+    "precision": 0.65
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.4615,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.6154,
+     "full_recall_weighted_by_n_reviewers": 0.6429,
+     "full_recall_consensus": 1.0,
+     "precision": 0.6
+    },
+    "partial_1": {
+     "top3_recall": 0.5385,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.6923,
+     "full_recall_weighted_by_n_reviewers": 0.7143,
+     "full_recall_consensus": 1.0,
+     "precision": 0.7
+    }
+   }
+  },
+  "X3": {
+   "top3_note": "Explicit Top 3 in section 5; T1=W1+W10, T2=W2+W4, T3=W3+W5.",
+   "n_weaknesses": 10,
+   "top3_items": [
+    {
+     "id": "T1",
+     "text": "Limited novelty over OC-VLA, no comparison to any view-robust baseline; asks for OC-VLA, ray conditioning, augmentation, OC-VLA plus off-the-shelf pose estimator (W1+W10)",
+     "matched_issues": {
+      "I1": {
+       "level": 1.0,
+       "reason": "OC-VLA plus off-the-shelf pose estimator and ray conditioning: explicit-calibration baselines."
+      },
+      "I11": {
+       "level": 1.0,
+       "reason": "OC-VLA, augmentation and other view-robust baselines missing."
+      },
+      "I2": {
+       "level": 0.5,
+       "reason": "Table 7: camera-frame actions with GT extrinsics account for the whole gain; practical benefit not argued."
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "text": "Claims beyond narrow evaluation (yaw only, max 15 deg, hand-held qualitative); calibrated multi-view training conflicts with framing (W2+W4)",
+     "matched_issues": {
+      "I5": {
+       "level": 1.0,
+       "reason": "Same narrow-range evidence and qualitative hand-held."
+      },
+      "I4": {
+       "level": 1.0,
+       "reason": "Calibrated multi-view training conflicts with multi-view-is-expensive framing."
+      },
+      "I2": {
+       "level": 0.5,
+       "reason": "Conflicts with calibration-free framing; not the test-time availability argument."
+      }
+     }
+    },
+    {
+     "id": "T3",
+     "text": "Measurement does not isolate robustness: seen-view gains, missing aux-loss control, tolerance argument uses per-step noise not bias (W3+W5)",
+     "matched_issues": {
+      "I6": {
+       "level": 1.0,
+       "reason": "Similar gains at seen views."
+      },
+      "I12": {
+       "level": 1.0,
+       "reason": "Missing auxiliary-loss control."
+      },
+      "I9": {
+       "level": 1.0,
+       "reason": "Per-step random noise vs systematic bias."
+      }
+     }
+    }
+   ],
+   "full_items": [
+    {
+     "id": "W1",
+     "text": "Incremental over OC-VLA; not compared with modular alternative (OC-VLA + DREAM/CtRNet); no view-robust method compared",
+     "matched_issues": {
+      "I1": {
+       "level": 1.0,
+       "reason": "OC-VLA fed with off-the-shelf estimated extrinsics."
+      },
+      "I11": {
+       "level": 1.0,
+       "reason": "No view-robust method compared."
+      },
+      "I2": {
+       "level": 0.5,
+       "reason": "Learned head only avoids losing performance vs GT extrinsics; not framed as practical benefit."
+      }
+     }
+    },
+    {
+     "id": "W2",
+     "text": "Claims beyond yaw-only, single-scene, small real offsets",
+     "matched_issues": {
+      "I5": {
+       "level": 1.0,
+       "reason": "Same problem."
+      },
+      "I8": {
+       "level": 0.5,
+       "reason": "Notes head interpolates among trained angles and error 27 cm / 9.39 deg at 15 deg, but as scope evidence."
+      }
+     }
+    },
+    {
+     "id": "W3",
+     "text": "Robustness gain largely in-distribution; auxiliary loss not separated",
+     "matched_issues": {
+      "I6": {
+       "level": 1.0,
+       "reason": "Seen-view gains equal unseen."
+      },
+      "I12": {
+       "level": 1.0,
+       "reason": "Base-frame action + geometric head auxiliary loss control."
+      }
+     }
+    },
+    {
+     "id": "W4",
+     "text": "Calibration-free moves calibration to training; excludes single-view setting",
+     "matched_issues": {
+      "I4": {
+       "level": 1.0,
+       "reason": "Same problem."
+      },
+      "I2": {
+       "level": 0.5,
+       "reason": "Calibration moved to training time; does not argue it is then available at test."
+      }
+     }
+    },
+    {
+     "id": "W5",
+     "text": "Mechanism claims not shown; noise ablation uses per-step noise not systematic bias",
+     "matched_issues": {
+      "I9": {
+       "level": 1.0,
+       "reason": "Same problem; asks for constant per-episode bias."
+      }
+     }
+    },
+    {
+     "id": "W6",
+     "text": "Baseline harness and budgets under-specified",
+     "matched_issues": "none"
+    },
+    {
+     "id": "W7",
+     "text": "No variance estimates",
+     "matched_issues": "none"
+    },
+    {
+     "id": "W8",
+     "text": "Internal inconsistencies incl. head feature source",
+     "matched_issues": {
+      "I13": {
+       "level": 1.0,
+       "reason": "Sec. 4.1 backbone features vs App. C image encoder default."
+      }
+     }
+    },
+    {
+     "id": "W9",
+     "text": "Reproducibility statement and code missing",
+     "matched_issues": {
+      "I13": {
+       "level": 0.5,
+       "reason": "Generic reproducibility; not the head attachment point."
+      }
+     }
+    },
+    {
+     "id": "W10",
+     "text": "Framing of prior work overstated; augmentation/NVS/recalibration methods not compared",
+     "matched_issues": {
+      "I11": {
+       "level": 1.0,
+       "reason": "Novel-view augmentation (Tian et al., RoVi-Aug) not compared."
+      }
+     }
+    }
+   ],
+   "per_issue_best": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": 1.0,
+      "reason": "OC-VLA plus off-the-shelf pose estimator and ray conditioning: explicit-calibration baselines."
+     },
+     "full": {
+      "item": "W1",
+      "level": 1.0,
+      "reason": "OC-VLA fed with off-the-shelf estimated extrinsics."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": 0.5,
+      "reason": "Table 7: camera-frame actions with GT extrinsics account for the whole gain; practical benefit not argued."
+     },
+     "full": {
+      "item": "W1",
+      "level": 0.5,
+      "reason": "Learned head only avoids losing performance vs GT extrinsics; not framed as practical benefit."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": 1.0,
+      "reason": "Calibrated multi-view training conflicts with multi-view-is-expensive framing."
+     },
+     "full": {
+      "item": "W4",
+      "level": 1.0,
+      "reason": "Same problem."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T2",
+      "level": 1.0,
+      "reason": "Same narrow-range evidence and qualitative hand-held."
+     },
+     "full": {
+      "item": "W2",
+      "level": 1.0,
+      "reason": "Same problem."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "Similar gains at seen views."
+     },
+     "full": {
+      "item": "W3",
+      "level": 1.0,
+      "reason": "Seen-view gains equal unseen."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": "W2",
+      "level": 0.5,
+      "reason": "Notes head interpolates among trained angles and error 27 cm / 9.39 deg at 15 deg, but as scope evidence."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "Per-step random noise vs systematic bias."
+     },
+     "full": {
+      "item": "W5",
+      "level": 1.0,
+      "reason": "Same problem; asks for constant per-episode bias."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T1",
+      "level": 1.0,
+      "reason": "OC-VLA, augmentation and other view-robust baselines missing."
+     },
+     "full": {
+      "item": "W1",
+      "level": 1.0,
+      "reason": "No view-robust method compared."
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": 1.0,
+      "reason": "Missing auxiliary-loss control."
+     },
+     "full": {
+      "item": "W3",
+      "level": 1.0,
+      "reason": "Base-frame action + geometric head auxiliary loss control."
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": 0.0,
+      "reason": "none"
+     },
+     "full": {
+      "item": "W8",
+      "level": 1.0,
+      "reason": "Sec. 4.1 backbone features vs App. C image encoder default."
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.5769,
+    "top3_recall_consensus": 1.0,
+    "full_recall_by_issue": 0.6923,
+    "full_recall_weighted_by_n_reviewers": 0.7143,
+    "full_recall_consensus": 1.0,
+    "precision": 0.75
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.5385,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.6154,
+     "full_recall_weighted_by_n_reviewers": 0.6429,
+     "full_recall_consensus": 1.0,
+     "precision": 0.7
+    },
+    "partial_1": {
+     "top3_recall": 0.6154,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7692,
+     "full_recall_weighted_by_n_reviewers": 0.7857,
+     "full_recall_consensus": 1.0,
+     "precision": 0.8
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_rotation": {
+   "default": {
+    "R1": {
+     "targets": [
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13"
+     ],
+     "R1": {
+      "top3_recall": 0.1,
+      "top3_recall_consensus": 0.0,
+      "full_recall_by_issue": 0.1,
+      "full_recall_weighted_by_n_reviewers": 0.0909,
+      "full_recall_consensus": 0.0,
+      "precision": 0.3333
+     },
+     "X1": {
+      "top3_recall": 0.6,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.7,
+      "full_recall_weighted_by_n_reviewers": 0.7273,
+      "full_recall_consensus": 1.0,
+      "precision": 0.5385
+     },
+     "X2": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.65,
+      "full_recall_weighted_by_n_reviewers": 0.6818,
+      "full_recall_consensus": 1.0,
+      "precision": 0.65
+     },
+     "X3": {
+      "top3_recall": 0.6,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.7727,
+      "full_recall_consensus": 1.0,
+      "precision": 0.75
+     },
+     "R1_per_target_best": {
+      "I4": {
+       "item": "I2",
+       "level": 0.5,
+       "reason": "Both concern the calibration requirement; different conclusions (practical benefit vs framing)."
+      },
+      "I5": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I6": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I7": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I8": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I9": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I10": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I11": {
+       "item": "I1",
+       "level": 0.5,
+       "reason": "Both ask for missing comparison methods for viewpoint robustness, but different methods."
+      },
+      "I12": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I13": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      }
+     }
+    },
+    "R2": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I5",
+      "I12",
+      "I13"
+     ],
+     "R2": {
+      "top3_recall": 0.3333,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.4167,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "full_recall_consensus": 1.0,
+      "precision": 0.3125
+     },
+     "X1": {
+      "top3_recall": 0.5833,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.7857,
+      "full_recall_consensus": 1.0,
+      "precision": 0.4615
+     },
+     "X2": {
+      "top3_recall": 0.5833,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.7857,
+      "full_recall_consensus": 1.0,
+      "precision": 0.45
+     },
+     "X3": {
+      "top3_recall": 0.5833,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.7857,
+      "full_recall_consensus": 1.0,
+      "precision": 0.5
+     },
+     "R2_per_target_best": {
+      "I1": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I2": {
+       "item": "I4",
+       "level": 0.5,
+       "reason": "Both concern the calibration requirement; different conclusions (practical benefit vs framing)."
+      },
+      "I3": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I5": {
+       "item": "I5",
+       "level": 1.0,
+       "reason": "Same issue."
+      },
+      "I12": {
+       "item": "I6",
+       "level": 0.5,
+       "reason": "Both question the source of the gain; different alternative explanations."
+      },
+      "I13": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      }
+     }
+    },
+    "R3": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11"
+     ],
+     "R3": {
+      "top3_recall": 0.1364,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.1364,
+      "full_recall_weighted_by_n_reviewers": 0.2083,
+      "full_recall_consensus": 1.0,
+      "precision": 0.5
+     },
+     "X1": {
+      "top3_recall": 0.5909,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.5909,
+      "full_recall_weighted_by_n_reviewers": 0.625,
+      "full_recall_consensus": 1.0,
+      "precision": 0.4231
+     },
+     "X2": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.6364,
+      "full_recall_weighted_by_n_reviewers": 0.6667,
+      "full_recall_consensus": 1.0,
+      "precision": 0.55
+     },
+     "X3": {
+      "top3_recall": 0.5909,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.6364,
+      "full_recall_weighted_by_n_reviewers": 0.6667,
+      "full_recall_consensus": 1.0,
+      "precision": 0.6
+     },
+     "R3_per_target_best": {
+      "I1": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I2": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I3": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I4": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I5": {
+       "item": "I5",
+       "level": 1.0,
+       "reason": "Same issue."
+      },
+      "I6": {
+       "item": "I12",
+       "level": 0.5,
+       "reason": "Both question the source of the gain; different alternative explanations."
+      },
+      "I7": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I8": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I9": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I10": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      },
+      "I11": {
+       "item": null,
+       "level": 0.0,
+       "reason": "none"
+      }
+     }
+    }
+   },
+   "partial_0": {
+    "R1": {
+     "targets": [
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13"
+     ],
+     "R1": {
+      "top3_recall": 0.0,
+      "top3_recall_consensus": 0.0,
+      "full_recall_by_issue": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.0,
+      "full_recall_consensus": 0.0,
+      "precision": 0.0
+     },
+     "X1": {
+      "top3_recall": 0.6,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.7,
+      "full_recall_weighted_by_n_reviewers": 0.7273,
+      "full_recall_consensus": 1.0,
+      "precision": 0.4615
+     },
+     "X2": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.6,
+      "full_recall_weighted_by_n_reviewers": 0.6364,
+      "full_recall_consensus": 1.0,
+      "precision": 0.6
+     },
+     "X3": {
+      "top3_recall": 0.6,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.7,
+      "full_recall_weighted_by_n_reviewers": 0.7273,
+      "full_recall_consensus": 1.0,
+      "precision": 0.7
+     }
+    },
+    "R2": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I5",
+      "I12",
+      "I13"
+     ],
+     "R2": {
+      "top3_recall": 0.1667,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.1667,
+      "full_recall_weighted_by_n_reviewers": 0.2857,
+      "full_recall_consensus": 1.0,
+      "precision": 0.125
+     },
+     "X1": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.7143,
+      "full_recall_consensus": 1.0,
+      "precision": 0.3846
+     },
+     "X2": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.7143,
+      "full_recall_consensus": 1.0,
+      "precision": 0.4
+     },
+     "X3": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.7143,
+      "full_recall_consensus": 1.0,
+      "precision": 0.4
+     }
+    },
+    "R3": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11"
+     ],
+     "R3": {
+      "top3_recall": 0.0909,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.0909,
+      "full_recall_weighted_by_n_reviewers": 0.1667,
+      "full_recall_consensus": 1.0,
+      "precision": 0.3333
+     },
+     "X1": {
+      "top3_recall": 0.5455,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.5455,
+      "full_recall_weighted_by_n_reviewers": 0.5833,
+      "full_recall_consensus": 1.0,
+      "precision": 0.3846
+     },
+     "X2": {
+      "top3_recall": 0.4545,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.6364,
+      "full_recall_weighted_by_n_reviewers": 0.6667,
+      "full_recall_consensus": 1.0,
+      "precision": 0.5
+     },
+     "X3": {
+      "top3_recall": 0.5455,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.5455,
+      "full_recall_weighted_by_n_reviewers": 0.5833,
+      "full_recall_consensus": 1.0,
+      "precision": 0.6
+     }
+    }
+   },
+   "partial_1": {
+    "R1": {
+     "targets": [
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13"
+     ],
+     "R1": {
+      "top3_recall": 0.2,
+      "top3_recall_consensus": 0.0,
+      "full_recall_by_issue": 0.2,
+      "full_recall_weighted_by_n_reviewers": 0.1818,
+      "full_recall_consensus": 0.0,
+      "precision": 0.6667
+     },
+     "X1": {
+      "top3_recall": 0.6,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.7,
+      "full_recall_weighted_by_n_reviewers": 0.7273,
+      "full_recall_consensus": 1.0,
+      "precision": 0.6154
+     },
+     "X2": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.7,
+      "full_recall_weighted_by_n_reviewers": 0.7273,
+      "full_recall_consensus": 1.0,
+      "precision": 0.7
+     },
+     "X3": {
+      "top3_recall": 0.6,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.8,
+      "full_recall_weighted_by_n_reviewers": 0.8182,
+      "full_recall_consensus": 1.0,
+      "precision": 0.8
+     }
+    },
+    "R2": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I5",
+      "I12",
+      "I13"
+     ],
+     "R2": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.7143,
+      "full_recall_consensus": 1.0,
+      "precision": 0.5
+     },
+     "X1": {
+      "top3_recall": 0.6667,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.8571,
+      "full_recall_consensus": 1.0,
+      "precision": 0.5385
+     },
+     "X2": {
+      "top3_recall": 0.6667,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.8571,
+      "full_recall_consensus": 1.0,
+      "precision": 0.5
+     },
+     "X3": {
+      "top3_recall": 0.6667,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.8333,
+      "full_recall_weighted_by_n_reviewers": 0.8571,
+      "full_recall_consensus": 1.0,
+      "precision": 0.6
+     }
+    },
+    "R3": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11"
+     ],
+     "R3": {
+      "top3_recall": 0.1818,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.1818,
+      "full_recall_weighted_by_n_reviewers": 0.25,
+      "full_recall_consensus": 1.0,
+      "precision": 0.6667
+     },
+     "X1": {
+      "top3_recall": 0.6364,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.6364,
+      "full_recall_weighted_by_n_reviewers": 0.6667,
+      "full_recall_consensus": 1.0,
+      "precision": 0.4615
+     },
+     "X2": {
+      "top3_recall": 0.5455,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.6364,
+      "full_recall_weighted_by_n_reviewers": 0.6667,
+      "full_recall_consensus": 1.0,
+      "precision": 0.6
+     },
+     "X3": {
+      "top3_recall": 0.6364,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.7273,
+      "full_recall_weighted_by_n_reviewers": 0.75,
+      "full_recall_consensus": 1.0,
+      "precision": 0.6
+     }
+    }
+   }
+  },
+  "mean": {
+   "default": {
+    "human": {
+     "top3_recall": 0.1899,
+     "top3_recall_consensus": 0.6667,
+     "full_recall_by_issue": 0.2177,
+     "full_recall_weighted_by_n_reviewers": 0.2664,
+     "full_recall_consensus": 0.6667,
+     "precision": 0.3819
+    },
+    "X1": {
+     "top3_recall": 0.5914,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.6803,
+     "full_recall_weighted_by_n_reviewers": 0.7127,
+     "full_recall_consensus": 1.0,
+     "precision": 0.4744
+    },
+    "X2": {
+     "top3_recall": 0.5278,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.6788,
+     "full_recall_weighted_by_n_reviewers": 0.7114,
+     "full_recall_consensus": 1.0,
+     "precision": 0.55
+    },
+    "X3": {
+     "top3_recall": 0.5914,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7121,
+     "full_recall_weighted_by_n_reviewers": 0.7417,
+     "full_recall_consensus": 1.0,
+     "precision": 0.6167
+    }
+   },
+   "partial_0": {
+    "human": {
+     "top3_recall": 0.0859,
+     "top3_recall_consensus": 0.6667,
+     "full_recall_by_issue": 0.0859,
+     "full_recall_weighted_by_n_reviewers": 0.1508,
+     "full_recall_consensus": 0.6667,
+     "precision": 0.1528
+    },
+    "X1": {
+     "top3_recall": 0.5485,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.6374,
+     "full_recall_weighted_by_n_reviewers": 0.675,
+     "full_recall_consensus": 1.0,
+     "precision": 0.4102
+    },
+    "X2": {
+     "top3_recall": 0.4848,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.6344,
+     "full_recall_weighted_by_n_reviewers": 0.6725,
+     "full_recall_consensus": 1.0,
+     "precision": 0.5
+    },
+    "X3": {
+     "top3_recall": 0.5485,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.6374,
+     "full_recall_weighted_by_n_reviewers": 0.675,
+     "full_recall_consensus": 1.0,
+     "precision": 0.5667
+    }
+   },
+   "partial_1": {
+    "human": {
+     "top3_recall": 0.2939,
+     "top3_recall_consensus": 0.6667,
+     "full_recall_by_issue": 0.3495,
+     "full_recall_weighted_by_n_reviewers": 0.382,
+     "full_recall_consensus": 0.6667,
+     "precision": 0.6111
+    },
+    "X1": {
+     "top3_recall": 0.6344,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7232,
+     "full_recall_weighted_by_n_reviewers": 0.7504,
+     "full_recall_consensus": 1.0,
+     "precision": 0.5385
+    },
+    "X2": {
+     "top3_recall": 0.5707,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7232,
+     "full_recall_weighted_by_n_reviewers": 0.7504,
+     "full_recall_consensus": 1.0,
+     "precision": 0.6
+    },
+    "X3": {
+     "top3_recall": 0.6344,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7869,
+     "full_recall_weighted_by_n_reviewers": 0.8084,
+     "full_recall_consensus": 1.0,
+     "precision": 0.6667
+    }
+   }
+  }
+ },
+ "summary": {
+  "X1": {
+   "top3_recall": 0.5769,
+   "top3_recall_consensus": 1.0,
+   "full_recall": 0.6538,
+   "full_recall_weighted": 0.6786,
+   "precision": 0.5385,
+   "n_weaknesses": 13
+  },
+  "X2": {
+   "top3_recall": 0.5,
+   "top3_recall_consensus": 1.0,
+   "full_recall": 0.6538,
+   "full_recall_weighted": 0.6786,
+   "precision": 0.65,
+   "n_weaknesses": 10
+  },
+  "X3": {
+   "top3_recall": 0.5769,
+   "top3_recall_consensus": 1.0,
+   "full_recall": 0.6923,
+   "full_recall_weighted": 0.7143,
+   "precision": 0.75,
+   "n_weaknesses": 10
+  }
+ }
+}

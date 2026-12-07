@@ -1,0 +1,1935 @@
+{
+ "paper": "main19",
+ "rubric": "RUBRIC.md",
+ "grader_note": "Top3 and full lists extracted from each review; full list = ranked weaknesses section (Top-3 items correspond to listed weaknesses). Level scoring yes=1, partial=0.5, no=0.",
+ "issues": [
+  "I1",
+  "I2",
+  "I3",
+  "I4",
+  "I5",
+  "I6",
+  "I7",
+  "I8",
+  "I9",
+  "I10",
+  "I11",
+  "I12",
+  "I13"
+ ],
+ "consensus_issues": [
+  "I1",
+  "I2",
+  "I3",
+  "I4"
+ ],
+ "reviews": {
+  "Z1": {
+   "top3_note": "Explicit Top 3 (section 5). T1=W1, T2=W2 plus W5 (MGDA), T3=W3.",
+   "n_weaknesses": 9,
+   "top3_items": {
+    "T1": {
+     "text": "Persistent controller not shown to help in a closed-loop adaptation stream; synthetic simulator encodes consequences; contact scores frozen candidates.",
+     "matches": {
+      "I1": {
+       "level": "yes",
+       "reason": "Same gap: the integrated persistent loop over sequential windows is never run."
+      },
+      "I2": {
+       "level": "partial",
+       "reason": "Criticises the synthetic generator with supplied gains, but asks for a simulated stream, not real-robot evidence."
+      }
+     }
+    },
+    "T2": {
+     "text": "Scope certificate needs evidence with estimated gradients; exact-gradient result is Sener-Koltun MGDA; target sends every kernel to dimension 30.",
+     "matches": {
+      "I3": {
+       "level": "yes",
+       "reason": "Same point: certificate only tested with exact gradients, needs estimated/noisy gradients."
+      },
+      "I10": {
+       "level": "yes",
+       "reason": "Same point: scope selector always picks dimension 30 (full scope), so cost-saving scope selection is not shown."
+      },
+      "I8": {
+       "level": "partial",
+       "reason": "Notes the direction is classical MGDA but frames it as a gradient-estimation gap, not lack of advantage over MGDA."
+      },
+      "I7": {
+       "level": "partial",
+       "reason": "Implies the exact-gradient MGDA result is expected, without stating that no-regression holds by construction."
+      }
+     }
+    },
+    "T3": {
+     "text": "Reduction in optimized loop burden needs an independent behavioral endpoint (could reflect earlier failure or proxy change).",
+     "matches": {
+      "I5": {
+       "level": "partial",
+       "reason": "Same area (loop loss vs task failure), but no point about certified-set theorem or explicit failure checks in contact."
+      }
+     }
+    }
+   },
+   "full_items": {
+    "W1": {
+     "text": "Central practical claim needs a stream in which actual updates change subsequent options; synthetic generator, contact resets, fixed-severity reuse.",
+     "matches": {
+      "I1": {
+       "level": "yes",
+       "reason": "Integrated sequential adaptation loop never tested."
+      },
+      "I2": {
+       "level": "partial",
+       "reason": "Synthetic generator criticised; no call for real-robot or high-fidelity deployment."
+      }
+     }
+    },
+    "W2": {
+     "text": "Empirical certificate only on exact kernels with preset loops and fixed radius; scope threshold picks dimension 30 everywhere; no measured gradient error/curvature operating point.",
+     "matches": {
+      "I3": {
+       "level": "yes",
+       "reason": "Gradient-error and curvature bounds never measured from finite evidence."
+      },
+      "I10": {
+       "level": "yes",
+       "reason": "Scope threshold selects dimension 30 in every kernel; no scope-cost comparison."
+      },
+      "I8": {
+       "level": "partial",
+       "reason": "Asks for comparison against plain projected common descent with backtracking, close to but not stating the MGDA-equivalence critique."
+      }
+     }
+    },
+    "W3": {
+     "text": "Lower optimized potential has uncertain operational meaning; failure exits can remove recurrence; need independent behavioral endpoint.",
+     "matches": {
+      "I5": {
+       "level": "partial",
+       "reason": "Loop-loss reduction vs task failure, same area; not about certified-set theorem."
+      }
+     }
+    },
+    "W4": {
+     "text": "Scope contrasts confound parameterization, losses, learning rates and perturbations in PointMass and contact.",
+     "matches": "none"
+    },
+    "W5": {
+     "text": "Kernel comparison illustrates known gradient-conflict result; exact direction is classical MGDA; prior work Bozkurt, Roemer.",
+     "matches": {
+      "I8": {
+       "level": "yes",
+       "reason": "Same: certificate is classical MGDA and experiments illustrate known MOO results."
+      },
+      "I7": {
+       "level": "partial",
+       "reason": "Known-result framing overlaps with by-construction criticism but does not name the regression metric."
+      }
+     }
+    },
+    "W6": {
+     "text": "Loop discovery and utility-alignment screening choose which cycles are protected; coverage statistic can miss cycles.",
+     "matches": {
+      "I4": {
+       "level": "partial",
+       "reason": "Loop definition choices affect burden/certificate, but about discovery screening, not anchor or macro-state discretization."
+      }
+     }
+    },
+    "W7": {
+     "text": "Bellman target may overvalue candidates; contact veto is point-estimate and applied only to some selectors.",
+     "matches": {
+      "I5": {
+       "level": "partial",
+       "reason": "Touches the contact veto, but on uneven application rather than missing task-failure checks."
+      }
+     }
+    },
+    "W8": {
+     "text": "Contact comparison descriptive; paired CI crosses zero; success near ceiling.",
+     "matches": "none"
+    },
+    "W9": {
+     "text": "Abstract mixes order-averaged and kernel-level rates; reproducibility artifacts and success criteria missing.",
+     "matches": {
+      "I11": {
+       "level": "partial",
+       "reason": "Presentation clarity complaint, but specific to abstract rates and artifacts, not organization or blurry figures."
+      }
+     }
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same gap: the integrated persistent loop over sequential windows is never run."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Integrated sequential adaptation loop never tested."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Criticises the synthetic generator with supplied gains, but asks for a simulated stream, not real-robot evidence."
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Synthetic generator criticised; no call for real-robot or high-fidelity deployment."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same point: certificate only tested with exact gradients, needs estimated/noisy gradients."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Gradient-error and curvature bounds never measured from finite evidence."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "Loop definition choices affect burden/certificate, but about discovery screening, not anchor or macro-state discretization."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Same area (loop loss vs task failure), but no point about certified-set theorem or explicit failure checks in contact."
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Loop-loss reduction vs task failure, same area; not about certified-set theorem."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Implies the exact-gradient MGDA result is expected, without stating that no-regression holds by construction."
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "Known-result framing overlaps with by-construction criticism but does not name the regression metric."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Notes the direction is classical MGDA but frames it as a gradient-estimation gap, not lack of advantage over MGDA."
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Same: certificate is classical MGDA and experiments illustrate known MOO results."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same point: scope selector always picks dimension 30 (full scope), so cost-saving scope selection is not shown."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Scope threshold selects dimension 30 in every kernel; no scope-cost comparison."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "Presentation clarity complaint, but specific to abstract rates and artifacts, not organization or blurry figures."
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3846,
+     "top3_recall_consensus": 0.625,
+     "full_recall": 0.5,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.5789,
+     "precision": 0.5556
+    },
+    "partial_as_0": {
+     "top3_recall": 0.2308,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.3077,
+     "full_recall_consensus": 0.5,
+     "full_recall_weighted_by_n_reviewers": 0.3684,
+     "precision": 0.3333
+    },
+    "partial_as_1": {
+     "top3_recall": 0.5385,
+     "top3_recall_consensus": 0.75,
+     "full_recall": 0.6923,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7895,
+     "precision": 0.7778
+    }
+   }
+  },
+  "Z2": {
+   "top3_note": "Explicit Top 3 (section 4) pointing to Weaknesses 1-3; weakness text used.",
+   "n_weaknesses": 13,
+   "top3_items": {
+    "T1": {
+     "text": "W1: combined persistent controller lacks a sequential control test; window boundaries supplied.",
+     "matches": {
+      "I1": {
+       "level": "yes",
+       "reason": "Same: integrated loop across sequential windows never tested."
+      },
+      "I2": {
+       "level": "partial",
+       "reason": "Notes supplied window boundaries but asks for a simulation, not real-robot validation."
+      }
+     }
+    },
+    "T2": {
+     "text": "W2: robust bound lacks finite-data calibration; analytic gradients; empirically chosen radii.",
+     "matches": {
+      "I3": {
+       "level": "yes",
+       "reason": "Same: gradient-error and smoothness bounds not calibrated from finite data; analytic gradients used."
+      },
+      "I13": {
+       "level": "partial",
+       "reason": "Mentions empirically chosen radii vs justified bounds, not a practical rule for M and rmax."
+      }
+     }
+    },
+    "T3": {
+     "text": "W3: incremental value of certification over simpler scope rules unresolved; exact projected MGDA; both selectors pick dimension 30.",
+     "matches": {
+      "I8": {
+       "level": "yes",
+       "reason": "Same: direction is exact projected MGDA, value over standard MGDA not shown."
+      },
+      "I10": {
+       "level": "yes",
+       "reason": "Same: selector always chooses dimension 30, cost benefit unshown."
+      },
+      "I7": {
+       "level": "partial",
+       "reason": "MGDA equivalence noted, but not that no-regression is expected by construction."
+      }
+     }
+    }
+   },
+   "full_items": {
+    "W1": {
+     "text": "Combined persistent controller lacks a sequential control test.",
+     "matches": {
+      "I1": {
+       "level": "yes",
+       "reason": "Integrated persistent loop never tested."
+      },
+      "I2": {
+       "level": "partial",
+       "reason": "Supplied boundaries criticised; no real-robot ask."
+      }
+     }
+    },
+    "W2": {
+     "text": "Robust bound lacks finite-data calibration.",
+     "matches": {
+      "I3": {
+       "level": "yes",
+       "reason": "Uncalibrated gradient-error and curvature bounds; analytic gradients."
+      },
+      "I13": {
+       "level": "partial",
+       "reason": "Radius choice mentioned only as empirical vs justified."
+      }
+     }
+    },
+    "W3": {
+     "text": "Incremental value of certification over simpler scope rules (projected MGDA, dimension 30 always).",
+     "matches": {
+      "I8": {
+       "level": "yes",
+       "reason": "Classical MGDA without shown advantage."
+      },
+      "I10": {
+       "level": "yes",
+       "reason": "Largest scope always selected."
+      },
+      "I7": {
+       "level": "partial",
+       "reason": "MGDA noted, not by-construction metric."
+      }
+     }
+    },
+    "W4": {
+     "text": "Routing evidence depends on generator-supplied gains and risks; contact uses simulator-known residuals.",
+     "matches": {
+      "I2": {
+       "level": "partial",
+       "reason": "Simulator-supplied features criticised; no real-device evaluation requested."
+      },
+      "I1": {
+       "level": "partial",
+       "reason": "Asks for realized sequential return but focuses on router inputs."
+      }
+     }
+    },
+    "W5": {
+     "text": "Contact scope, objective and cost vary together.",
+     "matches": "none"
+    },
+    "W6": {
+     "text": "Lower optimized burden needs independent behavioral endpoint.",
+     "matches": {
+      "I5": {
+       "level": "partial",
+       "reason": "Loop-loss vs behavioral/failure outcome, same area; not certified-set theorem."
+      }
+     }
+    },
+    "W7": {
+     "text": "Online validation strength and power untested; contact veto uses point thresholds and omits hard constraints.",
+     "matches": {
+      "I5": {
+       "level": "partial",
+       "reason": "Contact veto weakness overlaps; asks for task noninferiority, not explicit failure checks per se."
+      }
+     }
+    },
+    "W8": {
+     "text": "Retained objectives can omit conflicts; sensitivity to abstraction resolution, anchor choice, selection rules.",
+     "matches": {
+      "I4": {
+       "level": "yes",
+       "reason": "Same: sensitivity to anchor and macro-state abstraction requested."
+      }
+     }
+    },
+    "W9": {
+     "text": "Learned-contact gain uncertain and confounded.",
+     "matches": "none"
+    },
+    "W10": {
+     "text": "Set available to the persistent router underspecified.",
+     "matches": "none"
+    },
+    "W11": {
+     "text": "Kernel comparison needs paired effect sizes; PCGrad 96.875% across orders.",
+     "matches": {
+      "I9": {
+       "level": "partial",
+       "reason": "Questions the PCGrad comparison statistics, not that the gain is small or comes from abstention."
+      }
+     }
+    },
+    "W12": {
+     "text": "Workload of finding and certifying loops unmeasured.",
+     "matches": "none"
+    },
+    "W13": {
+     "text": "Main-text labels and reproducibility pointers obscure results; Isaac Sim replay is recorded kinematics; graphics unavailable.",
+     "matches": {
+      "I11": {
+       "level": "partial",
+       "reason": "Presentation complaint, but on labels, not organization or blurry figures."
+      },
+      "I2": {
+       "level": "partial",
+       "reason": "Notes kinematic replay only as labelling."
+      }
+     }
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same: integrated loop across sequential windows never tested."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Integrated persistent loop never tested."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Notes supplied window boundaries but asks for a simulation, not real-robot validation."
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Supplied boundaries criticised; no real-robot ask."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same: gradient-error and smoothness bounds not calibrated from finite data; analytic gradients used."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Uncalibrated gradient-error and curvature bounds; analytic gradients."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Same: sensitivity to anchor and macro-state abstraction requested."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "Loop-loss vs behavioral/failure outcome, same area; not certified-set theorem."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "MGDA equivalence noted, but not that no-regression is expected by construction."
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "MGDA noted, not by-construction metric."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Same: direction is exact projected MGDA, value over standard MGDA not shown."
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Classical MGDA without shown advantage."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W11",
+      "level": "partial",
+      "reason": "Questions the PCGrad comparison statistics, not that the gain is small or comes from abstention."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Same: selector always chooses dimension 30, cost benefit unshown."
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Largest scope always selected."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W13",
+      "level": "partial",
+      "reason": "Presentation complaint, but on labels, not organization or blurry figures."
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Mentions empirically chosen radii vs justified bounds, not a practical rule for M and rmax."
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Radius choice mentioned only as empirical vs justified."
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.4231,
+     "top3_recall_consensus": 0.625,
+     "full_recall": 0.6154,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.6842,
+     "precision": 0.5
+    },
+    "partial_as_0": {
+     "top3_recall": 0.3077,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.3846,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.4737,
+     "precision": 0.3077
+    },
+    "partial_as_1": {
+     "top3_recall": 0.5385,
+     "top3_recall_consensus": 0.75,
+     "full_recall": 0.8462,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8947,
+     "precision": 0.6923
+    }
+   }
+  },
+  "Z3": {
+   "top3_note": "Explicit Top 3 section. T1=W1, T2=W2, T3=W3.",
+   "n_weaknesses": 9,
+   "top3_items": {
+    "T1": {
+     "text": "Show that the controller improves choices over successive policy updates; synthetic regret and same-condition contact scoring.",
+     "matches": {
+      "I1": {
+       "level": "yes",
+       "reason": "Same: persistent loop with carried checkpoint and memory never tested."
+      },
+      "I2": {
+       "level": "partial",
+       "reason": "Engineered synthetic generator criticised; no real-robot demand."
+      }
+     }
+    },
+    "T2": {
+     "text": "Demonstrate what the scope certificate adds to projected MGDA; exact gradients, full scope selected throughout, finite-data certification untested.",
+     "matches": {
+      "I8": {
+       "level": "yes",
+       "reason": "Same: certificate vs classical MGDA advantage not shown."
+      },
+      "I10": {
+       "level": "yes",
+       "reason": "Same: full scope always selected, least-cost selection untested."
+      },
+      "I3": {
+       "level": "yes",
+       "reason": "Same: finite-data certification, gradient coverage and smoothness untested."
+      },
+      "I7": {
+       "level": "partial",
+       "reason": "Exact-gradient MGDA result noted, not by-construction no-regression."
+      }
+     }
+    },
+    "T3": {
+     "text": "Validate the loop signal against independent behavior; freeze anchors and detection rules; vary selection thresholds.",
+     "matches": {
+      "I5": {
+       "level": "partial",
+       "reason": "Loop-loss vs failure outcomes, same area; not certified-set theorem."
+      },
+      "I4": {
+       "level": "partial",
+       "reason": "Asks to freeze anchors and vary selection thresholds, but no macro-state discretization sensitivity."
+      }
+     }
+    }
+   },
+   "full_items": {
+    "W1": {
+     "text": "Persistent controller value rests on an engineered routing problem.",
+     "matches": {
+      "I1": {
+       "level": "yes",
+       "reason": "Integrated persistent adaptation not tested."
+      },
+      "I2": {
+       "level": "partial",
+       "reason": "Synthetic generator; no real-robot ask."
+      }
+     }
+    },
+    "W2": {
+     "text": "Direction experiment leaves scope-selection rule weakly tested: classical MGDA, dimension 30 always, finite-data bounds open.",
+     "matches": {
+      "I8": {
+       "level": "yes",
+       "reason": "Classical MGDA without advantage."
+      },
+      "I10": {
+       "level": "yes",
+       "reason": "Dimension 30 always selected."
+      },
+      "I3": {
+       "level": "yes",
+       "reason": "Gradient coverage and smoothness uncalibrated."
+      },
+      "I7": {
+       "level": "partial",
+       "reason": "MGDA noted, not by-construction metric."
+      }
+     }
+    },
+    "W3": {
+     "text": "Recurrent failure repair needs endpoint independent of optimized objective; anchors and loop screen.",
+     "matches": {
+      "I5": {
+       "level": "partial",
+       "reason": "Loop loss vs failure."
+      },
+      "I4": {
+       "level": "partial",
+       "reason": "Anchors and selection thresholds, not macro-state discretization."
+      }
+     }
+    },
+    "W4": {
+     "text": "Scope changes alongside intervention and candidate implementation.",
+     "matches": "none"
+    },
+    "W5": {
+     "text": "Repeated-inspection guarantee needs deployment test; contact veto lacks confidence sequences; known change boundaries.",
+     "matches": {
+      "I5": {
+       "level": "partial",
+       "reason": "Contact veto weakness, not explicit task-failure checks."
+      },
+      "I2": {
+       "level": "partial",
+       "reason": "Known boundaries noted; no real-robot ask."
+      }
+     }
+    },
+    "W6": {
+     "text": "Contact results depend on simulator information interface; Isaac replay is scripted kinematics.",
+     "matches": {
+      "I2": {
+       "level": "partial",
+       "reason": "Simulator features and kinematic replay criticised, but asks for observation-only estimates rather than real deployment."
+      }
+     }
+    },
+    "W7": {
+     "text": "Precision and replication differ; PCGrad orders share kernels; contact CI crosses zero.",
+     "matches": {
+      "I9": {
+       "level": "partial",
+       "reason": "PCGrad comparison statistics, not small gain or abstention source."
+      }
+     }
+    },
+    "W8": {
+     "text": "Contact utility units ambiguous in Table 1.",
+     "matches": "none"
+    },
+    "W9": {
+     "text": "Reproduction requires artifact access and complete cost accounting.",
+     "matches": "none"
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same: persistent loop with carried checkpoint and memory never tested."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Integrated persistent adaptation not tested."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Engineered synthetic generator criticised; no real-robot demand."
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Synthetic generator; no real-robot ask."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same: finite-data certification, gradient coverage and smoothness untested."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Gradient coverage and smoothness uncalibrated."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Asks to freeze anchors and vary selection thresholds, but no macro-state discretization sensitivity."
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Anchors and selection thresholds, not macro-state discretization."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Loop-loss vs failure outcomes, same area; not certified-set theorem."
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Loop loss vs failure."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Exact-gradient MGDA result noted, not by-construction no-regression."
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "MGDA noted, not by-construction metric."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same: certificate vs classical MGDA advantage not shown."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Classical MGDA without advantage."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "PCGrad comparison statistics, not small gain or abstention source."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same: full scope always selected, least-cost selection untested."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Dimension 30 always selected."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.4615,
+     "top3_recall_consensus": 0.75,
+     "full_recall": 0.5,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.5789,
+     "precision": 0.4444
+    },
+    "partial_as_0": {
+     "top3_recall": 0.3077,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.3077,
+     "full_recall_consensus": 0.5,
+     "full_recall_weighted_by_n_reviewers": 0.3684,
+     "precision": 0.2222
+    },
+    "partial_as_1": {
+     "top3_recall": 0.6154,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.6923,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7895,
+     "precision": 0.6667
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13"
+    ],
+    "top3": [
+     "I1",
+     "I2",
+     "I3"
+    ],
+    "full": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6"
+    ],
+    "human": {
+     "main": {
+      "top3_recall": 0.2727,
+      "top3_recall_consensus": 0.75,
+      "full_recall": 0.3636,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.5882,
+      "precision": 0.6667
+     },
+     "partial_as_0": {
+      "top3_recall": 0.2727,
+      "top3_recall_consensus": 0.75,
+      "full_recall": 0.3636,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.5882,
+      "precision": 0.6667
+     },
+     "partial_as_1": {
+      "top3_recall": 0.2727,
+      "top3_recall_consensus": 0.75,
+      "full_recall": 0.3636,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.5882,
+      "precision": 0.6667
+     }
+    },
+    "human_per_target": {
+     "I1": {
+      "top3": {
+       "item": "I1",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      },
+      "full": {
+       "item": "I1",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      }
+     },
+     "I2": {
+      "top3": {
+       "item": "I2",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      },
+      "full": {
+       "item": "I2",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      }
+     },
+     "I3": {
+      "top3": {
+       "item": "I3",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      },
+      "full": {
+       "item": "I3",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      }
+     },
+     "I4": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": "I4",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      }
+     },
+     "I7": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I8": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I9": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I10": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I11": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I12": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I13": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     }
+    },
+    "ai": {
+     "Z1": {
+      "main": {
+       "top3_recall": 0.4091,
+       "top3_recall_consensus": 0.625,
+       "full_recall": 0.5455,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.6176,
+       "precision": 0.4444
+      },
+      "partial_as_0": {
+       "top3_recall": 0.2727,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.3636,
+       "full_recall_consensus": 0.5,
+       "full_recall_weighted_by_n_reviewers": 0.4118,
+       "precision": 0.3333
+      },
+      "partial_as_1": {
+       "top3_recall": 0.5455,
+       "top3_recall_consensus": 0.75,
+       "full_recall": 0.7273,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.8235,
+       "precision": 0.5556
+      }
+     },
+     "Z2": {
+      "main": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.625,
+       "full_recall": 0.6818,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.7353,
+       "precision": 0.4231
+      },
+      "partial_as_0": {
+       "top3_recall": 0.3636,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.4545,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.5294,
+       "precision": 0.3077
+      },
+      "partial_as_1": {
+       "top3_recall": 0.6364,
+       "top3_recall_consensus": 0.75,
+       "full_recall": 0.9091,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.9412,
+       "precision": 0.5385
+      }
+     },
+     "Z3": {
+      "main": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.75,
+       "full_recall": 0.5455,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.6176,
+       "precision": 0.4444
+      },
+      "partial_as_0": {
+       "top3_recall": 0.3636,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.3636,
+       "full_recall_consensus": 0.5,
+       "full_recall_weighted_by_n_reviewers": 0.4118,
+       "precision": 0.2222
+      },
+      "partial_as_1": {
+       "top3_recall": 0.6364,
+       "top3_recall_consensus": 1.0,
+       "full_recall": 0.7273,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.8235,
+       "precision": 0.6667
+      }
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I11",
+     "I12",
+     "I13"
+    ],
+    "top3": [
+     "I1",
+     "I2",
+     "I7"
+    ],
+    "full": [
+     "I1",
+     "I2",
+     "I7",
+     "I8",
+     "I3",
+     "I9",
+     "I10"
+    ],
+    "human": {
+     "main": {
+      "top3_recall": 0.2222,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.3889,
+      "full_recall_consensus": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.5667,
+      "precision": 0.5
+     },
+     "partial_as_0": {
+      "top3_recall": 0.2222,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.3333,
+      "full_recall_consensus": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.5333,
+      "precision": 0.4286
+     },
+     "partial_as_1": {
+      "top3_recall": 0.2222,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.4444,
+      "full_recall_consensus": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.6,
+      "precision": 0.5714
+     }
+    },
+    "human_per_target": {
+     "I1": {
+      "top3": {
+       "item": "I1",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      },
+      "full": {
+       "item": "I1",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      }
+     },
+     "I2": {
+      "top3": {
+       "item": "I2",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      },
+      "full": {
+       "item": "I2",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      }
+     },
+     "I3": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": "I3",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      }
+     },
+     "I4": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I5": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I6": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I11": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I12": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": "I8",
+       "level": "partial",
+       "reason": "Lack of comparison to standard MGDA overlaps the missing-MOO-baselines area, but does not name CAGrad or other methods."
+      }
+     },
+     "I13": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     }
+    },
+    "ai": {
+     "Z1": {
+      "main": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 0.625,
+       "full_recall": 0.4444,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.5667,
+       "precision": 0.4444
+      },
+      "partial_as_0": {
+       "top3_recall": 0.2222,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.2222,
+       "full_recall_consensus": 0.5,
+       "full_recall_weighted_by_n_reviewers": 0.3333,
+       "precision": 0.2222
+      },
+      "partial_as_1": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 0.75,
+       "full_recall": 0.6667,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.8,
+       "precision": 0.6667
+      }
+     },
+     "Z2": {
+      "main": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 0.625,
+       "full_recall": 0.5556,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.6667,
+       "precision": 0.3846
+      },
+      "partial_as_0": {
+       "top3_recall": 0.2222,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.3333,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.4667,
+       "precision": 0.2308
+      },
+      "partial_as_1": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 0.75,
+       "full_recall": 0.7778,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.8667,
+       "precision": 0.5385
+      }
+     },
+     "Z3": {
+      "main": {
+       "top3_recall": 0.3889,
+       "top3_recall_consensus": 0.75,
+       "full_recall": 0.3889,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.5333,
+       "precision": 0.3889
+      },
+      "partial_as_0": {
+       "top3_recall": 0.2222,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.2222,
+       "full_recall_consensus": 0.5,
+       "full_recall_weighted_by_n_reviewers": 0.3333,
+       "precision": 0.2222
+      },
+      "partial_as_1": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 1.0,
+       "full_recall": 0.5556,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.7333,
+       "precision": 0.5556
+      }
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10"
+    ],
+    "top3": [
+     "I11",
+     "I2",
+     "I1"
+    ],
+    "full": [
+     "I11",
+     "I2",
+     "I1",
+     "I12",
+     "I4",
+     "I13"
+    ],
+    "human": {
+     "main": {
+      "top3_recall": 0.2,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.35,
+      "full_recall_consensus": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.5312,
+      "precision": 0.5833
+     },
+     "partial_as_0": {
+      "top3_recall": 0.2,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.3,
+      "full_recall_consensus": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "precision": 0.5
+     },
+     "partial_as_1": {
+      "top3_recall": 0.2,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.4,
+      "full_recall_consensus": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.5625,
+      "precision": 0.6667
+     }
+    },
+    "human_per_target": {
+     "I1": {
+      "top3": {
+       "item": "I1",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      },
+      "full": {
+       "item": "I1",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      }
+     },
+     "I2": {
+      "top3": {
+       "item": "I2",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      },
+      "full": {
+       "item": "I2",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      }
+     },
+     "I3": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I4": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": "I4",
+       "level": "yes",
+       "reason": "Same issue raised by this reviewer."
+      }
+     },
+     "I5": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I6": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I7": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I8": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": "I12",
+       "level": "partial",
+       "reason": "Missing MOO baselines overlaps lack of shown advantage over MGDA, different object."
+      }
+     },
+     "I9": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     },
+     "I10": {
+      "top3": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      },
+      "full": {
+       "item": null,
+       "level": "no",
+       "reason": "No item addresses this issue."
+      }
+     }
+    },
+    "ai": {
+     "Z1": {
+      "main": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.625,
+       "full_recall": 0.6,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.6562,
+       "precision": 0.5
+      },
+      "partial_as_0": {
+       "top3_recall": 0.3,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.4,
+       "full_recall_consensus": 0.5,
+       "full_recall_weighted_by_n_reviewers": 0.4375,
+       "precision": 0.3333
+      },
+      "partial_as_1": {
+       "top3_recall": 0.7,
+       "top3_recall_consensus": 0.75,
+       "full_recall": 0.8,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.875,
+       "precision": 0.6667
+      }
+     },
+     "Z2": {
+      "main": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.625,
+       "full_recall": 0.7,
+       "full_recall_consensus": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.75,
+       "precision": 0.5
+      },
+      "partial_as_0": {
+       "top3_recall": 0.4,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.5,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.5625,
+       "precision": 0.3077
+      },
+      "partial_as_1": {
+       "top3_recall": 0.6,
+       "top3_recall_consensus": 0.75,
+       "full_recall": 0.9,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.9375,
+       "precision": 0.6923
+      }
+     },
+     "Z3": {
+      "main": {
+       "top3_recall": 0.6,
+       "top3_recall_consensus": 0.75,
+       "full_recall": 0.65,
+       "full_recall_consensus": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.6875,
+       "precision": 0.4444
+      },
+      "partial_as_0": {
+       "top3_recall": 0.4,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.4,
+       "full_recall_consensus": 0.5,
+       "full_recall_weighted_by_n_reviewers": 0.4375,
+       "precision": 0.2222
+      },
+      "partial_as_1": {
+       "top3_recall": 0.8,
+       "top3_recall_consensus": 1.0,
+       "full_recall": 0.9,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.9375,
+       "precision": 0.6667
+      }
+     }
+    }
+   }
+  },
+  "mean_over_k": {
+   "human": {
+    "main": {
+     "top3_recall": 0.2316,
+     "top3_recall_consensus": 0.5833,
+     "full_recall": 0.3675,
+     "full_recall_consensus": 0.8333,
+     "full_recall_weighted_by_n_reviewers": 0.5621,
+     "precision": 0.5833
+    },
+    "partial_as_0": {
+     "top3_recall": 0.2316,
+     "top3_recall_consensus": 0.5833,
+     "full_recall": 0.3323,
+     "full_recall_consensus": 0.8333,
+     "full_recall_weighted_by_n_reviewers": 0.5405,
+     "precision": 0.5317
+    },
+    "partial_as_1": {
+     "top3_recall": 0.2316,
+     "top3_recall_consensus": 0.5833,
+     "full_recall": 0.4027,
+     "full_recall_consensus": 0.8333,
+     "full_recall_weighted_by_n_reviewers": 0.5836,
+     "precision": 0.6349
+    }
+   },
+   "Z1": {
+    "main": {
+     "top3_recall": 0.4141,
+     "top3_recall_consensus": 0.625,
+     "full_recall": 0.53,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.6135,
+     "precision": 0.463
+    },
+    "partial_as_0": {
+     "top3_recall": 0.265,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.3286,
+     "full_recall_consensus": 0.5,
+     "full_recall_weighted_by_n_reviewers": 0.3942,
+     "precision": 0.2963
+    },
+    "partial_as_1": {
+     "top3_recall": 0.5633,
+     "top3_recall_consensus": 0.75,
+     "full_recall": 0.7313,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8328,
+     "precision": 0.6296
+    }
+   },
+   "Z2": {
+    "main": {
+     "top3_recall": 0.4444,
+     "top3_recall_consensus": 0.625,
+     "full_recall": 0.6458,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.7173,
+     "precision": 0.4359
+    },
+    "partial_as_0": {
+     "top3_recall": 0.3286,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.4293,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.5195,
+     "precision": 0.2821
+    },
+    "partial_as_1": {
+     "top3_recall": 0.5603,
+     "top3_recall_consensus": 0.75,
+     "full_recall": 0.8623,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9151,
+     "precision": 0.5897
+    }
+   },
+   "Z3": {
+    "main": {
+     "top3_recall": 0.4963,
+     "top3_recall_consensus": 0.75,
+     "full_recall": 0.5281,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.6128,
+     "precision": 0.4259
+    },
+    "partial_as_0": {
+     "top3_recall": 0.3286,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.3286,
+     "full_recall_consensus": 0.5,
+     "full_recall_weighted_by_n_reviewers": 0.3942,
+     "precision": 0.2222
+    },
+    "partial_as_1": {
+     "top3_recall": 0.664,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.7276,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8315,
+     "precision": 0.6296
+    }
+   },
+   "human_n_items_mean": 6.3333
+  }
+ },
+ "summary": {
+  "Z1": {
+   "top3_recall": 0.3846,
+   "top3_recall_consensus": 0.625,
+   "full_recall": 0.5,
+   "precision": 0.5556,
+   "n_weaknesses": 9
+  },
+  "Z2": {
+   "top3_recall": 0.4231,
+   "top3_recall_consensus": 0.625,
+   "full_recall": 0.6154,
+   "precision": 0.5,
+   "n_weaknesses": 13
+  },
+  "Z3": {
+   "top3_recall": 0.4615,
+   "top3_recall_consensus": 0.75,
+   "full_recall": 0.5,
+   "precision": 0.4444,
+   "n_weaknesses": 9
+  }
+ }
+}

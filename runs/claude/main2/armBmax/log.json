@@ -1,0 +1,45 @@
+{
+  "skill_files": [
+    "/home/user/ws/main2/armBmax/skill/CALIBRATION.md",
+    "/home/user/ws/main2/armBmax/skill/SKILL.md",
+    "/home/user/ws/main2/armBmax/skill/references/catalog-views.md",
+    "/home/user/ws/main2/armBmax/skill/references/complaint-catalog.md",
+    "/home/user/ws/main2/armBmax/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "openreview ICLR 2026 memory vision-language-action model history-aware policy",
+    "learning to forget by expiring memories transformer Expire-Span reinforcement learning long memory",
+    "REPLUG LM-supervised retrieval train retriever with language model likelihood of output",
+    "MA-LMM memory-augmented large multimodal model memory bank compression merge similar adjacent frame features long-term video",
+    "Memory-R1 reinforcement learning memory manager ADD UPDATE DELETE NOOP LLM agents",
+    "VLA policy keyframe memory selection learned frame retention long-horizon manipulation 2026 arXiv",
+    "EventVLA event-driven visual evidence memory long-horizon vision-language-action RoboTwin memory tasks",
+    "imitation learning select history frames by their effect on action prediction loss key history frames robot policy",
+    "robomimic offline validation loss poor proxy for policy success rate checkpoint selection imitation learning",
+    "ICLR 2027 review form rating scale soundness presentation contribution overall recommendation",
+    "SeViLA self-chained image-language model keyframe localizer pseudo-labels from answerer video question answering",
+    "MIKASA-Robo memory-intensive robotic manipulation benchmark tasks",
+    "EventVLA github released checkpoint RoboTwin-MeM evaluation README",
+    "learned eviction policy fixed-capacity episodic memory robot manipulation transformer which observations to discard"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://www.iclr.cc/virtual/2026/poster/10010110",
+    "https://openreview.net/forum?id=KcJ9U0x6kO",
+    "https://huggingface.co/papers/2606.20092.md",
+    "https://iclr.cc/virtual/2026/poster/10011810",
+    "https://arxiv.org/abs/2602.15010",
+    "https://www.iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://prismix.dev/news/06803887a0b1",
+    "https://huggingface.co/ganlinyang/EventVLA/tree/main",
+    "https://arxiv.org/html/2604.18933",
+    "https://arxiv.org/html/2606.16178"
+  ],
+  "n_searches": 14,
+  "n_fetches": 14,
+  "context_check": "yes - outside this prompt the system context contains a relayed message from the project owner (about which browser was in use, not about this paper), an account username for a connected service, the names of installed skills (including robot-paper-review and related robot-learning skills), and a pointer to a project memory folder; none of it concerns this paper, the memory folder was not opened, and none of it was used.",
+  "notes": "OpenReview returned a browser challenge on the single reachability fetch (an ICLR 2026 forum, HAMLET); not retried; public-review trend scan fell back to catalog-views.md (2026-11-28) and the CALIBRATION.md digest (2026-11-19). No ICLR 2027 OpenReview page was opened; openreview.net PDF links that appeared in search results (unknown papers) were not opened. Official ICLR 2027 pages give no rating scale; the 1-4 scale comes from a secondhand page (prismix.dev, mirrored reviewer report) and is marked UNVERIFIED. Official pages disagree with each other on the contemporaneity window (2 vs 4 months), the full-paper deadline (Sept 16 vs Sept 25) and the revision deadline (Nov 18 vs Nov 27); flagged in the review. Figures were missing from paper.txt; Figure 4 values were read from residual text and match Table 4. Desk screen: positive controls (HAMLET, MemER; abstracts only, not page 1) were SEND; no negative controls were available (none supplied; searching others' rejected submissions by name is disallowed), so no probability was given. Step 9 (second blind pass with a different model) was not run. Two queries named the cited baseline EventVLA and its benchmark RoboTwin-MeM (prior work by other authors) to verify the baseline; no query used this paper's title, its method name or distinctive phrases. The EventVLA 'B3' checkpoint name and the '77.5% updated official report' could not be verified. ToolSearch was used only to load the WebSearch and WebFetch tools; no skill, plugin, connector, MCP or memory tool was invoked. Wilson intervals and McNemar/exact binomial p-values were recomputed locally with Python from the paper's counts (Table 4 matches; Table 5 p-values do not). One search and one fetch of the budget were left unused."
+}

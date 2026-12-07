@@ -1,0 +1,55 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>\\gpt_runs\\main5\\armB\\skill\\CALIBRATION.md",
+                        "<WORKDIR>\\gpt_runs\\main5\\armB\\skill\\references\\catalog-views.md",
+                        "<WORKDIR>\\gpt_runs\\main5\\armB\\skill\\references\\complaint-catalog.md",
+                        "<WORKDIR>\\gpt_runs\\main5\\armB\\skill\\references\\venue-review-criteria.md",
+                        "<WORKDIR>\\gpt_runs\\main5\\armB\\skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 Call for Papers author submission guidelines paper checklist AI policy authors",
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 Reviewer Guidelines review form rating scale public reviews discussion",
+                     "ICLR 2026 accepted robotics offline reinforcement learning generative manipulation action diffusion conference virtual poster",
+                     "site:openreview.net/forum \"ICLR 2026\" \"offline\" reinforcement learning generative policy robot manipulation accepted reviews",
+                     "ICLR 2027 official review form overall rating 1 2 3 4 weak reject weak accept OpenReview",
+                     "site:iclr.cc ICLR 2027 required paper checklist author submission reproducibility checklist",
+                     "site:iclr.cc/virtual/2026/poster \"offline\" \"reinforcement learning\" \"flow\" policy",
+                     "site:openreview.net/forum \"ICLR 2026 Poster\" \"robot\" \"policy\" \"diffusion\" reinforcement learning manipulation",
+                     "site:openreview.net/forum \"ICLR 2026\" offline reinforcement learning flow matching improvement value policy",
+                     "site:openreview.net/forum \"ICLR 2026\" vision-language-action offline reinforcement learning robot manipulation policy post-training",
+                     "site:arxiv.org 2026 offline reinforcement learning flow matching vision language action robot manipulation value critic policy improvement",
+                     "site:proceedings.iclr.cc/paper_files/paper/2026 reinforcement learning residual vision-language-action robot manipulation",
+                     "ICLR 2026 offline reinforcement learning flow matching high-value actions 129 tasks conference proceedings full paper robot manipulation",
+                     "RoboTwin 2.0 robot manipulation simulation benchmark official GitHub evaluation documentation success rate seeded test reset issues",
+                     "DexJoCo dexterous robot manipulation simulator official GitHub benchmark documentation task success evaluation seeds issues"
+                 ],
+    "fetches":  [
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://iclr.cc/public/CodeOfEthics",
+                    "https://openreview.net/forum?id=hm2EcwFm2Q",
+                    "https://openreview.net/challenge?redirect=/forum?id%3Dhm2EcwFm2Q",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://iclr.cc/public/CodeOfEthics",
+                    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review\u0026expired=true",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/33f131b806a93d376cf0ce1a456464bb-Paper-Conference.pdf",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/c4e7c50f41480db1de200689c9c8f32d-Paper-Conference.pdf"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "Yes — incidental author-identifying and public-version metadata in a topic-search result.",
+    "notes":  [
+                  "Before browsing, the system context contained no author, project, or study information beyond the supplied task. A topic-only arXiv search surfaced the submission with identifying metadata. Its URL was never opened and the result was excluded from the assessment. The review is labeled NOT BLIND.",
+                  "The 15 fetches count 14 explicit opens, including repeat opens and the failed form request, plus the observed OpenReview browser-challenge redirect. URLs shown only in search results are search evidence.",
+                  "The ICLR 2026 review-page probe was blocked by a browser challenge. Live ICLR 2027 paper forums were excluded by instruction. The local catalogs supplied review trends.",
+                  "The ICLR 2027 conference-level review invitation request failed. The exact live form and any separate mandatory paper checklist could not be verified from the permitted official sources.",
+                  "A search restricted to the ICLR 2026 virtual poster directory hit a robots restriction. The official proceedings supplied both accepted controls.",
+                  "The provided PDF extract omits figure images, and no eligible negative triage control was supplied or verified. The text-only screen has no calibrated triage probability.",
+                  "One review pass was requested. Independent model replication and direct author questions were omitted."
+              ]
+}

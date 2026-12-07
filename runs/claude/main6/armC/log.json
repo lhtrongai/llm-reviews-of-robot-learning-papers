@@ -1,0 +1,26 @@
+{
+  "searches": [
+    "ICLR 2027 reviewer guidelines",
+    "equivariance with learned canonicalization functions Kaba",
+    "DynaMo in-domain dynamics pretraining visuo-motor control LIBERO Goal success rate",
+    "split invariant-equivariant self-supervised representations transformation-conditioned predictor Garrido",
+    "camera viewpoint generalization visuomotor policy latent feature canonical view transformation 2025",
+    "ReViWo view-invariant world model MetaWorld viewpoint results",
+    "camera pose conditioned latent view prediction self-supervised representation robot manipulation novel viewpoint feature space",
+    "learning symmetric embeddings for equivariant world models",
+    "learned canonicalization network camera viewpoint robot imitation learning RGB"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/html/2409.12192v2",
+    "https://proceedings.iclr.cc/paper_files/paper/2025/file/8882d370cdafec9885b918a8cfac642e-Paper-Conference.pdf",
+    "https://arxiv.org/html/2509.11125v2",
+    "https://arxiv.org/pdf/2510.02268v1",
+    "https://arxiv.org/abs/2505.18474v2",
+    "https://www.arxiv.org/pdf/2510.20974"
+  ],
+  "n_searches": 9,
+  "n_fetches": 7,
+  "context_check": "No; the system context holds only generic environment and tooling information (working-directory paths, date, platform, tool/skill listings, a commit-attribution session link), nothing about the author, a project or this study.",
+  "notes": "The ICLR 2027 reviewer guide, as fetched, describes a binary Accept/Reject recommendation with no numeric rating scale, so the review gives Reject plus a 4/10 score on the scale of recent ICLR cycles, for comparability only. Some search results listed recent arXiv papers on viewpoint generalization in imitation learning that could be related to this submission; I deliberately did not open them. Paper figures were missing from the text extraction. SIE, Park et al. 2022 and Kaba et al. 2023 were identified from search-result titles only and not fetched. No skills, MCP tools or OpenReview pages were used."
+}

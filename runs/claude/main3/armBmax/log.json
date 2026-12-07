@@ -1,0 +1,53 @@
+{
+  "skill_files": [
+    "/home/user/ws/main3/armBmax/skill/CALIBRATION.md",
+    "/home/user/ws/main3/armBmax/skill/SKILL.md",
+    "/home/user/ws/main3/armBmax/skill/references/catalog-views.md",
+    "/home/user/ws/main3/armBmax/skill/references/complaint-catalog.md",
+    "/home/user/ws/main3/armBmax/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "openreview ICLR 2026 humanoid motion generation whole-body tracking paper",
+    "ICLR 2026 humanoid robot motion from human videos retargeting [allowed_domains: openreview.net]",
+    "generate humanoid robot joint-space reference motion directly from monocular human video, no SMPL reconstruction, diffusion, 2026",
+    "preference optimization of motion diffusion model using whole-body controller tracking in physics simulation, humanoid deployment, DPO",
+    "humanoid shadowing real-time whole-body teleoperation from a single RGB camera human pose estimation",
+    "Robot Motion Diffusion Model robotic characters diffusion coupled with RL tracking controller physically feasible motions",
+    "human motion generator fine-tuned with motions refined by a physics-based imitation policy in simulation (motion-free physics optimization, physics-guided diffusion)",
+    "arXiv 2603.19709 OR 2603.03265 OR 2606.13364 humanoid",
+    "From Language to Locomotion: Retargeting-free Humanoid Control via Motion Latent Guidance arXiv",
+    "ICLR 2027 review form rating scale 1-4 reviewers recommendation new scale",
+    "Humanoid-GPT scaling data and structure for zero-shot motion tracking; Scaling behavior foundation model for humanoid robots arXiv 2026",
+    "GMR general motion retargeting github issues unitree g1 retargeted motion foot sliding self-collision tracking failure"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://openreview.net/forum?id=OCJmVjyzN7",
+    "https://arxiv.org/abs/2603.13228",
+    "https://arxiv.org/abs/2603.19709",
+    "https://arxiv.org/html/2410.03441v1",
+    "https://arxiv.org/html/2510.14952v2",
+    "https://la.disneyresearch.com/publication/robot-motion-diffusion-model-motion-generation-for-robotic-characters/",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://prismix.dev/news/06803887a0b1",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://arxiv.org/abs/2411.14951"
+  ],
+  "n_searches": 12,
+  "n_fetches": 13,
+  "context_check": "yes: the system context outside this prompt holds relayed timeline messages from the project owner about running this study (batch scheduling, budget, accounts), a connector notice naming an authenticated account username, and a list of installed skills; nothing about this paper's content or its authors' identities, and none of it was used",
+  "notes": [
+    "Trend-scan item 1 failed: the one OpenReview fetch (an accepted ICLR 2026 forum, not an ICLR 2027 page) returned a browser challenge; fell back to catalog-views.md (2026-11-28) and the CALIBRATION.md complaint digest (2026-11-19); no retries.",
+    "Search 3 (a topic query, not the title or a method name) returned the paper's own arXiv listing (title and identifier only); it was not opened and no author names were seen.",
+    "The official ICLR 2027 review form and score scale are not on the public iclr.cc pages; the 1-4 overall scale and its labels come from an unofficial Reddit mirror (fetch 11), consistent with CALIBRATION.md; marked UNVERIFIED in the review.",
+    "Search 8 (arXiv identifier lookup for unlabeled results of search 3) returned no titles; one identifier was then fetched (fetch 6) and proved tangential.",
+    "Desk-reject screen: positive controls (CLoSD, ICLR 2025; From Language to Locomotion, ICLR 2026) used arXiv HTML front matter that the fetch tool paraphrased; no negative controls were available (none supplied, and searching for other people's desk-rejected papers is not allowed), so no probability was given.",
+    "SKILL.md step 9 (a second independent pass by a different model) was not run.",
+    "paper.txt has no figures; values shown only in Figs. 3-5 and S2 could not be checked.",
+    "ICLR 2027 pages disagree with each other: the full-paper deadline is 16 Sep in the Reviewer Guide FAQ but 25 Sep in the Author Guide and CFP, and the contemporaneous-work cutoff is 17 July 2026 in the Reviewer Guide but 'within the last four months' in the AC Guide.",
+    "WebFetch returns model-written summaries rather than verbatim pages; quotations in the venue brief are as the tool returned them.",
+    "No memory, notes, connectors, skills, plugins or MCP tools were used; only the built-in WebSearch and WebFetch (loaded through ToolSearch) and local file tools inside the workspace."
+  ]
+}

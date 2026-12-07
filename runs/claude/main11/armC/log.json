@@ -1,0 +1,21 @@
+{
+  "searches": [
+    "ICLR 2027 reviewer guidelines",
+    "Observation-centric vision-language-action policy grounding actions in camera space",
+    "ICLR 2026 review form rating scale 0 2 4 6 8 10 confidence",
+    "ICLR 2026 rating \"marginally below the acceptance threshold\" 4 \"strong reject\" 0 scale change",
+    "camera-to-robot pose estimation from a single RGB image keypoints DREAM RoboPose CtRNet",
+    "visuomotor policy auxiliary camera pose prediction viewpoint robustness without calibration manipulation"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide",
+    "https://arxiv.org/abs/2508.13103",
+    "https://arxiv.org/html/2510.02268v1",
+    "https://blog.iclr.cc/2026/03/31/a-retrospective-on-the"
+  ],
+  "n_searches": 6,
+  "n_fetches": 5,
+  "context_check": "No; the system context contains no information about the author or this study, only generic environment and tool details (working directory paths, platform, date).",
+  "notes": "The ICLR 2027 reviewer guidelines page does not state the numeric rating or confidence scale, and two fetches meant to confirm it also failed to find it; the ICLR 2026 0/2/4/6/8/10 scale was assumed and the review says so. Search 2 returned an arXiv preprint whose title (calibration-free view-robust VLA) may be a version of this submission; I deliberately did not open it. Figures are missing from paper.txt, so figure-based claims (e.g., Fig. 6 curve, Fig. 14) could not be checked beyond the text."
+}

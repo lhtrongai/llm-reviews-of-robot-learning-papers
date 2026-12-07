@@ -1,0 +1,24 @@
+{
+  "searches": [
+    "ICLR 2026 review rating scale 0 2 4 6 8 10 reviewers",
+    "RoboMonkey test-time sampling verification vision-language-action LIBERO",
+    "value-guided policy steering generalist robot policies V-GPS re-ranking actions",
+    "OpenVLA-OFT LIBERO-Long success rate 2025",
+    "online model selection multi-armed bandit among pretrained policies robot deployment",
+    "LIBERO evaluation variance nondeterminism GPU seeds VLA reproducibility",
+    "Mixture of checkpoint experts seizure detection wearable Scientific Reports 2025",
+    "snapshot ensembles checkpoint ensembles diversity Huang 2017 train 1 get M for free",
+    "arXiv 2510.05681 verifier-free test-time sampling vision-language-action models MG-Select"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://blog.iclr.cc/2026/03/31/a-retrospective-on-the",
+    "https://arxiv.org/html/2502.19645v2",
+    "https://neurips.cc/virtual/2026/178329",
+    "https://arxiv.org/pdf/1703.10254"
+  ],
+  "n_searches": 9,
+  "n_fetches": 5,
+  "context_check": "no; the system context has only generic tool and environment information plus an unused list of skills, with nothing about the author, a project or this study",
+  "notes": "The ICLR 2027 reviewer guidelines page lists no numeric rating scale; the ICLR 2026 0/2/4/6/8/10 scale is assumed. The Germino et al. (2025) reference could not be confirmed by search. The paper's figures were missing from the extracted text. No openreview pages were opened and the paper's title and method name were never searched."
+}

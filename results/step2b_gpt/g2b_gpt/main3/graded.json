@@ -1,0 +1,1511 @@
+{
+  "paper_notes": "Paper: [name of main3], video-to-humanoid (Unitree G1) motion generation with tracking-feedback DPO; topic closest to the catalog's locomotion/whole-body/humanoid row. Severity rule applied: items listed under a reviewer's critical_weaknesses are coded major (the field is framed as critical and all three reviewers score at or below 3); items raised only as questions are minor. R2's questions 1 and 2 restate its weaknesses 1 and 2 and were merged into I9 and I10. R1's weakness 3 was split into I3 (simulation-only physical evaluation) and I4 (no task-oriented behaviour); R1's question 2 was split into I7 (undocumented screening) and I8 (short segments, longer sequences). Close call: I1 (R1, DPO vs SFT-only) and I11 (R3, DPO vs compute-matched pre-training) both question whether DPO adds anything beyond plain supervised training; they were kept separate because they ask for different controls, but merging them would add a second consensus issue. I4 has no fitting catalog kind (task-scope limitation), coded group a, kind other. No summary contains criticism. The only consensus issue (n_reviewers >= 2) is I10, the fidelity-executability trade-off.",
+  "grader_notes": "Levels: 1=yes, 0.5=partial, 0=no. Partial sensitivity reported as partial=0 (p0) and partial=1 (p1). Precision = mean over full-list items of the item's best match level against the target issues.",
+  "reviews": {
+    "Z1": {
+      "top3_items": [
+        "W1",
+        "W2",
+        "W3",
+        "W5"
+      ],
+      "top3_note": "Explicit Top 3 given; complaint 3 cites weaknesses 3 and 5, so both W3 and W5 are treated as Top-3 item 3.",
+      "n_weaknesses": 12,
+      "per_issue": {
+        "I1": {
+          "top3": {
+            "item": "W1",
+            "level": "yes",
+            "reason": "Asks for winner-only SFT vs combined DPO+SFT objective on identical pairs: same missing SFT-only ablation."
+          },
+          "full": {
+            "item": "W1",
+            "level": "yes",
+            "reason": "Asks for winner-only SFT vs combined DPO+SFT objective on identical pairs: same missing SFT-only ablation."
+          }
+        },
+        "I2": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          }
+        },
+        "I3": {
+          "top3": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Same problem: quantitative physical evaluation only in simulation, little real-world evidence."
+          },
+          "full": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Same problem: quantitative physical evaluation only in simulation, little real-world evidence."
+          }
+        },
+        "I4": {
+          "top3": {
+            "item": "W3",
+            "level": "partial",
+            "reason": "Suggests an object-interaction task with task success criterion, touching task-oriented scope only as an evaluation addition."
+          },
+          "full": {
+            "item": "W3",
+            "level": "partial",
+            "reason": "Suggests an object-interaction task with task success criterion, touching task-oriented scope only as an evaluation addition."
+          }
+        },
+        "I5": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          }
+        },
+        "I6": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          }
+        },
+        "I7": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": "W6",
+            "level": "yes",
+            "reason": "Asks for test-set retention by dataset and motion type after filtering: same undocumented screening."
+          }
+        },
+        "I8": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": "W6",
+            "level": "yes",
+            "reason": "Notes success on 250-frame segments and asks for results on longer clips."
+          }
+        },
+        "I9": {
+          "top3": {
+            "item": "W2",
+            "level": "partial",
+            "reason": "Asks for capacity-matched direct regressor and reconstruction+NMR under same inputs to attribute direct-generation gain, but not the GMR-label / same-architecture human-generation+GMR control."
+          },
+          "full": {
+            "item": "W2",
+            "level": "partial",
+            "reason": "Asks for capacity-matched direct regressor and reconstruction+NMR under same inputs to attribute direct-generation gain, but not the GMR-label / same-architecture human-generation+GMR control."
+          }
+        },
+        "I10": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": "W4",
+            "level": "yes",
+            "reason": "Same: tracking-based success can improve by attenuating difficult motions; asks for fidelity-vs-success analysis."
+          }
+        },
+        "I11": {
+          "top3": {
+            "item": "W1",
+            "level": "partial",
+            "reason": "Notes w/o PT changes amount of optimization and asks for matched updates, but not a compute-matched extra pre-training control."
+          },
+          "full": {
+            "item": "W1",
+            "level": "partial",
+            "reason": "Notes w/o PT changes amount of optimization and asks for matched updates, but not a compute-matched extra pre-training control."
+          }
+        }
+      },
+      "per_item": {
+        "W1": {
+          "text": "DPO contribution not isolated; winner-only fine-tuning control; matched updates",
+          "in_top3": true,
+          "matched_issues": {
+            "I1": "yes",
+            "I11": "partial"
+          }
+        },
+        "W2": {
+          "text": "Narrow retargeting baselines (NMR) and positioning vs RoboMirror/PhysMoDPO/BeyondRetarget",
+          "in_top3": true,
+          "matched_issues": {
+            "I9": "partial"
+          }
+        },
+        "W3": {
+          "text": "Hardware evidence illustrative; quantitative results only in MuJoCo; no trial counts",
+          "in_top3": true,
+          "matched_issues": {
+            "I3": "yes",
+            "I4": "partial"
+          }
+        },
+        "W4": {
+          "text": "Executability metrics can favor easier references without source fidelity",
+          "in_top3": false,
+          "matched_issues": {
+            "I10": "yes"
+          }
+        },
+        "W5": {
+          "text": "Latency claim and sustained online behavior unverified",
+          "in_top3": true,
+          "matched_issues": {
+            "I3": "partial"
+          }
+        },
+        "W6": {
+          "text": "Test protocol: filtering of EMDB/RICH, 250-frame segments, same-source held-out clips",
+          "in_top3": false,
+          "matched_issues": {
+            "I7": "yes",
+            "I8": "yes"
+          }
+        },
+        "W7": {
+          "text": "No uncertainty estimates; model selection on test set",
+          "in_top3": false,
+          "matched_issues": "none"
+        },
+        "W8": {
+          "text": "Post-training implementation details missing",
+          "in_top3": false,
+          "matched_issues": "none"
+        },
+        "W9": {
+          "text": "Scaling evidence limited; compute/rollout cost unreported",
+          "in_top3": false,
+          "matched_issues": {
+            "I11": "partial"
+          }
+        },
+        "W10": {
+          "text": "Human-study protocol details missing",
+          "in_top3": false,
+          "matched_issues": "none"
+        },
+        "W11": {
+          "text": "Prose and captions inconsistent with tables",
+          "in_top3": false,
+          "matched_issues": "none"
+        },
+        "W12": {
+          "text": "Release plan lacks specifics",
+          "in_top3": false,
+          "matched_issues": "none"
+        }
+      },
+      "metrics": {
+        "base": {
+          "top3_recall": 0.3182,
+          "top3_recall_consensus": 0.0,
+          "full_recall": 0.5909,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.2917,
+          "full_recall_weighted_by_n_reviewers": 0.625,
+          "precision": 0.4583
+        },
+        "p0": {
+          "top3_recall": 0.1818,
+          "top3_recall_consensus": 0.0,
+          "full_recall": 0.4545,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.1667,
+          "full_recall_weighted_by_n_reviewers": 0.5,
+          "precision": 0.3333
+        },
+        "p1": {
+          "top3_recall": 0.4545,
+          "top3_recall_consensus": 0.0,
+          "full_recall": 0.7273,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.4167,
+          "full_recall_weighted_by_n_reviewers": 0.75,
+          "precision": 0.5833
+        }
+      }
+    },
+    "Z2": {
+      "top3_items": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "top3_note": "Explicit Top 3 given (weaknesses 1, 2, 3).",
+      "n_weaknesses": 9,
+      "per_issue": {
+        "I1": {
+          "top3": {
+            "item": "W2",
+            "level": "yes",
+            "reason": "Asks for selected-winner SFT vs SFT+DPO: same missing SFT-only ablation."
+          },
+          "full": {
+            "item": "W2",
+            "level": "yes",
+            "reason": "Asks for selected-winner SFT vs SFT+DPO: same missing SFT-only ablation."
+          }
+        },
+        "I2": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          }
+        },
+        "I3": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": "W6",
+            "level": "partial",
+            "reason": "Asks for repeated hardware trials, drift and sustained behavior, overlapping long-horizon real-world evidence only partly."
+          }
+        },
+        "I4": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          }
+        },
+        "I5": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          }
+        },
+        "I6": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": "W7",
+            "level": "partial",
+            "reason": "Asks to stratify by motion family and failure mode, close to but broader than analysing common failures on video-only set."
+          }
+        },
+        "I7": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": "W4",
+            "level": "yes",
+            "reason": "Asks for before/after counts by source and action for EMDB/RICH filtering."
+          }
+        },
+        "I8": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": "W4",
+            "level": "partial",
+            "reason": "Mentions 250-frame segments but asks for fixed paired horizons, not longer sequences."
+          }
+        },
+        "I9": {
+          "top3": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Notes training relies on GMR labels and the role of robot-space representation is not isolated; asks to isolate the representation choice under a shared tracker."
+          },
+          "full": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Notes training relies on GMR labels and the role of robot-space representation is not isolated; asks to isolate the representation choice under a shared tracker."
+          }
+        },
+        "I10": {
+          "top3": {
+            "item": "W1",
+            "level": "yes",
+            "reason": "Same: lower-amplitude references could score better while omitting demonstrated motion; no fidelity check on video-only."
+          },
+          "full": {
+            "item": "W1",
+            "level": "yes",
+            "reason": "Same: lower-amplitude references could score better while omitting demonstrated motion; no fidelity check on video-only."
+          }
+        },
+        "I11": {
+          "top3": {
+            "item": "W2",
+            "level": "partial",
+            "reason": "Notes 28k extra updates bundled in w/o PT, related to compute matching but asks for SFT control, not extra pre-training."
+          },
+          "full": {
+            "item": "W2",
+            "level": "partial",
+            "reason": "Notes 28k extra updates bundled in w/o PT, related to compute matching but asks for SFT control, not extra pre-training."
+          }
+        }
+      },
+      "per_item": {
+        "W1": {
+          "text": "Tracking success rewards completing own reference; no source-fidelity check",
+          "in_top3": true,
+          "matched_issues": {
+            "I10": "yes"
+          }
+        },
+        "W2": {
+          "text": "w/o PT bundles extra updates, winner SFT and DPO; no selected-winner SFT control",
+          "in_top3": true,
+          "matched_issues": {
+            "I1": "yes",
+            "I11": "partial"
+          }
+        },
+        "W3": {
+          "text": "Novelty vs PhysMoDPO/BeyondRetarget; role of robot-space representation unclear; GMR labels in training",
+          "in_top3": true,
+          "matched_issues": {
+            "I9": "yes"
+          }
+        },
+        "W4": {
+          "text": "Test filtering/coverage, 250-frame segments, tuning on test set",
+          "in_top3": false,
+          "matched_issues": {
+            "I7": "yes",
+            "I8": "partial"
+          }
+        },
+        "W5": {
+          "text": "Baseline budgets and inputs not matched; feasibility-aware retargeter control",
+          "in_top3": false,
+          "matched_issues": {
+            "I9": "partial",
+            "I11": "partial"
+          }
+        },
+        "W6": {
+          "text": "Sub-400 ms latency claim; single camera; root damping; drift",
+          "in_top3": false,
+          "matched_issues": {
+            "I3": "partial"
+          }
+        },
+        "W7": {
+          "text": "Scaling sweeps are trends; no stratification by motion family/failure mode",
+          "in_top3": false,
+          "matched_issues": {
+            "I6": "partial",
+            "I10": "partial"
+          }
+        },
+        "W8": {
+          "text": "No uncertainty / denominators",
+          "in_top3": false,
+          "matched_issues": "none"
+        },
+        "W9": {
+          "text": "Reproducibility and Table S2 caption",
+          "in_top3": false,
+          "matched_issues": "none"
+        }
+      },
+      "metrics": {
+        "base": {
+          "top3_recall": 0.3182,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.5455,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.375,
+          "full_recall_weighted_by_n_reviewers": 0.5833,
+          "precision": 0.6111
+        },
+        "p0": {
+          "top3_recall": 0.2727,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.3636,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.3333,
+          "full_recall_weighted_by_n_reviewers": 0.4167,
+          "precision": 0.4444
+        },
+        "p1": {
+          "top3_recall": 0.3636,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.7273,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.4167,
+          "full_recall_weighted_by_n_reviewers": 0.75,
+          "precision": 0.7778
+        }
+      }
+    },
+    "Z3": {
+      "top3_items": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "top3_note": "Explicit Top 3 given (weaknesses 1, 2, 3).",
+      "n_weaknesses": 8,
+      "per_issue": {
+        "I1": {
+          "top3": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Asks for SFT on the same preferred motions with same budget: same missing SFT-only ablation."
+          },
+          "full": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Asks for SFT on the same preferred motions with same budget: same missing SFT-only ablation."
+          }
+        },
+        "I2": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          }
+        },
+        "I3": {
+          "top3": {
+            "item": "W1",
+            "level": "partial",
+            "reason": "Notes physical examples only establish feasibility and asks for outcomes on a physical G1 subset; broader than simulation-only critique."
+          },
+          "full": {
+            "item": "W1",
+            "level": "partial",
+            "reason": "Notes physical examples only establish feasibility and asks for outcomes on a physical G1 subset; broader than simulation-only critique."
+          }
+        },
+        "I4": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          }
+        },
+        "I5": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          }
+        },
+        "I6": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          }
+        },
+        "I7": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": "W4",
+            "level": "yes",
+            "reason": "Asks for original and retained counts by sequence and motion type."
+          }
+        },
+        "I8": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": "W4",
+            "level": "yes",
+            "reason": "Notes 250-frame windows and asks for sensitivity to duration."
+          }
+        },
+        "I9": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item in this list addresses this issue."
+          }
+        },
+        "I10": {
+          "top3": {
+            "item": "W1",
+            "level": "yes",
+            "reason": "Same: success relative to own reference can hold while missing displacement/contact; fidelity not measured."
+          },
+          "full": {
+            "item": "W1",
+            "level": "yes",
+            "reason": "Same: success relative to own reference can hold while missing displacement/contact; fidelity not measured."
+          }
+        },
+        "I11": {
+          "top3": {
+            "item": "W3",
+            "level": "partial",
+            "reason": "Notes the 28k further steps and asks for matched update budget, but the control is SFT, not extra pre-training."
+          },
+          "full": {
+            "item": "W3",
+            "level": "partial",
+            "reason": "Notes the 28k further steps and asks for matched update budget, but the control is SFT, not extra pre-training."
+          }
+        }
+      },
+      "per_item": {
+        "W1": {
+          "text": "Success measure can improve while behavior becomes less faithful; physical outcomes unmeasured",
+          "in_top3": true,
+          "matched_issues": {
+            "I10": "yes",
+            "I3": "partial"
+          }
+        },
+        "W2": {
+          "text": "Novelty vs PhysMoDPO/RoboGhost; compare against direct controller AnyBody",
+          "in_top3": true,
+          "matched_issues": "none"
+        },
+        "W3": {
+          "text": "DPO contribution not isolated; SFT on same preferred motions missing",
+          "in_top3": true,
+          "matched_issues": {
+            "I1": "yes",
+            "I11": "partial"
+          }
+        },
+        "W4": {
+          "text": "Test curation (filtering, 250-frame windows) and tuning on test set",
+          "in_top3": false,
+          "matched_issues": {
+            "I7": "yes",
+            "I8": "yes"
+          }
+        },
+        "W5": {
+          "text": "Real-time claim stronger than streaming measurement; long-run drift",
+          "in_top3": false,
+          "matched_issues": {
+            "I3": "partial"
+          }
+        },
+        "W6": {
+          "text": "Scaling advantage open; training/rollout compute unclear",
+          "in_top3": false,
+          "matched_issues": {
+            "I11": "partial"
+          }
+        },
+        "W7": {
+          "text": "Precision of small gains and perceptual study",
+          "in_top3": false,
+          "matched_issues": "none"
+        },
+        "W8": {
+          "text": "Pair-construction ambiguities and reproducibility",
+          "in_top3": false,
+          "matched_issues": "none"
+        }
+      },
+      "metrics": {
+        "base": {
+          "top3_recall": 0.2727,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.4545,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.3333,
+          "full_recall_weighted_by_n_reviewers": 0.5,
+          "precision": 0.5
+        },
+        "p0": {
+          "top3_recall": 0.1818,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.3636,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.25,
+          "full_recall_weighted_by_n_reviewers": 0.4167,
+          "precision": 0.375
+        },
+        "p1": {
+          "top3_recall": 0.3636,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.5455,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.4167,
+          "full_recall_weighted_by_n_reviewers": 0.5833,
+          "precision": 0.625
+        }
+      }
+    }
+  },
+  "human_baseline": {
+    "description": "For each real reviewer Rk, targets = issues raised by the other reviewers; Rk's own issue list (first three = top3) and each AI review are scored against those targets.",
+    "rotations": {
+      "R1": {
+        "targets": [
+          "I9",
+          "I10",
+          "I11"
+        ],
+        "consensus_targets": [
+          "I10"
+        ],
+        "human": {
+          "base": {
+            "top3_recall": 0.3333,
+            "top3_recall_consensus": 0.5,
+            "full_recall": 0.3333,
+            "full_recall_consensus": 0.5,
+            "top3_recall_weighted_by_n_reviewers": 0.375,
+            "full_recall_weighted_by_n_reviewers": 0.375,
+            "precision": 0.125
+          },
+          "p0": {
+            "top3_recall": 0.0,
+            "top3_recall_consensus": 0.0,
+            "full_recall": 0.0,
+            "full_recall_consensus": 0.0,
+            "top3_recall_weighted_by_n_reviewers": 0.0,
+            "full_recall_weighted_by_n_reviewers": 0.0,
+            "precision": 0.0
+          },
+          "p1": {
+            "top3_recall": 0.6667,
+            "top3_recall_consensus": 1.0,
+            "full_recall": 0.6667,
+            "full_recall_consensus": 1.0,
+            "top3_recall_weighted_by_n_reviewers": 0.75,
+            "full_recall_weighted_by_n_reviewers": 0.75,
+            "precision": 0.25
+          }
+        },
+        "ai": {
+          "Z1": {
+            "base": {
+              "top3_recall": 0.3333,
+              "top3_recall_consensus": 0.0,
+              "full_recall": 0.6667,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.25,
+              "full_recall_weighted_by_n_reviewers": 0.75,
+              "precision": 0.2083
+            },
+            "p0": {
+              "top3_recall": 0.0,
+              "top3_recall_consensus": 0.0,
+              "full_recall": 0.3333,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.0,
+              "full_recall_weighted_by_n_reviewers": 0.5,
+              "precision": 0.0833
+            },
+            "p1": {
+              "top3_recall": 0.6667,
+              "top3_recall_consensus": 0.0,
+              "full_recall": 1.0,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.5,
+              "full_recall_weighted_by_n_reviewers": 1.0,
+              "precision": 0.3333
+            }
+          },
+          "Z2": {
+            "base": {
+              "top3_recall": 0.8333,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.8333,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.875,
+              "full_recall_weighted_by_n_reviewers": 0.875,
+              "precision": 0.3889
+            },
+            "p0": {
+              "top3_recall": 0.6667,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.6667,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.75,
+              "full_recall_weighted_by_n_reviewers": 0.75,
+              "precision": 0.2222
+            },
+            "p1": {
+              "top3_recall": 1.0,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 1.0,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 1.0,
+              "full_recall_weighted_by_n_reviewers": 1.0,
+              "precision": 0.5556
+            }
+          },
+          "Z3": {
+            "base": {
+              "top3_recall": 0.5,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.5,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.625,
+              "full_recall_weighted_by_n_reviewers": 0.625,
+              "precision": 0.25
+            },
+            "p0": {
+              "top3_recall": 0.3333,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.3333,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.5,
+              "full_recall_weighted_by_n_reviewers": 0.5,
+              "precision": 0.125
+            },
+            "p1": {
+              "top3_recall": 0.6667,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.6667,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.75,
+              "full_recall_weighted_by_n_reviewers": 0.75,
+              "precision": 0.375
+            }
+          }
+        },
+        "human_matches": {
+          "I9": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I10": {
+            "top3": [
+              "I2",
+              "Both say tracker-based feedback may bias the gains, but I2 is about one tracker's preferences, I10 about fidelity loss."
+            ],
+            "full": [
+              "I2",
+              "Both say tracker-based feedback may bias the gains, but I2 is about one tracker's preferences, I10 about fidelity loss."
+            ]
+          },
+          "I11": {
+            "top3": [
+              "I1",
+              "Both question DPO vs plain supervised training but ask for different controls (SFT-only vs compute-matched pre-training)."
+            ],
+            "full": [
+              "I1",
+              "Both question DPO vs plain supervised training but ask for different controls (SFT-only vs compute-matched pre-training)."
+            ]
+          }
+        }
+      },
+      "R2": {
+        "targets": [
+          "I1",
+          "I2",
+          "I3",
+          "I4",
+          "I5",
+          "I6",
+          "I7",
+          "I8",
+          "I10",
+          "I11"
+        ],
+        "consensus_targets": [
+          "I10"
+        ],
+        "human": {
+          "base": {
+            "top3_recall": 0.15,
+            "top3_recall_consensus": 1.0,
+            "full_recall": 0.15,
+            "full_recall_consensus": 1.0,
+            "top3_recall_weighted_by_n_reviewers": 0.2273,
+            "full_recall_weighted_by_n_reviewers": 0.2273,
+            "precision": 0.5
+          },
+          "p0": {
+            "top3_recall": 0.1,
+            "top3_recall_consensus": 1.0,
+            "full_recall": 0.1,
+            "full_recall_consensus": 1.0,
+            "top3_recall_weighted_by_n_reviewers": 0.1818,
+            "full_recall_weighted_by_n_reviewers": 0.1818,
+            "precision": 0.5
+          },
+          "p1": {
+            "top3_recall": 0.2,
+            "top3_recall_consensus": 1.0,
+            "full_recall": 0.2,
+            "full_recall_consensus": 1.0,
+            "top3_recall_weighted_by_n_reviewers": 0.2727,
+            "full_recall_weighted_by_n_reviewers": 0.2727,
+            "precision": 0.5
+          }
+        },
+        "ai": {
+          "Z1": {
+            "base": {
+              "top3_recall": 0.3,
+              "top3_recall_consensus": 0.0,
+              "full_recall": 0.6,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.2727,
+              "full_recall_weighted_by_n_reviewers": 0.6364,
+              "precision": 0.4167
+            },
+            "p0": {
+              "top3_recall": 0.2,
+              "top3_recall_consensus": 0.0,
+              "full_recall": 0.5,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.1818,
+              "full_recall_weighted_by_n_reviewers": 0.5455,
+              "precision": 0.3333
+            },
+            "p1": {
+              "top3_recall": 0.4,
+              "top3_recall_consensus": 0.0,
+              "full_recall": 0.7,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.3636,
+              "full_recall_weighted_by_n_reviewers": 0.7273,
+              "precision": 0.5
+            }
+          },
+          "Z2": {
+            "base": {
+              "top3_recall": 0.25,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.5,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.3182,
+              "full_recall_weighted_by_n_reviewers": 0.5455,
+              "precision": 0.5
+            },
+            "p0": {
+              "top3_recall": 0.2,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.3,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.2727,
+              "full_recall_weighted_by_n_reviewers": 0.3636,
+              "precision": 0.3333
+            },
+            "p1": {
+              "top3_recall": 0.3,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.7,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.3636,
+              "full_recall_weighted_by_n_reviewers": 0.7273,
+              "precision": 0.6667
+            }
+          },
+          "Z3": {
+            "base": {
+              "top3_recall": 0.3,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.5,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.3636,
+              "full_recall_weighted_by_n_reviewers": 0.5455,
+              "precision": 0.5
+            },
+            "p0": {
+              "top3_recall": 0.2,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.4,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.2727,
+              "full_recall_weighted_by_n_reviewers": 0.4545,
+              "precision": 0.375
+            },
+            "p1": {
+              "top3_recall": 0.4,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.6,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.4545,
+              "full_recall_weighted_by_n_reviewers": 0.6364,
+              "precision": 0.625
+            }
+          }
+        },
+        "human_matches": {
+          "I1": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I2": {
+            "top3": [
+              "I10",
+              "Both say tracker-based feedback may bias the gains, but different problem."
+            ],
+            "full": [
+              "I10",
+              "Both say tracker-based feedback may bias the gains, but different problem."
+            ]
+          },
+          "I3": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I4": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I5": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I6": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I7": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I8": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I10": {
+            "top3": [
+              "I10",
+              "Same issue (reviewer raised it)."
+            ],
+            "full": [
+              "I10",
+              "Same issue (reviewer raised it)."
+            ]
+          },
+          "I11": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          }
+        }
+      },
+      "R3": {
+        "targets": [
+          "I1",
+          "I2",
+          "I3",
+          "I4",
+          "I5",
+          "I6",
+          "I7",
+          "I8",
+          "I9",
+          "I10"
+        ],
+        "consensus_targets": [
+          "I10"
+        ],
+        "human": {
+          "base": {
+            "top3_recall": 0.2,
+            "top3_recall_consensus": 1.0,
+            "full_recall": 0.2,
+            "full_recall_consensus": 1.0,
+            "top3_recall_weighted_by_n_reviewers": 0.2727,
+            "full_recall_weighted_by_n_reviewers": 0.2727,
+            "precision": 0.75
+          },
+          "p0": {
+            "top3_recall": 0.1,
+            "top3_recall_consensus": 1.0,
+            "full_recall": 0.1,
+            "full_recall_consensus": 1.0,
+            "top3_recall_weighted_by_n_reviewers": 0.1818,
+            "full_recall_weighted_by_n_reviewers": 0.1818,
+            "precision": 0.5
+          },
+          "p1": {
+            "top3_recall": 0.3,
+            "top3_recall_consensus": 1.0,
+            "full_recall": 0.3,
+            "full_recall_consensus": 1.0,
+            "top3_recall_weighted_by_n_reviewers": 0.3636,
+            "full_recall_weighted_by_n_reviewers": 0.3636,
+            "precision": 1.0
+          }
+        },
+        "ai": {
+          "Z1": {
+            "base": {
+              "top3_recall": 0.3,
+              "top3_recall_consensus": 0.0,
+              "full_recall": 0.6,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.2727,
+              "full_recall_weighted_by_n_reviewers": 0.6364,
+              "precision": 0.4167
+            },
+            "p0": {
+              "top3_recall": 0.2,
+              "top3_recall_consensus": 0.0,
+              "full_recall": 0.5,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.1818,
+              "full_recall_weighted_by_n_reviewers": 0.5455,
+              "precision": 0.3333
+            },
+            "p1": {
+              "top3_recall": 0.4,
+              "top3_recall_consensus": 0.0,
+              "full_recall": 0.7,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.3636,
+              "full_recall_weighted_by_n_reviewers": 0.7273,
+              "precision": 0.5
+            }
+          },
+          "Z2": {
+            "base": {
+              "top3_recall": 0.3,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.55,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.3636,
+              "full_recall_weighted_by_n_reviewers": 0.5909,
+              "precision": 0.6111
+            },
+            "p0": {
+              "top3_recall": 0.3,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.4,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.3636,
+              "full_recall_weighted_by_n_reviewers": 0.4545,
+              "precision": 0.4444
+            },
+            "p1": {
+              "top3_recall": 0.3,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.7,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.3636,
+              "full_recall_weighted_by_n_reviewers": 0.7273,
+              "precision": 0.7778
+            }
+          },
+          "Z3": {
+            "base": {
+              "top3_recall": 0.25,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.45,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.3182,
+              "full_recall_weighted_by_n_reviewers": 0.5,
+              "precision": 0.4375
+            },
+            "p0": {
+              "top3_recall": 0.2,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.4,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.2727,
+              "full_recall_weighted_by_n_reviewers": 0.4545,
+              "precision": 0.375
+            },
+            "p1": {
+              "top3_recall": 0.3,
+              "top3_recall_consensus": 1.0,
+              "full_recall": 0.5,
+              "full_recall_consensus": 1.0,
+              "top3_recall_weighted_by_n_reviewers": 0.3636,
+              "full_recall_weighted_by_n_reviewers": 0.5455,
+              "precision": 0.5
+            }
+          }
+        },
+        "human_matches": {
+          "I1": {
+            "top3": [
+              "I11",
+              "Both question DPO vs plain supervised training but ask for different controls."
+            ],
+            "full": [
+              "I11",
+              "Both question DPO vs plain supervised training but ask for different controls."
+            ]
+          },
+          "I2": {
+            "top3": [
+              "I10",
+              "Both say tracker-based feedback may bias the gains, but different problem."
+            ],
+            "full": [
+              "I10",
+              "Both say tracker-based feedback may bias the gains, but different problem."
+            ]
+          },
+          "I3": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I4": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I5": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I6": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I7": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I8": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I9": {
+            "top3": [
+              null,
+              null
+            ],
+            "full": [
+              null,
+              null
+            ]
+          },
+          "I10": {
+            "top3": [
+              "I10",
+              "Same issue (reviewer raised it)."
+            ],
+            "full": [
+              "I10",
+              "Same issue (reviewer raised it)."
+            ]
+          }
+        }
+      }
+    },
+    "mean_over_k": {
+      "human": {
+        "base": {
+          "top3_recall": 0.2278,
+          "top3_recall_consensus": 0.8333,
+          "full_recall": 0.2278,
+          "full_recall_consensus": 0.8333,
+          "top3_recall_weighted_by_n_reviewers": 0.2917,
+          "full_recall_weighted_by_n_reviewers": 0.2917,
+          "precision": 0.4583
+        },
+        "p0": {
+          "top3_recall": 0.0667,
+          "top3_recall_consensus": 0.6667,
+          "full_recall": 0.0667,
+          "full_recall_consensus": 0.6667,
+          "top3_recall_weighted_by_n_reviewers": 0.1212,
+          "full_recall_weighted_by_n_reviewers": 0.1212,
+          "precision": 0.3333
+        },
+        "p1": {
+          "top3_recall": 0.3889,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.3889,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.4621,
+          "full_recall_weighted_by_n_reviewers": 0.4621,
+          "precision": 0.5833
+        }
+      },
+      "Z1": {
+        "base": {
+          "top3_recall": 0.3111,
+          "top3_recall_consensus": 0.0,
+          "full_recall": 0.6222,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.2651,
+          "full_recall_weighted_by_n_reviewers": 0.6743,
+          "precision": 0.3472
+        },
+        "p0": {
+          "top3_recall": 0.1333,
+          "top3_recall_consensus": 0.0,
+          "full_recall": 0.4444,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.1212,
+          "full_recall_weighted_by_n_reviewers": 0.5303,
+          "precision": 0.25
+        },
+        "p1": {
+          "top3_recall": 0.4889,
+          "top3_recall_consensus": 0.0,
+          "full_recall": 0.8,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.4091,
+          "full_recall_weighted_by_n_reviewers": 0.8182,
+          "precision": 0.4444
+        }
+      },
+      "Z2": {
+        "base": {
+          "top3_recall": 0.4611,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.6278,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.5189,
+          "full_recall_weighted_by_n_reviewers": 0.6705,
+          "precision": 0.5
+        },
+        "p0": {
+          "top3_recall": 0.3889,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.4556,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.4621,
+          "full_recall_weighted_by_n_reviewers": 0.5227,
+          "precision": 0.3333
+        },
+        "p1": {
+          "top3_recall": 0.5333,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.8,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.5757,
+          "full_recall_weighted_by_n_reviewers": 0.8182,
+          "precision": 0.6667
+        }
+      },
+      "Z3": {
+        "base": {
+          "top3_recall": 0.35,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.4833,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.4356,
+          "full_recall_weighted_by_n_reviewers": 0.5568,
+          "precision": 0.3958
+        },
+        "p0": {
+          "top3_recall": 0.2444,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.3778,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.3485,
+          "full_recall_weighted_by_n_reviewers": 0.4697,
+          "precision": 0.2917
+        },
+        "p1": {
+          "top3_recall": 0.4556,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.5889,
+          "full_recall_consensus": 1.0,
+          "top3_recall_weighted_by_n_reviewers": 0.5227,
+          "full_recall_weighted_by_n_reviewers": 0.644,
+          "precision": 0.5
+        }
+      }
+    }
+  },
+  "summary": {
+    "Z1": {
+      "n_weaknesses": 12,
+      "top3_recall": 0.3182,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.5909,
+      "full_recall_consensus": 1.0,
+      "top3_recall_weighted_by_n_reviewers": 0.2917,
+      "full_recall_weighted_by_n_reviewers": 0.625,
+      "precision": 0.4583
+    },
+    "Z2": {
+      "n_weaknesses": 9,
+      "top3_recall": 0.3182,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.5455,
+      "full_recall_consensus": 1.0,
+      "top3_recall_weighted_by_n_reviewers": 0.375,
+      "full_recall_weighted_by_n_reviewers": 0.5833,
+      "precision": 0.6111
+    },
+    "Z3": {
+      "n_weaknesses": 8,
+      "top3_recall": 0.2727,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.4545,
+      "full_recall_consensus": 1.0,
+      "top3_recall_weighted_by_n_reviewers": 0.3333,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "precision": 0.5
+    }
+  }
+}

@@ -1,0 +1,1547 @@
+{
+ "paper": "main20",
+ "files": {
+  "Z1": "Z1.md",
+  "Z2": "Z2.md",
+  "Z3": "Z3.md"
+ },
+ "notes": [
+  "Reviews are named Z1-Z3 in this folder (RUBRIC calls them X1...). Item ids are <Z>.W<n> = numbered weakness n of that review; top3 = the review's own Top 3 section mapped to its weaknesses.",
+  "Precision item score = 1 if best match yes, 0.5 if best match partial, 0 if none.",
+  "Human baseline: targets for Rk = issues raised by at least one other reviewer; Rk items are issue ids; identical id = yes; related pairs (I1-I2, I1-I3, I5-I6, I11-I12) = partial."
+ ],
+ "reviews": {
+  "Z1": {
+   "n_weaknesses": 8,
+   "n_major": 6,
+   "top3_items": [
+    "Z1.W1",
+    "Z1.W2",
+    "Z1.W3"
+   ],
+   "top3_note": "Explicit Top 3 section referencing W1, W2, W3.",
+   "items": {
+    "Z1.W1": {
+     "severity": "MAJOR",
+     "summary": "Headline confounds candidate budget/pipeline with selector; asks uniform-valid vs success-only vs full in same harness with matched prefix/timeout",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "partial",
+       "reason": "Asks internal uniform/success-only controls, names no alternative test-time selector"
+      },
+      {
+       "issue": "I3",
+       "level": "partial",
+       "reason": "Matches harness/timing but no compute-matched success vs total cost against alternatives"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Uniform vs success-only vs full is coarser than the named component ablations"
+      }
+     ]
+    },
+    "Z1.W2": {
+     "severity": "MAJOR",
+     "summary": "Anomaly predicates/contact exclusions unspecified; no measured anomaly, motion-variation outcomes",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "Asks measured anomaly rates and motion variation of executed policies"
+      },
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "Task-specific harmful-event predicates and contact exclusions not defined"
+      },
+      {
+       "issue": "I12",
+       "level": "partial",
+       "reason": "Asks independent validation of predicates, not robustness to alternative definitions"
+      }
+     ]
+    },
+    "Z1.W3": {
+     "severity": "MAJOR",
+     "summary": "Novelty vs MG-Select (Jang) and CoVer; Props follow from monotonicity / by construction; compare tuned weighted sum",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "No comparison/positioning against MG-Select (Jang) and CoVer-VLA"
+      },
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "States the closest published selector (MG-Select) is missing from the discussion"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Requests tuned weighted-sum comparison only, one of several components"
+      },
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Prop 1 follows from monotonicity shared by weighted sums; Prop 2 by construction"
+      }
+     ]
+    },
+    "Z1.W4": {
+     "severity": "MAJOR",
+     "summary": "Optimizer curse: no reliability of selected predictions, noisy R=15 labels, continuation shift; BCE-only and calibration toggles",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "No held-out pre/post-calibration reliability of predictions"
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Base-policy continuation in labels vs reselection at deployment"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "BCE-only and calibration toggle appear as fixes, not the full ablation set"
+      }
+     ]
+    },
+    "Z1.W5": {
+     "severity": "MAJOR",
+     "summary": "Reproducibility: missing snapshot policy, splits, horizons, checkpoints, cross-backbone feature interfaces, PiPER evaluator labels",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Source of branch labels for the PiPER arm evaluator unclear"
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Frozen-feature interfaces for cross-backbone transfer unspecified"
+      }
+     ]
+    },
+    "Z1.W6": {
+     "severity": "MAJOR",
+     "summary": "No uncertainty/intervals; 20 hardware trials; episode counts unreported",
+     "in_top3": false,
+     "matches": "none"
+    },
+    "Z1.W7": {
+     "severity": "MINOR",
+     "summary": "Transfer matrices report absolute success; show target-baseline deltas; scope hardware conclusion",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "partial",
+       "reason": "Same Figure 7, but asks baseline deltas rather than explaining feature mismatch"
+      }
+     ]
+    },
+    "Z1.W8": {
+     "severity": "MINOR",
+     "summary": "Offline branching cost and end-to-end timing unreported (one-backbone latency); sensitivity to weights/scales",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Offline branching cost grows with contexts/candidates/repetitions; total collection time missing"
+      },
+      {
+       "issue": "I3",
+       "level": "partial",
+       "reason": "One-backbone latency and missing offline cost, but no matched comparison vs alternatives"
+      }
+     ]
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "Z1.W3",
+      "level": "yes",
+      "score": 1,
+      "reason": "No comparison/positioning against MG-Select (Jang) and CoVer-VLA"
+     },
+     "full": {
+      "item": "Z1.W3",
+      "level": "yes",
+      "score": 1,
+      "reason": "No comparison/positioning against MG-Select (Jang) and CoVer-VLA"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "Z1.W3",
+      "level": "yes",
+      "score": 1,
+      "reason": "States the closest published selector (MG-Select) is missing from the discussion"
+     },
+     "full": {
+      "item": "Z1.W3",
+      "level": "yes",
+      "score": 1,
+      "reason": "States the closest published selector (MG-Select) is missing from the discussion"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "Z1.W1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Matches harness/timing but no compute-matched success vs total cost against alternatives"
+     },
+     "full": {
+      "item": "Z1.W1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Matches harness/timing but no compute-matched success vs total cost against alternatives"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z1.W8",
+      "level": "yes",
+      "score": 1,
+      "reason": "Offline branching cost grows with contexts/candidates/repetitions; total collection time missing"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "Z1.W1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Uniform vs success-only vs full is coarser than the named component ablations"
+     },
+     "full": {
+      "item": "Z1.W1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Uniform vs success-only vs full is coarser than the named component ablations"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "Z1.W3",
+      "level": "yes",
+      "score": 1,
+      "reason": "Prop 1 follows from monotonicity shared by weighted sums; Prop 2 by construction"
+     },
+     "full": {
+      "item": "Z1.W3",
+      "level": "yes",
+      "score": 1,
+      "reason": "Prop 1 follows from monotonicity shared by weighted sums; Prop 2 by construction"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z1.W5",
+      "level": "yes",
+      "score": 1,
+      "reason": "Source of branch labels for the PiPER arm evaluator unclear"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "Z1.W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Asks measured anomaly rates and motion variation of executed policies"
+     },
+     "full": {
+      "item": "Z1.W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Asks measured anomaly rates and motion variation of executed policies"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z1.W5",
+      "level": "yes",
+      "score": 1,
+      "reason": "Frozen-feature interfaces for cross-backbone transfer unspecified"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z1.W4",
+      "level": "yes",
+      "score": 1,
+      "reason": "Base-policy continuation in labels vs reselection at deployment"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "Z1.W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Task-specific harmful-event predicates and contact exclusions not defined"
+     },
+     "full": {
+      "item": "Z1.W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Task-specific harmful-event predicates and contact exclusions not defined"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "Z1.W2",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Asks independent validation of predicates, not robustness to alternative definitions"
+     },
+     "full": {
+      "item": "Z1.W2",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Asks independent validation of predicates, not robustness to alternative definitions"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.5417,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.875,
+    "full_recall_consensus": 0.8333,
+    "full_recall_weighted_by_n": 0.8611,
+    "precision": 0.75
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.4167,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.75,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n": 0.7222,
+     "precision": 0.625
+    },
+    "partial_1": {
+     "top3_recall": 0.6667,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n": 1.0,
+     "precision": 0.875
+    }
+   }
+  },
+  "Z2": {
+   "n_weaknesses": 9,
+   "n_major": 8,
+   "top3_items": [
+    "Z2.W1",
+    "Z2.W2",
+    "Z2.W3"
+   ],
+   "top3_note": "Explicit Top 3 section; items correspond to W1 (comparisons/ablations), W2 (targets/calibration), W3 (novelty) though not numbered.",
+   "items": {
+    "Z2.W1": {
+     "severity": "MAJOR",
+     "summary": "Source of gain unresolved: uniform same-pool control, weighted sum, unaugmented max, lambda_pref=0, calibration on/off; MG-Select at matched inference cost",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "Asks a published selector (MG-Select) at matched inference cost"
+      },
+      {
+       "issue": "I3",
+       "level": "partial",
+       "reason": "Matched inference cost for one added baseline only; no total-cost accounting"
+      },
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Weighted sum, unaugmented max, pairwise-loss off, calibration on/off ablations"
+      }
+     ]
+    },
+    "Z2.W2": {
+     "severity": "MAJOR",
+     "summary": "Prediction targets not validated: pi_ref continuation vs reselection, noisy branch labels, no held-out calibration/Brier/regret",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Continuation pi_ref vs repeated reselection at deployment"
+      },
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "No held-out per-head calibration/reliability/Brier"
+      }
+     ]
+    },
+    "Z2.W3": {
+     "severity": "MAJOR",
+     "summary": "Insight beyond established selection (RoboMonkey, CoVer, MG-Select); weighted sum also nondominated; Prop 2 by matched inputs",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Weighted sums also give nondominance; Prop 2 follows from same transforms"
+      },
+      {
+       "issue": "I1",
+       "level": "partial",
+       "reason": "Positions vs RoboMonkey/CoVer/MG-Select but asks rule-disagreement analysis, not comparisons"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Positioning against established reranking, not a missing-citation complaint"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Weighted-sum equivalence raised, asks disagreement frequency rather than ablation"
+      }
+     ]
+    },
+    "Z2.W4": {
+     "severity": "MAJOR",
+     "summary": "Auxiliary costs lack outcome validation: anomaly event rules unspecified; no anomaly rates or smoothness reported",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "Task-specific anomaly event rules and thresholds unspecified"
+      },
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "Asks observed anomaly rates and measured smoothness"
+      },
+      {
+       "issue": "I12",
+       "level": "partial",
+       "reason": "Validity checks of anomaly labels, not robustness to alternative definitions"
+      }
+     ]
+    },
+    "Z2.W5": {
+     "severity": "MAJOR",
+     "summary": "Control and compute budgets unspecified per backbone; latency OpenVLA only; offline cost unreported",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "partial",
+       "reason": "Latency only for OpenVLA, offline cost missing, but no compute-matched comparison vs alternatives"
+      },
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Offline branch collection cost noted, scaling not addressed"
+      }
+     ]
+    },
+    "Z2.W6": {
+     "severity": "MAJOR",
+     "summary": "Data provenance: splits, weights; how 50 demos and robot branch labels work; transfer feature representations unclear",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Where the robot evaluator gets branch labels given only demonstrations"
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Shared feature/action representations unclear in cross-backbone transfer"
+      }
+     ]
+    },
+    "Z2.W7": {
+     "severity": "MAJOR",
+     "summary": "LIBERO-Plus perturbation results mix resilience and general gains; goal preservation, start states",
+     "in_top3": false,
+     "matches": "none"
+    },
+    "Z2.W8": {
+     "severity": "MAJOR",
+     "summary": "No uncertainty for gains and ablations",
+     "in_top3": false,
+     "matches": "none"
+    },
+    "Z2.W9": {
+     "severity": "MINOR",
+     "summary": "Presentation details (table labels, batching)",
+     "in_top3": false,
+     "matches": "none"
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "Z2.W1",
+      "level": "yes",
+      "score": 1,
+      "reason": "Asks a published selector (MG-Select) at matched inference cost"
+     },
+     "full": {
+      "item": "Z2.W1",
+      "level": "yes",
+      "score": 1,
+      "reason": "Asks a published selector (MG-Select) at matched inference cost"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "Z2.W3",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Positioning against established reranking, not a missing-citation complaint"
+     },
+     "full": {
+      "item": "Z2.W3",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Positioning against established reranking, not a missing-citation complaint"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "Z2.W1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Matched inference cost for one added baseline only; no total-cost accounting"
+     },
+     "full": {
+      "item": "Z2.W1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Matched inference cost for one added baseline only; no total-cost accounting"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z2.W5",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Offline branch collection cost noted, scaling not addressed"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "Z2.W1",
+      "level": "yes",
+      "score": 1,
+      "reason": "Weighted sum, unaugmented max, pairwise-loss off, calibration on/off ablations"
+     },
+     "full": {
+      "item": "Z2.W1",
+      "level": "yes",
+      "score": 1,
+      "reason": "Weighted sum, unaugmented max, pairwise-loss off, calibration on/off ablations"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "Z2.W3",
+      "level": "yes",
+      "score": 1,
+      "reason": "Weighted sums also give nondominance; Prop 2 follows from same transforms"
+     },
+     "full": {
+      "item": "Z2.W3",
+      "level": "yes",
+      "score": 1,
+      "reason": "Weighted sums also give nondominance; Prop 2 follows from same transforms"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z2.W6",
+      "level": "yes",
+      "score": 1,
+      "reason": "Where the robot evaluator gets branch labels given only demonstrations"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "Z2.W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "No held-out per-head calibration/reliability/Brier"
+     },
+     "full": {
+      "item": "Z2.W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "No held-out per-head calibration/reliability/Brier"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z2.W6",
+      "level": "yes",
+      "score": 1,
+      "reason": "Shared feature/action representations unclear in cross-backbone transfer"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "Z2.W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Continuation pi_ref vs repeated reselection at deployment"
+     },
+     "full": {
+      "item": "Z2.W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Continuation pi_ref vs repeated reselection at deployment"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z2.W4",
+      "level": "yes",
+      "score": 1,
+      "reason": "Task-specific anomaly event rules and thresholds unspecified"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z2.W4",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Validity checks of anomaly labels, not robustness to alternative definitions"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.5,
+    "top3_recall_consensus": 0.5833,
+    "full_recall": 0.8333,
+    "full_recall_consensus": 0.8333,
+    "full_recall_weighted_by_n": 0.8333,
+    "precision": 0.6111
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.4167,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.6667,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n": 0.6667,
+     "precision": 0.5556
+    },
+    "partial_1": {
+     "top3_recall": 0.5833,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n": 1.0,
+     "precision": 0.6667
+    }
+   }
+  },
+  "Z3": {
+   "n_weaknesses": 11,
+   "n_major": 6,
+   "top3_items": [
+    "Z3.W1",
+    "Z3.W2",
+    "Z3.W3"
+   ],
+   "top3_note": "Explicit Top 3 section referencing weaknesses 1, 2, 3.",
+   "items": {
+    "Z3.W1": {
+     "severity": "MAJOR",
+     "summary": "Missing matched-budget verifier comparisons (V-GPS, RoboMonkey, uniform) at matched candidate counts and latency; RoVer discussion",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "No comparison with V-GPS/RoboMonkey verifiers on the same proposals"
+      },
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Asks success at matched candidate counts and comparable latency vs alternatives"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Asks RoVer discussion; related-work gap but not the named uncited methods"
+      }
+     ]
+    },
+    "Z3.W2": {
+     "severity": "MAJOR",
+     "summary": "Ablations leave scalarizer and pairwise loss unresolved; weighted sum also nondominated; Prop 2 by construction",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Weighted sum vs augmented Tchebycheff, unaugmented max, probability-only BCE"
+      },
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Weighted sums also give nondominance; Prop 2 follows from matching inputs"
+      }
+     ]
+    },
+    "Z3.W3": {
+     "severity": "MAJOR",
+     "summary": "Calibration and execution-risk claims lack evidence: reliability/Brier, observed anomalies, roughness",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "No reliability/Brier, observed anomalies or executed roughness"
+      }
+     ]
+    },
+    "Z3.W4": {
+     "severity": "MAJOR",
+     "summary": "Protocol under-specified: snapshots, splits, anomaly triggers and contact exclusions, checkpoints, weights, temperatures",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "Anomaly triggers and intended-contact exclusions cannot be verified"
+      }
+     ]
+    },
+    "Z3.W5": {
+     "severity": "MAJOR",
+     "summary": "Physical training pipeline unclear: demos vs resettable branches for PiPER evaluator",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "How PiPER evaluator is trained given only demos and need for resettable branches"
+      }
+     ]
+    },
+    "Z3.W6": {
+     "severity": "MAJOR",
+     "summary": "No uncertainty estimates",
+     "in_top3": false,
+     "matches": "none"
+    },
+    "Z3.W7": {
+     "severity": "MINOR",
+     "summary": "No sensitivity analysis for noisy preference targets (branch count, pair-loss weight)",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Pair-loss weight sweep is sensitivity, not the full component ablation"
+      }
+     ]
+    },
+    "Z3.W8": {
+     "severity": "MINOR",
+     "summary": "Continuation mismatch unmeasured",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Success head under base-policy continuation vs selector takeover"
+      }
+     ]
+    },
+    "Z3.W9": {
+     "severity": "MINOR",
+     "summary": "Transfer matrices hard to interpret given backbone-specific features",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Transfer with backbone-specific features unexplained"
+      }
+     ]
+    },
+    "Z3.W10": {
+     "severity": "MINOR",
+     "summary": "Compute accounting incomplete: hardware, tail latency, offline simulator/GPU time",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "partial",
+       "reason": "Latency/offline cost accounting but no matched comparison vs alternatives"
+      },
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Offline simulator/GPU cost requested, scaling not addressed"
+      }
+     ]
+    },
+    "Z3.W11": {
+     "severity": "MINOR",
+     "summary": "Edge cases and reduced-objective definitions",
+     "in_top3": false,
+     "matches": "none"
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "Z3.W1",
+      "level": "yes",
+      "score": 1,
+      "reason": "No comparison with V-GPS/RoboMonkey verifiers on the same proposals"
+     },
+     "full": {
+      "item": "Z3.W1",
+      "level": "yes",
+      "score": 1,
+      "reason": "No comparison with V-GPS/RoboMonkey verifiers on the same proposals"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "Z3.W1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Asks RoVer discussion; related-work gap but not the named uncited methods"
+     },
+     "full": {
+      "item": "Z3.W1",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Asks RoVer discussion; related-work gap but not the named uncited methods"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "Z3.W1",
+      "level": "yes",
+      "score": 1,
+      "reason": "Asks success at matched candidate counts and comparable latency vs alternatives"
+     },
+     "full": {
+      "item": "Z3.W1",
+      "level": "yes",
+      "score": 1,
+      "reason": "Asks success at matched candidate counts and comparable latency vs alternatives"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z3.W10",
+      "level": "partial",
+      "score": 0.5,
+      "reason": "Offline simulator/GPU cost requested, scaling not addressed"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "Z3.W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Weighted sum vs augmented Tchebycheff, unaugmented max, probability-only BCE"
+     },
+     "full": {
+      "item": "Z3.W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Weighted sum vs augmented Tchebycheff, unaugmented max, probability-only BCE"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "Z3.W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Weighted sums also give nondominance; Prop 2 follows from matching inputs"
+     },
+     "full": {
+      "item": "Z3.W2",
+      "level": "yes",
+      "score": 1,
+      "reason": "Weighted sums also give nondominance; Prop 2 follows from matching inputs"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z3.W5",
+      "level": "yes",
+      "score": 1,
+      "reason": "How PiPER evaluator is trained given only demos and need for resettable branches"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "Z3.W3",
+      "level": "yes",
+      "score": 1,
+      "reason": "No reliability/Brier, observed anomalies or executed roughness"
+     },
+     "full": {
+      "item": "Z3.W3",
+      "level": "yes",
+      "score": 1,
+      "reason": "No reliability/Brier, observed anomalies or executed roughness"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z3.W9",
+      "level": "yes",
+      "score": 1,
+      "reason": "Transfer with backbone-specific features unexplained"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z3.W8",
+      "level": "yes",
+      "score": 1,
+      "reason": "Success head under base-policy continuation vs selector takeover"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "Z3.W4",
+      "level": "yes",
+      "score": 1,
+      "reason": "Anomaly triggers and intended-contact exclusions cannot be verified"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "score": 0,
+      "reason": "No item addresses this issue"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.4583,
+    "top3_recall_consensus": 0.6667,
+    "full_recall": 0.8333,
+    "full_recall_consensus": 0.9167,
+    "full_recall_weighted_by_n": 0.8611,
+    "precision": 0.7273
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.4167,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.75,
+     "full_recall_consensus": 0.8333,
+     "full_recall_weighted_by_n": 0.7778,
+     "precision": 0.6364
+    },
+    "partial_1": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.9167,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n": 0.9444,
+     "precision": 0.8182
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I3",
+     "I4",
+     "I5",
+     "I7",
+     "I8",
+     "I10",
+     "I11",
+     "I12"
+    ],
+    "human_top3": [
+     "I1",
+     "I2",
+     "I3"
+    ],
+    "human": {
+     "main": {
+      "top3_recall": 0.2222,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.6667,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n": 0.8,
+      "precision": 0.7778
+     },
+     "partial_0": {
+      "top3_recall": 0.2222,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.6667,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n": 0.8,
+      "precision": 0.6667
+     },
+     "partial_1": {
+      "top3_recall": 0.2222,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.6667,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n": 0.8,
+      "precision": 0.8889
+     }
+    },
+    "ai": {
+     "Z1": {
+      "main": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.8333,
+       "full_recall_consensus": 0.8333,
+       "full_recall_weighted_by_n": 0.8333,
+       "precision": 0.6875
+      },
+      "partial_0": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 0.3333,
+       "full_recall": 0.6667,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n": 0.6667,
+       "precision": 0.625
+      },
+      "partial_1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n": 1.0,
+       "precision": 0.75
+      }
+     },
+     "Z2": {
+      "main": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.5833,
+       "full_recall": 0.8333,
+       "full_recall_consensus": 0.8333,
+       "full_recall_weighted_by_n": 0.8333,
+       "precision": 0.5556
+      },
+      "partial_0": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.6667,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n": 0.6667,
+       "precision": 0.4444
+      },
+      "partial_1": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n": 1.0,
+       "precision": 0.6667
+      }
+     },
+     "Z3": {
+      "main": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 0.8333,
+       "full_recall_consensus": 0.9167,
+       "full_recall_weighted_by_n": 0.8667,
+       "precision": 0.6364
+      },
+      "partial_0": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 0.7778,
+       "full_recall_consensus": 0.8333,
+       "full_recall_weighted_by_n": 0.8,
+       "precision": 0.5455
+      },
+      "partial_1": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 0.8889,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n": 0.9333,
+       "precision": 0.7273
+      }
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9"
+    ],
+    "human_top3": [
+     "I4",
+     "I10",
+     "I11"
+    ],
+    "human": {
+     "main": {
+      "top3_recall": 0.1111,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.2222,
+      "full_recall_consensus": 0.3333,
+      "full_recall_weighted_by_n": 0.2667,
+      "precision": 0.4
+     },
+     "partial_0": {
+      "top3_recall": 0.1111,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.2222,
+      "full_recall_consensus": 0.3333,
+      "full_recall_weighted_by_n": 0.2667,
+      "precision": 0.4
+     },
+     "partial_1": {
+      "top3_recall": 0.1111,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.2222,
+      "full_recall_consensus": 0.3333,
+      "full_recall_weighted_by_n": 0.2667,
+      "precision": 0.4
+     }
+    },
+    "ai": {
+     "Z1": {
+      "main": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.8889,
+       "full_recall_consensus": 0.8333,
+       "full_recall_weighted_by_n": 0.8667,
+       "precision": 0.75
+      },
+      "partial_0": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 0.3333,
+       "full_recall": 0.7778,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n": 0.7333,
+       "precision": 0.625
+      },
+      "partial_1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n": 1.0,
+       "precision": 0.875
+      }
+     },
+     "Z2": {
+      "main": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 0.5833,
+       "full_recall": 0.8333,
+       "full_recall_consensus": 0.8333,
+       "full_recall_weighted_by_n": 0.8333,
+       "precision": 0.6111
+      },
+      "partial_0": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.6667,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n": 0.6667,
+       "precision": 0.5556
+      },
+      "partial_1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n": 1.0,
+       "precision": 0.6667
+      }
+     },
+     "Z3": {
+      "main": {
+       "top3_recall": 0.6111,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 0.8889,
+       "full_recall_consensus": 0.9167,
+       "full_recall_weighted_by_n": 0.9,
+       "precision": 0.5455
+      },
+      "partial_0": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 0.7778,
+       "full_recall_consensus": 0.8333,
+       "full_recall_weighted_by_n": 0.8,
+       "precision": 0.4545
+      },
+      "partial_1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n": 1.0,
+       "precision": 0.6364
+      }
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12"
+    ],
+    "human_top3": [
+     "I1",
+     "I3",
+     "I5"
+    ],
+    "human": {
+     "main": {
+      "top3_recall": 0.3333,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.4167,
+      "full_recall_consensus": 0.6667,
+      "full_recall_weighted_by_n": 0.5,
+      "precision": 1.0
+     },
+     "partial_0": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.3333,
+      "full_recall_consensus": 0.6667,
+      "full_recall_weighted_by_n": 0.4444,
+      "precision": 1.0
+     },
+     "partial_1": {
+      "top3_recall": 0.4167,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.5,
+      "full_recall_consensus": 0.6667,
+      "full_recall_weighted_by_n": 0.5556,
+      "precision": 1.0
+     }
+    },
+    "ai": {
+     "Z1": {
+      "main": {
+       "top3_recall": 0.5417,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.875,
+       "full_recall_consensus": 0.8333,
+       "full_recall_weighted_by_n": 0.8611,
+       "precision": 0.75
+      },
+      "partial_0": {
+       "top3_recall": 0.4167,
+       "top3_recall_consensus": 0.3333,
+       "full_recall": 0.75,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n": 0.7222,
+       "precision": 0.625
+      },
+      "partial_1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n": 1.0,
+       "precision": 0.875
+      }
+     },
+     "Z2": {
+      "main": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.5833,
+       "full_recall": 0.8333,
+       "full_recall_consensus": 0.8333,
+       "full_recall_weighted_by_n": 0.8333,
+       "precision": 0.6111
+      },
+      "partial_0": {
+       "top3_recall": 0.4167,
+       "top3_recall_consensus": 0.5,
+       "full_recall": 0.6667,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n": 0.6667,
+       "precision": 0.5556
+      },
+      "partial_1": {
+       "top3_recall": 0.5833,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n": 1.0,
+       "precision": 0.6667
+      }
+     },
+     "Z3": {
+      "main": {
+       "top3_recall": 0.4583,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 0.8333,
+       "full_recall_consensus": 0.9167,
+       "full_recall_weighted_by_n": 0.8611,
+       "precision": 0.7273
+      },
+      "partial_0": {
+       "top3_recall": 0.4167,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 0.75,
+       "full_recall_consensus": 0.8333,
+       "full_recall_weighted_by_n": 0.7778,
+       "precision": 0.6364
+      },
+      "partial_1": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.6667,
+       "full_recall": 0.9167,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n": 0.9444,
+       "precision": 0.8182
+      }
+     }
+    }
+   }
+  },
+  "mean_over_k": {
+   "main": {
+    "human": {
+     "top3_recall": 0.2222,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.4352,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n": 0.5222,
+     "precision": 0.7259
+    },
+    "Z1": {
+     "top3_recall": 0.5324,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.8657,
+     "full_recall_consensus": 0.8333,
+     "full_recall_weighted_by_n": 0.8537,
+     "precision": 0.7292
+    },
+    "Z2": {
+     "top3_recall": 0.5185,
+     "top3_recall_consensus": 0.5833,
+     "full_recall": 0.8333,
+     "full_recall_consensus": 0.8333,
+     "full_recall_weighted_by_n": 0.8333,
+     "precision": 0.5926
+    },
+    "Z3": {
+     "top3_recall": 0.5046,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.8518,
+     "full_recall_consensus": 0.9167,
+     "full_recall_weighted_by_n": 0.8759,
+     "precision": 0.6364
+    }
+   },
+   "partial_0": {
+    "human": {
+     "top3_recall": 0.1944,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.4074,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n": 0.5037,
+     "precision": 0.6889
+    },
+    "Z1": {
+     "top3_recall": 0.3981,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.7315,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n": 0.7074,
+     "precision": 0.625
+    },
+    "Z2": {
+     "top3_recall": 0.4352,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.6667,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n": 0.6667,
+     "precision": 0.5185
+    },
+    "Z3": {
+     "top3_recall": 0.4722,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.7685,
+     "full_recall_consensus": 0.8333,
+     "full_recall_weighted_by_n": 0.7926,
+     "precision": 0.5455
+    }
+   },
+   "partial_1": {
+    "human": {
+     "top3_recall": 0.25,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.463,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n": 0.5408,
+     "precision": 0.763
+    },
+    "Z1": {
+     "top3_recall": 0.6667,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n": 1.0,
+     "precision": 0.8333
+    },
+    "Z2": {
+     "top3_recall": 0.6019,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n": 1.0,
+     "precision": 0.6667
+    },
+    "Z3": {
+     "top3_recall": 0.537,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.9352,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n": 0.9592,
+     "precision": 0.7273
+    }
+   }
+  }
+ }
+}

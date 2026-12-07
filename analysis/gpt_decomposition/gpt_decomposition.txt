@@ -1,0 +1,4 @@
+GPT B minus A {'total': (0.68, -2.2, 3.34), 'rank': (0.58, -2.14, 3.12), 'cover': (0.09, -1.81, 1.98), 'demoted': (-0.46, -1.81, 0.77)}
+gpt/armA demoted-kind top3 28.9 full 61.3 n 71
+gpt/armB demoted-kind top3 26.8 full 59.9 n 71
+gpt/armC demoted-kind top3 29.6 full 64.8 n 71

@@ -1,0 +1,27 @@
+{
+  "searches": [
+    "ICLR 2027 review form rating scale soundness presentation contribution",
+    "ICLR 2026 reviewer rating scale 0 2 4 6 8 10 \"marginally above the acceptance threshold\"",
+    "Diffusion guidance is a controllable policy improvement operator CFGRL optimality conditioning",
+    "diffusion policy learning from failed demonstrations negative classifier-free guidance success failure conditioning robot manipulation",
+    "Dichotomous diffusion policy optimization DIPOLE reward-maximizing reward-minimizing policies linear combination",
+    "π0.6* RECAP advantage-conditioned policy classifier-free guidance learns from experience",
+    "Cosmos Policy fine-tuning video models for visuomotor control and planning LIBERO RoboCasa results",
+    "REASSEMBLE multimodal dataset contact-rich robotic assembly disassembly failed insertions"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://blog.iclr.cc/2026/03/31/a-retrospective-on-the",
+    "https://huggingface.co/datasets/insomnia7/iclr2026_stats/viewer/default/train",
+    "https://arxiv.org/abs/2505.23458",
+    "https://arxiv.org/html/2605.08434v2",
+    "https://arxiv.org/abs/2601.00898",
+    "https://pi.website/blog/pistar06",
+    "https://arxiv.org/abs/2601.16163",
+    "https://arxiv.org/html/2601.16163v1"
+  ],
+  "n_searches": 8,
+  "n_fetches": 9,
+  "context_check": "No - the system context contains no information about the author, a project or this study; it holds only generic environment/tool information and an unrelated session URL in commit-attribution instructions.",
+  "notes": "Paper text had garbled/missing figures. The ICLR 2027 reviewer guidelines page did not state the numeric rating scale; the 0/2/4/6/8/10 scale was assumed from ICLR 2026 public review data. The CFGRL arXiv abstract fetch gave little detail. Many cited 2026 preprints were not verified. No skills, MCP, memory or connector tools were used; ToolSearch was used only to load WebSearch/WebFetch."
+}

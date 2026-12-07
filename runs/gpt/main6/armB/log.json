@@ -1,0 +1,55 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main6\\armB\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main6\\armB\\skill\\SKILL.md",
+    "<WORKDIR>\\gpt_runs\\main6\\armB\\skill\\references\\catalog-views.md",
+    "<WORKDIR>\\gpt_runs\\main6\\armB\\skill\\references\\complaint-catalog.md",
+    "<WORKDIR>\\gpt_runs\\main6\\armB\\skill\\references\\venue-review-criteria.md"
+  ],
+  "searches": [
+    "site:iclr.cc/Conferences/2027 ICLR call for papers 2027 submission checklist main track page limit",
+    "site:iclr.cc/Conferences/2027 ICLR reviewer guide review form rating soundness contribution rebuttal public reviews",
+    "site:iclr.cc/Conferences/2027 ICLR LLM AI disclosure policy submission quota dual submission",
+    "ICLR 2026 accepted robot manipulation visuomotor policy camera viewpoint robustness multiview pretraining openreview",
+    "site:iclr.cc/Conferences/2027 \"AI Policy for Authors\" \"AI Policy for Reviewers\" ICLR 2027 paper checklist",
+    "site:iclr.cc/Conferences/2027 \"Area Chair Guide\" desk reject recommendation score weak accept review form ICLR 2027",
+    "site:openreview.net \"ICLR 2026\" \"Cortical Policy\" robot manipulation",
+    "site:iclr.cc/virtual/2026 poster camera viewpoint generalization robot manipulation imitation learning visual representations",
+    "RAVEN End-to-end Equivariant Robot Learning with RGB Cameras ICLR 2026 proceedings paper PDF",
+    "ICLR 2027 main track review form rating 1 2 3 4 borderline accept reject confidence OpenReview conference",
+    "ICLR 2026 confirmed desk rejected (robotics OR manipulation OR visuomotor) desk rejection public decision",
+    "Cortical Policy dual stream robotic manipulation ICLR 2026 full paper PDF arxiv proceedings",
+    "robot manipulation visuomotor imitation learning camera viewpoint generalization single RGB no calibration pose conditioning canonical view arXiv 2026",
+    "robot manipulation imitation learning camera viewpoint generalization multi view visual representation geometry proceedings ICRA RSS ECCV CoRL 2026",
+    "LIBERO MetaWorld simulator robot manipulation camera viewpoint rotation occlusion camera position benchmark robustness documentation GitHub issues"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://blog.iclr.cc/2026/09/02/submission-policies-for-iclr-2027/",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://openreview.net/forum?id=eWe8zqGvs5",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://openreview.net/pdf/723d20c1081539cf6d5778540794fe0df681fba6.pdf#page=1",
+    "https://openreview.net/pdf?id=eWe8zqGvs5#page=1",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://iclr.cc/public/CodeOfEthics",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/e161c856cc5c0e60dd447d45ff33c447-Paper-Conference.pdf#page=1",
+    "https://storage.googleapis.com/lacuna-pdfs-lunar-airport-385023/pdfs/8d/25/8d25811aa9f934dcd25e04f74bd5154b55bb8348b21e89c674e048b089862d55.pdf#page=1",
+    "https://arxiv.org/pdf/2603.21051#page=1"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No.",
+  "notes": [
+    "The source is an extracted text file. Figure pixels, PDF layout and metadata, redacted URLs, submission-form declarations, and separately uploaded supplements were unavailable.",
+    "The ICLR 2026 OpenReview forum returned a browser challenge. The review trend scan used the workspace catalog, which records consensus issues. No individual ICLR 2027 paper forum was opened.",
+    "The submission-policy blog and both OpenReview control PDFs returned verification challenges. The alternate proceedings PDF, storage mirror PDF, and arXiv PDF were inaccessible. The two positive controls were screened provisionally from indexed first-page or abstract text. No confirmed negative control was available.",
+    "The conference-level review-form invitation could not be fetched. The numeric anchors were corroborated by a current aggregate source and the local calibration. A separate official paper checklist and additional review-form fields could not be verified.",
+    "The current venue guides conflict on some dates and on the definition of contemporaneous work. The review identifies the conflicts and uses the call and author guide for submission and public discussion dates.",
+    "A single reviewer pass was requested. The skill's separate second blind model pass and merge were unavailable for this run.",
+    "Web counts include each submitted search string and explicit URL request in order, including failed requests. Automatic redirects were part of their initiating requests. Search-result excerpts were the only prior-art evidence available for works whose pages were not fetched."
+  ]
+}

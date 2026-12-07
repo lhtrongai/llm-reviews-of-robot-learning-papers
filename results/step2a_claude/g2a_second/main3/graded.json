@@ -1,0 +1,1337 @@
+{
+ "notes": "Top-3 = each review's own 'Top 3 complaints' section; bundled W-items (e.g. 'W2+W3') all count as top3 items. X1 top3 cites W5 only for test-set tuning, so I7 not credited in top3. X4 top3 = W4, W2(+W5), W1+W3. Partial matches for sim-only items (I3) because real issue also names disturbances/contact/energy/long-horizon. Human baseline: rotate over R1-R3.",
+ "per_issue": {
+  "X1": {
+   "I1": {
+    "top3": {
+     "item": "W1",
+     "level": "yes",
+     "score": 1
+    },
+    "full": {
+     "item": "W1",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I2": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I3": {
+    "top3": {
+     "item": "W6",
+     "level": "partial",
+     "score": 0.5
+    },
+    "full": {
+     "item": "W6",
+     "level": "partial",
+     "score": 0.5
+    }
+   },
+   "I4": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I5": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I6": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": "W7",
+     "level": "partial",
+     "score": 0.5
+    }
+   },
+   "I7": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": "W5",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I8": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I9": {
+    "top3": {
+     "item": "W3",
+     "level": "partial",
+     "score": 0.5
+    },
+    "full": {
+     "item": "W3",
+     "level": "partial",
+     "score": 0.5
+    }
+   },
+   "I10": {
+    "top3": {
+     "item": "W2",
+     "level": "yes",
+     "score": 1
+    },
+    "full": {
+     "item": "W2",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I11": {
+    "top3": {
+     "item": "W1",
+     "level": "yes",
+     "score": 1
+    },
+    "full": {
+     "item": "W1",
+     "level": "yes",
+     "score": 1
+    }
+   }
+  },
+  "X2": {
+   "I1": {
+    "top3": {
+     "item": "W3",
+     "level": "yes",
+     "score": 1
+    },
+    "full": {
+     "item": "W3",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I2": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I3": {
+    "top3": {
+     "item": "W4",
+     "level": "partial",
+     "score": 0.5
+    },
+    "full": {
+     "item": "W4",
+     "level": "partial",
+     "score": 0.5
+    }
+   },
+   "I4": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I5": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I6": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": "W9",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I7": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": "W6",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I8": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I9": {
+    "top3": {
+     "item": "W1",
+     "level": "partial",
+     "score": 0.5
+    },
+    "full": {
+     "item": "W5",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I10": {
+    "top3": {
+     "item": "W2",
+     "level": "yes",
+     "score": 1
+    },
+    "full": {
+     "item": "W2",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I11": {
+    "top3": {
+     "item": "W3",
+     "level": "partial",
+     "score": 0.5
+    },
+    "full": {
+     "item": "W3",
+     "level": "partial",
+     "score": 0.5
+    }
+   }
+  },
+  "X3": {
+   "I1": {
+    "top3": {
+     "item": "W4",
+     "level": "yes",
+     "score": 1
+    },
+    "full": {
+     "item": "W4",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I2": {
+    "top3": {
+     "item": "W3",
+     "level": "partial",
+     "score": 0.5
+    },
+    "full": {
+     "item": "W3",
+     "level": "partial",
+     "score": 0.5
+    }
+   },
+   "I3": {
+    "top3": {
+     "item": "W6",
+     "level": "partial",
+     "score": 0.5
+    },
+    "full": {
+     "item": "W6",
+     "level": "partial",
+     "score": 0.5
+    }
+   },
+   "I4": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I5": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I6": {
+    "top3": {
+     "item": "W1",
+     "level": "partial",
+     "score": 0.5
+    },
+    "full": {
+     "item": "W1",
+     "level": "partial",
+     "score": 0.5
+    }
+   },
+   "I7": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": "W8",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I8": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I9": {
+    "top3": {
+     "item": "W2",
+     "level": "yes",
+     "score": 1
+    },
+    "full": {
+     "item": "W2",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I10": {
+    "top3": {
+     "item": "W3",
+     "level": "yes",
+     "score": 1
+    },
+    "full": {
+     "item": "W3",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I11": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   }
+  },
+  "X4": {
+   "I1": {
+    "top3": {
+     "item": "W1",
+     "level": "yes",
+     "score": 1
+    },
+    "full": {
+     "item": "W1",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I2": {
+    "top3": {
+     "item": "W2",
+     "level": "partial",
+     "score": 0.5
+    },
+    "full": {
+     "item": "W2",
+     "level": "partial",
+     "score": 0.5
+    }
+   },
+   "I3": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": "W6",
+     "level": "partial",
+     "score": 0.5
+    }
+   },
+   "I4": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I5": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I6": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I7": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": "W8",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I8": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I9": {
+    "top3": {
+     "item": "W3",
+     "level": "yes",
+     "score": 1
+    },
+    "full": {
+     "item": "W3",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I10": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": "W9",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I11": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   }
+  },
+  "X5": {
+   "I1": {
+    "top3": {
+     "item": "W2",
+     "level": "yes",
+     "score": 1
+    },
+    "full": {
+     "item": "W2",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I2": {
+    "top3": {
+     "item": "W3",
+     "level": "partial",
+     "score": 0.5
+    },
+    "full": {
+     "item": "W3",
+     "level": "partial",
+     "score": 0.5
+    }
+   },
+   "I3": {
+    "top3": {
+     "item": "W4",
+     "level": "partial",
+     "score": 0.5
+    },
+    "full": {
+     "item": "W4",
+     "level": "partial",
+     "score": 0.5
+    }
+   },
+   "I4": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I5": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I6": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": "W7",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I7": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": "W9",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I8": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    }
+   },
+   "I9": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": "W8",
+     "level": "partial",
+     "score": 0.5
+    }
+   },
+   "I10": {
+    "top3": {
+     "item": null,
+     "level": "no",
+     "score": 0
+    },
+    "full": {
+     "item": "W5",
+     "level": "yes",
+     "score": 1
+    }
+   },
+   "I11": {
+    "top3": {
+     "item": "W2",
+     "level": "partial",
+     "score": 0.5
+    },
+    "full": {
+     "item": "W2",
+     "level": "partial",
+     "score": 0.5
+    }
+   }
+  }
+ },
+ "per_ai_item": {
+  "X1": [
+   {
+    "item": "W1",
+    "in_top3": true,
+    "matched_issues": {
+     "I1": "yes",
+     "I11": "yes"
+    },
+    "text": "DPO not isolated from SFT term; SFT-only, DPO-only, best-of-M, continued training same steps"
+   },
+   {
+    "item": "W2",
+    "in_top3": true,
+    "matched_issues": {
+     "I10": "yes"
+    },
+    "text": "Executability metrics coupled to reward; rewards easy/less dynamic motion, fidelity unmeasured"
+   },
+   {
+    "item": "W3",
+    "in_top3": true,
+    "matched_issues": {
+     "I9": "partial"
+    },
+    "text": "Novelty incremental; fix asks human-space DPO + GMR variant"
+   },
+   {
+    "item": "W4",
+    "in_top3": true,
+    "matched_issues": "none",
+    "text": "Baseline construction/fairness"
+   },
+   {
+    "item": "W5",
+    "in_top3": true,
+    "matched_issues": {
+     "I7": "yes"
+    },
+    "text": "Design choices tuned on test; test sets filtered, report how many removed (top3 text only cites the tuning part)"
+   },
+   {
+    "item": "W6",
+    "in_top3": true,
+    "matched_issues": {
+     "I3": "partial"
+    },
+    "text": "Real-world claims qualitative, sim-only quantitative"
+   },
+   {
+    "item": "W7",
+    "in_top3": false,
+    "matched_issues": {
+     "I9": "partial",
+     "I6": "partial"
+    },
+    "text": "Why direct generation beats pipeline not ablated; no failure-mode breakdown"
+   },
+   {
+    "item": "W8",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "No uncertainty/seeds"
+   },
+   {
+    "item": "W9",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Clarity/reproducibility"
+   },
+   {
+    "item": "W10",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Human study design"
+   }
+  ],
+  "X2": [
+   {
+    "item": "W1",
+    "in_top3": true,
+    "matched_issues": {
+     "I9": "partial"
+    },
+    "text": "Incremental over named work; fix: same generator in SMPL space + GMR + DPO"
+   },
+   {
+    "item": "W2",
+    "in_top3": true,
+    "matched_issues": {
+     "I10": "yes"
+    },
+    "text": "Metric = reward; fidelity not measured; drift to easy-to-track motion"
+   },
+   {
+    "item": "W3",
+    "in_top3": true,
+    "matched_issues": {
+     "I1": "yes",
+     "I11": "partial"
+    },
+    "text": "Gain not attributed: SFT-only, DPO-only, best-of-128; extra 28k steps confound"
+   },
+   {
+    "item": "W4",
+    "in_top3": true,
+    "matched_issues": {
+     "I3": "partial"
+    },
+    "text": "Real-world/teleop qualitative; sim-only"
+   },
+   {
+    "item": "W5",
+    "in_top3": false,
+    "matched_issues": {
+     "I9": "yes"
+    },
+    "text": "Bypass-retargeting premise untested; GMR still in data/eval"
+   },
+   {
+    "item": "W6",
+    "in_top3": false,
+    "matched_issues": {
+     "I7": "yes"
+    },
+    "text": "Test-set tuning; filtered benchmarks, report how many removed"
+   },
+   {
+    "item": "W7",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Baseline handicaps"
+   },
+   {
+    "item": "W8",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "No seeds/CIs"
+   },
+   {
+    "item": "W9",
+    "in_top3": false,
+    "matched_issues": {
+     "I6": "yes"
+    },
+    "text": "No failure-mode analysis"
+   },
+   {
+    "item": "W10",
+    "in_top3": false,
+    "matched_issues": {
+     "I7": "partial"
+    },
+    "text": "Reproducibility incl. sequence counts after filtering"
+   }
+  ],
+  "X3": [
+   {
+    "item": "W1",
+    "in_top3": true,
+    "matched_issues": {
+     "I6": "partial"
+    },
+    "text": "Incremental; fix includes failure-mode breakdown on video-only"
+   },
+   {
+    "item": "W2",
+    "in_top3": true,
+    "matched_issues": {
+     "I9": "yes"
+    },
+    "text": "Bypass claim not isolated; same-network SMPL-X + GMR control missing"
+   },
+   {
+    "item": "W3",
+    "in_top3": true,
+    "matched_issues": {
+     "I10": "yes",
+     "I2": "partial"
+    },
+    "text": "Same tracker scores and rewards; tamer references, fidelity unmeasured; held-out tracker check partial"
+   },
+   {
+    "item": "W4",
+    "in_top3": true,
+    "matched_issues": {
+     "I1": "yes"
+    },
+    "text": "SFT-only vs DPO-only vs both missing; best-of-N"
+   },
+   {
+    "item": "W5",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Video-only test in-domain; tuning on test"
+   },
+   {
+    "item": "W6",
+    "in_top3": true,
+    "matched_issues": {
+     "I3": "partial",
+     "I2": "partial"
+    },
+    "text": "Sim-only, one robot, one tracker family; hardware qualitative"
+   },
+   {
+    "item": "W7",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "No uncertainty"
+   },
+   {
+    "item": "W8",
+    "in_top3": false,
+    "matched_issues": {
+     "I7": "yes"
+    },
+    "text": "GT/test sets filtered; retained counts not reported"
+   },
+   {
+    "item": "W9",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Reporting inconsistencies"
+   },
+   {
+    "item": "W10",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Limitations/repro"
+   }
+  ],
+  "X4": [
+   {
+    "item": "W1",
+    "in_top3": true,
+    "matched_issues": {
+     "I1": "yes"
+    },
+    "text": "DPO vs filtered SFT; SFT-only, DPO-only, best-of-M"
+   },
+   {
+    "item": "W2",
+    "in_top3": true,
+    "matched_issues": {
+     "I2": "partial"
+    },
+    "text": "Circular eval with same tracker; cross-tracker only for own generator"
+   },
+   {
+    "item": "W3",
+    "in_top3": true,
+    "matched_issues": {
+     "I9": "yes"
+    },
+    "text": "Bypass overstated; same architecture predicting SMPL + GMR with/without DPO"
+   },
+   {
+    "item": "W4",
+    "in_top3": true,
+    "matched_issues": "none",
+    "text": "Novelty moderate"
+   },
+   {
+    "item": "W5",
+    "in_top3": true,
+    "matched_issues": "none",
+    "text": "Test-set tuning, opaque figures"
+   },
+   {
+    "item": "W6",
+    "in_top3": false,
+    "matched_issues": {
+     "I3": "partial"
+    },
+    "text": "Real-world claims qualitative"
+   },
+   {
+    "item": "W7",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Baseline adaptation"
+   },
+   {
+    "item": "W8",
+    "in_top3": false,
+    "matched_issues": {
+     "I7": "yes"
+    },
+    "text": "Test filtering; report sequences removed"
+   },
+   {
+    "item": "W9",
+    "in_top3": false,
+    "matched_issues": {
+     "I10": "yes"
+    },
+    "text": "Fidelity vs executability trade-off"
+   },
+   {
+    "item": "W10",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Online generator details"
+   },
+   {
+    "item": "W11",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Simulator details"
+   },
+   {
+    "item": "W12",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Scaling thin"
+   },
+   {
+    "item": "W13",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Related work"
+   },
+   {
+    "item": "W14",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Presentation"
+   }
+  ],
+  "X5": [
+   {
+    "item": "W1",
+    "in_top3": true,
+    "matched_issues": "none",
+    "text": "Incremental over RLPF/PhysMoDPO"
+   },
+   {
+    "item": "W2",
+    "in_top3": true,
+    "matched_issues": {
+     "I1": "yes",
+     "I11": "partial"
+    },
+    "text": "SFT-only, random pairs, best-of-M missing; extra 28k steps confound"
+   },
+   {
+    "item": "W3",
+    "in_top3": true,
+    "matched_issues": {
+     "I2": "partial"
+    },
+    "text": "Eval overlaps tuning; metrics are rewards; unseen-tracker evaluator requested"
+   },
+   {
+    "item": "W4",
+    "in_top3": true,
+    "matched_issues": {
+     "I3": "partial",
+     "I2": "partial"
+    },
+    "text": "Sim-only, one robot, authors' tracker; hardware qualitative"
+   },
+   {
+    "item": "W5",
+    "in_top3": false,
+    "matched_issues": {
+     "I10": "yes"
+    },
+    "text": "Fidelity vs executability trade-off not measured"
+   },
+   {
+    "item": "W6",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Statistics"
+   },
+   {
+    "item": "W7",
+    "in_top3": false,
+    "matched_issues": {
+     "I6": "yes"
+    },
+    "text": "No failure-mode analysis of remaining failures"
+   },
+   {
+    "item": "W8",
+    "in_top3": false,
+    "matched_issues": {
+     "I9": "partial"
+    },
+    "text": "Missing NMR/PHUMA retargeting comparisons"
+   },
+   {
+    "item": "W9",
+    "in_top3": false,
+    "matched_issues": {
+     "I7": "yes"
+    },
+    "text": "Filtered test sets; report share removed"
+   },
+   {
+    "item": "W10",
+    "in_top3": false,
+    "matched_issues": "none",
+    "text": "Repro/clarity"
+   }
+  ]
+ },
+ "metrics": {
+  "X1": {
+   "n_ai_weaknesses": 10,
+   "top3_recall": 0.364,
+   "top3_recall_consensus": 1.0,
+   "full_recall": 0.5,
+   "full_recall_consensus": 1.0,
+   "full_recall_weighted_by_n_reviewers": 0.542,
+   "precision": 0.45,
+   "sensitivity": {
+    "partial=0": {
+     "top3_recall": 0.273,
+     "full_recall": 0.364,
+     "precision": 0.3
+    },
+    "partial=1": {
+     "top3_recall": 0.455,
+     "full_recall": 0.636,
+     "precision": 0.6
+    }
+   },
+   "vs_human_targets_rotated": {
+    "top3_recall": {
+     "R1": 0.833,
+     "R2": 0.35,
+     "R3": 0.3,
+     "mean": 0.494
+    },
+    "full_recall": {
+     "R1": 0.833,
+     "R2": 0.5,
+     "R3": 0.45,
+     "mean": 0.594
+    },
+    "precision": {
+     "R1": 0.3,
+     "R2": 0.4,
+     "R3": 0.45,
+     "mean": 0.383
+    }
+   }
+  },
+  "X2": {
+   "n_ai_weaknesses": 10,
+   "top3_recall": 0.318,
+   "top3_recall_consensus": 1.0,
+   "full_recall": 0.545,
+   "full_recall_consensus": 1.0,
+   "full_recall_weighted_by_n_reviewers": 0.583,
+   "precision": 0.65,
+   "sensitivity": {
+    "partial=0": {
+     "top3_recall": 0.182,
+     "full_recall": 0.455,
+     "precision": 0.5
+    },
+    "partial=1": {
+     "top3_recall": 0.455,
+     "full_recall": 0.636,
+     "precision": 0.8
+    }
+   },
+   "vs_human_targets_rotated": {
+    "top3_recall": {
+     "R1": 0.667,
+     "R2": 0.3,
+     "R3": 0.3,
+     "mean": 0.422
+    },
+    "full_recall": {
+     "R1": 0.833,
+     "R2": 0.5,
+     "R3": 0.55,
+     "mean": 0.628
+    },
+    "precision": {
+     "R1": 0.3,
+     "R2": 0.5,
+     "R3": 0.65,
+     "mean": 0.483
+    }
+   }
+  },
+  "X3": {
+   "n_ai_weaknesses": 10,
+   "top3_recall": 0.409,
+   "top3_recall_consensus": 1.0,
+   "full_recall": 0.5,
+   "full_recall_consensus": 1.0,
+   "full_recall_weighted_by_n_reviewers": 0.542,
+   "precision": 0.5,
+   "sensitivity": {
+    "partial=0": {
+     "top3_recall": 0.273,
+     "full_recall": 0.364,
+     "precision": 0.4
+    },
+    "partial=1": {
+     "top3_recall": 0.545,
+     "full_recall": 0.636,
+     "precision": 0.6
+    }
+   },
+   "vs_human_targets_rotated": {
+    "top3_recall": {
+     "R1": 0.667,
+     "R2": 0.35,
+     "R3": 0.45,
+     "mean": 0.489
+    },
+    "full_recall": {
+     "R1": 0.667,
+     "R2": 0.45,
+     "R3": 0.55,
+     "mean": 0.556
+    },
+    "precision": {
+     "R1": 0.2,
+     "R2": 0.4,
+     "R3": 0.5,
+     "mean": 0.367
+    }
+   }
+  },
+  "X4": {
+   "n_ai_weaknesses": 14,
+   "top3_recall": 0.227,
+   "top3_recall_consensus": 0.0,
+   "full_recall": 0.455,
+   "full_recall_consensus": 1.0,
+   "full_recall_weighted_by_n_reviewers": 0.5,
+   "precision": 0.357,
+   "sensitivity": {
+    "partial=0": {
+     "top3_recall": 0.182,
+     "full_recall": 0.364,
+     "precision": 0.286
+    },
+    "partial=1": {
+     "top3_recall": 0.273,
+     "full_recall": 0.545,
+     "precision": 0.429
+    }
+   },
+   "vs_human_targets_rotated": {
+    "top3_recall": {
+     "R1": 0.333,
+     "R2": 0.15,
+     "R3": 0.25,
+     "mean": 0.244
+    },
+    "full_recall": {
+     "R1": 0.667,
+     "R2": 0.4,
+     "R3": 0.5,
+     "mean": 0.522
+    },
+    "precision": {
+     "R1": 0.143,
+     "R2": 0.286,
+     "R3": 0.357,
+     "mean": 0.262
+    }
+   }
+  },
+  "X5": {
+   "n_ai_weaknesses": 10,
+   "top3_recall": 0.227,
+   "top3_recall_consensus": 0.0,
+   "full_recall": 0.545,
+   "full_recall_consensus": 1.0,
+   "full_recall_weighted_by_n_reviewers": 0.583,
+   "precision": 0.55,
+   "sensitivity": {
+    "partial=0": {
+     "top3_recall": 0.091,
+     "full_recall": 0.364,
+     "precision": 0.4
+    },
+    "partial=1": {
+     "top3_recall": 0.364,
+     "full_recall": 0.727,
+     "precision": 0.7
+    }
+   },
+   "vs_human_targets_rotated": {
+    "top3_recall": {
+     "R1": 0.167,
+     "R2": 0.25,
+     "R3": 0.2,
+     "mean": 0.206
+    },
+    "full_recall": {
+     "R1": 0.667,
+     "R2": 0.55,
+     "R3": 0.55,
+     "mean": 0.589
+    },
+    "precision": {
+     "R1": 0.2,
+     "R2": 0.5,
+     "R3": 0.55,
+     "mean": 0.417
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "targets": {
+   "R1": [
+    "I9",
+    "I10",
+    "I11"
+   ],
+   "R2": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8",
+    "I10",
+    "I11"
+   ],
+   "R3": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "I10"
+   ]
+  },
+  "recall_top3_and_full": {
+   "R1": 0.0,
+   "R2": 0.1,
+   "R3": 0.1
+  },
+  "recall_mean": 0.067,
+  "precision": {
+   "R1": 0.0,
+   "R2": 0.5,
+   "R3": 0.5
+  },
+  "precision_mean": 0.333,
+  "note": "Rk's own list scored against issues raised by the other reviewers; only I10 is shared (R2/R3). Own top3 = own list (<=3 items) so top3 = full."
+ }
+}

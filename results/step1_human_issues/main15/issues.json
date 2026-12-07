@@ -1,0 +1,125 @@
+{
+  "issues": [
+    {
+      "id": "I1",
+      "issue": "The paper does not compare against complete training implementations of closely related outcome-guidance methods, only their guidance rules applied to CALM checkpoints, so training and inference contributions are not separated.",
+      "group": "(b) Baselines, controls and ablations",
+      "kind": "The closest current method or benchmark is missing",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Have you compared CALM with complete training implementations of closely related outcome-guidance methods"
+    },
+    {
+      "id": "I2",
+      "issue": "The failure audit depends on manual, task-specific procedure-completion rules, task events and tolerances (excluding 20 of 152 raw failures), so its effort and applicability to tasks without a fixed procedure are unclear.",
+      "group": "(a) Scope, insight and practical value",
+      "kind": "Does not scale",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "leaving its applicability to tasks without a fixed procedure unclear"
+    },
+    {
+      "id": "I3",
+      "issue": "The paper does not show that the audit can predict before training whether a new task or failure pool will benefit from CALM, since part of the alignment condition is only diagnosable after training.",
+      "group": "(a) Scope, insight and practical value",
+      "kind": "\"So what\"",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "does not establish whether it can reliably predict before training when CALM will help"
+    },
+    {
+      "id": "I4",
+      "issue": "Results appear to come from single training runs with a fixed set of ten failures per task, so robustness to training seeds and failure-subset selection is not established.",
+      "group": "(c) Statistics",
+      "kind": "Single run, no seeds, no intervals, too few trials for the claimed difference",
+      "reviewers": [
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "no reported variation across training seeds or alternative failure subsets"
+    },
+    {
+      "id": "I5",
+      "issue": "Contrast-energy measurements and trajectory examples do not directly show how guidance changes actions over the course of execution.",
+      "group": "(a) Scope, insight and practical value",
+      "kind": "Shows the effect without explaining the mechanism",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "do not directly show how guidance changes actions throughout execution"
+    },
+    {
+      "id": "I6",
+      "issue": "The claim that gains disappear when the scaffold ratio exceeds one overreaches Proposition 2, which gives only a sufficient condition with no converse and no closed-loop success guarantee.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "Claim true by definition, or evidence of the wrong kind",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "The claim that gains disappear when the scaffold ratio exceeds one goes beyond Proposition 2."
+    },
+    {
+      "id": "I7",
+      "issue": "The contamination experiment compares contaminated CALM against the clean checkpoint's attraction-only result, while contamination also changes the attraction field, so it does not isolate whether repulsion stops helping.",
+      "group": "(g) Measurement design and validity",
+      "kind": "Two factors changed at once",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "The contamination experiment also changes more than the quality of repulsion"
+    }
+  ],
+  "per_reviewer": {
+    "R1": [
+      "I1",
+      "I2",
+      "I3"
+    ],
+    "R2": [
+      "I2",
+      "I3",
+      "I4",
+      "I5"
+    ],
+    "R3": [
+      "I6",
+      "I7",
+      "I4"
+    ]
+  },
+  "n_reviews": 3,
+  "ratings": {
+    "R1": {
+      "rating": 3,
+      "confidence": 2
+    },
+    "R2": {
+      "rating": 3,
+      "confidence": 2
+    },
+    "R3": {
+      "rating": 3,
+      "confidence": 3
+    }
+  },
+  "notes": "R1 lists critical_weaknesses as 'None'; its two issues (I1, I2/I3) come from questions, so I1 is minor; I2 and I3 are major via R2's critical weakness 1. Issues in R2 and R3 critical_weaknesses are coded major; question-only issues minor. All three reviewers rate 3, so severity is based on the critical_weaknesses field rather than score. I1: R3 reports a full DIPOLE-style training reproduction (66.1%) exists, which may partly answer R1. I2 merges R1's manual-effort question with R2's applicability concern and the 20-of-152 exclusion; that exclusion could alternatively be coded (g) exclusion rules chosen by hand. I2/I3 were split from the same R2 paragraph and R1 question (scalability/applicability vs. predictive value). I4 merges R2 weakness 2 with R3 weakness 2 and question 2; R3 question 1 is folded into I7. R2's summary and R1's summary contain no criticism. No new kind outside the catalog was needed."
+}

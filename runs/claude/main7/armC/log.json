@@ -1,0 +1,23 @@
+{
+  "searches": [
+    "ICLR 2026 review rating scale 0 2 4 6 8 10 confidence",
+    "on-policy distillation flow-matching vision-language-action policy teacher student velocity",
+    "distilling RL fine-tuned diffusion policy into student DAgger relabel actions robot manipulation",
+    "ICLR 2027 paper submission deadline dates"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/pdf/2610.21522",
+    "https://arxiv.org/pdf/2610.02832",
+    "https://arxiv.org/abs/2510.25889",
+    "https://arxiv.org/html/2605.08063",
+    "https://www.iclr.cc/Conferences/2027/Dates",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://papercopilot.com/statistics/iclr-statistics/iclr-2026-statistics/"
+  ],
+  "n_searches": 4,
+  "n_fetches": 9,
+  "context_check": "No - the system context holds only generic environment/tool configuration (skills, MCP tool listings, working directory) and a session identifier for commit attribution, with no information about the author, a project, or this study.",
+  "notes": "Figures were missing from the extracted paper text, so figure content could not be checked. The ICLR 2027 numeric rating scale was not found on the public reviewer-guideline, call-for-papers, or author-guideline pages; I assumed the ICLR 2025/2026 0/2/4/6/8/10 scale. The arXiv abs page for pi-RL (2510.25889) did not contain the benchmark numbers I wanted, so the teacher success rates could not be checked against the source. Two fetched arXiv papers (2610.*) postdate the 25 Sept 2026 deadline; I treated them as concurrent work and did not count them against the paper."
+}

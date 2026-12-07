@@ -1,0 +1,1775 @@
+{
+ "paper": "main8",
+ "rubric": "RUBRIC.md",
+ "conventions": {
+  "partial_value": 0.5,
+  "top3_inheritance": "Each review states its Top 3 as bundles of named weaknesses (e.g. \"W1 + W2\"); a Top-3 item inherits the matches of the weaknesses it cites.",
+  "consensus": "n_reviewers >= 2 in issues.json: I1, I2, I3, I7, I8",
+  "human_baseline": "Targets for Rk = union of issues raised by the other reviewers. Rk items are its issue ids (top3 = first three in per_reviewer). Rk item vs target: same id = yes; related pairs I9~I2, I9~I3, I10~I6, I7~I8 = partial. Human precision computed against the targets (own issues not raised by others count as unmatched)."
+ },
+ "reviews": {
+  "X1": {
+   "top3_note": "Explicit Top 3 (section 4); each Top-3 item bundles named weaknesses, so it inherits their matches.",
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Inherits W1 fix (c) per-loss ablation"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Per-loss ablation of Eq. A.5 appears only as fix (c) of a privileged-supervision item"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Incremental over Humplik et al."
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Incremental over Humplik et al."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Privileged goal/label supervision"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same privileged goal/task-label supervision baselines lack"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "AMAGO-2 256-step context"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Names AMAGO-2 256-step context vs 750-step trial"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses this"
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Propositions restate textbook identities"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "No sweep over K"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same unjustified K=97, no sweep over K"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Shared-trunk failure framed as optimization, not confound"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Questions the shared-encoder ablation as evidence for separation, but via optimization failure, not the sharing/context-length confound"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Gradient isolation brings no benefit"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Gradient-isolation contribution conflicts with its null result"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Humplik et al. not a baseline"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Says Humplik et al. is not a baseline and asks for a label-matched Humplik belief-network baseline"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Window area via K sweep only"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Window-length area, but asks a K sweep, not environments needing long-term physical-state memory"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses this"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "No quantitative evidence of state/task specialization"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "No standard ML10 test tasks"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Standard ML10 test families never evaluated"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Three seeds"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Three seeds, asks 5+ seeds and CIs"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses this"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Success never reported per episode index"
+     }
+    }
+   },
+   "items": {
+    "T1": {
+     "list": "top3",
+     "text": "Unfair comparison: privileged supervision and under-configured baselines (W1+W2)",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Privileged goal/label supervision"
+      },
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "AMAGO-2 256-step context"
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Humplik et al. not a baseline"
+      },
+      {
+       "issue": "I1",
+       "level": "partial",
+       "reason": "Inherits W1 fix (c) per-loss ablation"
+      }
+     ]
+    },
+    "T2": {
+     "list": "top3",
+     "text": "Narrow non-standard evaluation with three seeds (W6, W7)",
+     "matches": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "No standard ML10 test tasks"
+      },
+      {
+       "issue": "I13",
+       "level": "yes",
+       "reason": "Three seeds"
+      }
+     ]
+    },
+    "T3": {
+     "list": "top3",
+     "text": "Limited novelty; ablations do not isolate principle (W8+W3/W4)",
+     "matches": [
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "Incremental over Humplik et al."
+      },
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "No sweep over K"
+      },
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "Gradient isolation brings no benefit"
+      },
+      {
+       "issue": "I7",
+       "level": "partial",
+       "reason": "Shared-trunk failure framed as optimization, not confound"
+      },
+      {
+       "issue": "I10",
+       "level": "partial",
+       "reason": "Window area via K sweep only"
+      }
+     ]
+    },
+    "W1": {
+     "list": "full",
+     "text": "Privileged supervision (goal coords, labels, per-family normalization) makes comparison unfair; Humplik not a baseline; fix incl. per-loss ablation",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Same privileged goal/task-label supervision baselines lack"
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Says Humplik et al. is not a baseline and asks for a label-matched Humplik belief-network baseline"
+      },
+      {
+       "issue": "I1",
+       "level": "partial",
+       "reason": "Per-loss ablation of Eq. A.5 appears only as fix (c) of a privileged-supervision item"
+      }
+     ]
+    },
+    "W2": {
+     "list": "full",
+     "text": "Baseline configuration/strength questionable; AMAGO-2 256-step context; under-tuned baselines",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Names AMAGO-2 256-step context vs 750-step trial"
+      }
+     ]
+    },
+    "W3": {
+     "list": "full",
+     "text": "Shared-trunk and backbone ablations suggest fragile optimization, not a general principle",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "partial",
+       "reason": "Questions the shared-encoder ablation as evidence for separation, but via optimization failure, not the sharing/context-length confound"
+      }
+     ]
+    },
+    "W4": {
+     "list": "full",
+     "text": "Control window K=97 not justified or swept",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Same unjustified K=97, no sweep over K"
+      },
+      {
+       "issue": "I10",
+       "level": "partial",
+       "reason": "Window-length area, but asks a K sweep, not environments needing long-term physical-state memory"
+      }
+     ]
+    },
+    "W5": {
+     "list": "full",
+     "text": "No evidence cross-episode task inference occurs; no per-episode success; weak intervention evidence",
+     "matches": [
+      {
+       "issue": "I14",
+       "level": "yes",
+       "reason": "Success never reported per episode index"
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "Questions whether b_t carries goal information; not specialization of both encoders directly"
+      },
+      {
+       "issue": "I12",
+       "level": "partial",
+       "reason": "Suggests sparse-reward experiments as part of fix"
+      }
+     ]
+    },
+    "W6": {
+     "list": "full",
+     "text": "Narrow non-standard evaluation; no ML10 test families; three seeds",
+     "matches": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "Standard ML10 test families never evaluated"
+      },
+      {
+       "issue": "I13",
+       "level": "yes",
+       "reason": "Three seeds, asks 5+ seeds and CIs"
+      }
+     ]
+    },
+    "W7": {
+     "list": "full",
+     "text": "STAC numbers inconsistent across tables",
+     "matches": "none"
+    },
+    "W8": {
+     "list": "full",
+     "text": "Limited novelty vs Humplik et al. and hierarchical transformers; contribution conflicts with gradient-isolation null result",
+     "matches": [
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "Incremental over Humplik et al."
+      },
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "Gradient-isolation contribution conflicts with its null result"
+      }
+     ]
+    },
+    "W9": {
+     "list": "full",
+     "text": "Representation analysis contradicts claims (kNN purity z_t ~ b_t); asks quantitative probes",
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "No quantitative evidence of state/task specialization"
+      }
+     ]
+    },
+    "W10": {
+     "list": "full",
+     "text": "Theory is standard (chain rule, conditional MI)",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Propositions restate textbook identities"
+      }
+     ]
+    },
+    "W11": {
+     "list": "full",
+     "text": "Percentage points vs percent",
+     "matches": "none"
+    },
+    "W12": {
+     "list": "full",
+     "text": "Overclaiming in Discussion, incl. gradient isolation complementing separation",
+     "matches": [
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "Gradient-isolation claim contradicts null result"
+      }
+     ]
+    },
+    "W13": {
+     "list": "full",
+     "text": "Compute cost and code release missing",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Compute relative to baselines not reported; budget area but not unequal context"
+      }
+     ]
+    },
+    "W14": {
+     "list": "full",
+     "text": "Unclear protocol details (split axis, stochastic eval, citation)",
+     "matches": "none"
+    }
+   },
+   "metrics": {
+    "n_weaknesses": 14,
+    "top3_items": 3,
+    "main": {
+     "top3_recall": 0.6786,
+     "top3_recall_consensus": 0.8,
+     "full_recall": 0.8929,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.881,
+     "precision": 0.7143
+    },
+    "sensitivity_partial0": {
+     "top3_recall": 0.5714,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.7857,
+     "full_recall_consensus": 0.6,
+     "full_recall_weighted": 0.7619,
+     "precision": 0.6429
+    },
+    "sensitivity_partial1": {
+     "top3_recall": 0.7857,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 1.0,
+     "precision": 0.7857
+    }
+   }
+  },
+  "X2": {
+   "top3_note": "Explicit Top 3 (section 5); Top-3 items inherit matches of the weaknesses they cite.",
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "No ablation of five task losses"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "None of the five task-loss terms is ablated"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses this"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Incremental over Humplik"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Privileged labels"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "STAC alone gets privileged labels"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "AMAGO-2 256-step context"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "AMAGO-2 256-step context in 750-step trials"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses this"
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Propositions restate standard facts"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "No K sweep"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "K tested at only two values, hand-set"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Inherits W4 sharing-vs-mask separation"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Asks shared trunk with separate masks to separate sharing from the mask"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses this"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Gradient-isolation claim contradicted by results"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Inherits W1 Humplik-style agent fix"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "No matched comparison with Humplik et al."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Window area via sweep only"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Window area via sweep, not long-memory environments"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses this"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "kNN purity identical; asks probes of z_t vs b_t"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "No ML10 test families"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "ML10 test families never used"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses this"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "Three seeds, asks five"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses this"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "Probes over t across episodes; not per-episode success"
+     }
+    }
+   },
+   "items": {
+    "T1": {
+     "list": "top3",
+     "text": "Unfair/confounded comparison (W1)",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Privileged labels"
+      },
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "AMAGO-2 256-step context"
+      },
+      {
+       "issue": "I9",
+       "level": "partial",
+       "reason": "Inherits W1 Humplik-style agent fix"
+      }
+     ]
+    },
+    "T2": {
+     "list": "top3",
+     "text": "One benchmark, narrow generalization (W2)",
+     "matches": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "No ML10 test families"
+      }
+     ]
+    },
+    "T3": {
+     "list": "top3",
+     "text": "Components not isolated, mechanism unexplained (W3+W4)",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "No ablation of five task losses"
+      },
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "No K sweep"
+      },
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Inherits W4 sharing-vs-mask separation"
+      },
+      {
+       "issue": "I10",
+       "level": "partial",
+       "reason": "Window area via sweep only"
+      }
+     ]
+    },
+    "W1": {
+     "list": "full",
+     "text": "Headline comparison confounds architecture with privileged supervision, PPO vs SAC, AMAGO-2 256 context",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "STAC alone gets privileged labels"
+      },
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "AMAGO-2 256-step context in 750-step trials"
+      },
+      {
+       "issue": "I9",
+       "level": "partial",
+       "reason": "Humplik-style agent only in fix (c)"
+      }
+     ]
+    },
+    "W2": {
+     "list": "full",
+     "text": "One benchmark, goal-only variation, no ML10 test families",
+     "matches": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "ML10 test families never used"
+      }
+     ]
+    },
+    "W3": {
+     "list": "full",
+     "text": "Components not isolated: no K sweep, no obs-only control, no task-loss ablation",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "None of the five task-loss terms is ablated"
+      },
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "K tested at only two values, hand-set"
+      },
+      {
+       "issue": "I10",
+       "level": "partial",
+       "reason": "Window area via sweep, not long-memory environments"
+      }
+     ]
+    },
+    "W4": {
+     "list": "full",
+     "text": "Mechanism of full-history failure not shown; ablations may be optimization failures; separate sharing from mask",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Asks shared trunk with separate masks to separate sharing from the mask"
+      }
+     ]
+    },
+    "W5": {
+     "list": "full",
+     "text": "Representation and intervention analyses do not measure what is claimed",
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "kNN purity identical; asks probes of z_t vs b_t"
+      },
+      {
+       "issue": "I14",
+       "level": "partial",
+       "reason": "Probes over t across episodes; not per-episode success"
+      }
+     ]
+    },
+    "W6": {
+     "list": "full",
+     "text": "Incremental over Humplik et al.; no matched comparison; positioning gaps",
+     "matches": [
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "Incremental over Humplik"
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "No matched comparison with Humplik et al."
+      },
+      {
+       "issue": "I8",
+       "level": "partial",
+       "reason": "Notes gradient blocking shows no benefit, as novelty point"
+      }
+     ]
+    },
+    "W7": {
+     "list": "full",
+     "text": "Three different values for STAC concat",
+     "matches": "none"
+    },
+    "W8": {
+     "list": "full",
+     "text": "Self-contradiction on gradient isolation; pp vs percent",
+     "matches": [
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "Gradient-isolation claim contradicted by results"
+      }
+     ]
+    },
+    "W9": {
+     "list": "full",
+     "text": "Thin statistics (3 seeds) and budget/compute reporting; weak baselines",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": "yes",
+       "reason": "Three seeds, asks five"
+      },
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Compute not reported; budget area only"
+      }
+     ]
+    },
+    "W10": {
+     "list": "full",
+     "text": "Reproducibility; propositions restate standard facts",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Propositions restate standard facts"
+      }
+     ]
+    }
+   },
+   "metrics": {
+    "n_weaknesses": 10,
+    "top3_items": 3,
+    "main": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.9286,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9524,
+     "precision": 0.9
+    },
+    "sensitivity_partial0": {
+     "top3_recall": 0.4286,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.8571,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9048,
+     "precision": 0.9
+    },
+    "sensitivity_partial1": {
+     "top3_recall": 0.5714,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 1.0,
+     "precision": 0.9
+    }
+   }
+  },
+  "X3": {
+   "top3_note": "Explicit Top 3 (section 5); Top-3 items inherit matches of the weaknesses they cite.",
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Inherits label-free STAC run"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Label-free STAC run removes some loss terms, not a per-component ablation"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Incremental over Humplik"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Incremental over Humplik et al."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Privileged supervision"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Privileged supervision no baseline receives"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Inherits W4 budget fairness"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Budget fairness, but RL backbone not context length"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses this"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "Textbook chain rule / DPI"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Single window size"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "No window sweep beyond 97 vs full"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Inherits W3 shared-trunk confound"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Shared-trunk result uninformative, notes the confound"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Gradient isolation shows no benefit"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "M-noIso no worse yet gradient isolation claimed"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Requests privileged-supervision baseline (Humplik-style in W1)"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Asks matched-supervision Humplik-style baseline, citing Humplik"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Window area via sweep only"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Window area via sweep only"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses this"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "kNN purity equal; no probes"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "No ML10 test tasks"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "ML10 test families not run"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "3 seeds"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Only 3 seeds"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses this"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "No per-episode success"
+     }
+    }
+   },
+   "items": {
+    "T1": {
+     "list": "top3",
+     "text": "Unfair comparison through privileged supervision (W1)",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Privileged supervision"
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Requests privileged-supervision baseline (Humplik-style in W1)"
+      },
+      {
+       "issue": "I1",
+       "level": "partial",
+       "reason": "Inherits label-free STAC run"
+      }
+     ]
+    },
+    "T2": {
+     "list": "top3",
+     "text": "Incremental over Humplik/HTrMRL, key ablation missing (W2+W3)",
+     "matches": [
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "Incremental over Humplik"
+      },
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Single window size"
+      },
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "Gradient isolation shows no benefit"
+      },
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Inherits W3 shared-trunk confound"
+      },
+      {
+       "issue": "I10",
+       "level": "partial",
+       "reason": "Window area via sweep only"
+      }
+     ]
+    },
+    "T3": {
+     "list": "top3",
+     "text": "Evidence too narrow, with weak baselines (W6+W4)",
+     "matches": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "No ML10 test tasks"
+      },
+      {
+       "issue": "I13",
+       "level": "yes",
+       "reason": "3 seeds"
+      },
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Inherits W4 budget fairness"
+      }
+     ]
+    },
+    "W1": {
+     "list": "full",
+     "text": "Headline gain confounded with privileged supervision; asks label-free STAC and Humplik-style matched baseline",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Privileged supervision no baseline receives"
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Asks matched-supervision Humplik-style baseline, citing Humplik"
+      },
+      {
+       "issue": "I1",
+       "level": "partial",
+       "reason": "Label-free STAC run removes some loss terms, not a per-component ablation"
+      }
+     ]
+    },
+    "W2": {
+     "list": "full",
+     "text": "Novelty incremental over Humplik et al. and HTrMRL",
+     "matches": [
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "Incremental over Humplik et al."
+      }
+     ]
+    },
+    "W3": {
+     "list": "full",
+     "text": "Ablations do not isolate principle: no K sweep, shared trunk broken/confounded, gradient isolation overclaimed",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "No window sweep beyond 97 vs full"
+      },
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Shared-trunk result uninformative, notes the confound"
+      },
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "M-noIso no worse yet gradient isolation claimed"
+      },
+      {
+       "issue": "I10",
+       "level": "partial",
+       "reason": "Window area via sweep only"
+      }
+     ]
+    },
+    "W4": {
+     "list": "full",
+     "text": "Baseline strength and budget fairness doubtful (PPO vs SAC, under-tuned)",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Budget fairness, but RL backbone not context length"
+      }
+     ]
+    },
+    "W5": {
+     "list": "full",
+     "text": "Mechanism not shown; kNN purity contradicts; no goal probes; no per-episode success",
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "kNN purity equal; no probes"
+      },
+      {
+       "issue": "I14",
+       "level": "yes",
+       "reason": "No per-episode success"
+      }
+     ]
+    },
+    "W6": {
+     "list": "full",
+     "text": "Narrow evidence: one benchmark, no ML10 test families, no dynamics tasks",
+     "matches": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "ML10 test families not run"
+      }
+     ]
+    },
+    "W7": {
+     "list": "full",
+     "text": "Thin statistics, 3 seeds",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": "yes",
+       "reason": "Only 3 seeds"
+      }
+     ]
+    },
+    "W8": {
+     "list": "full",
+     "text": "Inconsistent numbers and pp units",
+     "matches": "none"
+    },
+    "W9": {
+     "list": "full",
+     "text": "Theory section adds little",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Textbook chain rule / DPI"
+      }
+     ]
+    },
+    "W10": {
+     "list": "full",
+     "text": "Reproducibility and compute details missing",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Compute bears on equal-budget claim; not context length"
+      }
+     ]
+    }
+   },
+   "metrics": {
+    "n_weaknesses": 10,
+    "top3_items": 3,
+    "main": {
+     "top3_recall": 0.6786,
+     "top3_recall_consensus": 0.9,
+     "full_recall": 0.8929,
+     "full_recall_consensus": 0.9,
+     "full_recall_weighted": 0.9048,
+     "precision": 0.8
+    },
+    "sensitivity_partial0": {
+     "top3_recall": 0.5714,
+     "top3_recall_consensus": 0.8,
+     "full_recall": 0.7857,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.8095,
+     "precision": 0.7
+    },
+    "sensitivity_partial1": {
+     "top3_recall": 0.7857,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 1.0,
+     "precision": 0.9
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14"
+    ],
+    "own_top3": [
+     "I1",
+     "I2",
+     "I3"
+    ],
+    "own_full": [
+     "I1",
+     "I2",
+     "I3"
+    ],
+    "main": {
+     "human": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.25,
+      "full_recall_consensus": 0.6,
+      "full_recall_weighted": 0.4048,
+      "precision": 1.0
+     },
+     "X1": {
+      "top3_recall": 0.6786,
+      "top3_recall_consensus": 0.8,
+      "full_recall": 0.8929,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.881,
+      "precision": 0.7143
+     },
+     "X2": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.9286,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.9524,
+      "precision": 0.9
+     },
+     "X3": {
+      "top3_recall": 0.6786,
+      "top3_recall_consensus": 0.9,
+      "full_recall": 0.8929,
+      "full_recall_consensus": 0.9,
+      "full_recall_weighted": 0.9048,
+      "precision": 0.8
+     }
+    },
+    "partial0": {
+     "human": {
+      "top3_recall": 0.2143,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.2143,
+      "full_recall_consensus": 0.6,
+      "full_recall_weighted": 0.381,
+      "precision": 1.0
+     },
+     "X1": {
+      "top3_recall": 0.5714,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.7857,
+      "full_recall_consensus": 0.6,
+      "full_recall_weighted": 0.7619,
+      "precision": 0.6429
+     },
+     "X2": {
+      "top3_recall": 0.4286,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.8571,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.9048,
+      "precision": 0.9
+     },
+     "X3": {
+      "top3_recall": 0.5714,
+      "top3_recall_consensus": 0.8,
+      "full_recall": 0.7857,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.8095,
+      "precision": 0.7
+     }
+    },
+    "partial1": {
+     "human": {
+      "top3_recall": 0.2857,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.2857,
+      "full_recall_consensus": 0.6,
+      "full_recall_weighted": 0.4286,
+      "precision": 1.0
+     },
+     "X1": {
+      "top3_recall": 0.7857,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.7857
+     },
+     "X2": {
+      "top3_recall": 0.5714,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.9
+     },
+     "X3": {
+      "top3_recall": 0.7857,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.9
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I7",
+     "I8"
+    ],
+    "own_top3": [
+     "I2",
+     "I3",
+     "I4"
+    ],
+    "own_full": [
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I1",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14"
+    ],
+    "main": {
+     "human": {
+      "top3_recall": 0.4,
+      "top3_recall_consensus": 0.4,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.3929
+     },
+     "X1": {
+      "top3_recall": 0.8,
+      "top3_recall_consensus": 0.8,
+      "full_recall": 0.8,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.8333,
+      "precision": 0.25
+     },
+     "X2": {
+      "top3_recall": 0.6,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.5
+     },
+     "X3": {
+      "top3_recall": 0.9,
+      "top3_recall_consensus": 0.9,
+      "full_recall": 0.9,
+      "full_recall_consensus": 0.9,
+      "full_recall_weighted": 0.9167,
+      "precision": 0.3
+     }
+    },
+    "partial0": {
+     "human": {
+      "top3_recall": 0.4,
+      "top3_recall_consensus": 0.4,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.3571
+     },
+     "X1": {
+      "top3_recall": 0.6,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.6,
+      "full_recall_consensus": 0.6,
+      "full_recall_weighted": 0.6667,
+      "precision": 0.2143
+     },
+     "X2": {
+      "top3_recall": 0.6,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.5
+     },
+     "X3": {
+      "top3_recall": 0.8,
+      "top3_recall_consensus": 0.8,
+      "full_recall": 0.8,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.8333,
+      "precision": 0.3
+     }
+    },
+    "partial1": {
+     "human": {
+      "top3_recall": 0.4,
+      "top3_recall_consensus": 0.4,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.4286
+     },
+     "X1": {
+      "top3_recall": 1.0,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.2857
+     },
+     "X2": {
+      "top3_recall": 0.6,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.5
+     },
+     "X3": {
+      "top3_recall": 1.0,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.3
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14"
+    ],
+    "own_top3": [
+     "I2",
+     "I7",
+     "I8"
+    ],
+    "own_full": [
+     "I2",
+     "I7",
+     "I8",
+     "I3"
+    ],
+    "main": {
+     "human": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.3214,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.5,
+      "precision": 1.0
+     },
+     "X1": {
+      "top3_recall": 0.6786,
+      "top3_recall_consensus": 0.8,
+      "full_recall": 0.8929,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.881,
+      "precision": 0.7143
+     },
+     "X2": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.9286,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.9524,
+      "precision": 0.9
+     },
+     "X3": {
+      "top3_recall": 0.6786,
+      "top3_recall_consensus": 0.9,
+      "full_recall": 0.8929,
+      "full_recall_consensus": 0.9,
+      "full_recall_weighted": 0.9048,
+      "precision": 0.8
+     }
+    },
+    "partial0": {
+     "human": {
+      "top3_recall": 0.2143,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.2857,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.4762,
+      "precision": 1.0
+     },
+     "X1": {
+      "top3_recall": 0.5714,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.7857,
+      "full_recall_consensus": 0.6,
+      "full_recall_weighted": 0.7619,
+      "precision": 0.6429
+     },
+     "X2": {
+      "top3_recall": 0.4286,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.8571,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 0.9048,
+      "precision": 0.9
+     },
+     "X3": {
+      "top3_recall": 0.5714,
+      "top3_recall_consensus": 0.8,
+      "full_recall": 0.7857,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.8095,
+      "precision": 0.7
+     }
+    },
+    "partial1": {
+     "human": {
+      "top3_recall": 0.2857,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.3571,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.5238,
+      "precision": 1.0
+     },
+     "X1": {
+      "top3_recall": 0.7857,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.7857
+     },
+     "X2": {
+      "top3_recall": 0.5714,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.9
+     },
+     "X3": {
+      "top3_recall": 0.7857,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted": 1.0,
+      "precision": 0.9
+     }
+    }
+   }
+  },
+  "mean": {
+   "main": {
+    "human": {
+     "top3_recall": 0.3,
+     "top3_recall_consensus": 0.5333,
+     "full_recall": 0.5238,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.6349,
+     "precision": 0.7976
+    },
+    "X1": {
+     "top3_recall": 0.7191,
+     "top3_recall_consensus": 0.8,
+     "full_recall": 0.8619,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.8651,
+     "precision": 0.5595
+    },
+    "X2": {
+     "top3_recall": 0.5333,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.9524,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9683,
+     "precision": 0.7667
+    },
+    "X3": {
+     "top3_recall": 0.7524,
+     "top3_recall_consensus": 0.9,
+     "full_recall": 0.8953,
+     "full_recall_consensus": 0.9,
+     "full_recall_weighted": 0.9088,
+     "precision": 0.6333
+    }
+   },
+   "partial0": {
+    "human": {
+     "top3_recall": 0.2762,
+     "top3_recall_consensus": 0.5333,
+     "full_recall": 0.5,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.6191,
+     "precision": 0.7857
+    },
+    "X1": {
+     "top3_recall": 0.5809,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.7238,
+     "full_recall_consensus": 0.6,
+     "full_recall_weighted": 0.7302,
+     "precision": 0.5
+    },
+    "X2": {
+     "top3_recall": 0.4857,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.9047,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9365,
+     "precision": 0.7667
+    },
+    "X3": {
+     "top3_recall": 0.6476,
+     "top3_recall_consensus": 0.8,
+     "full_recall": 0.7905,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.8174,
+     "precision": 0.5667
+    }
+   },
+   "partial1": {
+    "human": {
+     "top3_recall": 0.3238,
+     "top3_recall_consensus": 0.5333,
+     "full_recall": 0.5476,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.6508,
+     "precision": 0.8095
+    },
+    "X1": {
+     "top3_recall": 0.8571,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 1.0,
+     "precision": 0.619
+    },
+    "X2": {
+     "top3_recall": 0.5809,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 1.0,
+     "precision": 0.7667
+    },
+    "X3": {
+     "top3_recall": 0.8571,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 1.0,
+     "precision": 0.7
+    }
+   }
+  }
+ }
+}

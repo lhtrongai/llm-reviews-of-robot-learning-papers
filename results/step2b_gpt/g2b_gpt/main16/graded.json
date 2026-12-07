@@ -1,0 +1,1525 @@
+{
+  "paper_folder": "main16",
+  "rubric": "RUBRIC.md",
+  "n_real_issues": 12,
+  "notes": [
+    "Full list = numbered weaknesses (W*); Top-3 items (T*) are the review's own Top-3 summaries and are also included when taking the best full-list match. Precision is over W* items only.",
+    "Precision per item = best level against any real issue (yes 1, partial 0.5, no 0), averaged over items.",
+    "Consensus = issues with n_reviewers >= 2 in issues.json (I1, I3, I4, I6, I7).",
+    "Human baseline: for reviewer Rk, targets = union of issues raised by the other reviewers; Rk's own issues score yes on identical ids, partial on closely related ids judged with the same rules as AI items (I6<->I1 novelty, I7<->I12 failure analysis). Consensus within baseline uses the original n_reviewers."
+  ],
+  "reviews": {
+    "Z1": {
+      "top3_note": "Explicit Top 3 in section 5; T1->W1, T2->W2, T3->W3+W4.",
+      "n_weaknesses": 8,
+      "n_major": 4,
+      "top3_items": [
+        {
+          "id": "T1",
+          "text": "Reversal effect shown but timing explanation/mechanism underspecified (phase, transients, archive fit)",
+          "matched_issues": [
+            {
+              "issue": "I7",
+              "level": "yes",
+              "reason": "Same complaint: why the reversal causes failures (phase, transients, timing) is left unresolved."
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "text": "Incremental contribution over existing timing/blending studies (REMAC, Motubrain) is narrow",
+          "matched_issues": [
+            {
+              "issue": "I6",
+              "level": "yes",
+              "reason": "Same complaint: main timing lesson already established by prior work."
+            },
+            {
+              "issue": "I1",
+              "level": "partial",
+              "reason": "Narrow contribution, but framed as known finding, not as lack of a new smoothing method."
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "text": "Filter-selection advice weakly validated: one policy family, heterogeneous task outcomes, no advantage over tuned EMA",
+          "matched_issues": [
+            {
+              "issue": "I3",
+              "level": "yes",
+              "reason": "Same complaint: primary test confined to one policy family."
+            },
+            {
+              "issue": "I5",
+              "level": "partial",
+              "reason": "Mentions heterogeneous outcomes and no advantage over EMA; broader than 'small effects, sometimes lower success'."
+            }
+          ]
+        }
+      ],
+      "full_items": [
+        {
+          "id": "W1",
+          "text": "MAJOR: reversal identifies total effect; which property (phase, transient, pose-gripper timing) drives gain unresolved; F.8 fit weak",
+          "matched_issues": [
+            {
+              "issue": "I7",
+              "level": "yes",
+              "reason": "Same: mechanism of failure under temporal reweighting not analysed (phase, transients)."
+            }
+          ]
+        },
+        {
+          "id": "W2",
+          "text": "MAJOR: novelty; broader conclusion already motivated by REMAC and Motubrain",
+          "matched_issues": [
+            {
+              "issue": "I6",
+              "level": "yes",
+              "reason": "Same: finding already established in prior work."
+            },
+            {
+              "issue": "I1",
+              "level": "partial",
+              "reason": "Incremental-contribution complaint, but not about absence of a new method / engineering choices."
+            }
+          ]
+        },
+        {
+          "id": "W3",
+          "text": "MAJOR: claims beyond evidence; two OFT checkpoints; suite, checkpoint and cap change together; xArm fixed-trace replay",
+          "matched_issues": [
+            {
+              "issue": "I3",
+              "level": "yes",
+              "reason": "Same: restricted to OpenVLA-OFT; conclusions may not generalize."
+            },
+            {
+              "issue": "I9",
+              "level": "yes",
+              "reason": "Explicitly notes suite, checkpoint and cap all change together between the two reversal studies."
+            },
+            {
+              "issue": "I4",
+              "level": "partial",
+              "reason": "Notes hardware is only a fixed-trace replay, but fix asks for another policy, not closed-loop hardware."
+            }
+          ]
+        },
+        {
+          "id": "W4",
+          "text": "MAJOR: filter-choice guidance shows no improvement over tuned EMA; SG4 ties native with Carrot dropping 5/48 to 0/48",
+          "matched_issues": [
+            {
+              "issue": "I5",
+              "level": "yes",
+              "reason": "Same: proposed smoothing has no demonstrated net benefit and lowers success on some tasks."
+            }
+          ]
+        },
+        {
+          "id": "W5",
+          "text": "MINOR: success gap may reflect delayed completion under the cap vs contact errors; report success by budget",
+          "matched_issues": [
+            {
+              "issue": "I12",
+              "level": "yes",
+              "reason": "Same: separate action-budget exhaustion from manipulation failure."
+            }
+          ]
+        },
+        {
+          "id": "W6",
+          "text": "MINOR: statistics precision targets, reset-bank overlap, unequal calibration search spaces",
+          "matched_issues": "none"
+        },
+        {
+          "id": "W7",
+          "text": "MINOR: reproducibility; Octo checkpoint digest, runner, hashes, warning detection missing",
+          "matched_issues": [
+            {
+              "issue": "I11",
+              "level": "partial",
+              "reason": "Same area (missing provenance records), but different records than the calibration traces/amendment record."
+            }
+          ]
+        },
+        {
+          "id": "W8",
+          "text": "MINOR: clarity; abstract ordering and several meanings of smoothness",
+          "matched_issues": [
+            {
+              "issue": "I2",
+              "level": "partial",
+              "reason": "Specific clarity complaints; partly addresses the general poor-writing issue."
+            }
+          ]
+        }
+      ],
+      "per_issue": {
+        "I1": {
+          "top3": {
+            "item": "T2",
+            "level": "partial",
+            "reason": "Narrow contribution, but framed as known finding, not as lack of a new smoothing method."
+          },
+          "full": {
+            "item": "T2",
+            "level": "partial",
+            "reason": "Narrow contribution, but framed as known finding, not as lack of a new smoothing method."
+          }
+        },
+        "I2": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W8",
+            "level": "partial",
+            "reason": "Specific clarity complaints; partly addresses the general poor-writing issue."
+          }
+        },
+        "I3": {
+          "top3": {
+            "item": "T3",
+            "level": "yes",
+            "reason": "Same complaint: primary test confined to one policy family."
+          },
+          "full": {
+            "item": "T3",
+            "level": "yes",
+            "reason": "Same complaint: primary test confined to one policy family."
+          }
+        },
+        "I4": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W3",
+            "level": "partial",
+            "reason": "Notes hardware is only a fixed-trace replay, but fix asks for another policy, not closed-loop hardware."
+          }
+        },
+        "I5": {
+          "top3": {
+            "item": "T3",
+            "level": "partial",
+            "reason": "Mentions heterogeneous outcomes and no advantage over EMA; broader than 'small effects, sometimes lower success'."
+          },
+          "full": {
+            "item": "W4",
+            "level": "yes",
+            "reason": "Same: proposed smoothing has no demonstrated net benefit and lowers success on some tasks."
+          }
+        },
+        "I6": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Same complaint: main timing lesson already established by prior work."
+          },
+          "full": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Same complaint: main timing lesson already established by prior work."
+          }
+        },
+        "I7": {
+          "top3": {
+            "item": "T1",
+            "level": "yes",
+            "reason": "Same complaint: why the reversal causes failures (phase, transients, timing) is left unresolved."
+          },
+          "full": {
+            "item": "T1",
+            "level": "yes",
+            "reason": "Same complaint: why the reversal causes failures (phase, transients, timing) is left unresolved."
+          }
+        },
+        "I8": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          }
+        },
+        "I9": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Explicitly notes suite, checkpoint and cap all change together between the two reversal studies."
+          }
+        },
+        "I10": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          }
+        },
+        "I11": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W7",
+            "level": "partial",
+            "reason": "Same area (missing provenance records), but different records than the calibration traces/amendment record."
+          }
+        },
+        "I12": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W5",
+            "level": "yes",
+            "reason": "Same: separate action-budget exhaustion from manipulation failure."
+          }
+        }
+      },
+      "metrics": {
+        "top3_recall": 0.3333,
+        "top3_recall_consensus": 0.7,
+        "full_recall": 0.6667,
+        "full_recall_consensus": 0.8,
+        "full_recall_weighted_by_n_reviewers": 0.7222,
+        "precision": 0.75
+      },
+      "sensitivity": {
+        "partial_0": {
+          "top3_recall": 0.25,
+          "top3_recall_consensus": 0.6,
+          "full_recall": 0.5,
+          "full_recall_consensus": 0.6,
+          "full_recall_weighted_by_n_reviewers": 0.5556,
+          "precision": 0.625
+        },
+        "partial_1": {
+          "top3_recall": 0.4167,
+          "top3_recall_consensus": 0.8,
+          "full_recall": 0.8333,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.8889,
+          "precision": 0.875
+        }
+      }
+    },
+    "Z2": {
+      "top3_note": "Explicit Top 3 in section 5; T1->W1, T2->W2, T3->W3.",
+      "n_weaknesses": 9,
+      "n_major": 5,
+      "top3_items": [
+        {
+          "id": "T1",
+          "text": "Novelty narrow; prior studies (CAPS, ZAPS-DA) already show smoothing lag/transients hurt learned control",
+          "matched_issues": [
+            {
+              "issue": "I6",
+              "level": "yes",
+              "reason": "Same: effect already known from prior work."
+            },
+            {
+              "issue": "I1",
+              "level": "partial",
+              "reason": "Narrow novelty, but not framed as lack of a new smoothing method."
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "text": "Matched comparison leaves failure mechanism unresolved (phase, transients, gripper timing)",
+          "matched_issues": [
+            {
+              "issue": "I7",
+              "level": "yes",
+              "reason": "Same: why/when the reversal causes failures not analysed."
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "text": "Main result concentrated in one policy family; other policies and hardware test different outcomes",
+          "matched_issues": [
+            {
+              "issue": "I3",
+              "level": "yes",
+              "reason": "Same: one policy family."
+            },
+            {
+              "issue": "I4",
+              "level": "partial",
+              "reason": "Notes hardware tests a different outcome, without stating closed-loop is simulation-only."
+            }
+          ]
+        }
+      ],
+      "full_items": [
+        {
+          "id": "W1",
+          "text": "MAJOR: novelty; lag/smoothness warnings have precedents (Mysore, Shamass); reversed-weight identity and endpoint fit are standard filter properties",
+          "matched_issues": [
+            {
+              "issue": "I6",
+              "level": "yes",
+              "reason": "Same: finding established in prior work."
+            },
+            {
+              "issue": "I1",
+              "level": "partial",
+              "reason": "Says the filters are standard properties, close to 'engineering choices', but the complaint centers on the finding, not a missing method."
+            }
+          ]
+        },
+        {
+          "id": "W2",
+          "text": "MAJOR: reversal changes phase, step response, pose-gripper timing; F.8 regression weak; distinguish timeouts under cap from manipulation failures",
+          "matched_issues": [
+            {
+              "issue": "I7",
+              "level": "yes",
+              "reason": "Same: mechanism unresolved."
+            },
+            {
+              "issue": "I12",
+              "level": "yes",
+              "reason": "Explicitly asks to distinguish timeouts under the shared cap from earlier manipulation failures."
+            }
+          ]
+        },
+        {
+          "id": "W3",
+          "text": "MAJOR: claims beyond evidence; suite, checkpoint, cap change together; both OFT; xArm single open-loop replay; need closed-loop hardware",
+          "matched_issues": [
+            {
+              "issue": "I3",
+              "level": "yes",
+              "reason": "Same: restricted to OpenVLA-OFT."
+            },
+            {
+              "issue": "I9",
+              "level": "yes",
+              "reason": "Same: second study changes suite, checkpoint and cap together."
+            },
+            {
+              "issue": "I4",
+              "level": "yes",
+              "reason": "Same: hardware only open-loop replay; asks for closed-loop hardware outcomes."
+            }
+          ]
+        },
+        {
+          "id": "W4",
+          "text": "MAJOR: SG4 'preservation' is a tie with Carrot dropping; precision-tray loss bound 13 pts; no validated selection rule",
+          "matched_issues": [
+            {
+              "issue": "I5",
+              "level": "yes",
+              "reason": "Same: smoothing gives limited benefit and lowers success on some tasks."
+            }
+          ]
+        },
+        {
+          "id": "W5",
+          "text": "MAJOR: baselines mix intervention strengths; EMA matching and tuning budgets differ",
+          "matched_issues": "none"
+        },
+        {
+          "id": "W6",
+          "text": "MINOR: elapsed times unreported; jerk norm mixes translation/rotation; diagnostics are command-stream only",
+          "matched_issues": "none"
+        },
+        {
+          "id": "W7",
+          "text": "MINOR: statistics; no power target for small contrasts",
+          "matched_issues": "none"
+        },
+        {
+          "id": "W8",
+          "text": "MINOR: reproducibility/selection; reset rationale, Octo runner and ensemble weights, continuation hash",
+          "matched_issues": [
+            {
+              "issue": "I11",
+              "level": "partial",
+              "reason": "Same area (missing provenance), different records than the calibration traces."
+            }
+          ]
+        },
+        {
+          "id": "W9",
+          "text": "MINOR: clarity; abstract ordering, overloaded terms, long succession of analyses",
+          "matched_issues": [
+            {
+              "issue": "I2",
+              "level": "partial",
+              "reason": "Specific clarity complaints; partly addresses general poor structure/writing."
+            }
+          ]
+        }
+      ],
+      "per_issue": {
+        "I1": {
+          "top3": {
+            "item": "T1",
+            "level": "partial",
+            "reason": "Narrow novelty, but not framed as lack of a new smoothing method."
+          },
+          "full": {
+            "item": "T1",
+            "level": "partial",
+            "reason": "Narrow novelty, but not framed as lack of a new smoothing method."
+          }
+        },
+        "I2": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W9",
+            "level": "partial",
+            "reason": "Specific clarity complaints; partly addresses general poor structure/writing."
+          }
+        },
+        "I3": {
+          "top3": {
+            "item": "T3",
+            "level": "yes",
+            "reason": "Same: one policy family."
+          },
+          "full": {
+            "item": "T3",
+            "level": "yes",
+            "reason": "Same: one policy family."
+          }
+        },
+        "I4": {
+          "top3": {
+            "item": "T3",
+            "level": "partial",
+            "reason": "Notes hardware tests a different outcome, without stating closed-loop is simulation-only."
+          },
+          "full": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Same: hardware only open-loop replay; asks for closed-loop hardware outcomes."
+          }
+        },
+        "I5": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W4",
+            "level": "yes",
+            "reason": "Same: smoothing gives limited benefit and lowers success on some tasks."
+          }
+        },
+        "I6": {
+          "top3": {
+            "item": "T1",
+            "level": "yes",
+            "reason": "Same: effect already known from prior work."
+          },
+          "full": {
+            "item": "T1",
+            "level": "yes",
+            "reason": "Same: effect already known from prior work."
+          }
+        },
+        "I7": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Same: why/when the reversal causes failures not analysed."
+          },
+          "full": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Same: why/when the reversal causes failures not analysed."
+          }
+        },
+        "I8": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          }
+        },
+        "I9": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Same: second study changes suite, checkpoint and cap together."
+          }
+        },
+        "I10": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          }
+        },
+        "I11": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W8",
+            "level": "partial",
+            "reason": "Same area (missing provenance), different records than the calibration traces."
+          }
+        },
+        "I12": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W2",
+            "level": "yes",
+            "reason": "Explicitly asks to distinguish timeouts under the shared cap from earlier manipulation failures."
+          }
+        }
+      },
+      "metrics": {
+        "top3_recall": 0.3333,
+        "top3_recall_consensus": 0.8,
+        "full_recall": 0.7083,
+        "full_recall_consensus": 0.9,
+        "full_recall_weighted_by_n_reviewers": 0.7778,
+        "precision": 0.5556
+      },
+      "sensitivity": {
+        "partial_0": {
+          "top3_recall": 0.25,
+          "top3_recall_consensus": 0.6,
+          "full_recall": 0.5833,
+          "full_recall_consensus": 0.8,
+          "full_recall_weighted_by_n_reviewers": 0.6667,
+          "precision": 0.4444
+        },
+        "partial_1": {
+          "top3_recall": 0.4167,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.8333,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.8889,
+          "precision": 0.6667
+        }
+      }
+    },
+    "Z3": {
+      "top3_note": "Explicit Top 3 in section 4; T1->W1, T2->W2, T3->W3.",
+      "n_weaknesses": 14,
+      "n_major": 6,
+      "top3_items": [
+        {
+          "id": "T1",
+          "text": "Empirical advance over known phase/timing effects is narrow; magnitude-phase construction is standard",
+          "matched_issues": [
+            {
+              "issue": "I6",
+              "level": "yes",
+              "reason": "Same: effect is known."
+            },
+            {
+              "issue": "I1",
+              "level": "partial",
+              "reason": "Says the construction is standard, but the complaint is about the finding, not lack of a new method."
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "text": "Cause of failure unresolved: reversal changes delay, transients, pose-gripper timing together",
+          "matched_issues": [
+            {
+              "issue": "I7",
+              "level": "yes",
+              "reason": "Same: mechanism of failure unresolved."
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "text": "Limited breadth: two checkpoints from one policy family at one cadence",
+          "matched_issues": [
+            {
+              "issue": "I3",
+              "level": "yes",
+              "reason": "Same: one policy family."
+            }
+          ]
+        }
+      ],
+      "full_items": [
+        {
+          "id": "W1",
+          "text": "MAJOR: limited advance beyond established timing effects; magnitude equality is standard FIR theory; ACT, CAPS precedents",
+          "matched_issues": [
+            {
+              "issue": "I6",
+              "level": "yes",
+              "reason": "Same: effect established in prior work."
+            },
+            {
+              "issue": "I1",
+              "level": "partial",
+              "reason": "Standard-theory remark near 'engineering choices', but no claim about missing new method."
+            }
+          ]
+        },
+        {
+          "id": "W2",
+          "text": "MAJOR: reversal identifies joint operator effect (delay, transients, gripper timing); add pure-delay controls",
+          "matched_issues": [
+            {
+              "issue": "I7",
+              "level": "yes",
+              "reason": "Same: mechanism unresolved."
+            }
+          ]
+        },
+        {
+          "id": "W3",
+          "text": "MAJOR: replication narrow; OFT only; suite, checkpoint and cap change together",
+          "matched_issues": [
+            {
+              "issue": "I3",
+              "level": "yes",
+              "reason": "Same: restricted to OpenVLA-OFT."
+            },
+            {
+              "issue": "I9",
+              "level": "yes",
+              "reason": "Same: changing suite, checkpoint and cap together leaves sensitivity unresolved."
+            }
+          ]
+        },
+        {
+          "id": "W4",
+          "text": "MAJOR: standard-filter ranking depends on operating point; SG4 vs EMA inconclusive",
+          "matched_issues": [
+            {
+              "issue": "I5",
+              "level": "partial",
+              "reason": "Questions which filter is preferable; overlaps but does not say smoothing has small/negative effect."
+            }
+          ]
+        },
+        {
+          "id": "W5",
+          "text": "MAJOR: aggregate success insufficient for practical retention; SG4 tie, Carrot drop, recent arms below native",
+          "matched_issues": [
+            {
+              "issue": "I5",
+              "level": "yes",
+              "reason": "Same: smoothing gives limited benefit and lowers success versus native."
+            }
+          ]
+        },
+        {
+          "id": "W6",
+          "text": "MAJOR: physical benefits untested in closed loop; xArm one replay; jerk norm mixes coordinates",
+          "matched_issues": [
+            {
+              "issue": "I4",
+              "level": "yes",
+              "reason": "Same: real robot only replay, no closed-loop hardware test."
+            }
+          ]
+        },
+        {
+          "id": "W7",
+          "text": "MINOR: unsuccessful episodes all reach cap; late completion vs missed grasp unresolved; extend cap",
+          "matched_issues": [
+            {
+              "issue": "I12",
+              "level": "yes",
+              "reason": "Same: separate action-budget exhaustion from manipulation failure."
+            },
+            {
+              "issue": "I7",
+              "level": "partial",
+              "reason": "Also about when failures arise, narrower than the mechanism critique."
+            }
+          ]
+        },
+        {
+          "id": "W8",
+          "text": "MINOR: Octo factorial diagonal changes selection and smoothing together; gripper averaged",
+          "matched_issues": "none"
+        },
+        {
+          "id": "W9",
+          "text": "MINOR: fitted shift discards displacement",
+          "matched_issues": "none"
+        },
+        {
+          "id": "W10",
+          "text": "MINOR: exploratory delay regression restates arm contrasts",
+          "matched_issues": [
+            {
+              "issue": "I7",
+              "level": "partial",
+              "reason": "Same area: the offered mechanistic analysis is weak; narrower than I7."
+            }
+          ]
+        },
+        {
+          "id": "W11",
+          "text": "MINOR: runtime provenance incomplete (Octo runner, weights digest, continuation hash)",
+          "matched_issues": [
+            {
+              "issue": "I11",
+              "level": "partial",
+              "reason": "Same area (missing provenance), different records than calibration traces."
+            }
+          ]
+        },
+        {
+          "id": "W12",
+          "text": "MINOR: simulator warning handling rule",
+          "matched_issues": "none"
+        },
+        {
+          "id": "W13",
+          "text": "MINOR: diagnostic appendix weakly connected to causal comparison",
+          "matched_issues": "none"
+        },
+        {
+          "id": "W14",
+          "text": "MINOR: key comparison details dispersed across tables",
+          "matched_issues": [
+            {
+              "issue": "I2",
+              "level": "partial",
+              "reason": "Specific presentation complaint; partly addresses general poor structure."
+            }
+          ]
+        }
+      ],
+      "per_issue": {
+        "I1": {
+          "top3": {
+            "item": "T1",
+            "level": "partial",
+            "reason": "Says the construction is standard, but the complaint is about the finding, not lack of a new method."
+          },
+          "full": {
+            "item": "T1",
+            "level": "partial",
+            "reason": "Says the construction is standard, but the complaint is about the finding, not lack of a new method."
+          }
+        },
+        "I2": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W14",
+            "level": "partial",
+            "reason": "Specific presentation complaint; partly addresses general poor structure."
+          }
+        },
+        "I3": {
+          "top3": {
+            "item": "T3",
+            "level": "yes",
+            "reason": "Same: one policy family."
+          },
+          "full": {
+            "item": "T3",
+            "level": "yes",
+            "reason": "Same: one policy family."
+          }
+        },
+        "I4": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W6",
+            "level": "yes",
+            "reason": "Same: real robot only replay, no closed-loop hardware test."
+          }
+        },
+        "I5": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W5",
+            "level": "yes",
+            "reason": "Same: smoothing gives limited benefit and lowers success versus native."
+          }
+        },
+        "I6": {
+          "top3": {
+            "item": "T1",
+            "level": "yes",
+            "reason": "Same: effect is known."
+          },
+          "full": {
+            "item": "T1",
+            "level": "yes",
+            "reason": "Same: effect is known."
+          }
+        },
+        "I7": {
+          "top3": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Same: mechanism of failure unresolved."
+          },
+          "full": {
+            "item": "T2",
+            "level": "yes",
+            "reason": "Same: mechanism of failure unresolved."
+          }
+        },
+        "I8": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          }
+        },
+        "I9": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W3",
+            "level": "yes",
+            "reason": "Same: changing suite, checkpoint and cap together leaves sensitivity unresolved."
+          }
+        },
+        "I10": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          }
+        },
+        "I11": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W11",
+            "level": "partial",
+            "reason": "Same area (missing provenance), different records than calibration traces."
+          }
+        },
+        "I12": {
+          "top3": {
+            "item": null,
+            "level": "no",
+            "reason": "No item addresses this issue."
+          },
+          "full": {
+            "item": "W7",
+            "level": "yes",
+            "reason": "Same: separate action-budget exhaustion from manipulation failure."
+          }
+        }
+      },
+      "metrics": {
+        "top3_recall": 0.2917,
+        "top3_recall_consensus": 0.7,
+        "full_recall": 0.7083,
+        "full_recall_consensus": 0.9,
+        "full_recall_weighted_by_n_reviewers": 0.7778,
+        "precision": 0.5714
+      },
+      "sensitivity": {
+        "partial_0": {
+          "top3_recall": 0.25,
+          "top3_recall_consensus": 0.6,
+          "full_recall": 0.5833,
+          "full_recall_consensus": 0.8,
+          "full_recall_weighted_by_n_reviewers": 0.6667,
+          "precision": 0.4286
+        },
+        "partial_1": {
+          "top3_recall": 0.3333,
+          "top3_recall_consensus": 0.8,
+          "full_recall": 0.8333,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.8889,
+          "precision": 0.7143
+        }
+      }
+    }
+  },
+  "human_baseline": {
+    "per_reviewer": {
+      "R1": {
+        "targets": [
+          "I1",
+          "I3",
+          "I4",
+          "I6",
+          "I7",
+          "I8",
+          "I9",
+          "I10",
+          "I11",
+          "I12"
+        ],
+        "own_top3": [
+          "I5",
+          "I1",
+          "I2"
+        ],
+        "own_full": [
+          "I5",
+          "I1",
+          "I2",
+          "I3",
+          "I4"
+        ],
+        "human": {
+          "main": {
+            "top3_recall": 0.15,
+            "top3_recall_consensus": 0.3,
+            "full_recall": 0.35,
+            "full_recall_consensus": 0.7,
+            "full_recall_weighted_by_n_reviewers": 0.5,
+            "precision": 0.6
+          },
+          "partial_0": {
+            "top3_recall": 0.1,
+            "top3_recall_consensus": 0.2,
+            "full_recall": 0.3,
+            "full_recall_consensus": 0.6,
+            "full_recall_weighted_by_n_reviewers": 0.4375,
+            "precision": 0.6
+          },
+          "partial_1": {
+            "top3_recall": 0.2,
+            "top3_recall_consensus": 0.4,
+            "full_recall": 0.4,
+            "full_recall_consensus": 0.8,
+            "full_recall_weighted_by_n_reviewers": 0.5625,
+            "precision": 0.6
+          }
+        },
+        "Z1": {
+          "main": {
+            "top3_recall": 0.35,
+            "top3_recall_consensus": 0.7,
+            "full_recall": 0.65,
+            "full_recall_consensus": 0.8,
+            "full_recall_weighted_by_n_reviewers": 0.7188,
+            "precision": 0.5625
+          },
+          "partial_0": {
+            "top3_recall": 0.3,
+            "top3_recall_consensus": 0.6,
+            "full_recall": 0.5,
+            "full_recall_consensus": 0.6,
+            "full_recall_weighted_by_n_reviewers": 0.5625,
+            "precision": 0.5
+          },
+          "partial_1": {
+            "top3_recall": 0.4,
+            "top3_recall_consensus": 0.8,
+            "full_recall": 0.8,
+            "full_recall_consensus": 1.0,
+            "full_recall_weighted_by_n_reviewers": 0.875,
+            "precision": 0.625
+          }
+        },
+        "Z2": {
+          "main": {
+            "top3_recall": 0.4,
+            "top3_recall_consensus": 0.8,
+            "full_recall": 0.7,
+            "full_recall_consensus": 0.9,
+            "full_recall_weighted_by_n_reviewers": 0.7812,
+            "precision": 0.3889
+          },
+          "partial_0": {
+            "top3_recall": 0.3,
+            "top3_recall_consensus": 0.6,
+            "full_recall": 0.6,
+            "full_recall_consensus": 0.8,
+            "full_recall_weighted_by_n_reviewers": 0.6875,
+            "precision": 0.3333
+          },
+          "partial_1": {
+            "top3_recall": 0.5,
+            "top3_recall_consensus": 1.0,
+            "full_recall": 0.8,
+            "full_recall_consensus": 1.0,
+            "full_recall_weighted_by_n_reviewers": 0.875,
+            "precision": 0.4444
+          }
+        },
+        "Z3": {
+          "main": {
+            "top3_recall": 0.35,
+            "top3_recall_consensus": 0.7,
+            "full_recall": 0.7,
+            "full_recall_consensus": 0.9,
+            "full_recall_weighted_by_n_reviewers": 0.7812,
+            "precision": 0.4286
+          },
+          "partial_0": {
+            "top3_recall": 0.3,
+            "top3_recall_consensus": 0.6,
+            "full_recall": 0.6,
+            "full_recall_consensus": 0.8,
+            "full_recall_weighted_by_n_reviewers": 0.6875,
+            "precision": 0.3571
+          },
+          "partial_1": {
+            "top3_recall": 0.4,
+            "top3_recall_consensus": 0.8,
+            "full_recall": 0.8,
+            "full_recall_consensus": 1.0,
+            "full_recall_weighted_by_n_reviewers": 0.875,
+            "precision": 0.5
+          }
+        }
+      },
+      "R2": {
+        "targets": [
+          "I1",
+          "I2",
+          "I3",
+          "I4",
+          "I5",
+          "I6",
+          "I7",
+          "I9",
+          "I10",
+          "I11",
+          "I12"
+        ],
+        "own_top3": [
+          "I6",
+          "I7",
+          "I1"
+        ],
+        "own_full": [
+          "I6",
+          "I7",
+          "I1",
+          "I3",
+          "I4",
+          "I8"
+        ],
+        "human": {
+          "main": {
+            "top3_recall": 0.3182,
+            "top3_recall_consensus": 0.6,
+            "full_recall": 0.5,
+            "full_recall_consensus": 1.0,
+            "full_recall_weighted_by_n_reviewers": 0.6765,
+            "precision": 0.8333
+          },
+          "partial_0": {
+            "top3_recall": 0.2727,
+            "top3_recall_consensus": 0.6,
+            "full_recall": 0.4545,
+            "full_recall_consensus": 1.0,
+            "full_recall_weighted_by_n_reviewers": 0.6471,
+            "precision": 0.8333
+          },
+          "partial_1": {
+            "top3_recall": 0.3636,
+            "top3_recall_consensus": 0.6,
+            "full_recall": 0.5455,
+            "full_recall_consensus": 1.0,
+            "full_recall_weighted_by_n_reviewers": 0.7059,
+            "precision": 0.8333
+          }
+        },
+        "Z1": {
+          "main": {
+            "top3_recall": 0.3636,
+            "top3_recall_consensus": 0.7,
+            "full_recall": 0.7273,
+            "full_recall_consensus": 0.8,
+            "full_recall_weighted_by_n_reviewers": 0.7647,
+            "precision": 0.75
+          },
+          "partial_0": {
+            "top3_recall": 0.2727,
+            "top3_recall_consensus": 0.6,
+            "full_recall": 0.5455,
+            "full_recall_consensus": 0.6,
+            "full_recall_weighted_by_n_reviewers": 0.5882,
+            "precision": 0.625
+          },
+          "partial_1": {
+            "top3_recall": 0.4545,
+            "top3_recall_consensus": 0.8,
+            "full_recall": 0.9091,
+            "full_recall_consensus": 1.0,
+            "full_recall_weighted_by_n_reviewers": 0.9412,
+            "precision": 0.875
+          }
+        },
+        "Z2": {
+          "main": {
+            "top3_recall": 0.3636,
+            "top3_recall_consensus": 0.8,
+            "full_recall": 0.7727,
+            "full_recall_consensus": 0.9,
+            "full_recall_weighted_by_n_reviewers": 0.8235,
+            "precision": 0.5556
+          },
+          "partial_0": {
+            "top3_recall": 0.2727,
+            "top3_recall_consensus": 0.6,
+            "full_recall": 0.6364,
+            "full_recall_consensus": 0.8,
+            "full_recall_weighted_by_n_reviewers": 0.7059,
+            "precision": 0.4444
+          },
+          "partial_1": {
+            "top3_recall": 0.4545,
+            "top3_recall_consensus": 1.0,
+            "full_recall": 0.9091,
+            "full_recall_consensus": 1.0,
+            "full_recall_weighted_by_n_reviewers": 0.9412,
+            "precision": 0.6667
+          }
+        },
+        "Z3": {
+          "main": {
+            "top3_recall": 0.3182,
+            "top3_recall_consensus": 0.7,
+            "full_recall": 0.7727,
+            "full_recall_consensus": 0.9,
+            "full_recall_weighted_by_n_reviewers": 0.8235,
+            "precision": 0.5714
+          },
+          "partial_0": {
+            "top3_recall": 0.2727,
+            "top3_recall_consensus": 0.6,
+            "full_recall": 0.6364,
+            "full_recall_consensus": 0.8,
+            "full_recall_weighted_by_n_reviewers": 0.7059,
+            "precision": 0.4286
+          },
+          "partial_1": {
+            "top3_recall": 0.3636,
+            "top3_recall_consensus": 0.8,
+            "full_recall": 0.9091,
+            "full_recall_consensus": 1.0,
+            "full_recall_weighted_by_n_reviewers": 0.9412,
+            "precision": 0.7143
+          }
+        }
+      },
+      "R3": {
+        "targets": [
+          "I1",
+          "I2",
+          "I3",
+          "I4",
+          "I5",
+          "I6",
+          "I7",
+          "I8"
+        ],
+        "own_top3": [
+          "I7",
+          "I6",
+          "I3"
+        ],
+        "own_full": [
+          "I7",
+          "I6",
+          "I3",
+          "I9",
+          "I10",
+          "I11",
+          "I12"
+        ],
+        "human": {
+          "main": {
+            "top3_recall": 0.4375,
+            "top3_recall_consensus": 0.7,
+            "full_recall": 0.4375,
+            "full_recall_consensus": 0.7,
+            "full_recall_weighted_by_n_reviewers": 0.5714,
+            "precision": 0.5
+          },
+          "partial_0": {
+            "top3_recall": 0.375,
+            "top3_recall_consensus": 0.6,
+            "full_recall": 0.375,
+            "full_recall_consensus": 0.6,
+            "full_recall_weighted_by_n_reviewers": 0.5,
+            "precision": 0.4286
+          },
+          "partial_1": {
+            "top3_recall": 0.5,
+            "top3_recall_consensus": 0.8,
+            "full_recall": 0.5,
+            "full_recall_consensus": 0.8,
+            "full_recall_weighted_by_n_reviewers": 0.6429,
+            "precision": 0.5714
+          }
+        },
+        "Z1": {
+          "main": {
+            "top3_recall": 0.5,
+            "top3_recall_consensus": 0.7,
+            "full_recall": 0.6875,
+            "full_recall_consensus": 0.8,
+            "full_recall_weighted_by_n_reviewers": 0.75,
+            "precision": 0.5625
+          },
+          "partial_0": {
+            "top3_recall": 0.375,
+            "top3_recall_consensus": 0.6,
+            "full_recall": 0.5,
+            "full_recall_consensus": 0.6,
+            "full_recall_weighted_by_n_reviewers": 0.5714,
+            "precision": 0.5
+          },
+          "partial_1": {
+            "top3_recall": 0.625,
+            "top3_recall_consensus": 0.8,
+            "full_recall": 0.875,
+            "full_recall_consensus": 1.0,
+            "full_recall_weighted_by_n_reviewers": 0.9286,
+            "precision": 0.625
+          }
+        },
+        "Z2": {
+          "main": {
+            "top3_recall": 0.5,
+            "top3_recall_consensus": 0.8,
+            "full_recall": 0.75,
+            "full_recall_consensus": 0.9,
+            "full_recall_weighted_by_n_reviewers": 0.8214,
+            "precision": 0.5
+          },
+          "partial_0": {
+            "top3_recall": 0.375,
+            "top3_recall_consensus": 0.6,
+            "full_recall": 0.625,
+            "full_recall_consensus": 0.8,
+            "full_recall_weighted_by_n_reviewers": 0.7143,
+            "precision": 0.4444
+          },
+          "partial_1": {
+            "top3_recall": 0.625,
+            "top3_recall_consensus": 1.0,
+            "full_recall": 0.875,
+            "full_recall_consensus": 1.0,
+            "full_recall_weighted_by_n_reviewers": 0.9286,
+            "precision": 0.5556
+          }
+        },
+        "Z3": {
+          "main": {
+            "top3_recall": 0.4375,
+            "top3_recall_consensus": 0.7,
+            "full_recall": 0.75,
+            "full_recall_consensus": 0.9,
+            "full_recall_weighted_by_n_reviewers": 0.8214,
+            "precision": 0.5
+          },
+          "partial_0": {
+            "top3_recall": 0.375,
+            "top3_recall_consensus": 0.6,
+            "full_recall": 0.625,
+            "full_recall_consensus": 0.8,
+            "full_recall_weighted_by_n_reviewers": 0.7143,
+            "precision": 0.3571
+          },
+          "partial_1": {
+            "top3_recall": 0.5,
+            "top3_recall_consensus": 0.8,
+            "full_recall": 0.875,
+            "full_recall_consensus": 1.0,
+            "full_recall_weighted_by_n_reviewers": 0.9286,
+            "precision": 0.6429
+          }
+        }
+      }
+    },
+    "mean_over_k": {
+      "human": {
+        "main": {
+          "top3_recall": 0.3019,
+          "top3_recall_consensus": 0.5333,
+          "full_recall": 0.4292,
+          "full_recall_consensus": 0.8,
+          "full_recall_weighted_by_n_reviewers": 0.5826,
+          "precision": 0.6444
+        },
+        "partial_0": {
+          "top3_recall": 0.2492,
+          "top3_recall_consensus": 0.4667,
+          "full_recall": 0.3765,
+          "full_recall_consensus": 0.7333,
+          "full_recall_weighted_by_n_reviewers": 0.5282,
+          "precision": 0.6206
+        },
+        "partial_1": {
+          "top3_recall": 0.3545,
+          "top3_recall_consensus": 0.6,
+          "full_recall": 0.4818,
+          "full_recall_consensus": 0.8667,
+          "full_recall_weighted_by_n_reviewers": 0.6371,
+          "precision": 0.6682
+        }
+      },
+      "Z1": {
+        "main": {
+          "top3_recall": 0.4045,
+          "top3_recall_consensus": 0.7,
+          "full_recall": 0.6883,
+          "full_recall_consensus": 0.8,
+          "full_recall_weighted_by_n_reviewers": 0.7445,
+          "precision": 0.625
+        },
+        "partial_0": {
+          "top3_recall": 0.3159,
+          "top3_recall_consensus": 0.6,
+          "full_recall": 0.5152,
+          "full_recall_consensus": 0.6,
+          "full_recall_weighted_by_n_reviewers": 0.574,
+          "precision": 0.5417
+        },
+        "partial_1": {
+          "top3_recall": 0.4932,
+          "top3_recall_consensus": 0.8,
+          "full_recall": 0.8614,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.9149,
+          "precision": 0.7083
+        }
+      },
+      "Z2": {
+        "main": {
+          "top3_recall": 0.4212,
+          "top3_recall_consensus": 0.8,
+          "full_recall": 0.7409,
+          "full_recall_consensus": 0.9,
+          "full_recall_weighted_by_n_reviewers": 0.8087,
+          "precision": 0.4815
+        },
+        "partial_0": {
+          "top3_recall": 0.3159,
+          "top3_recall_consensus": 0.6,
+          "full_recall": 0.6205,
+          "full_recall_consensus": 0.8,
+          "full_recall_weighted_by_n_reviewers": 0.7026,
+          "precision": 0.4074
+        },
+        "partial_1": {
+          "top3_recall": 0.5265,
+          "top3_recall_consensus": 1.0,
+          "full_recall": 0.8614,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.9149,
+          "precision": 0.5556
+        }
+      },
+      "Z3": {
+        "main": {
+          "top3_recall": 0.3686,
+          "top3_recall_consensus": 0.7,
+          "full_recall": 0.7409,
+          "full_recall_consensus": 0.9,
+          "full_recall_weighted_by_n_reviewers": 0.8087,
+          "precision": 0.5
+        },
+        "partial_0": {
+          "top3_recall": 0.3159,
+          "top3_recall_consensus": 0.6,
+          "full_recall": 0.6205,
+          "full_recall_consensus": 0.8,
+          "full_recall_weighted_by_n_reviewers": 0.7026,
+          "precision": 0.3809
+        },
+        "partial_1": {
+          "top3_recall": 0.4212,
+          "top3_recall_consensus": 0.8,
+          "full_recall": 0.8614,
+          "full_recall_consensus": 1.0,
+          "full_recall_weighted_by_n_reviewers": 0.9149,
+          "precision": 0.6191
+        }
+      }
+    }
+  }
+}

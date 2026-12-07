@@ -1,0 +1,47 @@
+{
+  "skill_files": [
+    "skill\\CALIBRATION.md",
+    "skill\\references\\catalog-views.md",
+    "skill\\references\\complaint-catalog.md",
+    "skill\\references\\venue-review-criteria.md",
+    "skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc/Conferences/2027 ICLR 2027 main track call for papers author guide submission checklist paper format policy AI review public discussion revision quotas",
+    "site:iclr.cc/Conferences/2027 ICLR 2027 Reviewer Guidelines review form soundness presentation contribution rating confidence public reviews",
+    "site:iclr.cc ICLR 2027 author AI policy reviewers review form paper checklist 2027 rebuttal peer review timeline",
+    "ICLR 2027 official review form overall recommendation 1 2 3 4 rating OpenReview conference review invitation",
+    "site:iclr.cc/Conferences/2027 paper checklist reproducibility statement mandatory limitations ICLR 2027",
+    "site:openreview.net/forum \"ICLR 2026\" accepted meta reinforcement learning partially observable online task inference reward context adaptation continuous control",
+    "ICLR 2026 accepted Meta-World multi-task reinforcement learning manipulation hidden task generalization reward context history site:proceedings.iclr.cc OR site:openreview.net",
+    "ICLR 2026 proceedings meta-reinforcement learning online task adaptation hidden reward goals context inference multitask RL Meta-World",
+    "ICLR 2026 proceedings partially observable reinforcement learning memory state representation recurrent belief continuous control Meta-World accepted paper",
+    "ICLR 2026 \"Recurrent Action Transformer with Memory\" conference paper PDF proceedings arxiv",
+    "\"g6MncErbEb\" ICLR 2026 meta reinforcement learning proceedings PDF",
+    "ICLR 2026 \"Self-Improving Skill Learning for Robust Skill-based Meta-Reinforcement Learning\" PDF proceedings arxiv",
+    "Farama Meta-World 3.1.1 ML10 benchmark goal hidden observation dense reward reset vector object goal task success documentation GitHub issue",
+    "2025 2026 online meta reinforcement learning ML10 Meta-World manipulation hidden goal generalization adaptation task inference recall context baseline arXiv ICLR ICML proceedings",
+    "2025 2026 meta reinforcement learning partially observable separate state and task inference supervised belief temporal scales episode task context long history reinforcement learning arxiv proceedings"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://openreview.net/pdf?id=g6MncErbEb#page=1",
+    "https://openreview.net/pdf?id=kByN4v0M3e#page=1",
+    "https://openreview.net/forum?id=g6MncErbEb",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/d21b249204cace583de6beabcb6e4b3d-Paper-Conference.pdf",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/b03289925195cbdb80970003cd1c168a-Paper-Conference.pdf",
+    "https://arxiv.org/abs/1905.06424",
+    "https://proceedings.mlr.press/v144/akuzawa21a.html"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No — no author, project, or study information beyond the supplied run context.",
+  "notes": "The venue-level review-form request was inaccessible. OpenReview returned browser challenges for the two ICLR 2026 control PDF requests and the one ICLR 2026 review-forum request. The tool's automatic challenge redirects are part of those requests. The proceedings PDFs supplied the positive controls. The supplied catalog replaced the live review sample. The figures, original PDF metadata, submission-form fields, and known desk-rejected controls were unavailable. The score scale was corroborated by public summaries and the bundle, with the official form unverified. The study requested one pass. A combined file-write command exceeded Windows' command-line limit. The review and log were written separately."
+}

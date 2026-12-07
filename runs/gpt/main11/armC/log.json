@@ -1,0 +1,34 @@
+{
+  "searches": [
+    "site:iclr.cc ICLR 2027 reviewer guidelines main track rating scale reviewer AI policy",
+    "site:iclr.cc/Conferences/2027 ICLR 2027 reviewer guidelines rating score confidence review form",
+    "ICLR 2027 main conference official review form rating rubric Weak Reject Weak Accept confidence OpenReview venue",
+    "vision language action robot manipulation unseen camera viewpoint generalization monocular RGB implicit geometry extrinsics calibration-free robot learning",
+    "robot manipulation policy actions in camera coordinate frame viewpoint generalization relative pose estimation RGB hand eye camera space robot actions",
+    "robot policy novel viewpoint generalization benchmark matched multi-view training RLBench camera extrinsics pose conditioning RGB manipulation view invariant prior work",
+    "\"leaning reject\" \"leaning accept\" \"ICLR 2027\" review rating site:iclr.cc OR site:blog.iclr.cc",
+    "ICLR 2027 overall rating four point clear reject leaning reject leaning accept clear accept official review conference rubric",
+    "Tianyi Zhang AAAI 2026 Observation Centric Vision Language Action grounding actions in camera space official proceedings DOI",
+    "Pang learning view-invariant world models for visual robotic manipulation ICLR 2025 RGB camera pose calibration primary paper"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FReview",
+    "https://arxiv.org/abs/2509.14117",
+    "https://ojs.aaai.org/index.php/AAAI/article/download/38947/42909",
+    "https://arxiv.org/html/2509.14117v4",
+    "https://arxiv.org/abs/2510.02268",
+    "https://arxiv.org/abs/2601.02994",
+    "https://arxiv.org/html/2508.13103",
+    "https://arxiv.org/html/2509.14117v4",
+    "https://proceedings.iclr.cc/paper_files/paper/2025/file/8882d370cdafec9885b918a8cfac642e-Paper-Conference.pdf",
+    "https://draft.scime.ai/iclr-odds",
+    "https://arxiv.org/html/2508.13103"
+  ],
+  "n_searches": 10,
+  "n_fetches": 14,
+  "context_check": "No. Only workspace and runtime metadata.",
+  "notes": "The text extraction lacks figure images and executable artifacts. Two venue-level review invitation endpoints were inaccessible. The four-point rating scale was corroborated by public aggregate reporting. The AAAI PDF request returned access denied, and the arXiv version was accessible. An apparent matching preprint appeared in a generic topical search result and was excluded from the assessment. Fetch counts include failed requests and repeated URLs."
+}

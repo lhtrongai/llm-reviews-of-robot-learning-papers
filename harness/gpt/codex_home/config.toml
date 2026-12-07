@@ -1,0 +1,51 @@
+# Clean Codex home for the ICLR 2027 study runs only (GPT/Carbon run session). Same file for all runs.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "max"
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+web_search = "live"
+check_for_update_on_startup = false
+project_doc_max_bytes = 0
+
+[features]
+memories = false
+apps = false
+plugins = false
+remote_plugin = false
+browser_use = false
+browser_use_external = false
+in_app_browser = false
+computer_use = false
+image_generation = false
+tool_suggest = false
+hooks = false
+multi_agent_v2 = false
+skill_mcp_dependency_install = false
+prevent_idle_sleep = true
+
+[agents]
+enabled = false
+
+# Windows: the default (elevated) sandbox rejects every command with "blocked by policy" in exec mode.
+[windows]
+sandbox = "unelevated"
+
+# Bundled system skills (installed by Codex into codex_home\skills\.system): all off.
+[[skills.config]]
+path = '<WORKDIR>\gpt_runs\_harness\codex_home\skills\.system\create-statusline'
+enabled = false
+[[skills.config]]
+path = '<WORKDIR>\gpt_runs\_harness\codex_home\skills\.system\imagegen'
+enabled = false
+[[skills.config]]
+path = '<WORKDIR>\gpt_runs\_harness\codex_home\skills\.system\openai-docs'
+enabled = false
+[[skills.config]]
+path = '<WORKDIR>\gpt_runs\_harness\codex_home\skills\.system\review-agent'
+enabled = false
+[[skills.config]]
+path = '<WORKDIR>\gpt_runs\_harness\codex_home\skills\.system\skill-creator'
+enabled = false
+[[skills.config]]
+path = '<WORKDIR>\gpt_runs\_harness\codex_home\skills\.system\skill-installer'
+enabled = false

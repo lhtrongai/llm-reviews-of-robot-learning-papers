@@ -1,0 +1,26 @@
+{
+  "searches": [
+    "LeVR modular VR teleoperation framework imitation learning dexterous manipulation Franka",
+    "Robotera XHAND1 dexterous hand tactile sensors 12 DoF",
+    "Kawaharazuka Oh Yamada Posner Zhu \"Vision-Language-Action Models for Robotics: A Review Towards Real-World Applications\"",
+    "RoboChemist long-horizon chemical experiment robot vision-language-action",
+    "CALVIN benchmark average length long-horizon language-conditioned evaluation metric",
+    "SIMPLER evaluating real-world robot manipulation policies in simulation correlation MMRV",
+    "large-scale real-world dexterous hand robot manipulation dataset teleoperation 2025 RoboMIND ActionNet",
+    "NVIDIA Isaac Sim 6.0 release",
+    "ICLR 2027 review form rating scale recommendation options"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://www.robotshop.com/products/robotera-dexterous-hand-xhand1-right",
+    "https://arxiv.org/abs/2509.14349v1",
+    "https://cdn.robotshop.com/media/E/ERA/RB-Era-01/pdf/robotera-xhand1-brochure.pdf",
+    "https://proceedings.mlr.press/v305/zhang25i.html",
+    "https://www.iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide"
+  ],
+  "n_searches": 9,
+  "n_fetches": 7,
+  "context_check": "yes - the system context includes a relayed project-owner timeline message (about which browser was being used) and a list of installed skill names that hint at the user's research area; no author identity or details of this study were seen.",
+  "notes": "Fetch #2 (robotshop product page) failed with a client error; the manufacturer brochure was fetched instead. The ICLR 2027 numeric rating scale could not be verified from the reviewer/AC guideline pages; the review assumes the ICLR 2026 0/2/4/6/8/10 scale. Figures are missing from paper.txt, so figure content was not assessed. No skills, plugins, connectors, MCP or memory tools were used; no openreview pages were opened and the paper's title/method name was not searched."
+}

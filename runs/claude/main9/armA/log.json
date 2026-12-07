@@ -1,0 +1,34 @@
+{
+  "skill_files": [
+    "/home/user/ws/main9/armA/skill/CALIBRATION.md",
+    "/home/user/ws/main9/armA/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit submission deadline",
+    "ICLR 2027 review form rating scale soundness presentation contribution",
+    "openreview ICLR 2026 world action model video diffusion robot policy reviews",
+    "vision-language-action model video prediction ICLR 2026 conference submission (allowed_domains: openreview.net)",
+    "Video Prediction Policy generalist robot policy predictive visual representations video diffusion single forward pass",
+    "MetaQueries transfer between modalities learnable queries multimodal LLM diffusion decoder",
+    "InternVLA-A1.5 unifying understanding latent foresight action compositional generalization",
+    "World Tokens enhancing embodied policies training-time world modeling arXiv 2608.09730",
+    "learnable query tokens VLM condition pretrained video diffusion model action expert unified robot manipulation policy 2026",
+    "RoboTwin 2.0 leaderboard clean-to-randomized hard Fast-WAM pi0.5 X-VLA"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://openreview.net/forum?id=UvQOcw2oCD",
+    "https://arxiv.org/abs/2504.06256",
+    "https://arxiv.org/abs/2412.14803v2",
+    "https://arxiv.org/html/2603.16666",
+    "https://huggingface.co/papers/2607.04988",
+    "https://huggingface.co/papers/2608.09730",
+    "https://arxiv.org/html/2603.22078"
+  ],
+  "context_check": "no - system context holds only generic environment, tool and skill listings (incl. project/thread tool names), no information about the author, this project or this study",
+  "notes": "OpenReview reachability check (ICLR 2026 forum, not an ICLR 2027 paper) hit a browser challenge; fell back to CALIBRATION.md digest (2026-11-17). ICLR 2027 rating scale not found on fetched pages; score band uses the ICLR 2025/2026 scale, marked UNVERIFIED. Reviewer Guidelines (Sep 16) and Call for Papers (Sep 25) give different full-paper deadlines. Skill step 9 (second independent pass with a different model) not possible; single pass. Figures missing from paper text. No search for the paper title or its method names; InternVLA-A1.5 and World Tokens searches were for prior work cited by the paper. The arXiv page for 2603.22078 was read only for its first 100k characters.",
+  "n_searches": 10,
+  "n_fetches": 10
+}

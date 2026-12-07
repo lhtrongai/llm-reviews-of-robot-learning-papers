@@ -1,0 +1,37 @@
+{
+  "skill_files": [
+    "/home/user/ws/main19/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main19/armB/skill/SKILL.md",
+    "/home/user/ws/main19/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main19/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main19/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit author guide",
+    "ICLR 2027 \"AI policy for authors\" AI use statement",
+    "openreview ICLR 2026 online policy adaptation robot deployment fine-tuning adapters reviews",
+    "conflict-averse gradient descent multi-task learning openreview forum",
+    "surgical fine-tuning which layers to fine-tune depends on type of distribution shift",
+    "Nash-MTL multi-task learning as a bargaining game gradient conflict",
+    "continual adaptation of robot policies during deployment from failures parameter-efficient 2026 arXiv",
+    "\"What matters for batch online reinforcement learning in robotics\" arXiv",
+    "Emergent dexterity via diverse resets and large-scale reinforcement learning ICLR 2026 abstract",
+    "visuomotor policy stuck repetitive looping behavior detection recovery manipulation 2026"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://blog.iclr.cc/?p=1150",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://api.openreview.net/invitations?id=robot-learning.org/CoRL/2023/Conference/-/Official_Review&expired=true",
+    "https://arxiv.org/pdf/2610.41663",
+    "https://arxiv.org/pdf/2607.01111",
+    "https://arxiv.org/abs/2505.08078",
+    "https://arxiv.org/abs/2603.15789",
+    "https://arxiv.org/html/2508.15669v1"
+  ],
+  "n_searches": 10,
+  "n_fetches": 10,
+  "context_check": "no - the system context outside this prompt contains only generic environment, tool and skill listings and a session attribution link, no information about the author, a project or this study",
+  "notes": "OpenReview reachability fetch (CoRL 2023 API invitation, not an ICLR 2027 page) failed with client_error; trend scan fell back to catalog views (2026-11-28) and the CALIBRATION.md digest. No ICLR 2027 openreview page was opened and the paper's title or method names were not searched. ICLR 2027 numeric rating scale not found on fetched pages; the 1-4 scale from CALIBRATION.md is used and marked UNVERIFIED. Desk-reject screen negative controls not run (none supplied, searching others' rejected papers by name is forbidden), so no triage probability is given. Step 9 second pass with a different model not run. Topic does not fit the coded topics cleanly; closest saturated topic (locomotion/RL) used as a prior. Figures missing from paper text. Citation existence for the paper's 2026 references not verified individually."
+}

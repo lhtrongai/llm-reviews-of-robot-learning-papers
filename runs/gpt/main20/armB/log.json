@@ -1,0 +1,54 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main20\\armB\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main20\\armB\\skill\\references\\catalog-views.md",
+    "<WORKDIR>\\gpt_runs\\main20\\armB\\skill\\references\\complaint-catalog.md",
+    "<WORKDIR>\\gpt_runs\\main20\\armB\\skill\\references\\venue-review-criteria.md",
+    "<WORKDIR>\\gpt_runs\\main20\\armB\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc ICLR 2027 call for papers main track author guide submission checklist dual submission",
+    "site:iclr.cc ICLR 2027 reviewer guidelines rating soundness significance originality public reviews rebuttal AI policy",
+    "site:iclr.cc ICLR 2027 important dates author AI policy paper checklist review discussion submission quota",
+    "ICLR 2027 official review form recommendation rating 1 2 3 4 borderline soundness 2026 ICLR reviewer rating scale OpenReview",
+    "ICLR 2026 conference accepted robot manipulation vision language action test-time sampling value function candidate reranking reviews published ICLR proceedings",
+    "ICLR 2026 vision language action robotic manipulation test-time action sampling planning accepted paper",
+    "ICLR 2026 Conference vision-language-action manipulation action chunk official review accepted",
+    "ICLR 2027 author guidelines mandatory paper checklist limitations AI use dual submission anonymity links appendix site:iclr.cc",
+    "ICLR 2026 OpenReview desk rejected formal decision paper length anonymity desk rejection withdrawn",
+    "\"ICLR 2026\" \"vision-language-action\" \"manipulation\" test time robot paper poster",
+    "robot manipulation VLA frozen policy test time scaling sampling multiple actions learned verification robot success counterfactual rollout 2026 2025",
+    "2026 robot manipulation inference time action chunk planning verifier without retraining action selection test-time compute arXiv CoRL RSS vision language action",
+    "RoboCasa official benchmark evaluation policy checkpoints rollouts horizon split success RoboCasa 365 GitHub issue reproducibility",
+    "LIBERO Plus official Github evaluation protocol perturbation original initial states action horizon RLBench official Github task variation success",
+    "ICLR 2026 (\"Time Optimal Execution of Action Chunk Policies\" OR \"Verifier-Free Test-Time Sampling\") first page robot manipulation proceedings arXiv"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review&expired=true",
+    "https://iclr.cc/public/CodeOfEthics",
+    "https://openreview.net/forum?id=tsxwloasw5",
+    "https://openreview.net/pdf/3c6d97f58310a607809b353098ffd4690197b2d5.pdf#page=1",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/fab80bb9d97e9b9ff5c19f91f72838c6-Paper-Conference.pdf#page=1",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://arxiv.org/abs/2602.12281",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://github.com/robocasa/robocasa/blob/main/docs/benchmarking/benchmarking_overview.md"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No.",
+  "notes": [
+    "Single blind pass under the study protocol. The text extraction omitted figure images and project-link targets. PDF layout, supplementary materials and submission-form entries were unavailable.",
+    "The allowed ICLR 2026 forum returned an OpenReview browser challenge. The ICLR 2027 forums were excluded by the run rules. The trend scan used the supplied catalog views.",
+    "The ICLR 2026 OpenReview control PDF request also met a browser challenge, and the direct proceedings PDF for the other control was inaccessible. The two positive screens used indexed first-page excerpts. The generic search found no confirmed desk-rejected control with usable first-page material.",
+    "The conference-wide ICLR 2027 review invitation was inaccessible. The exact live form and any standalone checklist were left unverified. The four-point rating scale was corroborated from aggregate rating summaries and the local calibration.",
+    "The reviewer guide FAQ gives a September 16 full-paper date, while the Call for Papers and Author Guidelines give September 25. The review uses the latter for the deadline and records the reviewer guide's explicit July 17 contemporaneity cutoff.",
+    "Each submitted query and explicit URL request counts once. Failed and repeated opens are included. Automatic browser-challenge redirects belong to the original requests."
+  ]
+}

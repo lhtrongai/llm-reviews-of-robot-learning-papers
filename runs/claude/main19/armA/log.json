@@ -1,0 +1,36 @@
+{
+  "skill_files": [
+    "/home/user/ws/main19/armA/skill/CALIBRATION.md",
+    "/home/user/ws/main19/armA/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers author guide page limit",
+    "ICLR 2027 reviewer guidelines AI policy for reviewers",
+    "openreview ICLR 2026 multi-objective gradient conflict reinforcement learning policy adaptation reviews",
+    "ICLR 2026 continual reinforcement learning adapter policy adaptation deployment (allowed_domains: openreview.net)",
+    "surgical fine-tuning which layers to fine-tune under distribution shift",
+    "gradient episodic memory quadratic program no loss increase on previous tasks continual learning",
+    "conflict-averse gradient descent CAGrad Nash-MTL multi-task worst-case improvement",
+    "stochastic multi-objective gradient descent MoCo gradient bias convergence guarantee MGDA",
+    "robot policy repetitive looping behavior stuck detection recovery manipulation 2025",
+    "high confidence policy improvement Thomas safe policy deployment confidence bound",
+    "lifelong robot policy deployment continual adaptation decide when and which parameters to update forgetting 2025 arXiv",
+    "differentiable fundamental matrix absorbing Markov chain expected visits gradient policy optimization stagnation"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://openreview.net/forum?id=R8Vh0HzCDs",
+    "https://arxiv.org/html/2508.15669v1",
+    "https://arxiv.org/html/2506.05985v1",
+    "https://arxiv.org/abs/2110.14048v1",
+    "https://arxiv.org/pdf/1706.08840",
+    "https://arxiv.org/abs/2210.11466v3"
+  ],
+  "n_searches": 12,
+  "n_fetches": 10,
+  "context_check": "no - the system context holds only generic environment, tool and skill listings and a session attribution link, with no information about the author, a project or this study.",
+  "notes": "OpenReview reachability check (fetch 5, a forum found by topic search, not an ICLR 2027 paper as far as could be told) returned a browser challenge; public-review trend scan fell back to the CALIBRATION.md digest (2026-11-16/17), which covers VLA evaluation papers and is only a weak prior for this method/theory paper. ICLR 2027 numeric score scale not found on the fetched Reviewer Guide; score band uses the recent-ICLR 1/3/5/6/8/10 scale marked UNVERIFIED. Only one blind pass was run (skill step 9 asks for two with different models). Figures are missing from paper.txt; figure-based anonymity check UNVERIFIED. 2026 citations not verified within budget. The CAGrad abstract page did not show the formal objective; the description relies on its abstract statement that it contains MGDA as a special case and uses the worst local improvement. No installed skills, plugins, connectors or memory tools were used."
+}

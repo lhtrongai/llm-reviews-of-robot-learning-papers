@@ -1,0 +1,31 @@
+{
+  "searches": [
+    "site:iclr.cc ICLR 2027 reviewer guide main conference rating scale",
+    "site:iclr.cc ICLR 2027 reviewer instructions review form recommendation scores main track",
+    "vision language action robot manipulation visual token pruning trainable action conditioned differentiable cross attention efficiency prior work",
+    "robotics vision language action model feed forward neurons interpretable action interventions down projection manipulation policy",
+    "ICLR 2027 main conference official review rating recommendation confidence weak reject marginally OpenReview review form",
+    "ICLR 2027 \"leaning reject\" \"clear accept\" overall reviewer rating official review form",
+    "site:proceedings.mlr.press robotic vision language action steering feed forward value vectors interventions",
+    "robotic manipulation trainable differentiable token pruning vision language action language query 2025 2026 conference proceedings",
+    "ICLR 2027 review form four point rating leaning reject confidence official conference website"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://arxiv.org/abs/2509.12594",
+    "https://proceedings.mlr.press/v305/haon25a.html",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/4072543747a14bbed76284cf2c04b9e9-Paper-Conference.pdf#page=1",
+    "https://openreview.net/invitation?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/pdf/2509.12594",
+    "https://arxiv.org/abs/2509.22093",
+    "https://arxiv.org/abs/2506.12723",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/pdf/2509.12594"
+  ],
+  "n_searches": 9,
+  "n_fetches": 12,
+  "context_check": "Yes — workspace location metadata only.",
+  "notes": "The venue-level review form endpoints and the ICLR 2026 proceedings PDF were inaccessible. Those attempts and repeat range and find requests are included in the fetch count. The numeric rating scale was corroborated through public reporting. The text extract supplied captions and reported values. Figure panels and supplementary code were unavailable for verification."
+}

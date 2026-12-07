@@ -1,0 +1,21 @@
+{
+  "searches": [
+    "ICLR 2027 review rating scale 0 2 4 6 8 10 reviewer form",
+    "LightVLA differentiable token pruning vision-language-action arXiv 2509.12594",
+    "OpenVLA-OFT LIBERO results Spatial Object Goal Long 97.1% average success table",
+    "visual token pruning using FFN weights value vectors subspace multimodal LLM",
+    "vision-language-action token pruning 2026 LIBERO OpenVLA-OFT action-aware trainable token selection",
+    "Mechanistic interpretability for steering vision-language-action models FFN value vectors CoRL 2025"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/html/2509.12594v2",
+    "https://raw.githubusercontent.com/moojink/openvla-oft/main/LIBERO.md",
+    "https://arxiv.org/pdf/2511.16449",
+    "https://arxiv.org/abs/2509.00328"
+  ],
+  "n_searches": 6,
+  "n_fetches": 5,
+  "context_check": "No - the system context holds only generic environment, tool and skill descriptions and an attribution/session line; nothing about the author, a project or this study.",
+  "notes": "The ICLR 2027 reviewer guidelines page did not give a numeric rating scale, so I assumed the 0/2/4/6/8/10 scale used at recent ICLRs. I could not verify the per-suite OpenVLA-OFT LIBERO numbers (the repo page gives only the 97.1% average). Two topic searches incidentally returned an arXiv entry with a similar method name (arXiv 2611.08827, 'ActPrune: Action-Grounded Visual Token Pruning...'). I deliberately did not open it, to keep the review blind, and it was not used. Figures were missing from the text extraction, so figure-based claims could not be checked."
+}

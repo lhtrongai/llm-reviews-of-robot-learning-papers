@@ -1,0 +1,57 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main10\\armB\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main10\\armB\\skill\\references\\catalog-views.md",
+    "<WORKDIR>\\gpt_runs\\main10\\armB\\skill\\references\\complaint-catalog.md",
+    "<WORKDIR>\\gpt_runs\\main10\\armB\\skill\\references\\venue-review-criteria.md",
+    "<WORKDIR>\\gpt_runs\\main10\\armB\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 main track call for papers official iclr.cc author guidelines submissions AI policy",
+    "ICLR 2027 main track reviewer guide rating scores review form author response reviewing public AI policy site:iclr.cc",
+    "site:proceedings.iclr.cc 2026 accepted robot manipulation vision language action reinforcement learning policy safety training",
+    "ICLR 2026 accepted robot learning contact safety constrained policy vision language action mobile manipulation reinforcement learning",
+    "ICLR 2027 official review form overall recommendation rating scale 1 2 3 4 weak reject weak accept official reviewer scoring",
+    "ICLR 2026 public documented desk rejection title abstract sample controls desk rejected submission examples venue policy",
+    "site:proceedings.iclr.cc 2026 robotics \"vision-language-action\" \"reinforcement learning\" robot manipulation policy post-training",
+    "site:iclr.cc/Conferences/2027/AuthorGuidelines public reviews checklist revisions discussion Nov 18 public withdrawn desk rejected",
+    "2026 arXiv vision language action robot safety post training constrained reinforcement learning collision cost mobile manipulation benchmark",
+    "site:openreview.net robot visual language action explicit safety cost constrained learning mobile navigation manipulation NeurIPS 2025 CoRL 2026 collision benchmark",
+    "reinforcement learning constrained policy improvement KL exponential advantage reweighting weighted maximum likelihood multi cost local dual frozen state distribution policy optimization safety",
+    "site:github.com robot simulator object navigation long horizon safety cost collision benchmark documentation evaluation object disturbance house mobile manipulation",
+    "site:proceedings.mlr.press safe reinforcement learning constrained variational policy optimization nonparametric E-step M-step safety KL trust region approximate feasibility",
+    "site:github.com/PKU-Alignment robot mobile manipulation navigation collision constraint safety benchmark evaluation clean environment costs dataset code issues",
+    "site:arxiv.org 2026 vision language action safe reinforcement learning feasibility critic safety mobile navigation collision benchmark expected cost post-training"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review&expired=true",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/e64e016e7605d0c7484756f9814646c2-Paper-Conference.pdf#page=1",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/cbfbcb4da14235bd69b134070898ae9d-Paper-Conference.pdf#page=1",
+    "https://openreview.net/forum?id=eKhOrQWAVJ",
+    "https://openreview.net/challenge?redirect=/forum?id%3DeKhOrQWAVJ",
+    "https://pku-safevla.github.io/"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No",
+  "notes": [
+    "The venue-wide ICLR 2027 review-form invitation was inaccessible. The sole ICLR 2026 review-forum probe redirected to a browser challenge; the automatic redirect is included in the fetch count.",
+    "The first two AI policy opens returned navigation only, so both URLs were reopened at the policy text.",
+    "The source is extracted PDF text with no figures. Triage used matched first-page text for the submission and both accepted controls. PDF template geometry, document metadata, and independent supplementary material could not be checked.",
+    "A topic-level search found no usable, independently verifiable desk-rejected control with first-page evidence. No triage probability was estimated.",
+    "Fresh individual ICLR 2027 review pages were excluded by the run rules. The dated local catalog provided consensus trends after the older OpenReview probe was blocked.",
+    "The four-point scale was corroborated by aggregate sources. Direct form wording and any separate submission checklist remain unverified.",
+    "The benchmark project documentation was available. Searches did not verify a relevant issue-tracker report for the exact simulator versions or evaluation configuration.",
+    "The study requested one blind pass. No second independent model pass was run.",
+    "The first output write exceeded the Windows command-line length limit. The artifacts were written in smaller workspace-local operations."
+  ]
+}

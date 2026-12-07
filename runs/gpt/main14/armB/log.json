@@ -1,0 +1,47 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main14\\armB\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main14\\armB\\skill\\references\\catalog-views.md",
+    "<WORKDIR>\\gpt_runs\\main14\\armB\\skill\\references\\complaint-catalog.md",
+    "<WORKDIR>\\gpt_runs\\main14\\armB\\skill\\references\\venue-review-criteria.md",
+    "<WORKDIR>\\gpt_runs\\main14\\armB\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc ICLR 2027 call for papers main track submission author guide AI disclosure page limit checklist",
+    "site:iclr.cc ICLR 2027 reviewer guide review form rating score criteria discussion rebuttal public",
+    "ICLR 2026 accepted robot manipulation learning human intervention teleoperation imitation learning data collection OpenReview",
+    "ICLR 2027 official review form overall rating four point scale accept reject score correctness impact checklist author submission",
+    "site:openreview.net/forum ICLR 2026 Tether autonomous robot play manipulation ICLR 2026 poster",
+    "ICLR 2026 accepted OpenReview robot manipulation learning from demonstration real robot recovery human intervention imitation learning posters",
+    "site:proceedings.iclr.cc 2026 Tether autonomous robot play teleoperation manipulation proceedings pdf",
+    "ICLR 2026 desk rejection public confirmed examples paper triage before review official announcements page limit anonymity",
+    "ICLR 2027 reviewer rating \"leaning\" \"correctness\" impact four-point official scale review form site:iclr.cc OR site:blog.iclr.cc",
+    "robot manipulation interactive imitation learning shared control recovery demonstrations distribution shift 2026 arXiv CoRL ICLR",
+    "\"Autonomous Functional Play with Correspondence-Driven Trajectory Warping\" \"Figure 1\" Tether robot ICLR 2026",
+    "ICLR 2027 OpenReview review form reviewer rating confidence \"leaning to accept\" \"leaning to reject\" one four",
+    "robot learning manipulation DART noise injection robust imitation learning corrective demonstrations data collection noise covariance action errors real robots",
+    "site:proceedings.iclr.cc \"Figure 1\" \"Tether\" trajectory warping autonomous functional play PDF ICLR 2026",
+    "robot manipulation demonstration collection learned or adversarial disturbances and corrective human behavior teleoperation covariance calibrated imitation learning real robot shared autonomy 2025 2026"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://openreview.net/forum?id=FqDmvMZish",
+    "https://openreview.net/challenge?redirect=/forum?id%3DFqDmvMZish",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://blog.iclr.cc/2026/09/02/submission-policies-for-iclr-2027/",
+    "https://iclr.cc/public/CodeOfEthics",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/b52ffc1e3ab14f7b423acbb14cdbfe8e-Paper-Conference.pdf",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/927eae0f3d1c89cc39398022f436c472-Paper-Conference.pdf",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/b52ffc1e3ab14f7b423acbb14cdbfe8e-Paper-Conference.pdf"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No (author, project, or study information).",
+  "notes": "The ICLR 2026 review reachability check redirected to a browser challenge, so no live review sample was collected and the supplied catalog was used. An incidental potentially overlapping search result was excluded. Both accepted controls used text available from published first pages. The Tether first-figure lookup failed and its follow-up search returned no results. No confirmed negative control with triage-version material was available. The extract lacks figure images, PDF metadata and submission-form inputs. The exact signed-in review form and any separate submission checklist were not verified. The ICLR reviewer and area-chair guidance gave inconsistent contemporaneous-work windows. The controller issue-tracker check was not completed within the web budget. One blind pass was performed as requested. Fetch counts include the observed redirect and repeated and unsuccessful retrievals. The initial combined file write hit the Windows command-length limit and was retried in smaller writes."
+}

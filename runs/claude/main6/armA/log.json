@@ -1,0 +1,33 @@
+{
+  "skill_files": [
+    "/home/user/ws/main6/armA/skill/CALIBRATION.md",
+    "/home/user/ws/main6/armA/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit",
+    "ICLR 2027 review form rating scale soundness presentation contribution reviewers",
+    "camera viewpoint generalization visuomotor policy imitation learning novel viewpoints 2026 arXiv",
+    "self-supervised learning split invariant equivariant representations predictor conditioned on rotation 3DIEBench",
+    "equivariance with learned canonicalization functions",
+    "feature-space novel view prediction pretraining robot manipulation viewpoint robustness transform features to canonical camera",
+    "ReViWo MetaWorld viewpoint shift comparison view-invariant representation 2026",
+    "Maniwhere learning to manipulate anywhere visual generalizable framework multi-view representation spatial transformer network",
+    "benchmark camera pose perturbation robotic manipulation generalization Colosseum LIBERO-Plus viewpoint"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://openreview.net/forum?id=z8BN7KyaPl",
+    "https://arxiv.org/pdf/2609.32762",
+    "https://arxiv.org/html/2603.05868",
+    "https://arxiv.org/html/2509.11125v2",
+    "https://arxiv.org/abs/2407.15815"
+  ],
+  "n_searches": 9,
+  "n_fetches": 10,
+  "context_check": "no - the system context outside this prompt contains only generic environment and tool metadata (working directory, platform, available tools and skills, date), no information about the author, a project or this study.",
+  "notes": "The OpenReview fetch (ICLR 2026 paper RAVEN forum, used only as a reachability check for the review-trend step) was refused by the environment's permission classifier before any content was returned; it is counted in n_fetches conservatively and was not retried. The trend scan fell back to the CALIBRATION.md complaint digest (2026-11-16/17). The ICLR 2027 numeric rating scale could not be verified (reviewer guide lists a binary Accept/Reject recommendation), so the numeric band is marked UNVERIFIED. The CFP lists the full-paper deadline as Sep 25 while the reviewer guide mentions Sep 16; recorded as UNVERIFIED. Step 9 (two independent passes with different models) was not possible; single pass. Figures are missing from the plain-text paper. No installed skills, plugins, MCP or memory tools were used."
+}

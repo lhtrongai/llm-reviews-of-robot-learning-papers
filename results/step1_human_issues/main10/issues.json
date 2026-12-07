@@ -1,0 +1,385 @@
+{
+  "issues": [
+    {
+      "id": "I1",
+      "issue": "The presentation is unclear overall: the problem, notation and new concepts are not defined well enough to see the contribution.",
+      "group": "o",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "I strongly recommend a thorough rewrite that clearly states the unresolved problem"
+    },
+    {
+      "id": "I2",
+      "issue": "The paper does not show what it adds beyond existing adaptive primal-dual methods such as SafeVLA; the static-alignment motivation does not establish this.",
+      "group": "e",
+      "kind": "Incremental over named work, or an assembly of existing components, without a matched comparison",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "SafeVLA already updates its Lagrange multiplier iteratively."
+    },
+    {
+      "id": "I3",
+      "issue": "Figure 1 is hard to read and does not show why fixed-dual transfer fails, and it uses notation before it is defined.",
+      "group": "o",
+      "kind": "Abstract dense with numbers, notation used before definition",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "Figure 1(a) illustrates a change in occupancy but does not clearly demonstrate"
+    },
+    {
+      "id": "I4",
+      "issue": "The link between policy-induced occupancy shift and concrete robotic safety failures is not explained.",
+      "group": "o",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "clearer connection between occupancy shift and specific robotic safety failures"
+    },
+    {
+      "id": "I5",
+      "issue": "The Table 2 ablations ('remove Bellman correction', 'freeze occupancy') are not defined, so it is unclear what they isolate.",
+      "group": "b",
+      "kind": "A component is not isolated by an ablation",
+      "reviewers": [
+        "R1",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "what exactly is changed in the “remove Bellman correction” ablation?"
+    },
+    {
+      "id": "I6",
+      "issue": "Section 4.1 repeats the text and equations of Section 3.",
+      "group": "o",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "Section 3 and Section 4.1 repeat the same text and equations"
+    },
+    {
+      "id": "I7",
+      "issue": "The central occupancy reformulation and explicit dual problem are left to the appendix; the main text shows only the resulting policy.",
+      "group": "o",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "presents only the resulting policy in Eq. (10)"
+    },
+    {
+      "id": "I8",
+      "issue": "Citations are formatted incorrectly (textual instead of parenthetical).",
+      "group": "o",
+      "kind": "other",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Please use parenthetical citations where required by the sentence structure"
+    },
+    {
+      "id": "I9",
+      "issue": "The mandatory ICLR 2027 AI-use disclosure statement is missing.",
+      "group": "f",
+      "kind": "A section the venue requires missing or inadequate",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "The paper is missing the mandatory AI-use statement required by ICLR 2027"
+    },
+    {
+      "id": "I10",
+      "issue": "The Table 3 caption has an unresolved reference ('Table ??').",
+      "group": "o",
+      "kind": "Unfinished paper",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "minor",
+      "quote": "The caption of Table 3 contains an unresolved reference, “Table ??”."
+    },
+    {
+      "id": "I11",
+      "issue": "Algorithms 1 and 2 largely duplicate each other.",
+      "group": "o",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "minor",
+      "quote": "Algorithms 1 and 2 on pages 5–6 seem to be duplicates."
+    },
+    {
+      "id": "I12",
+      "issue": "The efficiency claim is not backed by iteration counts or runtime matched against SafeVLA.",
+      "group": "d",
+      "kind": "A claimed consequence or downstream benefit that is never tested",
+      "reviewers": [
+        "R1",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "minor",
+      "quote": "what computational savings does this achieve relative to SafeVLA under comparable conditions?"
+    },
+    {
+      "id": "I13",
+      "issue": "Policy-dependent occupancy shift is presented as a new challenge but is already well known and studied in safe RL.",
+      "group": "e",
+      "kind": "The effect is already known or expected",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "this is already well known in reinforcement learning and has been studied"
+    },
+    {
+      "id": "I14",
+      "issue": "The proofs in Appendices G and J have no theorem statements.",
+      "group": "o",
+      "kind": "Unfinished paper",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "Theorem statements for the proofs in Appendices G and J are missing."
+    },
+    {
+      "id": "I15",
+      "issue": "Figures 1 and 3 look AI-generated or like placeholders, not real simulator output.",
+      "group": "other",
+      "kind": "other",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "Figure 3 also seems AI-generated and doesn't look like a real simulator output."
+    },
+    {
+      "id": "I16",
+      "issue": "The appendix cites unexplained evaluation dates that read like leftover AI-generated text.",
+      "group": "o",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "why these dates? Seems like an AI response?"
+    },
+    {
+      "id": "I17",
+      "issue": "The appendix and Table 4 use unexplained checkpoint step numbers for the 'matched-step' comparison.",
+      "group": "o",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "uses baseline@1808366 and Final@1705608 -- why these numbers?"
+    },
+    {
+      "id": "I18",
+      "issue": "The core construction closely matches FOCOPS and CVPO (Q-to-A swap leaves the target unchanged), and there is no comparison in the same pipeline.",
+      "group": "e",
+      "kind": "Incremental over named work, or an assembly of existing components, without a matched comparison",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "FOCOPS … already derives an exponential reward/cost-advantage target under the old state distribution"
+    },
+    {
+      "id": "I19",
+      "issue": "The objective switches from a fixed reference policy (Eq. 8) to the current policy (Eq. 14) with no derivation, so the local update is not linked to the global objective.",
+      "group": "o",
+      "kind": "other",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "equation (8) uses fixed reference π₀, whereas equation (14) uses current policy πₖ"
+    },
+    {
+      "id": "I20",
+      "issue": "There are no real-robot experiments, so it is unknown whether the advantages carry over to real robots.",
+      "group": "d",
+      "kind": "Simulation only while the claims concern deployment, safety or real sensors",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the author lacks verification of this method on real-world robots and tasks"
+    },
+    {
+      "id": "I21",
+      "issue": "The 'matched-step' comparison is confounded by different checkpoint steps and different training histories or settings.",
+      "group": "b",
+      "kind": "Unfair comparison",
+      "reviewers": [
+        "R1",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "different training histories/settings between the \"matched-step\" checkpoints, confounding attribution to the update method"
+    },
+    {
+      "id": "I22",
+      "issue": "The best-under-budget checkpoint is chosen on observed success without an independent validation split.",
+      "group": "g",
+      "kind": "Evaluation overlaps training or tuning",
+      "reviewers": [
+        "R1",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "Best-under-budget selection uses observed success without a verified independent validation split"
+    },
+    {
+      "id": "I23",
+      "issue": "The best-under-budget success-rate gain is not statistically significant, and there is only one training seed.",
+      "group": "c",
+      "kind": "Single run, no seeds, no intervals, too few trials for the claimed difference",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "its 6.03-point SR gain has an interval of [−1.01, 13.07] with p=0.1263"
+    },
+    {
+      "id": "I24",
+      "issue": "Key settings (d, delta, epsilon, cost scales, advantage estimation) and post-distillation KL and constraint checks are not reported, so the theory's conditions cannot be verified.",
+      "group": "o",
+      "kind": "Missing parameters, protocols, code, checkpoints or per-episode results",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "Appendix N omits actual d, δ, ε and per-constraint checks"
+    },
+    {
+      "id": "I25",
+      "issue": "The hard25, hard49 and nonhard subgroups have unclear record counts and overlaps, and it is unclear how they add up to Table 1.",
+      "group": "o",
+      "kind": "Missing parameters, protocols, code, checkpoints or per-episode results",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "How do the subgroup results aggregate to the overall results in Table 1?"
+    }
+  ],
+  "per_reviewer": {
+    "R1": [
+      "I21",
+      "I22",
+      "I1",
+      "I3",
+      "I2",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12"
+    ],
+    "R2": [
+      "I13",
+      "I2",
+      "I6",
+      "I11",
+      "I14",
+      "I3",
+      "I15",
+      "I16",
+      "I17",
+      "I10",
+      "I9"
+    ],
+    "R3": [
+      "I18",
+      "I19",
+      "I20",
+      "I21",
+      "I22",
+      "I23",
+      "I24",
+      "I5",
+      "I25",
+      "I12"
+    ]
+  },
+  "n_reviews": 3,
+  "ratings": {
+    "R1": {
+      "rating": 1,
+      "confidence": 2
+    },
+    "R2": {
+      "rating": 1,
+      "confidence": 4
+    },
+    "R3": {
+      "rating": 2,
+      "confidence": 3
+    }
+  },
+  "notes": [
+    "Group codes are the catalog letters (a,b,c,d,e,f,g,o); 'other' means no group or kind fit.",
+    "R1 is credited with I21 and I22 because of its summary sentence: 'differences in training settings and checkpoint selection limit causal attribution of these gains'.",
+    "R1 put everything before its 'Minor Comments' heading under 'Summary of major concerns', so all of those points (I1-I7) are coded major. R1's questions are coded minor unless they repeat a major point.",
+    "I9 (missing AI disclosure) is coded major because R2 calls it a policy violation in a bold heading and its summary names research integrity. R1 lists it as a minor comment. This severity call is borderline.",
+    "I14 is coded major on the reading that it is the concrete instance behind R2's 'severe mathematical inconsistencies'. That mapping is uncertain.",
+    "I15 (figures that look AI-generated or like placeholders, a research-integrity concern) fits no catalog kind. It is a candidate new kind: suspected fabricated or AI-generated content.",
+    "I19 (the theory's derivation does not connect the local update to the stated objective) fits no catalog kind well. It is coded o/other.",
+    "R3's point that swapping Q for A in Eq. 16 leaves the target unchanged is folded into I18 as part of the novelty argument, not kept as a separate issue.",
+    "I16 and I17 (both from R2) are kept separate. R2's checkpoint-number question (I17) is not merged with R3's confound (I21) because R2 does not say the comparison is confounded.",
+    "R2's per_reviewer order follows its weaknesses list. Its strengths field already names math inconsistencies and placeholder figures in general terms.",
+    "R3 raises no complaint in its summary. R3's strengths field acknowledges that the paper itself discloses the checkpoint-selection limits."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "skill_files": [
+    "/home/user/ws/main1/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main1/armB/skill/SKILL.md",
+    "/home/user/ws/main1/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main1/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main1/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 author guide page limit LLM policy submission",
+    "dexterous hand robot chemistry laboratory manipulation benchmark dataset arXiv 2026",
+    "manipulation benchmark atomic skills compositional long-horizon tasks hierarchical evaluation VLA 2025 2026",
+    "large-scale real-world dexterous hand teleoperation demonstration dataset benchmark imitation learning 2025",
+    "\"ICLR 2026\" accepted robot manipulation benchmark dataset real-world arXiv",
+    "SimplerEnv evaluating real-world robot manipulation policies in simulation correlation",
+    "\"Published as a conference paper at ICLR 2026\" robot manipulation dataset benchmark",
+    "\"Published as a conference paper at ICLR 2026\" dexterous manipulation benchmark",
+    "real-world robot dataset chemistry laboratory vision-language-action glassware pouring transparent 2025 2026"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://api2.openreview.net/notes?invitation=ICLR.cc/2026/Conference/-/Submission&limit=1",
+    "https://arxiv.org/abs/2606.31037",
+    "https://arxiv.org/pdf/2510.19289",
+    "https://arxiv.org/abs/2510.13149",
+    "https://huggingface.co/papers/2607.04434.md",
+    "https://arxiv.org/pdf/2603.04356v1",
+    "https://arxiv.org/abs/2603.04363",
+    "https://huggingface.co/papers/2606.13578",
+    "https://web3.arxiv.org/pdf/2509.08820"
+  ],
+  "context_check": "yes: the system context (outside this prompt) contains a relayed project-timeline message from the project owner about browser use, a list of installed skills/plugins (including one with the same name as this skill), and a connector account username; none of it concerns this paper or its authors, and none was used.",
+  "notes": "OpenReview reachability fetch (ICLR 2026 submissions API, not an ICLR 2027 page) failed with a client error, so the trend scan fell back to the catalog views and the CALIBRATION.md digest. Search 2 (a topic query) incidentally returned an arXiv listing whose title matches the paper under review; it was not opened or used. Only one accepted-paper control (RoboCasa365, ICLR 2026) was found for the desk-reject screen; no negative controls were available, so no triage probability is given. ICLR 2027 numeric rating scale was not on the fetched pages; the 1-4 scale from CALIBRATION.md was used and marked UNVERIFIED. The reviewer-guidelines page and the author-guidelines page give different full-paper deadlines (Sep 16 vs Sep 25, 2026). Figures are missing from paper.txt. Only one review pass was run (step 9 asks for two models). The fetched ManipulationNet page did not confirm an ICLR venue, so it was not used as a control.",
+  "n_searches": 9,
+  "n_fetches": 12
+}

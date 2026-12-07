@@ -1,0 +1,1850 @@
+{
+ "paper": "main18",
+ "rubric": "RUBRIC.md",
+ "issues": [
+  "I1",
+  "I2",
+  "I3",
+  "I4",
+  "I5",
+  "I6",
+  "I7",
+  "I8",
+  "I9",
+  "I10",
+  "I11"
+ ],
+ "notes": "Top-3 items are the review's explicit Top-3 complaints, graded on their own text (W content they only cite counts at most partial). Full list = the review's numbered weaknesses W1..Wn; full-list best match is taken over W items plus Top-3 items (Top-3 items are composites of W items). Precision is over W items only. Partial = 0.5 in main metrics; sensitivity rows use partial = 0 and 1.",
+ "reviews": {
+  "X1": {
+   "top3_note": "Explicit Top 3 (section 4). Top-3 items graded on their own text; content only in the W items they cite counts at most partial.",
+   "top3_items": {
+    "T1": "Limited novelty over LightVLA (W1+W2): pipeline is LightVLA's, input-independent PCA-initialized queries; learnable/random queries within ~1 pp; retention advantage follows from K.",
+    "T2": "Trivial or disconnected theory (W3): Lemma 1 vacuous (span W_down = R^D), Prop 1 a triangle inequality, analyzed quantity not what method computes.",
+    "T3": "Experimental rigor and fairness (W4+W5+W8): LightVLA numbers below published, budgets unmatched, single training run, gains in noise, missing action-aware pruners, Meta-World below dense."
+   },
+   "full_items": {
+    "W1": "Method is a small change to LightVLA; anchors are a fixed learned matrix; learnable queries 93.4 vs 94.6, N(0,1) anchors 95.9 vs 97.0.",
+    "W2": "Efficiency gain over LightVLA explained by query budget K, not action priors; retention tracks K.",
+    "W3": "Theory vacuous: Lemma 1 trivial, Prop 1 triangle inequality, Assumption 1 unrealistic, nothing links U_t to anchors, wrong representation and score.",
+    "W4": "Baseline numbers, budgets and training protocols not comparable (LightVLA numbers vs its paper, provenance, extra steps).",
+    "W5": "Gains within noise; only evaluation-seed variance; not better than dense (Meta-World 52.5 vs 55.0); layer 27 and K tuned on LIBERO-Long test suite.",
+    "W6": "Central claim of preserving action-critical tokens never measured for the trained method (no saliency recall).",
+    "W7": "Motivation study thin, no controls/statistics; no evidence top PCA directions are action directions.",
+    "W8": "Missing comparisons with action-aware pruners (VLA-Pruner etc.), overstated action-agnostic framing.",
+    "W9": "Efficiency evaluation incomplete: modest speedup, no pi0.5 latency, inconsistent hardware, baseline latency provenance.",
+    "W10": "Real-robot evaluation statistically weak (30 trials, not significant) and asymmetric; LightVLA not evaluated on real robot.",
+    "W11": "Train/inference mismatch from deduplication.",
+    "W12": "Missing pi0.5 details (layer, N, K, baseline adaptation).",
+    "W13": "Presentation issues and promotional language."
+   },
+   "n_weaknesses": 13,
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Cites W5, which notes tuning on LIBERO-Long, but the Top-3 text itself only mentions noise and training variance."
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Layer 27 and K=50 selected on LIBERO-Long, also an evaluation suite."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Top-3 text says the method falls clearly below dense on Meta-World."
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Meta-World below dense (52.5 vs 55.0)."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Statistical rigor point (single training run, gains in noise) in simulation, not the real-robot trial count."
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Real robot: 30 trials, ~5 pp SE, not significant, ambiguous counts."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Implies the FFN prior adds little, but argues novelty rather than the correlational nature of the action-prior evidence."
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Motivation is correlational without controls; no evidence top-variance PCA directions are action directions."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "States learnable/random queries come within ~1 pp and retention gap follows from K: the FFN-PCA contribution is unclear."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Gives learnable-query and random-anchor controls within ~1 pp, questioning FFN-PCA's own contribution."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "No latency reported for pi0.5."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "LightVLA not evaluated on the real robot."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Lemma 1 vacuous and theory disconnected from what the method (PCA anchors) computes."
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Nothing links U_t to the top PCA directions; Lemma 1 trivial."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Criticizes Prop 1's assumptions generally, not whether the local saliency view holds for large removals."
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Assumption 1 (zeroing h_i, local bound) questioned; not specifically large-subset removal."
+     }
+    }
+   },
+   "per_item": {
+    "T1": {
+     "matched": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "States learnable/random queries come within ~1 pp and retention gap follows from K: the FFN-PCA contribution is unclear."
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "Implies the FFN prior adds little, but argues novelty rather than the correlational nature of the action-prior evidence."
+      }
+     ]
+    },
+    "T2": {
+     "matched": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Lemma 1 vacuous and theory disconnected from what the method (PCA anchors) computes."
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "Attacks the theory, not the correlational evidence that anchors encode action priors."
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "Criticizes Prop 1's assumptions generally, not whether the local saliency view holds for large removals."
+      }
+     ]
+    },
+    "T3": {
+     "matched": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Top-3 text says the method falls clearly below dense on Meta-World."
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Cites W5, which notes tuning on LIBERO-Long, but the Top-3 text itself only mentions noise and training variance."
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Statistical rigor point (single training run, gains in noise) in simulation, not the real-robot trial count."
+      }
+     ]
+    },
+    "W1": {
+     "matched": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Gives learnable-query and random-anchor controls within ~1 pp, questioning FFN-PCA's own contribution."
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "Asks why observation-blind queries capture action-critical evidence; related to the unsupported action-prior claim."
+      }
+     ]
+    },
+    "W2": {
+     "matched": [
+      {
+       "issue": "I7",
+       "level": "partial",
+       "reason": "Retention difference set by K rather than the prior; overlaps I7's point that compared variants differ in retention."
+      }
+     ]
+    },
+    "W3": {
+     "matched": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Nothing links U_t to the top PCA directions; Lemma 1 trivial."
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "Assumption 1 (zeroing h_i, local bound) questioned; not specifically large-subset removal."
+      }
+     ]
+    },
+    "W4": {
+     "matched": "none"
+    },
+    "W5": {
+     "matched": [
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "Layer 27 and K=50 selected on LIBERO-Long, also an evaluation suite."
+      },
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Meta-World below dense (52.5 vs 55.0)."
+      }
+     ]
+    },
+    "W6": {
+     "matched": [
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "Action-critical claim supported only qualitatively; evidence-of-wrong-kind area, but about retained tokens not anchors."
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "Asks for saliency recall of retained sets; related to whether saliency interpretation predicts behaviour under pruning."
+      }
+     ]
+    },
+    "W7": {
+     "matched": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Motivation is correlational without controls; no evidence top-variance PCA directions are action directions."
+      }
+     ]
+    },
+    "W8": {
+     "matched": "none"
+    },
+    "W9": {
+     "matched": [
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "No latency reported for pi0.5."
+      }
+     ]
+    },
+    "W10": {
+     "matched": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Real robot: 30 trials, ~5 pp SE, not significant, ambiguous counts."
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "LightVLA not evaluated on the real robot."
+      }
+     ]
+    },
+    "W11": {
+     "matched": "none"
+    },
+    "W12": {
+     "matched": "none"
+    },
+    "W13": {
+     "matched": "none"
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.4545,
+    "top3_recall_consensus": 0.5,
+    "full_recall_by_issue": 0.7727,
+    "full_recall_weighted_by_n_reviewers": 0.8077,
+    "full_recall_consensus": 1.0,
+    "precision": 0.5385
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.2727,
+     "top3_recall_consensus": 0.0,
+     "full_recall_by_issue": 0.7273,
+     "full_recall_weighted_by_n_reviewers": 0.7692,
+     "full_recall_consensus": 1.0,
+     "precision": 0.4615
+    },
+    "partial_1": {
+     "top3_recall": 0.6364,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8182,
+     "full_recall_weighted_by_n_reviewers": 0.8462,
+     "full_recall_consensus": 1.0,
+     "precision": 0.6154
+    }
+   }
+  },
+  "X2": {
+   "top3_note": "Explicit Top 3 (section 5). Top-3 items graded on their own text; content only in the W items they cite counts at most partial.",
+   "top3_items": {
+    "T1": "Incremental over LightVLA with gains inside noise (W1): only the query prior changes; 0.5 pp gain; LightVLA published 97.4 exceeds 97.0.",
+    "T2": "FFN value vectors encode action priors not demonstrated (W2): random Gaussian anchors within 1.1 pp, motivation without controls/statistics, Lemma 1 vacuous, Prop 1 assumptions do not touch PCA anchors.",
+    "T3": "Evaluation too narrow/near ceiling for general claims (W3+W4): one benchmark per model, Meta-World 2.5 pp below dense, mismatched retention, no robustness suite."
+   },
+   "full_items": {
+    "W1": "Incremental over LightVLA; superiority not supported (0.5 pp, LightVLA published 97.4); learnable-queries control single run.",
+    "W2": "Mechanism claim (FFN action priors) not established; Lemma 1 vacuous; no link U_t to PCA anchors; Assumption 1; thin motivation; random anchors close; App. E lacks attention baseline.",
+    "W3": "Narrow near-ceiling evaluation generalized to various architectures; Meta-World below dense contradicts claims; no robustness suite; real robot lacks LightVLA.",
+    "W4": "Unmatched budgets; dense Meta-World chosen by outcome; layer/K tuned on LIBERO-Long test suite; provenance.",
+    "W5": "Efficiency only on OpenVLA-OFT and one GPU; no pi0.5 speedup; plug-and-play overclaim.",
+    "W6": "Statistics only over evaluation seeds; real-robot numbers inconsistent, gains ~1-2 rollouts.",
+    "W7": "Positioning against action-aware and trainable pruning incomplete (VLA-Pruner, GridS, BFA++).",
+    "W8": "Failure modes and selection behaviour not analysed; no overlap with leave-one-out saliency.",
+    "W9": "Clarity and technical presentation."
+   },
+   "n_weaknesses": 9,
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Cites W4 (tuning on LIBERO-Long) but Top-3 text mentions only mismatched retention and outcome-chosen dense baseline."
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Layer 27, K=50 and ablations chosen on LIBERO-Long, also a test suite."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "One benchmark per base model; claims of general applicability untested; no robustness suite."
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Each model on one simulator; general claims to various architectures untested."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Meta-World 2.5 pp below dense."
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Meta-World loss contradicts preserving task success."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Statistical-noise point about LIBERO gains, not the real-robot trial count."
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Real-robot protocol unclear, gain ~1-2 rollouts of 30, asks for intervals."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Action-prior story not demonstrated; motivation without controls; correlational."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Mechanism claim rests on thin correlational motivation without controls."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Random Gaussian anchors within 1.1 pp: FFN-PCA's own contribution unclear."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Random anchors, learnable queries, random value vectors within 1.0-1.2 pp."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Latency only for OpenVLA-OFT; no pi0.5 speedup."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Cites W3, which notes LightVLA absent from real robot, but Top-3 text does not."
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Real robot compares dense pi0.5 and ADP but not LightVLA."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Lemma 1 vacuous; Prop 1 assumptions do not touch the PCA anchors."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Nothing links U_t to top-50 singular vectors; Lemma 1 vacuous."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Theory assumptions questioned, not large-subset predictiveness."
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Assumption 1 ignores attention-mediated effects of removal; not large-subset predictiveness per se."
+     }
+    }
+   },
+   "per_item": {
+    "T1": {
+     "matched": [
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Statistical-noise point about LIBERO gains, not the real-robot trial count."
+      }
+     ]
+    },
+    "T2": {
+     "matched": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Action-prior story not demonstrated; motivation without controls; correlational."
+      },
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Random Gaussian anchors within 1.1 pp: FFN-PCA's own contribution unclear."
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Lemma 1 vacuous; Prop 1 assumptions do not touch the PCA anchors."
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "Theory assumptions questioned, not large-subset predictiveness."
+      }
+     ]
+    },
+    "T3": {
+     "matched": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "One benchmark per base model; claims of general applicability untested; no robustness suite."
+      },
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Meta-World 2.5 pp below dense."
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Cites W4 (tuning on LIBERO-Long) but Top-3 text mentions only mismatched retention and outcome-chosen dense baseline."
+      },
+      {
+       "issue": "I9",
+       "level": "partial",
+       "reason": "Cites W3, which notes LightVLA absent from real robot, but Top-3 text does not."
+      }
+     ]
+    },
+    "W1": {
+     "matched": [
+      {
+       "issue": "I7",
+       "level": "partial",
+       "reason": "Mentions learnable-queries control (93.4 vs 94.6) but frames it as incrementality over LightVLA."
+      }
+     ]
+    },
+    "W2": {
+     "matched": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Mechanism claim rests on thin correlational motivation without controls."
+      },
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Random anchors, learnable queries, random value vectors within 1.0-1.2 pp."
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Nothing links U_t to top-50 singular vectors; Lemma 1 vacuous."
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "Assumption 1 ignores attention-mediated effects of removal; not large-subset predictiveness per se."
+      }
+     ]
+    },
+    "W3": {
+     "matched": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Each model on one simulator; general claims to various architectures untested."
+      },
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Meta-World loss contradicts preserving task success."
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Real robot compares dense pi0.5 and ADP but not LightVLA."
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Notes only four simple real-robot tasks, without the statistics point."
+      }
+     ]
+    },
+    "W4": {
+     "matched": [
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "Layer 27, K=50 and ablations chosen on LIBERO-Long, also a test suite."
+      }
+     ]
+    },
+    "W5": {
+     "matched": [
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "Latency only for OpenVLA-OFT; no pi0.5 speedup."
+      }
+     ]
+    },
+    "W6": {
+     "matched": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Real-robot protocol unclear, gain ~1-2 rollouts of 30, asks for intervals."
+      }
+     ]
+    },
+    "W7": {
+     "matched": "none"
+    },
+    "W8": {
+     "matched": [
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "Asks overlap of retained tokens with leave-one-out saliency; related to saliency predictiveness under pruning."
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "Qualitative selected examples only; evidence area."
+      }
+     ]
+    },
+    "W9": {
+     "matched": "none"
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.6364,
+    "top3_recall_consensus": 1.0,
+    "full_recall_by_issue": 0.8636,
+    "full_recall_weighted_by_n_reviewers": 0.8846,
+    "full_recall_consensus": 1.0,
+    "precision": 0.6667
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.4545,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8182,
+     "full_recall_weighted_by_n_reviewers": 0.8462,
+     "full_recall_consensus": 1.0,
+     "precision": 0.5556
+    },
+    "partial_1": {
+     "top3_recall": 0.8182,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.9091,
+     "full_recall_weighted_by_n_reviewers": 0.9231,
+     "full_recall_consensus": 1.0,
+     "precision": 0.7778
+    }
+   }
+  },
+  "X3": {
+   "top3_note": "Explicit Top 3 (section 5). Top-3 items graded on their own text; content only in the W items they cite counts at most partial.",
+   "top3_items": {
+    "T1": "Incremental over LightVLA; action-agnostic premise ignores existing action-aware pruning (W2).",
+    "T2": "FFN action prior not shown to matter, theory decorative (W1+W4): input-independent matrix, learnable/random queries ~1 pp at different retention, Lemma 1 vacuous, Prop 1 follows from assumptions.",
+    "T3": "Comparison not controlled (W3+W5): LightVLA number below its paper, extra fine-tuning, different retention, LightVLA missing from real robot, no quantitative evidence of keeping action-critical tokens."
+   },
+   "full_items": {
+    "W1": "Internal action prior not shown to drive performance; queries a constant learned matrix; learnable queries/random value vectors/random anchors close at different retention.",
+    "W2": "Novelty and action-agnostic premise overstated vs ADP, SpecPrune-VLA, VLA-Pruner, IAprune; incremental over LightVLA.",
+    "W3": "Baseline provenance, operating points, training budgets unequal; LightVLA numbers; extra steps; retention capped by K; real robot omits LightVLA.",
+    "W4": "Theory near vacuous: Lemma 1 trivial, Assumption 2 assumes conclusion, Assumption 1 unvalidated, top PCA directions not related to U_t.",
+    "W5": "Motivation evidence confounded, lacks controls (norm, attention); core claim (action-critical tokens kept) shown only qualitatively.",
+    "W6": "Claims beyond tables: consistently outperforms (Meta-World below dense), intrinsically encode manipulation intents from one correlational figure, sim-to-real, SOTA speedups; scope claims.",
+    "W7": "Statistics: evaluation-seed variance only; real-robot numbers not multiples of 1/30, gaps ~one rollout.",
+    "W8": "Efficiency only for OpenVLA-OFT on one GPU; no pi0.5 latency; provenance; diminishing returns.",
+    "W9": "Source layer and K tuned on LIBERO-Long, the evaluation suite.",
+    "W10": "Clarity and citation hygiene."
+   },
+   "n_weaknesses": 10,
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "Layer 27 and K=50 tuned on LIBERO-Long, which is also reported in Table 1."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "Asks to scope claims to the two backbones and benchmarks tested; does not request other backbones."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Meta-World 2.5 pp below dense contradicts 'consistently outperforms'."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Real-robot evaluation area, but about a missing baseline rather than trials and statistics."
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Real-robot rates inconsistent with 30 rollouts; gaps about one rollout; asks protocol and tests."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "FFN action prior not shown to matter; the action-encoding claim is unsupported."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Framing of intrinsic action priors claims more than the evidence supports."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Learnable or random queries trail by ~1 pp with single runs at different retention."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Learnable queries 93.4, random value vectors 93.6 vs 94.6 at different retention; FFN prior contribution unclear."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "none",
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "No pi0.5 latency; speed only on OpenVLA-OFT."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "LightVLA missing from the real-robot study."
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Real-robot comparison omits LightVLA, the main trainable competitor."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Lemma 1 vacuous (span = R^D); Prop 1 follows from its own assumptions, not linked to PCA anchors."
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Top principal directions of W_down not shown to relate to U_t; Lemma 1 trivial."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Theory assumptions criticized generally, not large-subset predictiveness."
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Assumption 1 local regime implausible and attention effects ignored; not large-subset removal specifically."
+     }
+    }
+   },
+   "per_item": {
+    "T1": {
+     "matched": "none"
+    },
+    "T2": {
+     "matched": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "FFN action prior not shown to matter; the action-encoding claim is unsupported."
+      },
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Learnable or random queries trail by ~1 pp with single runs at different retention."
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Lemma 1 vacuous (span = R^D); Prop 1 follows from its own assumptions, not linked to PCA anchors."
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "Theory assumptions criticized generally, not large-subset predictiveness."
+      }
+     ]
+    },
+    "T3": {
+     "matched": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "LightVLA missing from the real-robot study."
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Real-robot evaluation area, but about a missing baseline rather than trials and statistics."
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "No quantitative evidence retained tokens are action-critical; related saliency-validity area."
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "No quantitative evidence for action-awareness; evidence area."
+      }
+     ]
+    },
+    "W1": {
+     "matched": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Learnable queries 93.4, random value vectors 93.6 vs 94.6 at different retention; FFN prior contribution unclear."
+      },
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Framing of intrinsic action priors claims more than the evidence supports."
+      }
+     ]
+    },
+    "W2": {
+     "matched": "none"
+    },
+    "W3": {
+     "matched": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Real-robot comparison omits LightVLA, the main trainable competitor."
+      }
+     ]
+    },
+    "W4": {
+     "matched": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Top principal directions of W_down not shown to relate to U_t; Lemma 1 trivial."
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "Assumption 1 local regime implausible and attention effects ignored; not large-subset removal specifically."
+      }
+     ]
+    },
+    "W5": {
+     "matched": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Motivation is correlational with a built-in confound and no controls."
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "Asks saliency recall of retained sets; related to saliency predictiveness under pruning."
+      }
+     ]
+    },
+    "W6": {
+     "matched": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Meta-World 2.5 pp below dense contradicts 'consistently outperforms'."
+      },
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "'Intrinsically encode manipulation intents' rests on one correlational figure."
+      },
+      {
+       "issue": "I3",
+       "level": "partial",
+       "reason": "Asks to scope claims to the two backbones and benchmarks tested; does not request other backbones."
+      }
+     ]
+    },
+    "W7": {
+     "matched": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Real-robot rates inconsistent with 30 rollouts; gaps about one rollout; asks protocol and tests."
+      }
+     ]
+    },
+    "W8": {
+     "matched": [
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "No pi0.5 latency; speed only on OpenVLA-OFT."
+      }
+     ]
+    },
+    "W9": {
+     "matched": [
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "Layer 27 and K=50 tuned on LIBERO-Long, which is also reported in Table 1."
+      }
+     ]
+    },
+    "W10": {
+     "matched": "none"
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.4545,
+    "top3_recall_consensus": 1.0,
+    "full_recall_by_issue": 0.8182,
+    "full_recall_weighted_by_n_reviewers": 0.8462,
+    "full_recall_consensus": 1.0,
+    "precision": 0.8
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.3636,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7273,
+     "full_recall_weighted_by_n_reviewers": 0.7692,
+     "full_recall_consensus": 1.0,
+     "precision": 0.8
+    },
+    "partial_1": {
+     "top3_recall": 0.5455,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.9091,
+     "full_recall_weighted_by_n_reviewers": 0.9231,
+     "full_recall_consensus": 1.0,
+     "precision": 0.8
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "method": "For each reviewer Rk, targets = issues raised by at least one other reviewer; Rk's list (first three = top3) and every X scored against those targets with the same rules.",
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11"
+    ],
+    "own_top3": [
+     "I1",
+     "I2",
+     "I3"
+    ],
+    "own_full": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6"
+    ],
+    "per_target": {
+     "I6": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "I6",
+       "level": "yes",
+       "reason": "Same issue."
+      }
+     },
+     "I7": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "I6",
+       "level": "partial",
+       "reason": "Both question whether the FFN prior matters; correlational evidence vs small gains over controls."
+      }
+     },
+     "I8": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     },
+     "I9": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "I5",
+       "level": "partial",
+       "reason": "Both on the real-robot evaluation; trials/statistics vs missing LightVLA baseline."
+      }
+     },
+     "I10": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "I6",
+       "level": "partial",
+       "reason": "Unsupported action-prior claim vs the specific theory gap between PCA and action subspace."
+      }
+     },
+     "I11": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     }
+    },
+    "human": {
+     "main": {
+      "top3_recall": 0.0,
+      "top3_recall_consensus": 0.0,
+      "full_recall_by_issue": 0.4167,
+      "full_recall_weighted_by_n_reviewers": 0.5625,
+      "full_recall_consensus": 1.0,
+      "precision": 0.25
+     },
+     "partial_0": {
+      "top3_recall": 0.0,
+      "top3_recall_consensus": 0.0,
+      "full_recall_by_issue": 0.1667,
+      "full_recall_weighted_by_n_reviewers": 0.375,
+      "full_recall_consensus": 1.0,
+      "precision": 0.1667
+     },
+     "partial_1": {
+      "top3_recall": 0.0,
+      "top3_recall_consensus": 0.0,
+      "full_recall_by_issue": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.75,
+      "full_recall_consensus": 1.0,
+      "precision": 0.3333
+     }
+    },
+    "ai": {
+     "X1": {
+      "main": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.9167,
+       "full_recall_weighted_by_n_reviewers": 0.9375,
+       "full_recall_consensus": 1.0,
+       "precision": 0.4615
+      },
+      "partial_0": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 0.0,
+       "full_recall_by_issue": 0.8333,
+       "full_recall_weighted_by_n_reviewers": 0.875,
+       "full_recall_consensus": 1.0,
+       "precision": 0.3846
+      },
+      "partial_1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 1.0,
+       "full_recall_weighted_by_n_reviewers": 1.0,
+       "full_recall_consensus": 1.0,
+       "precision": 0.5385
+      }
+     },
+     "X2": {
+      "main": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.9167,
+       "full_recall_weighted_by_n_reviewers": 0.9375,
+       "full_recall_consensus": 1.0,
+       "precision": 0.4444
+      },
+      "partial_0": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.8333,
+       "full_recall_weighted_by_n_reviewers": 0.875,
+       "full_recall_consensus": 1.0,
+       "precision": 0.3333
+      },
+      "partial_1": {
+       "top3_recall": 0.8333,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 1.0,
+       "full_recall_weighted_by_n_reviewers": 1.0,
+       "full_recall_consensus": 1.0,
+       "precision": 0.5556
+      }
+     },
+     "X3": {
+      "main": {
+       "top3_recall": 0.75,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.9167,
+       "full_recall_weighted_by_n_reviewers": 0.9375,
+       "full_recall_consensus": 1.0,
+       "precision": 0.6
+      },
+      "partial_0": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.8333,
+       "full_recall_weighted_by_n_reviewers": 0.875,
+       "full_recall_consensus": 1.0,
+       "precision": 0.6
+      },
+      "partial_1": {
+       "top3_recall": 0.8333,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 1.0,
+       "full_recall_weighted_by_n_reviewers": 1.0,
+       "full_recall_consensus": 1.0,
+       "precision": 0.6
+      }
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I10",
+     "I11"
+    ],
+    "own_top3": [
+     "I7",
+     "I6",
+     "I8"
+    ],
+    "own_full": [
+     "I7",
+     "I6",
+     "I8",
+     "I9"
+    ],
+    "per_target": {
+     "I1": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     },
+     "I2": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     },
+     "I3": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     },
+     "I4": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     },
+     "I5": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "I9",
+       "level": "partial",
+       "reason": "Both on the real-robot evaluation; missing LightVLA baseline vs trials/statistics."
+      }
+     },
+     "I6": {
+      "top3": {
+       "item": "I6",
+       "level": "yes",
+       "reason": "Same issue."
+      },
+      "full": {
+       "item": "I6",
+       "level": "yes",
+       "reason": "Same issue."
+      }
+     },
+     "I10": {
+      "top3": {
+       "item": "I6",
+       "level": "partial",
+       "reason": "Unsupported action-prior claim vs the specific theory gap between PCA and action subspace."
+      },
+      "full": {
+       "item": "I6",
+       "level": "partial",
+       "reason": "Unsupported action-prior claim vs the specific theory gap between PCA and action subspace."
+      }
+     },
+     "I11": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     }
+    },
+    "human": {
+     "main": {
+      "top3_recall": 0.1875,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.25,
+      "full_recall_weighted_by_n_reviewers": 0.4,
+      "full_recall_consensus": 1.0,
+      "precision": 0.5
+     },
+     "partial_0": {
+      "top3_recall": 0.125,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.125,
+      "full_recall_weighted_by_n_reviewers": 0.3,
+      "full_recall_consensus": 1.0,
+      "precision": 0.25
+     },
+     "partial_1": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.375,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "full_recall_consensus": 1.0,
+      "precision": 0.75
+     }
+    },
+    "ai": {
+     "X1": {
+      "main": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.6875,
+       "full_recall_weighted_by_n_reviewers": 0.75,
+       "full_recall_consensus": 1.0,
+       "precision": 0.3846
+      },
+      "partial_0": {
+       "top3_recall": 0.25,
+       "top3_recall_consensus": 0.0,
+       "full_recall_by_issue": 0.625,
+       "full_recall_weighted_by_n_reviewers": 0.7,
+       "full_recall_consensus": 1.0,
+       "precision": 0.3077
+      },
+      "partial_1": {
+       "top3_recall": 0.75,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.8,
+       "full_recall_consensus": 1.0,
+       "precision": 0.4615
+      }
+     },
+     "X2": {
+      "main": {
+       "top3_recall": 0.6875,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.8125,
+       "full_recall_weighted_by_n_reviewers": 0.85,
+       "full_recall_consensus": 1.0,
+       "precision": 0.5
+      },
+      "partial_0": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.8,
+       "full_recall_consensus": 1.0,
+       "precision": 0.4444
+      },
+      "partial_1": {
+       "top3_recall": 0.875,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.9,
+       "full_recall_consensus": 1.0,
+       "precision": 0.5556
+      }
+     },
+     "X3": {
+      "main": {
+       "top3_recall": 0.375,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.75,
+       "full_recall_weighted_by_n_reviewers": 0.8,
+       "full_recall_consensus": 1.0,
+       "precision": 0.6
+      },
+      "partial_0": {
+       "top3_recall": 0.25,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.625,
+       "full_recall_weighted_by_n_reviewers": 0.7,
+       "full_recall_consensus": 1.0,
+       "precision": 0.6
+      },
+      "partial_1": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.875,
+       "full_recall_weighted_by_n_reviewers": 0.9,
+       "full_recall_consensus": 1.0,
+       "precision": 0.6
+      }
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9"
+    ],
+    "own_top3": [
+     "I10",
+     "I6",
+     "I11"
+    ],
+    "own_full": [
+     "I10",
+     "I6",
+     "I11"
+    ],
+    "per_target": {
+     "I1": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     },
+     "I2": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     },
+     "I3": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     },
+     "I4": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     },
+     "I5": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     },
+     "I6": {
+      "top3": {
+       "item": "I6",
+       "level": "yes",
+       "reason": "Same issue."
+      },
+      "full": {
+       "item": "I6",
+       "level": "yes",
+       "reason": "Same issue."
+      }
+     },
+     "I7": {
+      "top3": {
+       "item": "I6",
+       "level": "partial",
+       "reason": "Both question whether the FFN prior matters; correlational evidence vs small gains over controls."
+      },
+      "full": {
+       "item": "I6",
+       "level": "partial",
+       "reason": "Both question whether the FFN prior matters; correlational evidence vs small gains over controls."
+      }
+     },
+     "I8": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     },
+     "I9": {
+      "top3": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      },
+      "full": {
+       "item": "none",
+       "level": "no",
+       "reason": ""
+      }
+     }
+    },
+    "human": {
+     "main": {
+      "top3_recall": 0.1667,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.1667,
+      "full_recall_weighted_by_n_reviewers": 0.3182,
+      "full_recall_consensus": 1.0,
+      "precision": 0.5
+     },
+     "partial_0": {
+      "top3_recall": 0.1111,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.1111,
+      "full_recall_weighted_by_n_reviewers": 0.2727,
+      "full_recall_consensus": 1.0,
+      "precision": 0.3333
+     },
+     "partial_1": {
+      "top3_recall": 0.2222,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.2222,
+      "full_recall_weighted_by_n_reviewers": 0.3636,
+      "full_recall_consensus": 1.0,
+      "precision": 0.6667
+     }
+    },
+    "ai": {
+     "X1": {
+      "main": {
+       "top3_recall": 0.3889,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.7778,
+       "full_recall_weighted_by_n_reviewers": 0.8182,
+       "full_recall_consensus": 1.0,
+       "precision": 0.4615
+      },
+      "partial_0": {
+       "top3_recall": 0.2222,
+       "top3_recall_consensus": 0.0,
+       "full_recall_by_issue": 0.7778,
+       "full_recall_weighted_by_n_reviewers": 0.8182,
+       "full_recall_consensus": 1.0,
+       "precision": 0.3846
+      },
+      "partial_1": {
+       "top3_recall": 0.5556,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.7778,
+       "full_recall_weighted_by_n_reviewers": 0.8182,
+       "full_recall_consensus": 1.0,
+       "precision": 0.5385
+      }
+     },
+     "X2": {
+      "main": {
+       "top3_recall": 0.6111,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.8889,
+       "full_recall_weighted_by_n_reviewers": 0.9091,
+       "full_recall_consensus": 1.0,
+       "precision": 0.6667
+      },
+      "partial_0": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.8889,
+       "full_recall_weighted_by_n_reviewers": 0.9091,
+       "full_recall_consensus": 1.0,
+       "precision": 0.5556
+      },
+      "partial_1": {
+       "top3_recall": 0.7778,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.8889,
+       "full_recall_weighted_by_n_reviewers": 0.9091,
+       "full_recall_consensus": 1.0,
+       "precision": 0.7778
+      }
+     },
+     "X3": {
+      "main": {
+       "top3_recall": 0.3889,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.8333,
+       "full_recall_weighted_by_n_reviewers": 0.8636,
+       "full_recall_consensus": 1.0,
+       "precision": 0.7
+      },
+      "partial_0": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.7778,
+       "full_recall_weighted_by_n_reviewers": 0.8182,
+       "full_recall_consensus": 1.0,
+       "precision": 0.7
+      },
+      "partial_1": {
+       "top3_recall": 0.4444,
+       "top3_recall_consensus": 1.0,
+       "full_recall_by_issue": 0.8889,
+       "full_recall_weighted_by_n_reviewers": 0.9091,
+       "full_recall_consensus": 1.0,
+       "precision": 0.7
+      }
+     }
+    }
+   }
+  },
+  "mean_over_reviewers": {
+   "human": {
+    "main": {
+     "top3_recall": 0.1181,
+     "top3_recall_consensus": 0.6667,
+     "full_recall_by_issue": 0.2778,
+     "full_recall_weighted_by_n_reviewers": 0.4269,
+     "full_recall_consensus": 1.0,
+     "precision": 0.4167
+    },
+    "partial_0": {
+     "top3_recall": 0.0787,
+     "top3_recall_consensus": 0.6667,
+     "full_recall_by_issue": 0.1343,
+     "full_recall_weighted_by_n_reviewers": 0.3159,
+     "full_recall_consensus": 1.0,
+     "precision": 0.25
+    },
+    "partial_1": {
+     "top3_recall": 0.1574,
+     "top3_recall_consensus": 0.6667,
+     "full_recall_by_issue": 0.4213,
+     "full_recall_weighted_by_n_reviewers": 0.5379,
+     "full_recall_consensus": 1.0,
+     "precision": 0.5833
+    }
+   },
+   "X1": {
+    "main": {
+     "top3_recall": 0.463,
+     "top3_recall_consensus": 0.5,
+     "full_recall_by_issue": 0.794,
+     "full_recall_weighted_by_n_reviewers": 0.8352,
+     "full_recall_consensus": 1.0,
+     "precision": 0.4359
+    },
+    "partial_0": {
+     "top3_recall": 0.2685,
+     "top3_recall_consensus": 0.0,
+     "full_recall_by_issue": 0.7454,
+     "full_recall_weighted_by_n_reviewers": 0.7977,
+     "full_recall_consensus": 1.0,
+     "precision": 0.359
+    },
+    "partial_1": {
+     "top3_recall": 0.6574,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8426,
+     "full_recall_weighted_by_n_reviewers": 0.8727,
+     "full_recall_consensus": 1.0,
+     "precision": 0.5128
+    }
+   },
+   "X2": {
+    "main": {
+     "top3_recall": 0.6551,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8727,
+     "full_recall_weighted_by_n_reviewers": 0.8989,
+     "full_recall_consensus": 1.0,
+     "precision": 0.537
+    },
+    "partial_0": {
+     "top3_recall": 0.4815,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8241,
+     "full_recall_weighted_by_n_reviewers": 0.8614,
+     "full_recall_consensus": 1.0,
+     "precision": 0.4444
+    },
+    "partial_1": {
+     "top3_recall": 0.8287,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.9213,
+     "full_recall_weighted_by_n_reviewers": 0.9364,
+     "full_recall_consensus": 1.0,
+     "precision": 0.6297
+    }
+   },
+   "X3": {
+    "main": {
+     "top3_recall": 0.5046,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8333,
+     "full_recall_weighted_by_n_reviewers": 0.867,
+     "full_recall_consensus": 1.0,
+     "precision": 0.6333
+    },
+    "partial_0": {
+     "top3_recall": 0.4167,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7454,
+     "full_recall_weighted_by_n_reviewers": 0.7977,
+     "full_recall_consensus": 1.0,
+     "precision": 0.6333
+    },
+    "partial_1": {
+     "top3_recall": 0.5926,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.9213,
+     "full_recall_weighted_by_n_reviewers": 0.9364,
+     "full_recall_consensus": 1.0,
+     "precision": 0.6333
+    }
+   }
+  }
+ },
+ "summary": {
+  "X1": {
+   "top3_recall": 0.4545,
+   "precision": 0.5385,
+   "full_recall_by_issue": 0.7727,
+   "n_weaknesses": 13
+  },
+  "X2": {
+   "top3_recall": 0.6364,
+   "precision": 0.6667,
+   "full_recall_by_issue": 0.8636,
+   "n_weaknesses": 9
+  },
+  "X3": {
+   "top3_recall": 0.4545,
+   "precision": 0.8,
+   "full_recall_by_issue": 0.8182,
+   "n_weaknesses": 10
+  }
+ }
+}

@@ -1,0 +1,1212 @@
+{
+ "paper_note": "Paper: [name of main5], offline critic (RARC) plus GRPO-style update of a flow-based VLA (pi0.5), evaluated on RoboTwin and DexJoC",
+ "grading_notes": [
+  "Top-3 items are graded with the content of the ranked weakness each summarizes.",
+  "Human baseline: Rk's issue list is scored against the union of issues raised by the other reviewers; identical issue id = yes; I1 vs I2 treated as partial (same area, I1 broader/without later-policy stage); no other cross-issue partials.",
+  "Consensus = n_reviewers >= 2 (I1,I2,I3,I4,I5,I6,I7,I9). Weighted full recall weights each issue by n_reviewers."
+ ],
+ "reviews": {
+  "Z1": {
+   "top3_note": "Explicit Top 3 in section 5; each Top-3 item maps to the ranked weakness it summarizes (T1=W1, T2=W2, T3=W3).",
+   "n_weaknesses": 8,
+   "top3_items": {
+    "T1": {
+     "maps_to": "W1",
+     "text": "Guard ablation changes the loss temperature"
+    },
+    "T2": {
+     "maps_to": "W2",
+     "text": "Omits closest train-time value-guided alternative (Q-VGM)"
+    },
+    "T3": {
+     "maps_to": "W3",
+     "text": "Frozen critic rankings lack outcome validation on the evolving actor"
+    }
+   },
+   "full_items": {
+    "W1": {
+     "text": "Guard ablation confounds the gap cutoff with a tenfold change in ranking temperature (tau_R 1 vs 0.1)",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Same confound: guarded vs unguarded runs differ in temperature 1 vs 0.1"
+      }
+     ]
+    },
+    "W2": {
+     "text": "Incremental novelty vs OGPO/RankQ/LWD; Q-VGM offline actor training not compared",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Names Q-VGM (and LWD) as closest train-time method missing from Table 1, whose critic baselines are inference-only"
+      }
+     ]
+    },
+    "W3": {
+     "text": "Fresh-action ranking accuracy is only indirectly evidenced; heuristic orders never validated by execution; shared heads may err as the actor changes; execute early/late actor candidates",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "Asks to execute scored candidates and check score order against realized outcomes"
+      },
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "Explicitly asks for validation on early and late actor candidates as the actor changes"
+      }
+     ]
+    },
+    "W4": {
+     "text": "Actor components not isolated; needs direct value-weighted flow-matching actor control, retention-off run, compute; document RECAP and Success BC tuning",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Asks for a direct critic-guided actor-training control but does not name LWD/Q-VGM here"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Asks to document RECAP/Success BC tuning but does not raise their drop below the initial policy"
+      }
+     ]
+    },
+    "W5": {
+     "text": "Task/environment provenance unclear: RoboTwin subset choice, randomization, seed splits, checker versions",
+     "matches": [
+      {
+       "issue": "I10",
+       "level": "partial",
+       "reason": "Questions the 10-of-50 task subset selection, not the overall breadth of evaluation"
+      }
+     ]
+    },
+    "W6": {
+     "text": "Claims beyond evidence: only pi0.5 on two simulated suites while conclusion claims physical scalability; 0% on two DexJoCo tasks; iterative-round confound",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Simulation-only evidence versus physical-experience claims"
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Two simulated suites, one model; asks to scope the general claim"
+      },
+      {
+       "issue": "I7",
+       "level": "partial",
+       "reason": "Cites the 0% DexJoCo tasks as evidence but asks only for a generic limitations paragraph, not their analysis"
+      }
+     ]
+    },
+    "W7": {
+     "text": "No training-seed variation or uncertainty estimates for Tables 1-2 and Fig. 3",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Same missing seeds and intervals"
+      }
+     ]
+    },
+    "W8": {
+     "text": "PPO clip inactive under one step per batch; SDE schedule, budgets, checkpoint rules, code and manifests missing",
+     "matches": "none"
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Asks to execute scored candidates and check score order against realized outcomes"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Asks to execute scored candidates and check score order against realized outcomes"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Explicitly asks for validation on early and late actor candidates as the actor changes"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Explicitly asks for validation on early and late actor candidates as the actor changes"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same confound: guarded vs unguarded runs differ in temperature 1 vs 0.1"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same confound: guarded vs unguarded runs differ in temperature 1 vs 0.1"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Names Q-VGM (and LWD) as closest train-time method missing from Table 1, whose critic baselines are inference-only"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Names Q-VGM (and LWD) as closest train-time method missing from Table 1, whose critic baselines are inference-only"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Asks to document RECAP/Success BC tuning but does not raise their drop below the initial policy"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Simulation-only evidence versus physical-experience claims"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "Cites the 0% DexJoCo tasks as evidence but asks only for a generic limitations paragraph, not their analysis"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Same missing seeds and intervals"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Two simulated suites, one model; asks to scope the general claim"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.2857,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.5714,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.7,
+     "precision": 0.75
+    },
+    "partial_as_0": {
+     "top3_recall": 0.2857,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.5,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.6,
+     "precision": 0.625
+    },
+    "partial_as_1": {
+     "top3_recall": 0.2857,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.6429,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8,
+     "precision": 0.875
+    }
+   }
+  },
+  "Z2": {
+   "top3_note": "Explicit Top 3 in section 5; each Top-3 item maps to the ranked weakness it summarizes (T1=W1, T2=W2, T3=W3). T1 headline mentions only realized returns; the evolving-actor part (I2) is in W1, which it summarizes.",
+   "n_weaknesses": 9,
+   "top3_items": {
+    "T1": {
+     "maps_to": "W1",
+     "text": "Critic's generated-action ordering unvalidated against realized returns"
+    },
+    "T2": {
+     "maps_to": "W2",
+     "text": "Value-to-policy novelty lacks a matched actor-training comparison"
+    },
+    "T3": {
+     "maps_to": "W3",
+     "text": "Ablation cannot attribute the gain to the gap guard"
+    }
+   },
+   "full_items": {
+    "W1": {
+     "text": "Central critic claim lacks an outcome-based check: heuristic labels, Fig. 2 shows only critic predictions, ranking accuracy and drift during adaptation open; evaluate actual returns as the actor changes",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "Same: labels and rankings never checked against executed returns"
+      },
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "Explicitly raises drift during adaptation and comparison as the actor changes"
+      }
+     ]
+    },
+    "W2": {
+     "text": "Novelty vs LWD, Flow Actor-Critic, OGPO, RankQ; RARC-matched baselines only guide inference; needs a matched critic-guided actor-training control",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Same: closest critic-guided training methods (LWD named) missing; evaluated critic baselines change inference"
+      },
+      {
+       "issue": "I14",
+       "level": "partial",
+       "reason": "Positions against an offline-RL flow method (Flow Actor-Critic) but not why standard offline RL (IQL/AWR/CQL) is insufficient"
+      }
+     ]
+    },
+    "W3": {
+     "text": "Guard ablation changes two factors (temperature 1 vs 0.1 and guard); also vary perturbation scale or margin; no-retention control",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Same temperature/guard confound"
+      },
+      {
+       "issue": "I8",
+       "level": "partial",
+       "reason": "Side request to vary perturbation scale; not framed as missing sensitivity to perturbation magnitude and negative-sample type"
+      }
+     ]
+    },
+    "W4": {
+     "text": "Claims beyond evidence: physical-experience and scalability claims from two simulated suites, 10 of 50 RoboTwin tasks; zero-success DexJoCo tasks need limitations discussion",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Simulation-only evidence vs physical claims"
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Two simulated suites, small task subset, scope claims"
+      },
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Asks to discuss the zero-success floor tasks and coverage requirements"
+      }
+     ]
+    },
+    "W5": {
+     "text": "Iterative comparison entangles data quality, repeated optimization and policy extraction; RECAP decline describes the whole loop",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Touches the RECAP decline but attributes it to loop confounds, not tuning/fairness of the baseline"
+      }
+     ]
+    },
+    "W6": {
+     "text": "No uncertainty or training-seed counts for Table 1/2 margins",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Same missing seeds and intervals"
+      }
+     ]
+    },
+    "W7": {
+     "text": "Demonstration provenance, reset-seed disjointness, checkpoint and RoboTwin subset selection unspecified",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "Asks for replay/demonstration provenance, not specifically the rollout policy and its success rate"
+      },
+      {
+       "issue": "I10",
+       "level": "partial",
+       "reason": "Asks for the subset selection rule, not broader evaluation"
+      }
+     ]
+    },
+    "W8": {
+     "text": "PPO ratio is one under single-step update; clipping inactive",
+     "matches": "none"
+    },
+    "W9": {
+     "text": "Reproducibility gaps: SDE schedule, update totals, baseline tuning budgets, Best-of-N/QGF settings, cost",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Asks for baseline tuning budgets but does not raise baselines falling below the initial policy"
+      }
+     ]
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same: labels and rankings never checked against executed returns"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same: labels and rankings never checked against executed returns"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Explicitly raises drift during adaptation and comparison as the actor changes"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Explicitly raises drift during adaptation and comparison as the actor changes"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Same temperature/guard confound"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same temperature/guard confound"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same: closest critic-guided training methods (LWD named) missing; evaluated critic baselines change inference"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same: closest critic-guided training methods (LWD named) missing; evaluated critic baselines change inference"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "Touches the RECAP decline but attributes it to loop confounds, not tuning/fairness of the baseline"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Simulation-only evidence vs physical claims"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Asks to discuss the zero-success floor tasks and coverage requirements"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Side request to vary perturbation scale; not framed as missing sensitivity to perturbation magnitude and negative-sample type"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Side request to vary perturbation scale; not framed as missing sensitivity to perturbation magnitude and negative-sample type"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Same missing seeds and intervals"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Two simulated suites, small task subset, scope claims"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "Asks for replay/demonstration provenance, not specifically the rollout policy and its success rate"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Positions against an offline-RL flow method (Flow Actor-Critic) but not why standard offline RL (IQL/AWR/CQL) is insufficient"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Positions against an offline-RL flow method (Flow Actor-Critic) but not why standard offline RL (IQL/AWR/CQL) is insufficient"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3571,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.7143,
+     "full_recall_consensus": 0.9375,
+     "full_recall_weighted_by_n_reviewers": 0.8,
+     "precision": 0.7222
+    },
+    "partial_as_0": {
+     "top3_recall": 0.2857,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.5714,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.68,
+     "precision": 0.5556
+    },
+    "partial_as_1": {
+     "top3_recall": 0.4286,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.8571,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.92,
+     "precision": 0.8889
+    }
+   }
+  },
+  "Z3": {
+   "top3_note": "Explicit Top 3 in section 4, each citing its weakness (T1=W1, T2=W2, T3=W3).",
+   "n_weaknesses": 10,
+   "top3_items": {
+    "T1": {
+     "maps_to": "W1",
+     "text": "Closest critic-guided baselines freeze the policy (Q-VGM)"
+    },
+    "T2": {
+     "maps_to": "W2",
+     "text": "No training-seed variation and paired uncertainty"
+    },
+    "T3": {
+     "maps_to": "W3",
+     "text": "Guard ablation changes cutoff and temperature"
+    }
+   },
+   "full_items": {
+    "W1": {
+     "text": "Contribution over OGPO/RankQ/LWD/Flash-GRPO unclear; closest critic-guided comparisons freeze the policy; compare offline Q-VGM",
+     "matches": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "Names Q-VGM and LWD; Table 1 critic baselines leave policy fixed"
+      }
+     ]
+    },
+    "W2": {
+     "text": "No training-seed variation or paired uncertainty",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Same missing seeds and intervals"
+      }
+     ]
+    },
+    "W3": {
+     "text": "Guard ablation changes ranking temperature at the same time",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Same temperature/guard confound"
+      }
+     ]
+    },
+    "W4": {
+     "text": "Candidate ranking evaluated only indirectly; actor optimizes a frozen critic as proposals evolve; measure accuracy vs realized returns across actor checkpoints",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "Same: rankings not checked against executed returns"
+      },
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "Explicitly asks for accuracy across actor checkpoints as proposals evolve"
+      }
+     ]
+    },
+    "W5": {
+     "text": "RECAP falls 60.7% to 45.1%; configuration, tuning and learning curves for RECAP and Success BC missing",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Same: baseline degradation plus missing tuning account"
+      }
+     ]
+    },
+    "W6": {
+     "text": "Training/evaluation inputs underspecified, including rollout-generating policies, seed splits, step budgets, checkpoint selection",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": "yes",
+       "reason": "Names the rollout-generating policies as unspecified"
+      }
+     ]
+    },
+    "W7": {
+     "text": "Efficiency of selected-transition update unmeasured; compute; success-retention ablation",
+     "matches": "none"
+    },
+    "W8": {
+     "text": "Iterative experiment conflates extra data and continued adaptation",
+     "matches": "none"
+    },
+    "W9": {
+     "text": "Policy likelihood/sampler: PPO clip inactive, SDE schedule, evaluation sampler",
+     "matches": "none"
+    },
+    "W10": {
+     "text": "Scope exceeds settings: two simulators, one VLA family; two tasks at zero for all methods; discuss hard-task failures and evidence for physical deployment",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Simulation only vs physical deployment"
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Two simulators, one VLA family, overbroad conclusions"
+      },
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Asks to discuss the zero-success hard tasks"
+      }
+     ]
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same: rankings not checked against executed returns"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Explicitly asks for accuracy across actor checkpoints as proposals evolve"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Same temperature/guard confound"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same temperature/guard confound"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Names Q-VGM and LWD; Table 1 critic baselines leave policy fixed"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Names Q-VGM and LWD; Table 1 critic baselines leave policy fixed"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Same: baseline degradation plus missing tuning account"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Simulation only vs physical deployment"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Asks to discuss the zero-success hard tasks"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same missing seeds and intervals"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same missing seeds and intervals"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Two simulators, one VLA family, overbroad conclusions"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Names the rollout-generating policies as unspecified"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.2143,
+     "top3_recall_consensus": 0.375,
+     "full_recall": 0.7143,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.84,
+     "precision": 0.7
+    },
+    "partial_as_0": {
+     "top3_recall": 0.2143,
+     "top3_recall_consensus": 0.375,
+     "full_recall": 0.7143,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.84,
+     "precision": 0.7
+    },
+    "partial_as_1": {
+     "top3_recall": 0.2143,
+     "top3_recall_consensus": 0.375,
+     "full_recall": 0.7143,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.84,
+     "precision": 0.7
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14"
+    ],
+    "human": {
+     "top3_items": [
+      "I1",
+      "I2",
+      "I3"
+     ],
+     "top3_recall": 0.2308,
+     "top3_recall_consensus": 0.375,
+     "full_recall": 0.5385,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.7083,
+     "precision": 0.875
+    },
+    "Z1": {
+     "top3_recall": 0.3077,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.6154,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.7292
+    },
+    "Z2": {
+     "top3_recall": 0.3462,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.7308,
+     "full_recall_consensus": 0.9375,
+     "full_recall_weighted_by_n_reviewers": 0.8125
+    },
+    "Z3": {
+     "top3_recall": 0.2308,
+     "top3_recall_consensus": 0.375,
+     "full_recall": 0.7692,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.875
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14"
+    ],
+    "human": {
+     "top3_items": [
+      "I1",
+      "I2",
+      "I3"
+     ],
+     "top3_recall": 0.2143,
+     "top3_recall_consensus": 0.375,
+     "full_recall": 0.5,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.68,
+     "precision": 1.0
+    },
+    "Z1": {
+     "top3_recall": 0.2857,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.5714,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.7
+    },
+    "Z2": {
+     "top3_recall": 0.3571,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.7143,
+     "full_recall_consensus": 0.9375,
+     "full_recall_weighted_by_n_reviewers": 0.8
+    },
+    "Z3": {
+     "top3_recall": 0.2143,
+     "top3_recall_consensus": 0.375,
+     "full_recall": 0.7143,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.84
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9"
+    ],
+    "human": {
+     "top3_items": [
+      "I14",
+      "I10",
+      "I6"
+     ],
+     "top3_recall": 0.1111,
+     "top3_recall_consensus": 0.125,
+     "full_recall": 0.6111,
+     "full_recall_consensus": 0.6875,
+     "full_recall_weighted_by_n_reviewers": 0.7,
+     "precision": 0.5
+    },
+    "Z1": {
+     "top3_recall": 0.4444,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.7778,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.825
+    },
+    "Z2": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.8889,
+     "full_recall_consensus": 0.9375,
+     "full_recall_weighted_by_n_reviewers": 0.9
+    },
+    "Z3": {
+     "top3_recall": 0.3333,
+     "top3_recall_consensus": 0.375,
+     "full_recall": 0.8889,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.95
+    }
+   }
+  },
+  "mean_over_k": {
+   "main": {
+    "human": {
+     "top3_recall": 0.1854,
+     "top3_recall_consensus": 0.2917,
+     "full_recall": 0.5499,
+     "full_recall_consensus": 0.8125,
+     "full_recall_weighted_by_n_reviewers": 0.6961,
+     "precision": 0.7917
+    },
+    "Z1": {
+     "top3_recall": 0.3459,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.6549,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.7514
+    },
+    "Z2": {
+     "top3_recall": 0.4011,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.778,
+     "full_recall_consensus": 0.9375,
+     "full_recall_weighted_by_n_reviewers": 0.8375
+    },
+    "Z3": {
+     "top3_recall": 0.2595,
+     "top3_recall_consensus": 0.375,
+     "full_recall": 0.7908,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8883
+    }
+   },
+   "partial_as_0": {
+    "human": {
+     "top3_recall": 0.1854,
+     "top3_recall_consensus": 0.2917,
+     "full_recall": 0.5314,
+     "full_recall_consensus": 0.7917,
+     "full_recall_weighted_by_n_reviewers": 0.6794,
+     "precision": 0.7917
+    },
+    "Z1": {
+     "top3_recall": 0.3459,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.5684,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.6417
+    },
+    "Z2": {
+     "top3_recall": 0.3459,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.6549,
+     "full_recall_consensus": 0.875,
+     "full_recall_weighted_by_n_reviewers": 0.7294
+    },
+    "Z3": {
+     "top3_recall": 0.2595,
+     "top3_recall_consensus": 0.375,
+     "full_recall": 0.7908,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8883
+    }
+   },
+   "partial_as_1": {
+    "human": {
+     "top3_recall": 0.1854,
+     "top3_recall_consensus": 0.2917,
+     "full_recall": 0.5684,
+     "full_recall_consensus": 0.8333,
+     "full_recall_weighted_by_n_reviewers": 0.7128,
+     "precision": 0.7917
+    },
+    "Z1": {
+     "top3_recall": 0.3459,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.7414,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8611
+    },
+    "Z2": {
+     "top3_recall": 0.4563,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.9011,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9456
+    },
+    "Z3": {
+     "top3_recall": 0.2595,
+     "top3_recall_consensus": 0.375,
+     "full_recall": 0.7908,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8883
+    }
+   }
+  }
+ }
+}

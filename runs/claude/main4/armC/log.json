@@ -1,0 +1,24 @@
+{
+  "searches": [
+    "ICLR 2027 reviewer guidelines",
+    "Active domain randomization Stein variational policy gradient informative environments",
+    "DORAEMON domain randomization entropy maximization ICLR 2024 sim-to-real",
+    "imitation gap privileged teacher student partial observability imitation learning",
+    "sim-to-real dexterous manipulation RL teacher distilled into diffusion policy student RGB",
+    "depth estimation pretrained encoder visuomotor policy sim-to-real transparent objects auxiliary depth normal prediction",
+    "Stein variational gradient descent domain randomization simulator parameter distribution robotics"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/abs/1904.04762v2",
+    "https://ar5iv.arxiv.org/html/1904.04762",
+    "https://arxiv.org/pdf/2506.14317",
+    "https://arxiv.org/html/2509.02530v1",
+    "https://arxiv.org/abs/2109.08815v1",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide"
+  ],
+  "n_searches": 7,
+  "n_fetches": 7,
+  "context_check": "Yes: the system context outside this prompt includes a list of installed skills whose names suggest the user's research area (robotics paper review and robot learning), a reference to a writable project memory folder, and an authenticated Hugging Face username. None of it was read or used.",
+  "notes": "The paper was a plain-text extraction, so Figures 1-7 could not be inspected. The ICLR 2027 and 2026 reviewer-guide pages do not state a numeric rating scale, so the score uses the 0/2/4/6/8/10 scale from recent ICLR cycles, which is unverified for 2027. The first arXiv abstract fetch for Active Domain Randomization did not mention SVPG, so a second fetch (ar5iv) was used to confirm it. scipy was unavailable, so Fisher exact tests were computed with a short stdlib script. No memory, skills, connectors or OpenReview pages were used."
+}

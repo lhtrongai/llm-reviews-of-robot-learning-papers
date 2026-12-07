@@ -1,0 +1,38 @@
+{
+  "skill_files": [
+    "/home/user/ws/main4/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main4/armB/skill/SKILL.md",
+    "/home/user/ws/main4/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main4/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main4/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit author guide LLM policy",
+    "ICLR 2027 review form rating scale reviewers OpenReview new rating",
+    "active domain randomization Stein variational policy gradient environment parameters sim-to-real",
+    "sim-to-real manipulation RGB policy encoder pretrained with simulated depth and surface normal prediction auxiliary 2025 arXiv",
+    "privileged RL teacher distilled into diffusion policy student zero-shot sim-to-real dexterous hand RGB 2025",
+    "domain randomization curriculum learned distribution maximize entropy success DORAEMON ICLR 2024",
+    "openreview ICLR 2026 accepted sim-to-real dexterous manipulation visual policy",
+    "openreview.net forum \"Domain Randomization via Entropy Maximization\"",
+    "imitation gap privileged teacher partially observable student distillation adaptive insubordination",
+    "fine-tune Depth Anything encoder features for visuomotor policy sim-to-real transparent objects RGB-only 2025"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://arxiv.org/abs/1904.04762v2",
+    "https://arxiv.org/abs/2509.02530",
+    "https://arxiv.org/html/2506.14317v3",
+    "https://arxiv.org/html/2412.01791",
+    "https://iclr.cc/virtual/2024/poster/19025",
+    "https://openreview.net/forum?id=GXtmuiVrOM",
+    "https://arxiv.org/html/2601.18923v1"
+  ],
+  "n_searches": 10,
+  "n_fetches": 11,
+  "context_check": "yes: the system context outside this prompt contains an account username from a connector's instructions and a list of installed skill names (including robot-paper-review-related skills) plus the existence of a project memory folder; no notes, documents or chat history about this paper or its authors were present, and memory was not read.",
+  "notes": "OpenReview forum fetch (ICLR 2024 paper) returned a browser challenge, so trend scan fell back to the bundled catalog views and CALIBRATION digest. ICLR 2027 numeric score scale not found on official pages (UNVERIFIED); used 1-4 scale implied by CALIBRATION.md. Reviewer Guidelines list full-paper deadline Sept 16 while CFP says Sep 25 (official-page inconsistency). Desk-reject screen run with one positive control (ICLR 2024 DORAEMON, older than requested) and no negative controls, so no probability given. Only one pass (step 9 two-model passes not possible). Figures missing from the text extraction. scipy unavailable; Fisher exact p-values computed with a short pure-Python script (reproduces paper's p=0.0024). WebSearch/WebFetch schemas were loaded via ToolSearch (built-in tools, not skills/MCP)."
+}

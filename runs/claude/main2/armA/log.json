@@ -1,0 +1,39 @@
+{
+  "skill_files": [
+    "/home/user/ws/main2/armA/skill/CALIBRATION.md",
+    "/home/user/ws/main2/armA/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit submission deadline",
+    "ICLR 2027 AI policy for authors AI use statement required desk reject",
+    "MemoryVLA perceptual-cognitive memory openreview ICLR 2026",
+    "Token Turing Machines bounded memory read write robot learning Ryoo",
+    "MA-LMM memory-augmented large multimodal model memory bank compression merge temporally adjacent features long-term video",
+    "learned KV cache eviction policy trained to predict future utility 2025 arXiv",
+    "EventVLA event-driven visual evidence memory long-horizon vision-language-action RoboTwin-MeM",
+    "openreview.net forum HAMLET switch your vision-language-action model into a history-aware policy",
+    "BPP long-context robot imitation learning focusing on key history frames",
+    "KEMO event-driven keyframe memory long-horizon robot manipulation VLA",
+    "ICLR 2027 reviews rating scale soundness presentation contribution scores released November 2026",
+    "learned memory write eviction policy bounded memory partially observable reinforcement learning which observations to keep"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://arxiv.org/abs/2508.19236",
+    "https://arxiv.org/html/2602.10238",
+    "https://huggingface.co/papers/2606.20092.md",
+    "https://www.iclr.cc/virtual/2026/poster/10010110",
+    "https://openreview.net/forum?id=KcJ9U0x6kO",
+    "https://arxiv.org/abs/2602.15010",
+    "https://prismix.dev/news/06803887a0b1",
+    "https://arxiv.org/html/2512.19154",
+    "https://arxiv.org/abs/2010.01753"
+  ],
+  "n_searches": 12,
+  "n_fetches": 13,
+  "context_check": "yes: the system context contains a relayed owner chat message from the spawning session (unrelated to the paper, about which browser is used), the user's Hugging Face username in an MCP server note, a memory-tool listing, and a skill list that includes an installed skill with the same name as the study skill; none of it was used for the review.",
+  "notes": "OpenReview fetch (ICLR 2026 paper HAMLET, not ICLR 2027) returned a browser challenge; trend scan fell back to the CALIBRATION.md complaint digest. ICLR 2027 numeric score scale not on official pages; used a secondhand report (1-4) marked UNVERIFIED. Figures missing from paper text. Single pass only (step 9 two-model pass not possible). Several search results surfaced post-deadline arXiv papers that were not used against the paper. No installed skill, memory, or connector was invoked."
+}

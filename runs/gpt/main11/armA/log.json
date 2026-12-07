@@ -1,0 +1,51 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>\\gpt_runs\\main11\\armA\\skill\\CALIBRATION.md",
+                        "<WORKDIR>\\gpt_runs\\main11\\armA\\skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc ICLR 2027 conference call for papers author guide main track submission",
+                     "site:iclr.cc ICLR 2027 reviewer guidelines review form rating AI policy checklist rebuttal public reviews",
+                     "site:openreview.net/forum \"ICLR 2026\" robot manipulation camera viewpoint generalization vision language action",
+                     "robot manipulation vision language action unseen camera viewpoint monocular RGB without calibration camera pose arXiv 2026",
+                     "robot manipulation viewpoint generalization relative camera coordinate actions proprioception camera pose prediction 2026 arXiv CoRL RSS ICRA",
+                     "site:github.com RLBench PyRep CoppeliaSim camera pose viewport field of view success viewpoint issue",
+                     "ICLR 2027 official review rating scale confidence review form OpenReview 2027 checklist mandatory",
+                     "site:iclr.cc/Conferences/2027 ICLR area chair official review rating scale \"reject\" checklist",
+                     "site:ojs.aaai.org 2026 robot manipulation actions camera coordinate frame viewpoint generalization calibrated",
+                     "site:github.com/stepjam/RLBench camera position camera pose image resolution vision sensor occlusion issues",
+                     "site:proceedings.iclr.cc ICLR 2026 viewpoint robustness camera conditioning manipulation policy camera pose robustness benchmark",
+                     "site:iclr.cc/Conferences/2027 ICLR paper checklist submission reproducibility statement required paper",
+                     "site:manual.coppeliarobotics.com CoppeliaSim vision sensor perspective angle projection resolution field of view",
+                     "robot manipulation benchmark camera viewpoint perturbation LIBERO Plus camera rotation translation 2025 2026 protocol",
+                     "2026 arXiv observation centric robot manipulation camera coordinate frame actions predict camera viewpoint robustness calibrated robot base"
+                 ],
+    "fetches":  [
+                    "https://openreview.net/forum?id=hm2EcwFm2Q",
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+                    "https://ojs.aaai.org/index.php/AAAI/article/view/38947",
+                    "https://arxiv.org/html/2608.06965v1",
+                    "https://arxiv.org/html/2608.01066v1",
+                    "https://winfredtai.github.io/iclr2027-score-stats/",
+                    "https://events.infovaya.com/uploads/documents/b3/8f/224369-4505.pdf",
+                    "https://arxiv.org/abs/2603.05868",
+                    "https://github.com/stepjam/RLBench/issues/258",
+                    "https://ojs.aaai.org/index.php/AAAI/article/download/38947/42909#page=3"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No. Runtime and workspace metadata only.",
+    "notes":  [
+                  "The ICLR 2026 OpenReview forum redirected to a browser challenge, so the trend scan used the 2026-11-17 local calibration digest.",
+                  "The conference-level Official_Review invitation was inaccessible. The rating legend comes from a public aggregate source. The exact form and separate paper checklist remained unverified.",
+                  "Both direct AAAI publisher fetches for the related camera-frame policy were denied. The indexed proceedings excerpt and a related paper\u0027s description supported the comparison.",
+                  "Broad topic searches surfaced a likely public version of the supplied manuscript. Those results were excluded from the review and were never opened.",
+                  "The text extraction lacked figure graphics and original PDF metadata. This was the single blind pass requested for the study.",
+                  "Search counts are submitted query strings. Fetch counts are explicit URL requests, including blocked attempts and the request redirected to the browser challenge."
+              ]
+}

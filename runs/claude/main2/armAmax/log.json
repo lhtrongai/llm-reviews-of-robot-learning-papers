@@ -1,0 +1,50 @@
+{
+  "skill_files": [
+    "/home/user/ws/main2/armAmax/skill/CALIBRATION.md",
+    "/home/user/ws/main2/armAmax/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers author guide page limit",
+    "ICLR 2027 AI policy for authors AI use statement required desk reject",
+    "ICLR 2027 review form rating scale soundness presentation contribution confidence",
+    "MemoryVLA perceptual-cognitive memory bank consolidation merge adjacent entries openreview ICLR 2026",
+    "MemoryVLA Perceptual-Cognitive Memory in Vision-Language-Action Models ICLR 2026 forum [allowed_domains: openreview.net]",
+    "HAMLET switch your vision-language-action model into a history-aware policy [allowed_domains: openreview.net]",
+    "Not All Memories are Created Equal: Learning to Forget by Expiring",
+    "long-term video memory bank compression merge temporally adjacent similar features MA-LMM",
+    "event-driven visual memory VLA long-horizon RoboTwin memory tasks 2026 arXiv",
+    "learned memory retention eviction for robot policy keyframes trained by action loss utility counterfactual 2026",
+    "long-context robot imitation learning by focusing on key history frames"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://openreview.net/forum?id=KcJ9U0x6kO",
+    "https://arxiv.org/abs/2508.19236",
+    "https://arxiv.org/html/2404.05726v2",
+    "https://arxiv.org/pdf/2606.20092",
+    "https://arxiv.org/pdf/2606.23589",
+    "https://arxiv.org/pdf/2606.02775",
+    "https://github.com/InternRobotics/EventVLA",
+    "https://arxiv.org/abs/2105.06548v2",
+    "https://arxiv.org/abs/2602.15010",
+    "https://arxiv.org/pdf/2606.20092"
+  ],
+  "n_searches": 11,
+  "n_fetches": 14,
+  "context_check": "yes - outside this prompt my system context contains a relayed project-owner timeline message (unrelated to this paper), a connector account username, the names of installed skills, and references to an attached project memory folder and connectors that were never opened or used; I found nothing about this paper's content or authorship.",
+  "notes": [
+    "Fetch 5 (OpenReview forum of an ICLR 2026 paper, used as the reachability check) was denied by the run's permission classifier and returned no content. It is still counted in n_fetches (14 attempted, 13 returned content). It was not retried and no workaround was used. The trend scan's public-review step therefore fell back to the CALIBRATION.md digest of 2026-11-17.",
+    "Fetch 14 is a second read of the EventVLA PDF (same URL as fetch 8), used to transcribe its RoboTwin-MeM Table 2 exactly.",
+    "No ICLR 2027 numeric rating scale was found on the fetched pages. The score band is marked UNVERIFIED and uses the remembered ICLR 2026 scale.",
+    "The paper's reference configuration 'EventVLA B3' and the '77.5% updated official report' could not be located in the EventVLA arXiv paper or its GitHub README as fetched.",
+    "paper.txt contains no figures; Figure 5 values were taken from the text.",
+    "Skill step 9 (a second independent blind pass with a different model, then a merge) was not possible in this run; the review is a single pass.",
+    "The skill's environment requirement (no memory, no project attached) was not met by the session environment; the review header discloses this. No memory, connector, MCP, plugin or skill tool was invoked.",
+    "Before I noticed the workspace-only wording, an arithmetic-check script was written to and run from /tmp/rvchk (outside the workspace). It recomputed the Wilson intervals, McNemar p-values and control rates from numbers in the paper and read no other files. Later checks ran inline from the workspace.",
+    "Search results included several untitled arXiv/OpenReview PDF links and several post-deadline (Oct-Nov 2026) arXiv titles; none were opened. No result identifiable as this paper was seen or opened. No openreview.net page of an ICLR 2027 paper was opened.",
+    "External numbers come from WebFetch answers, which a summarizing model produces, so small transcription errors are possible. The EventVLA Table 2 row was read twice and both reads agree."
+  ]
+}

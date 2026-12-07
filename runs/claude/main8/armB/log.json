@@ -1,0 +1,38 @@
+{
+  "skill_files": [
+    "/home/user/ws/main8/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main8/armB/skill/SKILL.md",
+    "/home/user/ws/main8/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main8/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main8/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 author guide page limit call for papers",
+    "ICLR 2027 AI policy for authors AI use statement",
+    "openreview ICLR 2025 efficient cross-episode meta-RL reviews",
+    "meta-reinforcement learning separate task encoder and state encoder different context lengths transformer arXiv 2025",
+    "meta-RL privileged task information during training belief network outperforms Meta-World",
+    "SplAgger split aggregation meta-reinforcement learning",
+    "longer history context hurts reinforcement learning policy transformer shorter context window better performance meta-RL",
+    "When Do Transformers Shine in RL? Decoupling Memory from Credit Assignment",
+    "meta-RL task ID supervision auxiliary task inference loss off-policy Meta-World goal prediction 2024 2025"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://blog.iclr.cc/?p=1150",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://mlanthology.org/iclr/2025/shala2025iclr-efficient",
+    "https://openreview.net/forum?id=UENQuayzr1",
+    "https://arxiv.org/abs/2512.14057v1",
+    "https://arxiv.org/pdf/2610.31656",
+    "https://arxiv.org/pdf/2402.06402",
+    "https://arxiv.org/pdf/2306.09459.pdf",
+    "https://arxiv.org/pdf/2310.09971",
+    "https://rlj.cs.umass.edu/2024/papers/Paper48.html"
+  ],
+  "context_check": "no - the system context outside this prompt contains only generic environment/tool/skill listings, no information about the author, a project or this study",
+  "notes": "OpenReview reachability fetch (ICLR 2025 ECET forum, not an ICLR 2027 paper) hit a browser challenge, so the public-review trend scan fell back to the catalog views and CALIBRATION digest. One fetch (arXiv 2306.09459) was a wrong guess for Ni et al. 2023 and returned an unrelated paper; it is not cited. The ICLR 2027 score scale was not found on the fetched pages; the 1-4 scale is taken from CALIBRATION.md and marked UNVERIFIED. Negative controls for the desk-reject screen were unavailable, so no triage probability is given. Step 9 (second pass with a different model) was not possible in a single run. The paper is a meta-RL method on Meta-World, at the edge of the skill's robot-learning scope; the catalog was used as a weak prior. Figures were missing from the extracted text.",
+  "n_searches": 9,
+  "n_fetches": 12
+}

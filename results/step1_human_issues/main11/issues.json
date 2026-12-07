@@ -1,0 +1,37 @@
+{
+  "issues": [
+    {"id": "I1", "issue": "There is no comparison with policies that are given explicit camera calibration, for example from off-the-shelf geometric foundation models.", "group": "b", "kind": "The simplest baseline or control a reviewer thinks of first is missing", "reviewers": ["R1"], "n_reviewers": 1, "severity": "major", "quote": "lack of comparison to baselines that use explicit camera information"},
+    {"id": "I2", "issue": "CamVLA is only marginally better than using ground-truth calibration, and calibration needed at training is likely available at test time, so the practical benefit is unclear.", "group": "a", "kind": "\"So what\"", "reviewers": ["R1"], "n_reviewers": 1, "severity": "major", "quote": "if such calibration is available the method does not bring much improvement"},
+    {"id": "I3", "issue": "The effect of miscalibrated camera labels during training on the results is not studied.", "group": "a", "kind": "Failure modes or operating limits not analysed", "reviewers": ["R1"], "n_reviewers": 1, "severity": "minor", "quote": "studies showing the impact of camera miscalibration during training"},
+    {"id": "I4", "issue": "The method needs dense calibrated multi-view demonstrations, which contradicts the paper's motivation that multi-view data is too expensive, and the single-view setting of Figure 1 is never evaluated.", "group": "a", "kind": "Unrealistic premise or a framing that does not match the content", "reviewers": ["R2"], "n_reviewers": 1, "severity": "major", "quote": "This method relies on dense, calibrated multi-view data."},
+    {"id": "I5", "issue": "The quantitative tests cover only local viewpoint changes inside the training range (interpolated sim views, at most 15 degrees of horizontal rotation on the real robot), and hand-held or moving cameras are shown only qualitatively, so the broader remounting claim is not supported.", "group": "d", "kind": "One model, one benchmark, one simulator or a few tasks generalized", "reviewers": ["R2", "R3"], "n_reviewers": 2, "severity": "major", "quote": "does not establish the broader remounting claim"},
+    {"id": "I6", "issue": "Most of the gain already appears at seen views and the baseline interpolates reasonably well, which suggests the improvement comes from better multi-view training rather than viewpoint generalization.", "group": "d", "kind": "Claim true by definition, or evidence of the wrong kind", "reviewers": ["R2"], "n_reviewers": 1, "severity": "major", "quote": "improvement stems from better multi-view training rather than viewpoint generalization"},
+    {"id": "I7", "issue": "A stronger backbone such as pi0.5 without the decoupling is not tested, and it might already generalize to new viewpoints as well as CamVLA.", "group": "b", "kind": "The closest current method or benchmark is missing", "reviewers": ["R2"], "n_reviewers": 1, "severity": "major", "quote": "Could a stronger backbone such as $\\pi_{0.5}$, without the proposed decoupling, already generalize"},
+    {"id": "I8", "issue": "The 3-layer MLP pose regressor likely memorizes the few training poses, and its real-world error grows sharply at 15 degrees.", "group": "a", "kind": "other", "reviewers": ["R2"], "n_reviewers": 1, "severity": "major", "quote": "The pose regressor has limited generalization."},
+    {"id": "I9", "issue": "The pose-noise robustness test resamples rotation noise at every step, which averages out in closed loop, whereas real pose errors at unseen views are systematic biases.", "group": "g", "kind": "The metric does not measure what the paper says", "reviewers": ["R2"], "n_reviewers": 1, "severity": "major", "quote": "How does CamVLA perform under a static rotation bias of comparable magnitude?"},
+    {"id": "I10", "issue": "The real-world tasks are coarse, relatively easy tabletop tasks.", "group": "d", "kind": "One model, one benchmark, one simulator or a few tasks generalized", "reviewers": ["R2"], "n_reviewers": 1, "severity": "major", "quote": "The real-world tasks are relatively easy and lack view-robust baselines."},
+    {"id": "I11", "issue": "No prior viewpoint-robust method (OC-VLA, AnyCamVLA, novel-view augmentation) is compared.", "group": "b", "kind": "The closest current method or benchmark is missing", "reviewers": ["R2"], "n_reviewers": 1, "severity": "major", "quote": "no prior view-robust method (e.g., OC-VLA, AnyCamVLA, or novel-view augmentation) is compared"},
+    {"id": "I12", "issue": "No base-frame policy with the same auxiliary pose head and supervision is tested, so the benefit of camera-frame actions is not separated from the extra geometric supervision.", "group": "b", "kind": "A component is not isolated by an ablation", "reviewers": ["R3"], "n_reviewers": 1, "severity": "major", "quote": "does not separate the benefit of camera-frame actions from additional geometric supervision"},
+    {"id": "I13", "issue": "It is unclear whether the geometric head is attached to image-encoder or VLM-backbone features.", "group": "o", "kind": "Missing parameters, protocols, code, checkpoints or per-episode results", "reviewers": ["R3"], "n_reviewers": 1, "severity": "minor", "quote": "Section 4.1 and Appendix C leave the attachment point unclear."}
+  ],
+  "per_reviewer": {
+    "R1": ["I1", "I2", "I3"],
+    "R2": ["I4", "I5", "I6", "I7", "I8", "I9", "I10", "I11"],
+    "R3": ["I5", "I12", "I13"]
+  },
+  "n_reviews": 3,
+  "ratings": {
+    "R1": {"rating": 2, "confidence": 3},
+    "R2": {"rating": 2, "confidence": 3},
+    "R3": {"rating": 3, "confidence": 2}
+  },
+  "notes": [
+    "R2 states that all its numbered weaknesses and questions are its main concerns, so every R2 issue is coded major, including the pi0.5 question (I7) and the easy-tasks point (I10).",
+    "R3's two critical weaknesses (I5, I12) are coded major; R3's rating (3) is the highest of the three.",
+    "I5 merges R2's points on within-range interpolation and on limited real-world perturbations (at most 15 degrees, hand-held only qualitative) with R3's weakness 1 and question 2. R2 also says the out-of-range point again in weakness 3, after I10.",
+    "I6 (R2: gain at seen views points to multi-view training) and I12 (R3: missing base-frame plus pose-head ablation, gains also at the canonical view) both question where the gain comes from. They are kept apart because they name different alternative explanations and need different fixes.",
+    "I1 (baselines given explicit calibration, R1) and I11 (prior viewpoint-robust VLA methods, R2) are kept apart: they ask for different comparison methods.",
+    "I8 fits no catalog kind well: a learned component of the method (the pose regressor) overfits to its training poses. This may be a new kind, a method component that overfits or has limited generalization.",
+    "Strengths raised by 2 or more reviewers (not coded as issues): the motivation and importance of viewpoint robustness (R1, R2), and consistent gains on two backbones in sim and on a real robot (R2, R3)."
+  ]
+}

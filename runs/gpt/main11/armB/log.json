@@ -1,0 +1,47 @@
+{
+    "skill_files":  [
+                        "skill\\CALIBRATION.md",
+                        "skill\\references\\catalog-views.md",
+                        "skill\\references\\complaint-catalog.md",
+                        "skill\\references\\venue-review-criteria.md",
+                        "skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 call for papers author guide reviewer guidelines paper checklist AI policy",
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 reviewer guidelines rating LLM policy rebuttal discussion author response",
+                     "ICLR 2027 reviewer form rating 1 2 3 4 review criteria soundness presentation contribution official",
+                     "site:openreview.net ICLR 2026 accepted robot manipulation camera viewpoint generalization vision language action",
+                     "ICLR 2027 official conference review form \"clear rejection\" \"weak acceptance\" \"informativeness\"",
+                     "site:iclr.cc ICLR 2027 official review form scoring rating presentation informativeness soundness confidence paper checklist",
+                     "ICLR 2026 desk rejection publicly available desk-rejected manuscript robotics manipulation conference anonymous no reviews",
+                     "site:iclr.cc/Conferences/2027/AIPolicyForReviewers ICLR 2027 confidentiality approved LLM review disclosure policy",
+                     "ICLR 2026 proceedings PDF robot manipulation spatial grounding ST4VLA OR Coarse-to-Fine Language-Aligned Manipulation CLAP accepted abstract Figure 1",
+                     "robot manipulation vision language action unseen camera viewpoints monocular RGB camera pose estimation calibration 2026 arxiv",
+                     "robot manipulation camera coordinate actions hand eye calibration viewpoint generalization 2026 AAAI RSS CoRL proceedings",
+                     "site:openreview.net camera view generalization robot manipulation camera pose view invariant ICLR 2026 CoRL 2026",
+                     "RLBench CoppeliaSim front camera extrinsics task success conditions GitHub issues viewpoint variation demonstrations",
+                     "site:ojs.aaai.org robot manipulation viewpoint generalization camera coordinate observation action representation extrinsics 2026",
+                     "robot arm markerless camera to base pose estimation monocular RGB joint angles calibration 2026 robotics proceedings PnP"
+                 ],
+    "fetches":  [
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+                    "https://openreview.net/forum?id=eKhOrQWAVJ",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://openreview.net/pdf?id=eKhOrQWAVJ#page=1",
+                    "https://openreview.net/pdf?id=WXFfMLyB6y#page=2",
+                    "https://ojs.aaai.org/index.php/AAAI/article/view/38947",
+                    "https://openreview.net/pdf/8934dee6f271fe9dfc7d6d092b81edb1e50260d5.pdf#page=1",
+                    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review\u0026expired=true"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "no",
+    "notes":  "One Full-mode blind pass. The paper was supplied as text, so original figure graphics and exact PDF layout were unavailable. The ICLR 2026 ST4VLA review forum returned a browser challenge and the trend scan fell back to catalog-views.md. Both control screenshot requests failed and the CLAP PDF text fetch hit a challenge, so the positive controls used indexed first-page evidence and an indexed first-figure description where available. No comparable verified negative controls were available. The AAAI landing page denied access, so the comparison used the indexed proceedings PDF text. The native ICLR 2027 review form, separate checklist if any, and portal declarations remain unverified. One generic topic query surfaced an apparent matching preprint and a mirror, which were excluded without being opened or used as evidence. The fetch list counts explicit target requests, including failed opens and screenshot attempts. The two redirects were handled within those requests: https://openreview.net/challenge?redirect=/forum?id%3DeKhOrQWAVJ and https://openreview.net/challenge?redirect=/pdf/8934dee6f271fe9dfc7d6d092b81edb1e50260d5.pdf. The final conference-level OpenReview invitation lookup was inaccessible via the web tool."
+}

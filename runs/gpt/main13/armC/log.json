@@ -1,0 +1,28 @@
+{
+  "searches": [
+    "site:iclr.cc ICLR 2027 reviewer guide review rating scale main track",
+    "site:iclr.cc ICLR 2026 reviewer guide rating scale 0 2 4 6 8 10 main conference",
+    "site:iclr.cc \"ICLR 2027\" review rating \"reject\" \"accept\" score scale official review",
+    "ICLR 2027 official review rating \"marginally below\" \"reject\" OpenReview rating scale invitation",
+    "robot manipulation policy ensemble selecting among learned policies by initial observation episode contextual bandit policy selection grasping",
+    "online per-instance algorithm selection portfolios contextual bandit instance features solver selection prior research",
+    "vision language action LIBERO benchmark OpenVLA fine tuning action chunking evaluation Kim 2025 97.1 official code",
+    "\"ICLR 2027\" \"leaning reject\" \"clear reject\" rating reviewer site:iclr.cc OR site:blog.iclr.cc",
+    "\"A Regression-Based Methodology for Online Algorithm Selection\" Degroote 2018 primary proceedings Journal Artificial Intelligence Research",
+    "LIBERO robot manipulation benchmark evaluation robustness initial state perturbations LIBERO Plus published ICLR 2026"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc/2027/Conference/-/Official_Review",
+    "https://acadwrite.cn/en/learn/iclr-rebuttal",
+    "https://www.cs.uwyo.edu/~larsko/papers/degroote_regression-based_2018.pdf",
+    "https://arxiv.org/abs/2502.19645",
+    "https://openaccess.thecvf.com/content/CVPR2026/html/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.html",
+    "https://arxiv.org/abs/2510.13626",
+    "https://reviewpaper.ai/venues/score-scales"
+  ],
+  "n_searches": 10,
+  "n_fetches": 8,
+  "context_check": "No. General agent instructions and workspace metadata only.",
+  "notes": "Fetches 2 and 6 were inaccessible and count toward the budget. Two public summaries corroborated the 2027 rating scale, and the LIBERO-Plus authors’ preprint provided the benchmark description. The text extraction omitted the figures, and the referenced supplement and original dated prediction record were unavailable for independent verification."
+}

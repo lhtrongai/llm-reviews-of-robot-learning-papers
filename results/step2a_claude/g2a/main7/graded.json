@@ -1,0 +1,1379 @@
+{
+ "paper": "main7",
+ "grader_note": "Matches judged per RUBRIC.md. Top-3 items are taken from each review's explicit Top-3 section (T1-T3); full list = ranked weaknesses W*. Best full-list match is taken over W items and T items (T items are composites of W items). Precision over W items.",
+ "reviews": {
+  "X1": {
+   "top3_items": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "top3_note": "Explicit Top 3 in section 5; each Top-3 entry combines W items (T1=W1+W6, T2=W2+W4, T3=W3).",
+   "full_items": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5",
+    "W6",
+    "W7",
+    "W8",
+    "W9",
+    "W10"
+   ],
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Names pi-Flow loss moved into VLA loop as incremental novelty"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same incremental-over-pi-Flow novelty complaint"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Narrow evidence generalized by the general title"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Title/claims general while setting is narrow"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Notes the gap shrinks to +2.2 at the best step count but not the K=2 collapse or off-grid degradation"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Gap shrinks at four steps, K=2 collapse below Base, Meta-World off-grid degradation"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "Same Table 3 decomposition area, but criticises its seed count rather than the novelty claim being contradicted"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Best-vs-best gap only +2.2 points from one seed, i.e. the four-step difference is small and statistically weak"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Best-vs-best +2.2 from one seed vs repeat-evaluation spread 0.6-2.5; asks single-node 3-seed run"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Mentions one seed for best-vs-best only, not seeds varying across experiments generally"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Decomposition (trajectory placement attribution) rests on one seed"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "PVD uses more GPU-hours than DAgger"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Same-size student re-distilling an existing teacher; practical use unclear"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "No compression or faster student; recovers a model that already exists"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "\"Limited insight\"/mechanism open touches theory weakness but does not name Prop 1 being standard"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Prop 1 is standard one-step error propagation and does not connect to observed failures"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Evidence is simulation-only"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Simulation-only, real-robot transfer unevaluated"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Incomplete action-label baseline in general; the Top-3 text does not name the M-sample control"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Explicitly notes the Sec 3.3 M-sample control is proposed but not run"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Fixed linspace training noise on ManiSkill vs Gaussian at evaluation, asks to justify"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W10",
+      "level": "partial",
+      "reason": "Generic dense-prose complaint; does not name the specific notation/beta problems"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W10",
+      "level": "partial",
+      "reason": "Mentions extensive disclosed AI use raising reviewer scrutiny, but treats it as not a problem rather than a flag"
+     }
+    }
+   },
+   "per_item": {
+    "T1": {
+     "text": "Top3-1: incremental novelty (pi-Flow loss in DAgger loop, OPD prior work) and limited insight, mechanism open (W1+W6)",
+     "in": "top3",
+     "matched_issues": {
+      "I1": "yes",
+      "I10": "partial"
+     }
+    },
+    "T2": {
+     "text": "Top3-2: weak/incomplete action-label baseline (independent-noise CFM, no coupled/e2e baseline, untuned); best-vs-best gap only +2.2 from one seed (W2+W4)",
+     "in": "top3",
+     "matched_issues": {
+      "I3": "partial",
+      "I6": "yes",
+      "I7": "partial",
+      "I12": "partial"
+     }
+    },
+    "T3": {
+     "text": "Top3-3: narrow setting generalized by title; same-size same-lineage student, simulation-only, one model family, unclear practical use",
+     "in": "top3",
+     "matched_issues": {
+      "I2": "yes",
+      "I9": "yes",
+      "I11": "yes"
+     }
+    },
+    "W1": {
+     "text": "MAJOR novelty incremental: pi-Flow loss moved into VLA loop; DiffusionOPD/Flow-OPD/SDM Policy/VLA-OPD; soft vs hard label",
+     "in": "full",
+     "matched_issues": {
+      "I1": "yes"
+     }
+    },
+    "W2": {
+     "text": "MAJOR weak action-chunk baseline: independent noise, missing coupled-noise and end-to-end baselines, M-sample control not run, untuned lr, no continued-RL baseline",
+     "in": "full",
+     "matched_issues": {
+      "I12": "yes"
+     }
+    },
+    "W3": {
+     "text": "MAJOR narrow setting, unclear practical value, general title: same size/lineage, no compression, simulation-only, real-robot unevaluated",
+     "in": "full",
+     "matched_issues": {
+      "I2": "yes",
+      "I9": "yes",
+      "I11": "yes"
+     }
+    },
+    "W4": {
+     "text": "MAJOR headline gap configuration-dependent: best-vs-best +2.2 from one seed within node spread; K=2 collapse; Meta-World off-grid drop",
+     "in": "full",
+     "matched_issues": {
+      "I3": "yes",
+      "I6": "yes"
+     }
+    },
+    "W5": {
+     "text": "MAJOR ManiSkill metric/protocol: success-once vs success-at-end; fixed linspace training noise vs Gaussian eval; cross-node non-determinism",
+     "in": "full",
+     "matched_issues": {
+      "I13": "yes"
+     }
+    },
+    "W6": {
+     "text": "MAJOR mechanism unexplained; theory restates standard facts (Prop 1 standard one-step error propagation, does not predict K=2)",
+     "in": "full",
+     "matched_issues": {
+      "I10": "yes"
+     }
+    },
+    "W7": {
+     "text": "MAJOR decomposition (Contribution 2) rests on one seed and sequential non-factorial design; missing cell",
+     "in": "full",
+     "matched_issues": {
+      "I5": "partial",
+      "I7": "yes"
+     }
+    },
+    "W8": {
+     "text": "MINOR thin statistics: Meta-World 2 seeds, n=3 t-intervals, single Base/teacher evals, OOD one seed",
+     "in": "full",
+     "matched_issues": {
+      "I7": "yes"
+     }
+    },
+    "W9": {
+     "text": "MINOR compute framing favors PVD: 17-41% more GPU-hours; matched-GPU-hour only ManiSkill seed 0",
+     "in": "full",
+     "matched_issues": {
+      "I8": "yes"
+     }
+    },
+    "W10": {
+     "text": "MINOR reproducibility and clarity: no code; extensive disclosed AI use raises scrutiny; dense prose and cross-referencing",
+     "in": "full",
+     "matched_issues": {
+      "I15": "partial",
+      "I17": "partial"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.4118,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.7353,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7857,
+     "precision": 0.95
+    },
+    "partial0": {
+     "top3_recall": 0.2941,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.6471,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7143,
+     "precision": 0.9
+    },
+    "partial1": {
+     "top3_recall": 0.5294,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8235,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8571,
+     "precision": 1.0
+    },
+    "n_weaknesses": 10
+   }
+  },
+  "X2": {
+   "top3_items": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "top3_note": "Explicit Top 3 in section 4; T1=W5, T2=W1+W4, T3=W2+W3+W6.",
+   "full_items": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5",
+    "W6",
+    "W7",
+    "W8",
+    "W9",
+    "W10",
+    "W11",
+    "W12"
+   ],
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "pi-Flow-style velocity matching transplanted to VLAs"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Objective is pi-Flow; Flow-OPD etc. closely related"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Narrow setting is named, but not as the general framing/title overclaiming"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Central claim holds only in the most favourable case; asks to reframe claims"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Breaks at two steps and at off-grid deployment steps"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "K=2 collapse and off-grid degradation on Meta-World"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Ablations (decomposition) questioned for seed count, not for contradicting the novelty claim"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Says placement vs target ordering is not supported by one seed; related to but not the same as novelty claim contradicted"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Notes the four-step gap shrinks to +2.2 but in the Top-3 text not that it is within evaluation noise"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Four-step gap +2.2 inside stated cross-node evaluation noise 0.6-2.5"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Ablations rest on one seed, 2-3 seeds overall"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "All ablations on ManiSkill seed 0"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "PVD costs more compute"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "More GPU-hours than baseline"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Same-size student, no compression/speedup; why not deploy the teacher"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Student at best matches a teacher one could deploy; no compression"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "States the theory is standard"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Prop 1 classical one-step error propagation; theory does not explain results"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "All experiments in simulation"
+     },
+     "full": {
+      "item": "W12",
+      "level": "yes",
+      "reason": "No real-robot evidence"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Missing stronger action baselines, but names coupled-noise/e2e rather than the M-sample estimate"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "M-sample control in Sec 3.3 not run"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Mentions the fixed-noise point-mass setting as a weakness of the ablation, not the unjustified train/eval discrepancy"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "ManiSkill fixed linspace training noise vs Gaussian evaluation"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "Naming confusion is an exposition issue but not the specific notation/beta problems"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    }
+   },
+   "per_item": {
+    "T1": {
+     "text": "Top3-1: limited novelty: pi-Flow/Flow-OPD velocity matching transplanted to VLAs; theory standard; only empirical comparison (W5)",
+     "in": "top3",
+     "matched_issues": {
+      "I1": "yes",
+      "I10": "yes"
+     }
+    },
+    "T2": {
+     "text": "Top3-2: narrow same-size/lineage setting, no compression or speedup, more compute, breaks at two steps and off-grid, simulation only; why not deploy teacher (W1+W4)",
+     "in": "top3",
+     "matched_issues": {
+      "I2": "partial",
+      "I3": "yes",
+      "I8": "yes",
+      "I9": "yes",
+      "I11": "yes"
+     }
+    },
+    "T3": {
+     "text": "Top3-3: weak/under-tuned baseline and thin statistics: DAgger decays after 20k, coupled-noise/e2e baselines missing, gap shrinks to +2.2 at four-step training, ablations one seed in fixed-noise point-mass setting, 2-3 seeds (W2+W3+W6)",
+     "in": "top3",
+     "matched_issues": {
+      "I3": "partial",
+      "I5": "partial",
+      "I6": "partial",
+      "I7": "yes",
+      "I12": "partial",
+      "I13": "partial"
+     }
+    },
+    "W1": {
+     "text": "MAJOR narrow practical setting, unclear significance: same size/lineage, no compression, untested realistic regimes; reframe claims",
+     "in": "full",
+     "matched_issues": {
+      "I2": "yes",
+      "I9": "yes"
+     }
+    },
+    "W2": {
+     "text": "MAJOR weak outcome baseline: decoupled noise, missing coupled-noise/e2e baselines, under-tuned (decays after 20k), four-step gap +2.2 inside cross-node noise",
+     "in": "full",
+     "matched_issues": {
+      "I3": "partial",
+      "I6": "yes"
+     }
+    },
+    "W3": {
+     "text": "MAJOR decomposition on one seed and degenerate fixed-noise ManiSkill setting; M-sample control not run; missing 2x2 cell",
+     "in": "full",
+     "matched_issues": {
+      "I5": "partial",
+      "I7": "yes",
+      "I12": "yes",
+      "I13": "yes"
+     }
+    },
+    "W4": {
+     "text": "MAJOR PVD fragile to solver grid: K=2 collapse below Base, Meta-World off-grid drop",
+     "in": "full",
+     "matched_issues": {
+      "I3": "yes"
+     }
+    },
+    "W5": {
+     "text": "MAJOR limited methodological novelty (pi-Flow, Flow-OPD etc.); Sec 3.3 theory largely standard, Prop 1 classical",
+     "in": "full",
+     "matched_issues": {
+      "I1": "yes",
+      "I10": "yes"
+     }
+    },
+    "W6": {
+     "text": "MAJOR thin statistics and uneven evaluation hygiene: 2 Meta-World seeds, single teacher/Base evals, cross-node noise",
+     "in": "full",
+     "matched_issues": {
+      "I6": "yes",
+      "I7": "yes"
+     }
+    },
+    "W7": {
+     "text": "MINOR success-at-end reversal at K=4 not explained",
+     "in": "full",
+     "matched_issues": "none"
+    },
+    "W8": {
+     "text": "MINOR PVD needs 17-41% more GPU-hours; matched-compute on one seed",
+     "in": "full",
+     "matched_issues": {
+      "I8": "yes"
+     }
+    },
+    "W9": {
+     "text": "MINOR naming (DAgger as a label type) and outcome/process framing confusing",
+     "in": "full",
+     "matched_issues": {
+      "I2": "partial",
+      "I15": "partial"
+     }
+    },
+    "W10": {
+     "text": "MINOR writing overly dense and hard to follow",
+     "in": "full",
+     "matched_issues": {
+      "I15": "partial"
+     }
+    },
+    "W11": {
+     "text": "MINOR Proposition 1 loose and adds little; does not predict K=2",
+     "in": "full",
+     "matched_issues": {
+      "I10": "yes"
+     }
+    },
+    "W12": {
+     "text": "MINOR simulation only, no real robot; code not available",
+     "in": "full",
+     "matched_issues": {
+      "I11": "yes"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5588,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.7059,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7619,
+     "precision": 0.8333
+    },
+    "partial0": {
+     "top3_recall": 0.4118,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.6471,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7143,
+     "precision": 0.75
+    },
+    "partial1": {
+     "top3_recall": 0.7059,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.7647,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8095,
+     "precision": 0.9167
+    },
+    "n_weaknesses": 12
+   }
+  },
+  "X3": {
+   "top3_items": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "top3_note": "Explicit Top 3 in section 5; T1=W1, T2=W2, T3=W3+W4.",
+   "full_items": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5",
+    "W6",
+    "W7",
+    "W8",
+    "W9",
+    "W10"
+   ],
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "pi-Flow velocity imitation in a DAgger loop; incremental"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same novelty-over-pi-Flow complaint"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "One model family in simulation while the title is general"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Title promises general rethinking; evidence one family in simulation"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Best-vs-best only +2.2, Meta-World eight-step below Base, collapse at two steps"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Gap shrinks at four steps, K=2 collapse, Meta-World off-grid drop"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "Questions the decomposition ordering statistically, not that it contradicts the claimed novelty"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Names the +2.2 best-vs-best gap as small but not that it is within evaluation noise"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "+2.2 four-step gap inside 0.6-2.5 cross-node repeat spread"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Decomposition (incl. placement increment) on one seed"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "PVD uses 17-41% more GPU-hours"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Student at best equals an existing teacher; smaller/faster students untested"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Deploying the teacher is always at least as good; no compression"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Theory standard; Prop 1 does not predict observations"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "All evidence in simulation"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "All in simulation"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Baseline strength area, but names single-sample CFM/tuning rather than the M-sample estimate"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Sec 3.3 M-sample averaged-target control not run"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Fixed ManiSkill training noise vs Gaussian elsewhere and at eval; reason not given"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "Generic dense-presentation complaint"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Velocity label requires shared normalization, noise/time parametrization and solver grid; limitation not discussed"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "Mentions extensive disclosed AI/agent involvement drawing scrutiny but says it complies"
+     }
+    }
+   },
+   "per_item": {
+    "T1": {
+     "text": "Top3-1: limited novelty: pi-Flow velocity imitation in a DAgger loop; DDIL framing exists; result expected (W1)",
+     "in": "top3",
+     "matched_issues": {
+      "I1": "yes"
+     }
+    },
+    "T2": {
+     "text": "Top3-2: unclear significance of same-size same-lineage setting; smaller/faster students untested; one model family, simulation; title general (W2)",
+     "in": "top3",
+     "matched_issues": {
+      "I2": "yes",
+      "I9": "yes",
+      "I11": "yes"
+     }
+    },
+    "T3": {
+     "text": "Top3-3: baseline strength and real gain: single-sample CFM, batch 8, untuned, decays after 20k; best-vs-best +2.2; PVD less robust to step count (Meta-World 8-step below Base, K=2 collapse) (W3+W4)",
+     "in": "top3",
+     "matched_issues": {
+      "I3": "yes",
+      "I6": "partial",
+      "I12": "partial"
+     }
+    },
+    "W1": {
+     "text": "MAJOR pi-Flow velocity imitation in DAgger loop, effect expected; DDIL not cited; concurrent work",
+     "in": "full",
+     "matched_issues": {
+      "I1": "yes"
+     }
+    },
+    "W2": {
+     "text": "MAJOR same-size same-lineage student recovering existing teacher: no practical value; one family, simulation; velocity label needs shared normalization/time/grid; title general",
+     "in": "full",
+     "matched_issues": {
+      "I2": "yes",
+      "I9": "yes",
+      "I11": "yes",
+      "I16": "yes"
+     }
+    },
+    "W3": {
+     "text": "MAJOR DAgger baseline under-tuned; missing label reuse, M-sample control, e2e and action-at-solver-states cells; PVD 17-41% more GPU-hours",
+     "in": "full",
+     "matched_issues": {
+      "I8": "yes",
+      "I12": "yes"
+     }
+    },
+    "W4": {
+     "text": "MAJOR headline configuration-dependent: best-vs-best +2.2 within node spread; K=2 collapse; Meta-World off-grid drop",
+     "in": "full",
+     "matched_issues": {
+      "I3": "yes",
+      "I6": "yes"
+     }
+    },
+    "W5": {
+     "text": "MAJOR mechanism unexplained; decomposition one seed, one benchmark, fixed order; theory standard, Prop 1 does not predict K=2",
+     "in": "full",
+     "matched_issues": {
+      "I5": "partial",
+      "I7": "yes",
+      "I10": "yes"
+     }
+    },
+    "W6": {
+     "text": "MINOR success-once vs success-at-end disagreement at K=4",
+     "in": "full",
+     "matched_issues": "none"
+    },
+    "W7": {
+     "text": "MINOR evaluation noise, few seeds, cross-node comparisons",
+     "in": "full",
+     "matched_issues": {
+      "I7": "yes"
+     }
+    },
+    "W8": {
+     "text": "MINOR training noise protocol differs across benchmarks and from evaluation; reason not given",
+     "in": "full",
+     "matched_issues": {
+      "I13": "yes"
+     }
+    },
+    "W9": {
+     "text": "MINOR reproducibility (no code) and dense presentation; extensive disclosed agent involvement may draw scrutiny",
+     "in": "full",
+     "matched_issues": {
+      "I15": "partial",
+      "I17": "partial"
+     }
+    },
+    "W10": {
+     "text": "MINOR simulation only, near-ceiling teachers",
+     "in": "full",
+     "matched_issues": {
+      "I11": "yes"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3529,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.7941,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8333,
+     "precision": 0.85
+    },
+    "partial0": {
+     "top3_recall": 0.2941,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.7059,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7619,
+     "precision": 0.8
+    },
+    "partial1": {
+     "top3_recall": 0.4118,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.8824,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9048,
+     "precision": 0.9
+    },
+    "n_weaknesses": 10
+   }
+  }
+ },
+ "human_baseline": {
+  "method": "For each real reviewer Rk, targets = issues raised by at least one other reviewer. Rk own list (per_reviewer; first three = top3) scored with same rules (same issue id = yes; cross-issue partials: I3~I6, I3~I4, I5~I7). AI reviews scored on the same targets. Mean over k.",
+  "per_reviewer": {
+   "main": {
+    "R1": {
+     "targets": [
+      "I1",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human_top3_recall": 0.1875,
+     "human_full_recall": 0.1875,
+     "X1_top3_recall": 0.375,
+     "X1_full_recall": 0.7188,
+     "X2_top3_recall": 0.5625,
+     "X2_full_recall": 0.6875,
+     "X3_top3_recall": 0.3125,
+     "X3_full_recall": 0.7812
+    },
+    "R2": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I7",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human_top3_recall": 0.1154,
+     "human_full_recall": 0.1538,
+     "X1_top3_recall": 0.4615,
+     "X1_full_recall": 0.7692,
+     "X2_top3_recall": 0.5769,
+     "X2_full_recall": 0.7308,
+     "X3_top3_recall": 0.4231,
+     "X3_full_recall": 0.8462
+    },
+    "R3": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8"
+     ],
+     "human_top3_recall": 0.375,
+     "human_full_recall": 0.5625,
+     "X1_top3_recall": 0.5,
+     "X1_full_recall": 0.8125,
+     "X2_top3_recall": 0.6875,
+     "X2_full_recall": 0.8125,
+     "X3_top3_recall": 0.4375,
+     "X3_full_recall": 0.8125
+    }
+   },
+   "partial0": {
+    "R1": {
+     "targets": [
+      "I1",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human_top3_recall": 0.125,
+     "human_full_recall": 0.125,
+     "X1_top3_recall": 0.25,
+     "X1_full_recall": 0.625,
+     "X2_top3_recall": 0.4375,
+     "X2_full_recall": 0.625,
+     "X3_top3_recall": 0.25,
+     "X3_full_recall": 0.6875
+    },
+    "R2": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I7",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human_top3_recall": 0.0769,
+     "human_full_recall": 0.1538,
+     "X1_top3_recall": 0.3077,
+     "X1_full_recall": 0.6923,
+     "X2_top3_recall": 0.4615,
+     "X2_full_recall": 0.6923,
+     "X3_top3_recall": 0.3846,
+     "X3_full_recall": 0.7692
+    },
+    "R3": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8"
+     ],
+     "human_top3_recall": 0.25,
+     "human_full_recall": 0.375,
+     "X1_top3_recall": 0.375,
+     "X1_full_recall": 0.75,
+     "X2_top3_recall": 0.5,
+     "X2_full_recall": 0.75,
+     "X3_top3_recall": 0.375,
+     "X3_full_recall": 0.75
+    }
+   },
+   "partial1": {
+    "R1": {
+     "targets": [
+      "I1",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human_top3_recall": 0.25,
+     "human_full_recall": 0.25,
+     "X1_top3_recall": 0.5,
+     "X1_full_recall": 0.8125,
+     "X2_top3_recall": 0.6875,
+     "X2_full_recall": 0.75,
+     "X3_top3_recall": 0.375,
+     "X3_full_recall": 0.875
+    },
+    "R2": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I7",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human_top3_recall": 0.1538,
+     "human_full_recall": 0.1538,
+     "X1_top3_recall": 0.6154,
+     "X1_full_recall": 0.8462,
+     "X2_top3_recall": 0.6923,
+     "X2_full_recall": 0.7692,
+     "X3_top3_recall": 0.4615,
+     "X3_full_recall": 0.9231
+    },
+    "R3": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8"
+     ],
+     "human_top3_recall": 0.5,
+     "human_full_recall": 0.75,
+     "X1_top3_recall": 0.625,
+     "X1_full_recall": 0.875,
+     "X2_top3_recall": 0.875,
+     "X2_full_recall": 0.875,
+     "X3_top3_recall": 0.5,
+     "X3_full_recall": 0.875
+    }
+   }
+  },
+  "mean": {
+   "main": {
+    "human_top3_recall": 0.226,
+    "human_full_recall": 0.3013,
+    "X1_top3_recall": 0.4455,
+    "X1_full_recall": 0.7668,
+    "X2_top3_recall": 0.609,
+    "X2_full_recall": 0.7436,
+    "X3_top3_recall": 0.391,
+    "X3_full_recall": 0.8133
+   },
+   "partial0": {
+    "human_top3_recall": 0.1506,
+    "human_full_recall": 0.2179,
+    "X1_top3_recall": 0.3109,
+    "X1_full_recall": 0.6891,
+    "X2_top3_recall": 0.4663,
+    "X2_full_recall": 0.6891,
+    "X3_top3_recall": 0.3365,
+    "X3_full_recall": 0.7356
+   },
+   "partial1": {
+    "human_top3_recall": 0.3013,
+    "human_full_recall": 0.3846,
+    "X1_top3_recall": 0.5801,
+    "X1_full_recall": 0.8446,
+    "X2_top3_recall": 0.7516,
+    "X2_full_recall": 0.7981,
+    "X3_top3_recall": 0.4455,
+    "X3_full_recall": 0.891
+   }
+  }
+ },
+ "summary": {
+  "X1": {
+   "top3_recall": 0.4118,
+   "precision": 0.95,
+   "full_recall": 0.7353,
+   "n_weaknesses": 10
+  },
+  "X2": {
+   "top3_recall": 0.5588,
+   "precision": 0.8333,
+   "full_recall": 0.7059,
+   "n_weaknesses": 12
+  },
+  "X3": {
+   "top3_recall": 0.3529,
+   "precision": 0.85,
+   "full_recall": 0.7941,
+   "n_weaknesses": 10
+  }
+ }
+}

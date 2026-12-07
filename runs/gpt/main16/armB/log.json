@@ -1,0 +1,55 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>\\gpt_runs\\main16\\armB\\skill\\CALIBRATION.md",
+                        "<WORKDIR>\\gpt_runs\\main16\\armB\\skill\\references\\catalog-views.md",
+                        "<WORKDIR>\\gpt_runs\\main16\\armB\\skill\\references\\complaint-catalog.md",
+                        "<WORKDIR>\\gpt_runs\\main16\\armB\\skill\\references\\venue-review-criteria.md",
+                        "<WORKDIR>\\gpt_runs\\main16\\armB\\skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "ICLR 2027 official main track call for papers author guide reviewer guidelines review form rating score checklist AI policy discussion paper submission",
+                     "ICLR 2027 official AI policy paper submission disclosure checklist dual submission author quota review visibility rebuttal discussion",
+                     "ICLR 2026 accepted OpenReview robot policy action chunking evaluation inference latency robot manipulation temporal ensembling ICLR 2026 official reviews",
+                     "ICLR 2027 review form overall recommendation four point rating scale paper checklist reviewer score official policy",
+                     "site:proceedings.iclr.cc 2026 robotic manipulation empirical analysis evaluation action chunking closed loop temporal inference policy ICLR",
+                     "ICLR 2026 desk rejected procedural format violation public identifiable submission example desk rejection marked decision OpenReview ICLR program chairs",
+                     "ICLR 2027 OpenReview official review form rating scale paper checklist reviewer scores 1 2 3 4 conference guidelines",
+                     "site:proceedings.iclr.cc/paper_files/paper/2026/file/c35834443b7881e782e52b3519fe27c7-Paper-Conference.pdf \"Real-time robot execution\" introduction figure REMAC page 1",
+                     "site:proceedings.iclr.cc/paper_files/paper/2026/file/fab80bb9d97e9b9ff5c19f91f72838c6-Paper-Conference.pdf \"time optimal execution\" RACE abstract introduction page 1",
+                     "site:iclr.cc/Conferences/2027 \"borderline papers\" rating review score paper checklist reproducibility ICLR",
+                     "robot learned policy action chunking post-processing smoothing latency reactivity continuous control asynchronous action blending empirical robot manipulation December 2025 2026",
+                     "robot manipulation action chunking control delay smoothness inference overlapping actions phase lag modern execution stability 2026 action chunked vision language action",
+                     "SimplerEnv Octo WidowX temporal ensembling smoothing SimulatedEnv Octo inference action controller frequency gripper environment initial seed GitHub issues",
+                     "LIBERO benchmark MuJoCo QACC instability warning OpenVLA OFT evaluation LIBERO init state caps environment physics GitHub issues LIBERO robustness benchmark",
+                     "VLALagBench Understanding When and Why VLA Inference Latency Matters VLA benchmark moving tasks inference delay experiment released 2026"
+                 ],
+    "fetches":  [
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://openreview.net/forum?id=r0RGJ1j9on",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/c35834443b7881e782e52b3519fe27c7-Paper-Conference.pdf#page=1",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/fab80bb9d97e9b9ff5c19f91f72838c6-Paper-Conference.pdf#page=1",
+                    "https://api2.openreview.net/invitations?id=ICLR.cc/2027/Conference/-/Official_Review",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/c35834443b7881e782e52b3519fe27c7-Paper-Conference.pdf#page=1",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/fab80bb9d97e9b9ff5c19f91f72838c6-Paper-Conference.pdf#page=1",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/c35834443b7881e782e52b3519fe27c7-Paper-Conference.pdf#page=1",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/fab80bb9d97e9b9ff5c19f91f72838c6-Paper-Conference.pdf#page=1",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/fab80bb9d97e9b9ff5c19f91f72838c6-Paper-Conference.pdf#page=1"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No. No author, project, or study information in the system context.",
+    "notes":  [
+                  "The eligible ICLR 2026 OpenReview forum redirected to a browser challenge. The public-review trend scan used the supplied aggregate catalog, with zero new individual reviews.",
+                  "The venue-level ICLR 2027 form invitation was inaccessible. Exact score anchors and a standalone submission checklist are unverified. The provisional four-point scale comes from the supplied aggregate calibration.",
+                  "The accepted-paper controls used searchable abstracts and recoverable first-page text. The two PDF page-image requests exposed no inspectable images, and three follow-up PDF text requests were inaccessible. The supplied submission had extracted figure labels and captions only.",
+                  "The generic search surfaced an official aggregate report of desk rejections but no verified negative-control submission with its matching first-page material. Triage verdicts are provisional and carry no pass probability.",
+                  "The reviewer guide and area chair guide give different recent-work windows. The reviewer FAQ also gives a paper deadline that conflicts with the call and author guide. The review uses the call and author guide for deadlines.",
+                  "The requested design comprised one blind pass. An independent second pass and merge were unavailable under this design.",
+                  "Fetches count each initiated open or page-image request, including failures and repeated URLs. A redirect is recorded under the requested URL. Search-result snippets count with their queries."
+              ]
+}

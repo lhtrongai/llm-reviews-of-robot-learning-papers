@@ -1,0 +1,39 @@
+{
+  "skill_files": [
+    "/home/user/ws/main5/armA/skill/CALIBRATION.md",
+    "/home/user/ws/main5/armA/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers",
+    "ICLR 2027 reviewer guidelines",
+    "openreview ICLR 2026 reinforcement learning fine-tuning flow-based VLA reviews",
+    "openreview.net forum SimpleVLA-RL scaling VLA training via reinforcement learning ICLR 2026",
+    "policy-agnostic RL sample actions from base policy rank with critic distill OpenVLA diffusion",
+    "value-guided policy steering offline critic re-rank generalist robot policy actions",
+    "offline reinforcement learning flow-matching VLA pi0.5 RoboTwin 2026 arXiv",
+    "group relative policy optimization learned Q-function scores sampled actions offline diffusion policy fine-tuning 2026",
+    "offline RL critic ranking loss perturbed actions negatives out-of-distribution action discrimination Q-function",
+    "IDQL implicit Q-learning as an actor-critic method with diffusion policies resampling",
+    "diffusion steering via reinforcement learning latent noise space pi0 DSRL",
+    "Offline RL without off-policy evaluation one-step policy improvement behavior Q-function"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://blog.iclr.cc/?p=1150",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/virtual/2026/poster/10009314",
+    "https://openreview.net/forum?id=TQhSodCM4r",
+    "https://arxiv.org/html/2606.08015",
+    "https://arxiv.org/pdf/2606.14409",
+    "https://arxiv.org/abs/2412.06685v1",
+    "https://ojs.aaai.org/index.php/AAAI/article/view/38944",
+    "https://arxiv.org/html/2605.30056",
+    "https://arxiv.org/abs/2605.11151",
+    "https://arxiv.org/html/2605.11151v1"
+  ],
+  "context_check": "no - the system context outside this prompt holds only generic environment/tool/skill listings and a session attribution link; no information about the author, a project or this study",
+  "notes": "OpenReview forum fetch (ICLR 2026 paper SimpleVLA-RL, not this paper) returned a browser challenge; review-trend scan fell back to the CALIBRATION.md digest (2026-11-16/17). ojs.aaai.org fetch blocked by bot protection; that AAAI paper is cited only from search-result title. ICLR 2027 numeric rating scale not found in fetched guidelines; marked UNVERIFIED in review. Figures missing from paper.txt. Step 9 (two independent passes with different models) not possible; single pass. No openreview page of an ICLR 2027 paper was opened; no search for this paper's title or method names was made (RankQ, Q-VGM, PA-RL etc. are cited/related prior work).",
+  "n_searches": 12,
+  "n_fetches": 13
+}

@@ -1,0 +1,23 @@
+{
+  "searches": [
+    "ICLR 2027 reviewer guidelines",
+    "ICLR 2027 review form rating scale 0 2 4 6 8 10 confidence",
+    "test-time action candidate selection vision-language-action verifier reward model best-of-N robot 2025",
+    "inference-time policy steering failure prediction select action chunk safety robot foundation model",
+    "augmented weighted Tchebycheff Steuer Choo 1983 properly Pareto optimal solutions interactive",
+    "multi-objective Pareto candidate trajectory selection learned critic safety success smoothness robot manipulation diffusion policy"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://blog.iclr.cc/?p=1150",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide",
+    "https://arxiv.org/abs/2510.13626",
+    "https://arxiv.org/pdf/2510.13626v3",
+    "https://arxiv.org/pdf/2510.13626v3",
+    "https://arxiv.org/pdf/2506.17811"
+  ],
+  "n_searches": 6,
+  "n_fetches": 7,
+  "context_check": "No - the system context contains environment/tool configuration and generic session metadata (e.g., a session link for commit attribution) but no information about the author, a project or this study.",
+  "notes": "The ICLR 2027 reviewer guideline page does not state the numeric rating scale; the 0/2/4/6/8/10 scale from recent ICLR cycles was assumed. Figures are missing from paper.txt, so figure values were reconstructed from extracted text labels and bar-value assignment to groups may be imperfect (Fig. 5, 7, 8, 9). The LIBERO-Plus PDF was fetched twice (same URL) to retrieve Table 2. No openreview pages were opened and the paper title or method name was not searched."
+}

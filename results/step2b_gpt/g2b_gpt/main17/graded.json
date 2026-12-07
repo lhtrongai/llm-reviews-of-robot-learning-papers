@@ -1,0 +1,1700 @@
+{
+ "paper_folder": "main17",
+ "grader_notes": [
+  "Top-3 items graded on the Top-3 text itself; the linked full-list weakness used only to disambiguate.",
+  "Precision is computed on the full list; an item scores 1 if its best match is yes, 0.5 if partial, 0 if none.",
+  "Human baseline: a reviewer item (an issue id) matches a target issue at yes only when it is the same issue id; no cross-issue partials were assigned.",
+  "I4 (no unified method) kept distinct from I3 per issues.json notes; no AI item was judged to raise lack of integration."
+ ],
+ "reviews": {
+  "Z1": {
+   "top3_note": "Explicit Top 3 (section 4). T1 summarizes W1, T2 summarizes W2, T3 summarizes W3; Top-3 items graded on their own text, using the linked weakness only to disambiguate.",
+   "n_weaknesses_full": 11,
+   "n_top3": 3,
+   "items": {
+    "top3": {
+     "T1": {
+      "text": "Four-task mean hides a sizeable Pick Coke Can regression",
+      "matches": [
+       {
+        "issue": "I9",
+        "level": "yes",
+        "reason": "Names the Pick Coke Can loss hidden by the average"
+       },
+       {
+        "issue": "I8",
+        "level": "partial",
+        "reason": "\"Unqualified\" mean implies missing uncertainty, but episodes/intervals are not stated"
+       }
+      ]
+     },
+     "T2": {
+      "text": "Action-influence criterion is a restricted proxy, not shown to beat simpler matched-width rankings",
+      "matches": [
+       {
+        "issue": "I1",
+        "level": "yes",
+        "reason": "Asks for comparison with simpler channel rankings at matched width"
+       },
+       {
+        "issue": "I12",
+        "level": "partial",
+        "reason": "Says the proxy is not validated on actual actions or success, without the Fig. 3c circularity point"
+       }
+      ]
+     },
+     "T3": {
+      "text": "Cache replays/blends previous plan; matched-rate periodic action-chunk baseline needed",
+      "matches": [
+       {
+        "issue": "I2",
+        "level": "yes",
+        "reason": "Same missing matched-rate periodic reuse control"
+       }
+      ]
+     }
+    },
+    "full": {
+     "W1": {
+      "text": "Evidence for preserving success inconclusive (mean, no episodes/seeds/CIs)",
+      "matches": [
+       {
+        "issue": "I9",
+        "level": "yes",
+        "reason": "Names the 5.7-point Pick Coke Can loss offset by DrawerApple gain"
+       },
+       {
+        "issue": "I8",
+        "level": "yes",
+        "reason": "Episode counts, seeds and uncertainty are missing"
+       }
+      ]
+     },
+     "W2": {
+      "text": "Structural score needs independent validation; compare with magnitude/activation/random",
+      "matches": [
+       {
+        "issue": "I1",
+        "level": "yes",
+        "reason": "Asks for magnitude, activation-based and random selection at matched widths"
+       },
+       {
+        "issue": "I12",
+        "level": "yes",
+        "reason": "Fig. 3c retained influence mass favors the ranking by construction"
+       }
+      ]
+     },
+     "W3": {
+      "text": "Cache experiment confounds gate, noise reuse and plan blending",
+      "matches": [
+       {
+        "issue": "I2",
+        "level": "yes",
+        "reason": "Periodic refresh and direct plan reuse at matched refresh rates"
+       },
+       {
+        "issue": "I10",
+        "level": "partial",
+        "reason": "Notes the 4.9-point cost and asks for false-hit analysis, but framed as a confound"
+       },
+       {
+        "issue": "I11",
+        "level": "partial",
+        "reason": "Gate acts before the current observation and can miss abrupt transitions; task transitions, not disturbances"
+       }
+      ]
+     },
+     "W4": {
+      "text": "Novelty and relative efficiency vs EfficientVLA etc. unresolved",
+      "matches": [
+       {
+        "issue": "I3",
+        "level": "yes",
+        "reason": "EfficientVLA already combines three training-free stages; novelty unclear"
+       },
+       {
+        "issue": "I14",
+        "level": "yes",
+        "reason": "Little detail on reimplementation widths, token budget, cache policy, tuning"
+       },
+       {
+        "issue": "I16",
+        "level": "partial",
+        "reason": "Requests success-latency curves, but as part of baseline comparison"
+       }
+      ]
+     },
+     "W5": {
+      "text": "Narrow operating regime: single checkpoint, one protocol, calibration overlap",
+      "matches": [
+       {
+        "issue": "I5",
+        "level": "yes",
+        "reason": "Single checkpoint; transfer to other policies untested"
+       },
+       {
+        "issue": "I13",
+        "level": "yes",
+        "reason": "Calibration overlaps three evaluation groups; only Carrot held out"
+       },
+       {
+        "issue": "I6",
+        "level": "partial",
+        "reason": "One simulation protocol; asks for an independent task suite without naming other benchmarks"
+       }
+      ]
+     },
+     "W6": {
+      "text": "Mean latency obscures refresh cost; timing reproducibility",
+      "matches": "none"
+     },
+     "W7": {
+      "text": "Visual heuristic and component interactions under-tested",
+      "matches": "none"
+     },
+     "W8": {
+      "text": "Offline calibration cost unquantified",
+      "matches": [
+       {
+        "issue": "I15",
+        "level": "yes",
+        "reason": "Calibration wall time and hardware not reported"
+       }
+      ]
+     },
+     "W9": {
+      "text": "Visual method in main text differs from implementation",
+      "matches": "none"
+     },
+     "W10": {
+      "text": "Gate thresholds mix action coordinates of different scales",
+      "matches": "none"
+     },
+     "W11": {
+      "text": "Reproducibility statement incomplete (configs, versions)",
+      "matches": [
+       {
+        "issue": "I14",
+        "level": "partial",
+        "reason": "Asks for per-method configuration files, broader than baseline settings"
+       }
+      ]
+     }
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Asks for comparison with simpler channel rankings at matched width"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Asks for magnitude, activation-based and random selection at matched widths"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Same missing matched-rate periodic reuse control"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Periodic refresh and direct plan reuse at matched refresh rates"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "EfficientVLA already combines three training-free stages; novelty unclear"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Single checkpoint; transfer to other policies untested"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "One simulation protocol; asks for an independent task suite without naming other benchmarks"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "\"Unqualified\" mean implies missing uncertainty, but episodes/intervals are not stated"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Episode counts, seeds and uncertainty are missing"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Names the Pick Coke Can loss hidden by the average"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Names the 5.7-point Pick Coke Can loss offset by DrawerApple gain"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Notes the 4.9-point cost and asks for false-hit analysis, but framed as a confound"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Gate acts before the current observation and can miss abrupt transitions; task transitions, not disturbances"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Says the proxy is not validated on actual actions or success, without the Fig. 3c circularity point"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Fig. 3c retained influence mass favors the ranking by construction"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Calibration overlaps three evaluation groups; only Carrot held out"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Little detail on reimplementation widths, token budget, cache policy, tuning"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Calibration wall time and hardware not reported"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Requests success-latency curves, but as part of baseline comparison"
+     }
+    }
+   },
+   "metrics": {
+    "main_partial_0.5": {
+     "top3_recall": 0.25,
+     "top3_recall_consensus": 0.4,
+     "top3_recall_weighted": 0.3214,
+     "full_recall": 0.75,
+     "full_recall_consensus": 0.85,
+     "full_recall_weighted": 0.8036,
+     "precision": 0.5909
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.1875,
+     "top3_recall_consensus": 0.3,
+     "top3_recall_weighted": 0.25,
+     "full_recall": 0.625,
+     "full_recall_consensus": 0.7,
+     "full_recall_weighted": 0.6786,
+     "precision": 0.5455
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.3125,
+     "top3_recall_consensus": 0.5,
+     "top3_recall_weighted": 0.3929,
+     "full_recall": 0.875,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9286,
+     "precision": 0.6364
+    }
+   }
+  },
+  "Z2": {
+   "top3_note": "Explicit Top 3 (\"Top 3 complaints real reviewers are most likely to raise\"). Graded on their own text.",
+   "n_weaknesses_full": 8,
+   "n_top3": 3,
+   "items": {
+    "top3": {
+     "T1": {
+      "text": "Action-influence ranking has no independent validation (Fig. 3c circular, no competing ranking at same width)",
+      "matches": [
+       {
+        "issue": "I1",
+        "level": "yes",
+        "reason": "No competing channel ranking at the same width"
+       },
+       {
+        "issue": "I12",
+        "level": "yes",
+        "reason": "Fig. 3c rewards retaining channels the score already ranks high"
+       }
+      ]
+     },
+     "T2": {
+      "text": "Combined result incremental over EfficientVLA, SP-VLA, SpecPrune-VLA",
+      "matches": [
+       {
+        "issue": "I3",
+        "level": "yes",
+        "reason": "Incremental over EfficientVLA and similar combined methods"
+       }
+      ]
+     },
+     "T3": {
+      "text": "Reuse gate value confounded with stale plan generation; same-rate control needed",
+      "matches": [
+       {
+        "issue": "I2",
+        "level": "yes",
+        "reason": "Same-rate control for the gate"
+       }
+      ]
+     }
+    },
+    "full": {
+     "W1": {
+      "text": "Implemented score differs; Fig. 3c circular; compare with activation and random at identical widths",
+      "matches": [
+       {
+        "issue": "I1",
+        "level": "yes",
+        "reason": "Compare ranking with activation magnitude and random selection at identical widths"
+       },
+       {
+        "issue": "I12",
+        "level": "yes",
+        "reason": "Ranking by the score ensures high retention of its own mass"
+       }
+      ]
+     },
+     "W2": {
+      "text": "Novelty vs EfficientVLA, SP-VLA, SpecPrune-VLA; port discrepancy",
+      "matches": [
+       {
+        "issue": "I3",
+        "level": "yes",
+        "reason": "EfficientVLA already combines visual selection, slimming and reuse on CogACT"
+       },
+       {
+        "issue": "I14",
+        "level": "partial",
+        "reason": "Asks to reconcile the EfficientVLA port settings, not documentation of all baselines"
+       },
+       {
+        "issue": "I16",
+        "level": "partial",
+        "reason": "Asks to compare operating curves as part of the prior-work comparison"
+       }
+      ]
+     },
+     "W3": {
+      "text": "Reuse ablation confounds observation access, noise and plan mixing",
+      "matches": [
+       {
+        "issue": "I2",
+        "level": "yes",
+        "reason": "Fixed or random one-skip schedule at matched hit rates"
+       },
+       {
+        "issue": "I10",
+        "level": "partial",
+        "reason": "Notes success falls 72.7 to 67.8 with reuse and asks for failure reports, framed as confound"
+       },
+       {
+        "issue": "I11",
+        "level": "partial",
+        "reason": "No current image check on reuse step; failures at grasp/contact transitions, not disturbances"
+       }
+      ]
+     },
+     "W4": {
+      "text": "Average preservation claim pools losses; no denominators, seeds, intervals",
+      "matches": [
+       {
+        "issue": "I9",
+        "level": "yes",
+        "reason": "Pools 5.7-point Pick Coke Can decline with DrawerApple gain"
+       },
+       {
+        "issue": "I8",
+        "level": "yes",
+        "reason": "Episode denominators, seed replication and paired intervals missing"
+       },
+       {
+        "issue": "I5",
+        "level": "yes",
+        "reason": "Result is on one backbone; needs independent coverage"
+       },
+       {
+        "issue": "I6",
+        "level": "partial",
+        "reason": "Mentions one suite but no other benchmark requested"
+       }
+      ]
+     },
+     "W5": {
+      "text": "Calibration overlaps evaluated task families; splits unclear",
+      "matches": [
+       {
+        "issue": "I13",
+        "level": "yes",
+        "reason": "Three evaluated families in calibration; asks to withhold another family"
+       }
+      ]
+     },
+     "W6": {
+      "text": "Steady-state mean latency; control deadlines and tails",
+      "matches": "none"
+     },
+     "W7": {
+      "text": "Visual selection description vs implementation; ablation confounded",
+      "matches": "none"
+     },
+     "W8": {
+      "text": "Reproducibility: baseline port settings, versions, calibration cost",
+      "matches": [
+       {
+        "issue": "I14",
+        "level": "yes",
+        "reason": "Baseline port settings needed to reproduce comparisons"
+       },
+       {
+        "issue": "I15",
+        "level": "yes",
+        "reason": "Calibration time and memory not given"
+       }
+      ]
+     }
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "No competing channel ranking at the same width"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Compare ranking with activation magnitude and random selection at identical widths"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Same-rate control for the gate"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Fixed or random one-skip schedule at matched hit rates"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Incremental over EfficientVLA and similar combined methods"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "EfficientVLA already combines visual selection, slimming and reuse on CogACT"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Result is on one backbone; needs independent coverage"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Mentions one suite but no other benchmark requested"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Episode denominators, seed replication and paired intervals missing"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Pools 5.7-point Pick Coke Can decline with DrawerApple gain"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Notes success falls 72.7 to 67.8 with reuse and asks for failure reports, framed as confound"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "No current image check on reuse step; failures at grasp/contact transitions, not disturbances"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Fig. 3c rewards retaining channels the score already ranks high"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Ranking by the score ensures high retention of its own mass"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Three evaluated families in calibration; asks to withhold another family"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Baseline port settings needed to reproduce comparisons"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Calibration time and memory not given"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Asks to compare operating curves as part of the prior-work comparison"
+     }
+    }
+   },
+   "metrics": {
+    "main_partial_0.5": {
+     "top3_recall": 0.25,
+     "top3_recall_consensus": 0.4,
+     "top3_recall_weighted": 0.3214,
+     "full_recall": 0.75,
+     "full_recall_consensus": 0.85,
+     "full_recall_weighted": 0.8036,
+     "precision": 0.75
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.25,
+     "top3_recall_consensus": 0.4,
+     "top3_recall_weighted": 0.3214,
+     "full_recall": 0.625,
+     "full_recall_consensus": 0.7,
+     "full_recall_weighted": 0.6786,
+     "precision": 0.75
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.25,
+     "top3_recall_consensus": 0.4,
+     "top3_recall_weighted": 0.3214,
+     "full_recall": 0.875,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9286,
+     "precision": 0.75
+    }
+   }
+  },
+  "Z3": {
+   "top3_note": "Explicit Top 3 (\"Top 3 complaints real reviewers are most likely to raise\"). Graded on their own text.",
+   "n_weaknesses_full": 8,
+   "n_top3": 3,
+   "items": {
+    "top3": {
+     "T1": {
+      "text": "Improvement over closest work (EfficientVLA, SP-VLA, ADP) needs fair comparison",
+      "matches": [
+       {
+        "issue": "I3",
+        "level": "yes",
+        "reason": "EfficientVLA already accelerates several stages on CogACT"
+       },
+       {
+        "issue": "I14",
+        "level": "partial",
+        "reason": "Port speedup differs from the published one; settings implied, not documentation"
+       }
+      ]
+     },
+     "T2": {
+      "text": "Ablations do not establish value of the gate and Jacobian ranking",
+      "matches": [
+       {
+        "issue": "I1",
+        "level": "yes",
+        "reason": "Structural ablation lacks other channel rankings at the same widths"
+       },
+       {
+        "issue": "I2",
+        "level": "partial",
+        "reason": "Gate bundled with noise reuse and plan mixing; no matched-rate periodic control named"
+       },
+       {
+        "issue": "I12",
+        "level": "partial",
+        "reason": "Cites Fig. 3(c) as location only, no circularity argument"
+       }
+      ]
+     },
+     "T3": {
+      "text": "Evidence for preserved success too narrow: mean masks PickCan loss, calibration overlap, no taskwise uncertainty",
+      "matches": [
+       {
+        "issue": "I9",
+        "level": "yes",
+        "reason": "Aggregate masks the PickCan loss"
+       },
+       {
+        "issue": "I8",
+        "level": "yes",
+        "reason": "Needs taskwise uncertainty"
+       },
+       {
+        "issue": "I13",
+        "level": "yes",
+        "reason": "Most tasks overlap calibration; single held-out task"
+       }
+      ]
+     }
+    },
+    "full": {
+     "W1": {
+      "text": "Incremental vs EfficientVLA, SP-VLA, ADP; port settings undocumented",
+      "matches": [
+       {
+        "issue": "I3",
+        "level": "yes",
+        "reason": "EfficientVLA already combines the strategies on CogACT"
+       },
+       {
+        "issue": "I14",
+        "level": "yes",
+        "reason": "Document port settings against the published CogACT configuration"
+       }
+      ]
+     },
+     "W2": {
+      "text": "Cache ablation changes perception and generator inputs together",
+      "matches": [
+       {
+        "issue": "I2",
+        "level": "yes",
+        "reason": "Periodic or randomized gate at matched hit rate; memoized-plan control"
+       },
+       {
+        "issue": "I10",
+        "level": "partial",
+        "reason": "Notes success rises to 72.7 without cache and asks for missed-transition rates, framed as confound"
+       },
+       {
+        "issue": "I11",
+        "level": "partial",
+        "reason": "Decision taken before current observation; missed stage transitions, not disturbances"
+       }
+      ]
+     },
+     "W3": {
+      "text": "Structural score needs validation against measured channel-removal effects",
+      "matches": [
+       {
+        "issue": "I1",
+        "level": "yes",
+        "reason": "Compare against activation-weight magnitude and random removal at identical widths"
+       },
+       {
+        "issue": "I12",
+        "level": "yes",
+        "reason": "Fig. 3(c) uses the same score used to rank channels"
+       }
+      ]
+     },
+     "W4": {
+      "text": "Pooled mean conceals task losses; one policy, one simulator",
+      "matches": [
+       {
+        "issue": "I9",
+        "level": "yes",
+        "reason": "PickCan 88.0 vs 93.7 hidden by mean"
+       },
+       {
+        "issue": "I8",
+        "level": "yes",
+        "reason": "Episode counts, seeds, paired intervals missing"
+       },
+       {
+        "issue": "I5",
+        "level": "yes",
+        "reason": "One policy; test a second policy for transfer"
+       },
+       {
+        "issue": "I6",
+        "level": "partial",
+        "reason": "One simulator protocol; suggests a SimplerEnv variant, not other benchmarks"
+       },
+       {
+        "issue": "I7",
+        "level": "partial",
+        "reason": "Mentions simulation-only scope but does not request real-robot tests"
+       }
+      ]
+     },
+     "W5": {
+      "text": "Success checker and calibration split; Carrot only held out",
+      "matches": [
+       {
+        "issue": "I13",
+        "level": "yes",
+        "reason": "Calibration buckets overlap the three other evaluated tasks"
+       }
+      ]
+     },
+     "W6": {
+      "text": "Visual ablation confounds token count and selection",
+      "matches": "none"
+     },
+     "W7": {
+      "text": "Timing budget and harness detail; baseline port changes",
+      "matches": [
+       {
+        "issue": "I14",
+        "level": "partial",
+        "reason": "Asks to report changes from native baseline settings within timing harness"
+       }
+      ]
+     },
+     "W8": {
+      "text": "Offline calibration cost unquantified",
+      "matches": [
+       {
+        "issue": "I15",
+        "level": "yes",
+        "reason": "GPU-hours and memory for calibration missing"
+       }
+      ]
+     }
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Structural ablation lacks other channel rankings at the same widths"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Compare against activation-weight magnitude and random removal at identical widths"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Gate bundled with noise reuse and plan mixing; no matched-rate periodic control named"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Periodic or randomized gate at matched hit rate; memoized-plan control"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "EfficientVLA already accelerates several stages on CogACT"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "EfficientVLA already combines the strategies on CogACT"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "One policy; test a second policy for transfer"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "One simulator protocol; suggests a SimplerEnv variant, not other benchmarks"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Mentions simulation-only scope but does not request real-robot tests"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Needs taskwise uncertainty"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Episode counts, seeds, paired intervals missing"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Aggregate masks the PickCan loss"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "PickCan 88.0 vs 93.7 hidden by mean"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Notes success rises to 72.7 without cache and asks for missed-transition rates, framed as confound"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Decision taken before current observation; missed stage transitions, not disturbances"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Cites Fig. 3(c) as location only, no circularity argument"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Fig. 3(c) uses the same score used to rank channels"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Most tasks overlap calibration; single held-out task"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Calibration buckets overlap the three other evaluated tasks"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Port speedup differs from the published one; settings implied, not documentation"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Document port settings against the published CogACT configuration"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "GPU-hours and memory for calibration missing"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    }
+   },
+   "metrics": {
+    "main_partial_0.5": {
+     "top3_recall": 0.4062,
+     "top3_recall_consensus": 0.5,
+     "top3_recall_weighted": 0.4464,
+     "full_recall": 0.75,
+     "full_recall_consensus": 0.85,
+     "full_recall_weighted": 0.8036,
+     "precision": 0.8125
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.3125,
+     "top3_recall_consensus": 0.4,
+     "top3_recall_weighted": 0.3571,
+     "full_recall": 0.625,
+     "full_recall_consensus": 0.7,
+     "full_recall_weighted": 0.6786,
+     "precision": 0.75
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.6,
+     "top3_recall_weighted": 0.5357,
+     "full_recall": 0.875,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9286,
+     "precision": 0.875
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I15"
+    ],
+    "n_targets": 15,
+    "human_top3_items": [
+     "I3",
+     "I1",
+     "I2"
+    ],
+    "human_full_items": [
+     "I3",
+     "I1",
+     "I2",
+     "I5",
+     "I6",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I16"
+    ],
+    "human": {
+     "top3": {
+      "recall": 0.2,
+      "recall_consensus": 0.3,
+      "recall_weighted": 0.2593
+     },
+     "full": {
+      "recall": 0.6,
+      "recall_consensus": 0.9,
+      "recall_weighted": 0.7407
+     },
+     "precision": 0.9
+    },
+    "ai": {
+     "Z1": {
+      "partial_0.5": {
+       "top3_recall": 0.2667,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.3333,
+       "full_recall": 0.7667,
+       "full_recall_consensus": 0.85,
+       "full_recall_weighted": 0.8148,
+       "precision": 0.5909
+      },
+      "partial_0": {
+       "top3_recall": 0.2,
+       "top3_recall_consensus": 0.3,
+       "top3_recall_weighted": 0.2593,
+       "full_recall": 0.6667,
+       "full_recall_consensus": 0.7,
+       "full_recall_weighted": 0.7037,
+       "precision": 0.5455
+      },
+      "partial_1": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 0.5,
+       "top3_recall_weighted": 0.4074,
+       "full_recall": 0.8667,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.9259,
+       "precision": 0.6364
+      }
+     },
+     "Z2": {
+      "partial_0.5": {
+       "top3_recall": 0.2667,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.3333,
+       "full_recall": 0.7667,
+       "full_recall_consensus": 0.85,
+       "full_recall_weighted": 0.8148,
+       "precision": 0.75
+      },
+      "partial_0": {
+       "top3_recall": 0.2667,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.3333,
+       "full_recall": 0.6667,
+       "full_recall_consensus": 0.7,
+       "full_recall_weighted": 0.7037,
+       "precision": 0.75
+      },
+      "partial_1": {
+       "top3_recall": 0.2667,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.3333,
+       "full_recall": 0.8667,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.9259,
+       "precision": 0.75
+      }
+     },
+     "Z3": {
+      "partial_0.5": {
+       "top3_recall": 0.4333,
+       "top3_recall_consensus": 0.5,
+       "top3_recall_weighted": 0.463,
+       "full_recall": 0.8,
+       "full_recall_consensus": 0.85,
+       "full_recall_weighted": 0.8333,
+       "precision": 0.8125
+      },
+      "partial_0": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.3704,
+       "full_recall": 0.6667,
+       "full_recall_consensus": 0.7,
+       "full_recall_weighted": 0.7037,
+       "precision": 0.75
+      },
+      "partial_1": {
+       "top3_recall": 0.5333,
+       "top3_recall_consensus": 0.6,
+       "top3_recall_weighted": 0.5556,
+       "full_recall": 0.9333,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.963,
+       "precision": 0.875
+      }
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I5",
+     "I6",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I16"
+    ],
+    "n_targets": 13,
+    "human_top3_items": [
+     "I3",
+     "I1",
+     "I12"
+    ],
+    "human_full_items": [
+     "I3",
+     "I1",
+     "I12",
+     "I4",
+     "I6",
+     "I5",
+     "I7",
+     "I11",
+     "I10",
+     "I15"
+    ],
+    "human": {
+     "top3": {
+      "recall": 0.2308,
+      "recall_consensus": 0.3,
+      "recall_weighted": 0.28
+     },
+     "full": {
+      "recall": 0.5385,
+      "recall_consensus": 0.7,
+      "recall_weighted": 0.64
+     },
+     "precision": 0.7
+    },
+    "ai": {
+     "Z1": {
+      "partial_0.5": {
+       "top3_recall": 0.3077,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.36,
+       "full_recall": 0.8462,
+       "full_recall_consensus": 0.85,
+       "full_recall_weighted": 0.86,
+       "precision": 0.5
+      },
+      "partial_0": {
+       "top3_recall": 0.2308,
+       "top3_recall_consensus": 0.3,
+       "top3_recall_weighted": 0.28,
+       "full_recall": 0.6923,
+       "full_recall_consensus": 0.7,
+       "full_recall_weighted": 0.72,
+       "precision": 0.4545
+      },
+      "partial_1": {
+       "top3_recall": 0.3846,
+       "top3_recall_consensus": 0.5,
+       "top3_recall_weighted": 0.44,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 1.0,
+       "precision": 0.5455
+      }
+     },
+     "Z2": {
+      "partial_0.5": {
+       "top3_recall": 0.3077,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.36,
+       "full_recall": 0.8462,
+       "full_recall_consensus": 0.85,
+       "full_recall_weighted": 0.86,
+       "precision": 0.75
+      },
+      "partial_0": {
+       "top3_recall": 0.3077,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.36,
+       "full_recall": 0.6923,
+       "full_recall_consensus": 0.7,
+       "full_recall_weighted": 0.72,
+       "precision": 0.75
+      },
+      "partial_1": {
+       "top3_recall": 0.3077,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.36,
+       "full_recall": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 1.0,
+       "precision": 0.75
+      }
+     },
+     "Z3": {
+      "partial_0.5": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.5,
+       "top3_recall_weighted": 0.5,
+       "full_recall": 0.8077,
+       "full_recall_consensus": 0.85,
+       "full_recall_weighted": 0.84,
+       "precision": 0.6875
+      },
+      "partial_0": {
+       "top3_recall": 0.3846,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.4,
+       "full_recall": 0.6923,
+       "full_recall_consensus": 0.7,
+       "full_recall_weighted": 0.72,
+       "precision": 0.625
+      },
+      "partial_1": {
+       "top3_recall": 0.6154,
+       "top3_recall_consensus": 0.6,
+       "top3_recall_weighted": 0.6,
+       "full_recall": 0.9231,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.96,
+       "precision": 0.75
+      }
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I15",
+     "I16"
+    ],
+    "n_targets": 14,
+    "human_top3_items": [
+     "I1",
+     "I2",
+     "I12"
+    ],
+    "human_full_items": [
+     "I1",
+     "I2",
+     "I12",
+     "I5",
+     "I13",
+     "I9",
+     "I8",
+     "I14"
+    ],
+    "human": {
+     "top3": {
+      "recall": 0.2143,
+      "recall_consensus": 0.3,
+      "recall_weighted": 0.2692
+     },
+     "full": {
+      "recall": 0.4286,
+      "recall_consensus": 0.6,
+      "recall_weighted": 0.5385
+     },
+     "precision": 0.75
+    },
+    "ai": {
+     "Z1": {
+      "partial_0.5": {
+       "top3_recall": 0.2857,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.3462,
+       "full_recall": 0.7143,
+       "full_recall_consensus": 0.85,
+       "full_recall_weighted": 0.7885,
+       "precision": 0.5455
+      },
+      "partial_0": {
+       "top3_recall": 0.2143,
+       "top3_recall_consensus": 0.3,
+       "top3_recall_weighted": 0.2692,
+       "full_recall": 0.5714,
+       "full_recall_consensus": 0.7,
+       "full_recall_weighted": 0.6538,
+       "precision": 0.5455
+      },
+      "partial_1": {
+       "top3_recall": 0.3571,
+       "top3_recall_consensus": 0.5,
+       "top3_recall_weighted": 0.4231,
+       "full_recall": 0.8571,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.9231,
+       "precision": 0.5455
+      }
+     },
+     "Z2": {
+      "partial_0.5": {
+       "top3_recall": 0.2857,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.3462,
+       "full_recall": 0.7143,
+       "full_recall_consensus": 0.85,
+       "full_recall_weighted": 0.7885,
+       "precision": 0.625
+      },
+      "partial_0": {
+       "top3_recall": 0.2857,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.3462,
+       "full_recall": 0.5714,
+       "full_recall_consensus": 0.7,
+       "full_recall_weighted": 0.6538,
+       "precision": 0.625
+      },
+      "partial_1": {
+       "top3_recall": 0.2857,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.3462,
+       "full_recall": 0.8571,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.9231,
+       "precision": 0.625
+      }
+     },
+     "Z3": {
+      "partial_0.5": {
+       "top3_recall": 0.3571,
+       "top3_recall_consensus": 0.5,
+       "top3_recall_weighted": 0.4231,
+       "full_recall": 0.7143,
+       "full_recall_consensus": 0.85,
+       "full_recall_weighted": 0.7885,
+       "precision": 0.625
+      },
+      "partial_0": {
+       "top3_recall": 0.2857,
+       "top3_recall_consensus": 0.4,
+       "top3_recall_weighted": 0.3462,
+       "full_recall": 0.5714,
+       "full_recall_consensus": 0.7,
+       "full_recall_weighted": 0.6538,
+       "precision": 0.625
+      },
+      "partial_1": {
+       "top3_recall": 0.4286,
+       "top3_recall_consensus": 0.6,
+       "top3_recall_weighted": 0.5,
+       "full_recall": 0.8571,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted": 0.9231,
+       "precision": 0.625
+      }
+     }
+    }
+   }
+  },
+  "mean": {
+   "human": {
+    "top3_recall": 0.215,
+    "top3_recall_consensus": 0.3,
+    "full_recall": 0.5224,
+    "full_recall_consensus": 0.7333,
+    "full_recall_weighted": 0.6397,
+    "precision": 0.7833
+   },
+   "Z1": {
+    "partial_0.5": {
+     "top3_recall": 0.2867,
+     "top3_recall_consensus": 0.4,
+     "full_recall": 0.7757,
+     "full_recall_consensus": 0.85,
+     "full_recall_weighted": 0.8211,
+     "precision": 0.5455
+    },
+    "partial_0": {
+     "top3_recall": 0.215,
+     "top3_recall_consensus": 0.3,
+     "full_recall": 0.6435,
+     "full_recall_consensus": 0.7,
+     "full_recall_weighted": 0.6925,
+     "precision": 0.5152
+    },
+    "partial_1": {
+     "top3_recall": 0.3583,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.9079,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9497,
+     "precision": 0.5758
+    }
+   },
+   "Z2": {
+    "partial_0.5": {
+     "top3_recall": 0.2867,
+     "top3_recall_consensus": 0.4,
+     "full_recall": 0.7757,
+     "full_recall_consensus": 0.85,
+     "full_recall_weighted": 0.8211,
+     "precision": 0.7083
+    },
+    "partial_0": {
+     "top3_recall": 0.2867,
+     "top3_recall_consensus": 0.4,
+     "full_recall": 0.6435,
+     "full_recall_consensus": 0.7,
+     "full_recall_weighted": 0.6925,
+     "precision": 0.7083
+    },
+    "partial_1": {
+     "top3_recall": 0.2867,
+     "top3_recall_consensus": 0.4,
+     "full_recall": 0.9079,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9497,
+     "precision": 0.7083
+    }
+   },
+   "Z3": {
+    "partial_0.5": {
+     "top3_recall": 0.4301,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.774,
+     "full_recall_consensus": 0.85,
+     "full_recall_weighted": 0.8206,
+     "precision": 0.7083
+    },
+    "partial_0": {
+     "top3_recall": 0.3345,
+     "top3_recall_consensus": 0.4,
+     "full_recall": 0.6435,
+     "full_recall_consensus": 0.7,
+     "full_recall_weighted": 0.6925,
+     "precision": 0.6667
+    },
+    "partial_1": {
+     "top3_recall": 0.5258,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.9045,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9487,
+     "precision": 0.75
+    }
+   }
+  }
+ }
+}

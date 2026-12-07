@@ -1,0 +1,52 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main3\\armA\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main3\\armA\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc/Conferences/2027 ICLR 2027 main track call for papers author guide reviewer guidelines review ratings rebuttal public reviews",
+    "site:openreview.net/forum \"ICLR 2026\" humanoid whole body motion tracking retargeting robot human motion official review",
+    "ICLR 2027 official reviewer guide review form rating scale technical quality overall recommendation checklist site:iclr.cc",
+    "site:arxiv.org/abs humanoid control monocular human video robot motion generation retargeting free video teleoperation after:2025-12-04 before:2026-12-06",
+    "site:arxiv.org/abs humanoid motion generation physics feedback preference optimization simulation tracking after:2025-12-04 before:2026-12-06",
+    "2026 conference proceedings humanoid human video imitation whole body control motion tracking neural motion retargeting ECCV CoRL CVPR ICRA",
+    "site:iclr.cc/Conferences/2027/ReviewerGuidelines rating ratings recommendation accept reject review form confidence",
+    "ICLR 2027 review form recommendation score scale official review invitation ratings ICLR conference guide",
+    "site:arxiv.org/abs humanoid physical feedback preference optimization humanoid motion PhysMoDPO OmniTrack executable tracking closed loop neural retargeting",
+    "MuJoCo humanoid motion tracking SONIC evaluation termination tracking error reference motion source BONES-SEED dataset EMDB RICH documentation github issues",
+    "ICLR 2027 reviewer form four point rating clear reject leaning reject leaning accept clear accept rubric official reviewer checklist -site:openreview.net",
+    "SONIC NVIDIA official repository BONES-SEED MuJoCo tracking evaluation success rate early termination motion tracking Human2Humanoid benchmarks GMR issues",
+    "neural motion retargeting make tracking easy PHUMA SONIC 2026 humanoid tracking benchmarks arxiv project",
+    "CoRL 2026 CVPR 2026 proceedings humanoid closed loop motion synthesis tracking feedback human video robot skills motion executability",
+    "site:iclr.cc ICLR 2027 mandatory paper checklist submission form reproducibility ethics AI use statement author guidelines"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://openreview.net/forum?id=9HvkIcMJhj",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://arxiv.org/abs/2609.29850",
+    "https://arxiv.org/abs/2603.13228",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/abs/2608.13555",
+    "https://arxiv.org/abs/2611.19998",
+    "https://github.com/NVlabs/GRAIL/blob/main/imports/SONIC/README.md",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No. The system context contains workspace configuration and general operating instructions.",
+  "notes": [
+    "The supplied PDF text extraction omitted figure panels and contained garbled chart labels. The review used tables, captions and prose for numerical and directional claims.",
+    "The (single) ICLR 2026 public-review request returned a browser challenge redirect. The local 2026-11-17 aggregate digest supplied complaint patterns.",
+    "An allowed topic search surfaced the submission's own preprint. The hit was discarded at the results stage.",
+    "The venue-level OpenReview invitation fetch was inaccessible. The live 2027 review form and a standalone submission checklist are UNVERIFIED. The 1–4 legend is attributed to a 2027 aggregate score summary.",
+    "The reviewer guide's contemporaneity example gives a different full-paper deadline. The dates in the review follow the call for papers and author guide.",
+    "Each search query and each requested fetch URL is counted once per request, including repeated URLs and failed requests.",
+    "The initial long PowerShell write was rejected before execution. The review was written using the workspace patch tool."
+  ]
+}

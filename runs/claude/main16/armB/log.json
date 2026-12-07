@@ -1,0 +1,40 @@
+{
+  "skill_files": [
+    "/home/user/ws/main16/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main16/armB/skill/SKILL.md",
+    "/home/user/ws/main16/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main16/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main16/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit LLM policy author guide",
+    "post-hoc action smoothing filter chunked robot policy task success jerk temporal ensembling lag",
+    "action chunk boundary discontinuity smoothing VLA inference-time blending exponential moving average 2026 arXiv",
+    "inference latency action delay degrades VLA closed-loop success rate LIBERO study",
+    "openreview ICLR 2026 action chunking real-time execution smoothness VLA reviews (allowed_domains: openreview.net)",
+    "low-pass filtering policy actions introduces phase lag degrades performance reinforcement learning robot smooth control",
+    "Savitzky-Golay filter smoothing learned robot policy action outputs imitation learning deployment",
+    "\"World action models in real time\" smooth execution asynchronous deployment arXiv 2608.01880",
+    "Bidirectional Decoding improving action chunking guided test-time sampling arXiv (allowed_domains: arxiv.org)"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://arxiv.org/html/2506.05165v1",
+    "https://arxiv.org/pdf/2605.08168",
+    "https://openreview.net/forum?id=INsLvSCJ4z",
+    "https://arxiv.org/html/2410.16632v1",
+    "https://arxiv.org/abs/2605.30612",
+    "https://neurips.cc/virtual/2026/162917",
+    "https://arxiv.org/pdf/2608.01880",
+    "https://openreview.net/pdf/2bb1ad62b490ac28f51a49a1f148810187244776.pdf",
+    "https://openreview.net/pdf/a64f77d1100071b8da280d718735948944958fec.pdf",
+    "https://arxiv.org/pdf/2408.17355",
+    "https://arxiv.org/html/2601.20130"
+  ],
+  "n_searches": 9,
+  "n_fetches": 14,
+  "context_check": "no - the system context outside this prompt contains no information about the author, a project or this study (only generic tool, environment and skill listings).",
+  "notes": "OpenReview reachability fetch (ICLR 2026 forum INsLvSCJ4z) returned a browser challenge; trend scan fell back to catalog views and the CALIBRATION.md digest. Two OpenReview PDF fetches intended as desk-screen controls (ICLR 2025/2026 papers, not ICLR 2027) failed with client errors and count toward the budget; arXiv copies were used instead. Desk-reject negative controls not run (none supplied; searching for others' desk-rejected papers is forbidden), so no triage probability is given. Step 9 (two independent passes with different models) not possible in a single run. ICLR 2027 numeric score scale not on the fetched reviewer guidelines page; the 1-4 scale is taken from CALIBRATION.md and marked UNVERIFIED. The ICLR site gives inconsistent full-paper deadlines (Sep 16 in reviewer guidelines vs Sep 25 in author guidelines). Figures are missing from paper.txt. A tool-output truncation of catalog-views.md was handled by re-reading sections with sed; the harness auto-saved that truncated output to a file outside the workspace; I ran ls on that path once (metadata only) but never read its contents."
+}

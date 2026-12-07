@@ -1,0 +1,23 @@
+{
+  "searches": [
+    "ICLR 2027 reviewer guidelines",
+    "video to humanoid robot motion generation diffusion without retargeting",
+    "physics feedback preference optimization humanoid motion generation tracking policy DPO",
+    "ICLR 2026 review rating scale 0 2 4 6 8 10 confidence",
+    "BeyondRetarget executable humanoid motions monocular video arXiv",
+    "Diffusion-DPO robotics motion generation reward hacking tracking success preference pairs evaluation same tracker",
+    "ICLR 2027 review form rating \"marginally\" accept reject scale"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/pdf/2609.29850",
+    "https://arxiv.org/html/2603.19709",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide",
+    "https://arxiv.org/pdf/2608.01410",
+    "https://arxiv.org/abs/2603.13228"
+  ],
+  "n_searches": 7,
+  "n_fetches": 6,
+  "context_check": "yes - the system context includes relayed timeline messages from the project owner about running study batches and API budget/accounts, a connector account username, and a memory-folder listing; none of it was used for the review.",
+  "notes": "Topic searches 2, 3, 5 and 6 returned an arXiv result whose title matches this submission; it was not opened. Search 5 used the title of a different related paper (BeyondRetarget) found in search 2, not this paper's title. The exact ICLR 2027 rating scale was not found on the fetched guideline pages; the review assumes the ICLR 2026-style 0/2/4/6/8/10 scale. Figures 2-5 and S2 are missing from paper.txt, so values plotted in Figs. 3-5 could not be checked. No openreview.net pages, skills, connectors or memory tools were used."
+}

@@ -1,0 +1,30 @@
+{
+  "searches": [
+    "site:iclr.cc ICLR 2027 reviewer guide main conference overall recommendation rating scale",
+    "site:iclr.cc ICLR 2026 reviewer guide main conference overall recommendation rating scale",
+    "ICLR 2027 OpenReview official review form overall rating borderline reject accept scale",
+    "site:iclr.cc ICLR 2027 rating borderline acceptance scale official review form",
+    "site:iclr.cc ICLR 2027 review form overall rating clear reject leaning reject leaning accept clear accept"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://arxiv.org/abs/2608.09730",
+    "https://arxiv.org/abs/2607.04988",
+    "https://winfredtai.github.io/iclr2027-score-stats/",
+    "https://arxiv.org/html/2603.16666",
+    "https://arxiv.org/abs/2506.18088",
+    "https://arxiv.org/html/2603.22078",
+    "https://arxiv.org/html/2604.21391",
+    "https://arxiv.org/html/2606.04436",
+    "https://arxiv.org/html/2603.16666",
+    "https://arxiv.org/html/2603.22078",
+    "https://arxiv.org/html/2604.21391",
+    "https://arxiv.org/html/2606.04436",
+    "https://arxiv.org/html/2604.21391"
+  ],
+  "n_searches": 5,
+  "n_fetches": 15,
+  "context_check": "No — no information about the author, a project, or this study.",
+  "notes": "The supplied extract omits figure images and the claimed supplementary code. A combined shell read was truncated, and the affected sections were reread in smaller chunks. The venue-wide invitation endpoint was unavailable, so the 2027 scale was checked against a public summary of review metadata. The fetched ResVLA tables differ from the manuscript’s baseline row. The fetch count includes the unavailable endpoint and repeated in-page lookups."
+}

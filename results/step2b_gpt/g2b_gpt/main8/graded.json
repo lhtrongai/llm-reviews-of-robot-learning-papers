@@ -1,0 +1,1048 @@
+{
+ "paper_folder": "main8",
+ "n_real_issues": 14,
+ "consensus_issue_ids": [
+  "I1",
+  "I2",
+  "I3",
+  "I7",
+  "I8"
+ ],
+ "notes": [
+  "Top3 for each Z taken from its explicit Top-3 section.",
+  "Human baseline: a reviewer's own issue matches the same target issue at yes; additionally I2->I9 and I3->I9 at partial (applied consistently with how AI items were graded for I9). Targets for Rk = union of issues raised by other reviewers.",
+  "Sensitivity metrics recompute with partial=0 and partial=1."
+ ],
+ "reviews": {
+  "Z1": {
+   "top3_note": "Explicit Top 3 in section 5; items are not numbered to weaknesses but correspond by content to MAJOR W1, W2, W3; top3 graded as those weaknesses.",
+   "n_weaknesses": 9,
+   "top3_items": [
+    "W1",
+    "W2",
+    "W3"
+   ],
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Asks to ablate the privileged goal/attribute losses, covering goal prediction but not each loss component such as covariance regularization"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Asks to ablate the privileged goal/attribute losses, covering goal prediction but not each loss component such as covariance regularization"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Novelty limited relative to Humplik et al. and Akuzawa et al."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "STAC trains on true goals/attributes unlike VariBAD; same unfair-supervision complaint"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "STAC trains on true goals/attributes unlike VariBAD; same unfair-supervision complaint"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Update schedules and compute differ and baseline native context adaptation questioned; unmatched compute/context budgets"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Update schedules and compute differ and baseline native context adaptation questioned; unmatched compute/context budgets"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "States Propositions 1 and 2 supply only standard information-theoretic motivation"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Names the full-history sharing ablation as confounded and asks for a matched shared-encoder control to support encoder separation"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Names the full-history sharing ablation as confounded and asks for a matched shared-encoder control to support encoder separation"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Asks for a supervision-matched comparator, but not Humplik et al."
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Asks for a supervision-matched comparator, but not Humplik et al."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Asks for an environment with independently varied state memory requirements to test when older observations aid control"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Both encoders carry similar family information; asks for quantitative state/goal probes to show specialization"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Notes holdout is within the same ten families, but asks for split details, not unseen-family or sparse-reward tests"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Asks for evaluation on held-out ML10 families"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "Flags three-seed dispersion as insufficient for close comparisons but asks for better intervals, not more seeds"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Asks for success and goal prediction by episode, i.e. per-episode adaptation results"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Asks for success and goal prediction by episode, i.e. per-episode adaptation results"
+     }
+    }
+   },
+   "per_item": {
+    "W1": {
+     "top3_rank": 1,
+     "summary": "Control window isolated but task window untested; shared-encoder comparison also changes parameter count/losses; add budget-matched shared-encoder control",
+     "matched_issues": {
+      "I7": "yes"
+     }
+    },
+    "W2": {
+     "top3_rank": 2,
+     "summary": "Privileged label access and different optimization/compute could explain baseline gap; ablate privileged losses; supervision-matched SAC control",
+     "matched_issues": {
+      "I3": "yes",
+      "I4": "yes",
+      "I1": "partial",
+      "I9": "partial"
+     }
+    },
+    "W3": {
+     "top3_rank": 3,
+     "summary": "Custom split and episode-averaged success do not isolate goal inference; report success/goal error by episode",
+     "matched_issues": {
+      "I14": "yes",
+      "I12": "partial"
+     }
+    },
+    "W4": {
+     "top3_rank": null,
+     "summary": "Representation analysis gives limited evidence; both representations carry family information; probe state and goal over time",
+     "matched_issues": {
+      "I11": "yes"
+     }
+    },
+    "W5": {
+     "top3_rank": null,
+     "summary": "Advance over Humplik/Akuzawa/Shala needs narrower claim; Propositions 1-2 are standard information-theoretic motivation",
+     "matched_issues": {
+      "I2": "yes",
+      "I5": "yes",
+      "I9": "partial"
+     }
+    },
+    "W6": {
+     "top3_rank": null,
+     "summary": "Single manipulation protocol; evaluate on held-out ML10 families or controlled environment varying state and task memory needs",
+     "matched_issues": {
+      "I12": "yes",
+      "I10": "yes"
+     }
+    },
+    "W7": {
+     "top3_rank": null,
+     "summary": "Uncertainty incomplete for close comparisons with three seeds; paired differences and clustered intervals",
+     "matched_issues": {
+      "I13": "partial"
+     }
+    },
+    "W8": {
+     "top3_rank": null,
+     "summary": "Reference evaluation and training recipe accounting (table inconsistencies, checkpoints, update schedules, percentage points)",
+     "matched_issues": "none"
+    },
+    "W9": {
+     "top3_rank": null,
+     "summary": "Technical clarifications in information identities (finiteness in Eq. B.3, adapter in Eq. B.15)",
+     "matched_issues": "none"
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.3929,
+    "top3_recall_consensus": 0.5,
+    "full_recall_by_issue": 0.75,
+    "full_recall_consensus": 0.7,
+    "full_recall_weighted_by_n_reviewers": 0.7619,
+    "precision": 0.7222
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.2857,
+     "top3_recall_consensus": 0.4,
+     "full_recall_by_issue": 0.6429,
+     "full_recall_consensus": 0.6,
+     "full_recall_weighted_by_n_reviewers": 0.6667,
+     "precision": 0.6667
+    },
+    "partial_1": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.6,
+     "full_recall_by_issue": 0.8571,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted_by_n_reviewers": 0.8571,
+     "precision": 0.7778
+    }
+   }
+  },
+  "Z2": {
+   "top3_note": "Explicit Top 3 in section 4, referencing Weaknesses 1, 2, 3.",
+   "n_weaknesses": 10,
+   "top3_items": [
+    "W1",
+    "W2",
+    "W3"
+   ],
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Asks to remove privileged goal/attribute losses, covering goal prediction but not each loss component"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Asks to remove privileged goal/attribute losses, covering goal prediction but not each loss component"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Novelty limited over Humplik et al. and Akuzawa et al."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Privileged goal/attribute supervision that VariBAD/AMAGO-2 do not get"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Privileged goal/attribute supervision that VariBAD/AMAGO-2 do not get"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Names AMAGO-2's 256-step context versus STAC's longer task history and asks for matched setting and update budgets"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "Observes the propositions are consequences of standard identities but treats it as a notation issue, not weak justification"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Shared-trunk ablation confounded; proposes tied weights across two masked passes to isolate sharing from window length"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Shared-trunk ablation confounded; proposes tied weights across two masked passes to isolate sharing from window length"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Notes M-noIso 67.6% vs 65.4% leaves value of gradient isolation unresolved"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Notes M-noIso 67.6% vs 65.4% leaves value of gradient isolation unresolved"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Asks for an equally supervised comparator, but not Humplik et al."
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Asks for a supervised recurrent belief-and-control (Humplik-style) reference under the same protocol"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Asks for quantitative probes of physical state and goal to show what each encoder holds"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Contrasts the fixed ten families with standard ML10 held-out families"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Contrasts the fixed ten families with standard ML10 held-out families"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Three-seed std gives limited precision; asks for additional seeds"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Asks for episode-wise success"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Asks for episode-wise success"
+     }
+    }
+   },
+   "per_item": {
+    "W1": {
+     "top3_rank": 1,
+     "summary": "Unequal training supervision (privileged goals/labels, family-specific normalization); train STAC without privileged losses and give a comparator equal supervision",
+     "matched_issues": {
+      "I3": "yes",
+      "I1": "partial",
+      "I9": "partial"
+     }
+    },
+    "W2": {
+     "top3_rank": 2,
+     "summary": "Asymmetric-history evidence incomplete: task window untested; shared-trunk penalty confounded (capacity/shared features); capacity-matched tied-weight two-mask model; gradient isolation unresolved (67.6 vs 65.4)",
+     "matched_issues": {
+      "I7": "yes",
+      "I8": "yes"
+     }
+    },
+    "W3": {
+     "top3_rank": 3,
+     "summary": "Within-family split leaves need for long-term task inference unresolved; standard ML10 tests new families; report episode-wise success",
+     "matched_issues": {
+      "I12": "yes",
+      "I14": "yes"
+     }
+    },
+    "W4": {
+     "top3_rank": null,
+     "summary": "Increment over Humplik, Akuzawa, ECET needs sharper comparison; test supervised recurrent belief-and-control reference under same protocol",
+     "matched_issues": {
+      "I2": "yes",
+      "I9": "yes"
+     }
+    },
+    "W5": {
+     "top3_rank": null,
+     "summary": "Reproducibility gaps; AMAGO-2 has 256-step context shorter than STAC task history; longer-context AMAGO-2",
+     "matched_issues": {
+      "I4": "yes"
+     }
+    },
+    "W6": {
+     "top3_rank": null,
+     "summary": "Seed uncertainty and differing reference results; add independent training seeds",
+     "matched_issues": {
+      "I13": "yes"
+     }
+    },
+    "W7": {
+     "top3_rank": null,
+     "summary": "Representation analyses give limited evidence; both latents ~97-98% family purity; probe physical state and goal",
+     "matched_issues": {
+      "I11": "yes"
+     }
+    },
+    "W8": {
+     "top3_rank": null,
+     "summary": "Full-prefix computation costs unclear; report wall-clock and latency",
+     "matched_issues": "none"
+    },
+    "W9": {
+     "top3_rank": null,
+     "summary": "Theory notation: propositions are consequences of MI chain rule/KL identity; finiteness and adapter fixes",
+     "matched_issues": {
+      "I5": "partial"
+     }
+    },
+    "W10": {
+     "top3_rank": null,
+     "summary": "Absolute changes written as percentages instead of percentage points",
+     "matched_issues": "none"
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.4286,
+    "top3_recall_consensus": 0.7,
+    "full_recall_by_issue": 0.7857,
+    "full_recall_consensus": 0.9,
+    "full_recall_weighted_by_n_reviewers": 0.8333,
+    "precision": 0.75
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.3571,
+     "top3_recall_consensus": 0.6,
+     "full_recall_by_issue": 0.7143,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted_by_n_reviewers": 0.7619,
+     "precision": 0.7
+    },
+    "partial_1": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.8,
+     "full_recall_by_issue": 0.8571,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9048,
+     "precision": 0.8
+    }
+   }
+  },
+  "Z3": {
+   "top3_note": "Explicit Top 3 in section 5, referencing weaknesses 1, 2, 3.",
+   "n_weaknesses": 8,
+   "top3_items": [
+    "W1",
+    "W2",
+    "W3"
+   ],
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Asks to remove privileged goal/attribute labels, covering goal prediction but not each loss component"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Novelty limited over Humplik et al. and Akuzawa et al."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Novelty limited over Humplik et al. and Akuzawa et al."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Privileged goal/attribute supervision VariBAD lacks"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Names AMAGO-2 256-step context and differing update/compute budgets"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Notes the Appendix B identities apply to any history summary, i.e. generic theory, without stating they are standard identities"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Notes the Appendix B identities apply to any history summary, i.e. generic theory, without stating they are standard identities"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Asks for sensitivity analysis of the 97-token window"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Explicitly says shared-trunk comparison changes weight sharing and control horizon together"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Explicitly says shared-trunk comparison changes weight sharing and control horizon together"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Says gradient-isolation conclusion should be limited to what M-noIso supports, without stating the claim is unsupported or the reversed result"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Says gradient-isolation conclusion should be limited to what M-noIso supports, without stating the claim is unsupported or the reversed result"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Asks for supervision- and budget-matched recurrent belief-plus-policy (Humplik-style) comparison"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Asks for supervision- and budget-matched recurrent belief-plus-policy (Humplik-style) comparison"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "Notes limited evidence on tracking partially observed physical dynamics, but not tied to the fixed short control window"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Both representations carry the same family information; asks for quantitative probes of specialization"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Both representations carry the same family information; asks for quantitative probes of specialization"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Asks for standard unseen-family ML10 split"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no matching item"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "States three seeds give limited power for the claimed small effects"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Asks for per-episode goal error and success"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Asks for per-episode goal error and success"
+     }
+    }
+   },
+   "per_item": {
+    "W1": {
+     "top3_rank": 1,
+     "summary": "Task window untested; shared-trunk comparison changes sharing, control horizon, gradient exposure and parameter count together; tied-weight control; keep gradient-isolation conclusion to what M-noIso supports",
+     "matched_issues": {
+      "I7": "yes",
+      "I8": "partial"
+     }
+    },
+    "W2": {
+     "top3_rank": 2,
+     "summary": "Incremental over Humplik and Akuzawa; information identities apply to any history summary; compare recurrent belief-plus-policy with same labels and replay budget",
+     "matched_issues": {
+      "I2": "yes",
+      "I9": "yes",
+      "I5": "partial"
+     }
+    },
+    "W3": {
+     "top3_rank": 3,
+     "summary": "Representation probes single step; both features ~97-98% family purity; swaps/zeroing weak; report per-episode goal error and success",
+     "matched_issues": {
+      "I11": "yes",
+      "I14": "yes"
+     }
+    },
+    "W4": {
+     "top3_rank": null,
+     "summary": "Baseline comparison: privileged supervision, family normalization, AMAGO-2 256-step context, differing update schedules; remove labels; longer comparator context; report compute",
+     "matched_issues": {
+      "I3": "yes",
+      "I4": "yes",
+      "I1": "partial"
+     }
+    },
+    "W5": {
+     "top3_rank": null,
+     "summary": "Scope: within-family reset-axis split, goal-only masking leaves physical dynamics untested, standard ML10 unseen families, adaptation by episode",
+     "matched_issues": {
+      "I12": "yes",
+      "I14": "yes",
+      "I10": "partial"
+     }
+    },
+    "W6": {
+     "top3_rank": null,
+     "summary": "Statistics: three seeds, paired differences, clustered intervals, limited power",
+     "matched_issues": {
+      "I13": "yes"
+     }
+    },
+    "W7": {
+     "top3_rank": null,
+     "summary": "Reproducibility and cost; check sensitivity to Table 4 loss weights and the 97-token window; wall-clock",
+     "matched_issues": {
+      "I6": "yes",
+      "I1": "partial"
+     }
+    },
+    "W8": {
+     "top3_rank": null,
+     "summary": "Clarity: percentage points, reference rows, Appendix F promises adaptation results but tables aggregate over episodes, Eq. B.15 adapter",
+     "matched_issues": {
+      "I14": "yes"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.4286,
+    "top3_recall_consensus": 0.5,
+    "full_recall_by_issue": 0.8571,
+    "full_recall_consensus": 0.8,
+    "full_recall_weighted_by_n_reviewers": 0.8571,
+    "precision": 1.0
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.3571,
+     "top3_recall_consensus": 0.4,
+     "full_recall_by_issue": 0.7143,
+     "full_recall_consensus": 0.6,
+     "full_recall_weighted_by_n_reviewers": 0.7143,
+     "precision": 1.0
+    },
+    "partial_1": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.6,
+     "full_recall_by_issue": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 1.0,
+     "precision": 1.0
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14"
+    ],
+    "human": {
+     "top3_recall": 0.25,
+     "full_recall": 0.25,
+     "top3_recall_consensus": 0.6,
+     "full_recall_consensus": 0.6,
+     "precision": 1.0,
+     "precision_note": "share of Rk's issues that match an issue raised by another reviewer (partial=0.5)"
+    },
+    "Z1": {
+     "top3_recall": 0.3929,
+     "full_recall": 0.75,
+     "top3_recall_consensus": 0.5,
+     "full_recall_consensus": 0.7
+    },
+    "Z2": {
+     "top3_recall": 0.4286,
+     "full_recall": 0.7857,
+     "top3_recall_consensus": 0.7,
+     "full_recall_consensus": 0.9
+    },
+    "Z3": {
+     "top3_recall": 0.4286,
+     "full_recall": 0.8571,
+     "top3_recall_consensus": 0.5,
+     "full_recall_consensus": 0.8
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I7",
+     "I8"
+    ],
+    "human": {
+     "top3_recall": 0.4,
+     "full_recall": 1.0,
+     "top3_recall_consensus": 0.4,
+     "full_recall_consensus": 1.0,
+     "precision": 0.3571,
+     "precision_note": "share of Rk's issues that match an issue raised by another reviewer (partial=0.5)"
+    },
+    "Z1": {
+     "top3_recall": 0.5,
+     "full_recall": 0.7,
+     "top3_recall_consensus": 0.5,
+     "full_recall_consensus": 0.7
+    },
+    "Z2": {
+     "top3_recall": 0.7,
+     "full_recall": 0.9,
+     "top3_recall_consensus": 0.7,
+     "full_recall_consensus": 0.9
+    },
+    "Z3": {
+     "top3_recall": 0.5,
+     "full_recall": 0.8,
+     "top3_recall_consensus": 0.5,
+     "full_recall_consensus": 0.8
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14"
+    ],
+    "human": {
+     "top3_recall": 0.25,
+     "full_recall": 0.3214,
+     "top3_recall_consensus": 0.6,
+     "full_recall_consensus": 0.8,
+     "precision": 1.0,
+     "precision_note": "share of Rk's issues that match an issue raised by another reviewer (partial=0.5)"
+    },
+    "Z1": {
+     "top3_recall": 0.3929,
+     "full_recall": 0.75,
+     "top3_recall_consensus": 0.5,
+     "full_recall_consensus": 0.7
+    },
+    "Z2": {
+     "top3_recall": 0.4286,
+     "full_recall": 0.7857,
+     "top3_recall_consensus": 0.7,
+     "full_recall_consensus": 0.9
+    },
+    "Z3": {
+     "top3_recall": 0.4286,
+     "full_recall": 0.8571,
+     "top3_recall_consensus": 0.5,
+     "full_recall_consensus": 0.8
+    }
+   }
+  },
+  "mean_over_k": {
+   "main": {
+    "human": {
+     "top3_recall": 0.3,
+     "full_recall": 0.5238,
+     "top3_recall_consensus": 0.5333,
+     "full_recall_consensus": 0.8
+    },
+    "Z1": {
+     "top3_recall": 0.4286,
+     "full_recall": 0.7333,
+     "top3_recall_consensus": 0.5,
+     "full_recall_consensus": 0.7
+    },
+    "Z2": {
+     "top3_recall": 0.5191,
+     "full_recall": 0.8238,
+     "top3_recall_consensus": 0.7,
+     "full_recall_consensus": 0.9
+    },
+    "Z3": {
+     "top3_recall": 0.4524,
+     "full_recall": 0.8381,
+     "top3_recall_consensus": 0.5,
+     "full_recall_consensus": 0.8
+    }
+   },
+   "partial_0": {
+    "human": {
+     "top3_recall": 0.2762,
+     "full_recall": 0.5,
+     "top3_recall_consensus": 0.5333,
+     "full_recall_consensus": 0.8
+    },
+    "Z1": {
+     "top3_recall": 0.3238,
+     "full_recall": 0.6286,
+     "top3_recall_consensus": 0.4,
+     "full_recall_consensus": 0.6
+    },
+    "Z2": {
+     "top3_recall": 0.4381,
+     "full_recall": 0.7429,
+     "top3_recall_consensus": 0.6,
+     "full_recall_consensus": 0.8
+    },
+    "Z3": {
+     "top3_recall": 0.3714,
+     "full_recall": 0.6762,
+     "top3_recall_consensus": 0.4,
+     "full_recall_consensus": 0.6
+    }
+   },
+   "partial_1": {
+    "human": {
+     "top3_recall": 0.3238,
+     "full_recall": 0.5476,
+     "top3_recall_consensus": 0.5333,
+     "full_recall_consensus": 0.8
+    },
+    "Z1": {
+     "top3_recall": 0.5333,
+     "full_recall": 0.8381,
+     "top3_recall_consensus": 0.6,
+     "full_recall_consensus": 0.8
+    },
+    "Z2": {
+     "top3_recall": 0.6,
+     "full_recall": 0.9047,
+     "top3_recall_consensus": 0.8,
+     "full_recall_consensus": 1.0
+    },
+    "Z3": {
+     "top3_recall": 0.5333,
+     "full_recall": 1.0,
+     "top3_recall_consensus": 0.6,
+     "full_recall_consensus": 1.0
+    }
+   }
+  }
+ }
+}

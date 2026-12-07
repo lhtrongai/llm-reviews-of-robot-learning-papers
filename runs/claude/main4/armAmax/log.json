@@ -1,0 +1,55 @@
+{
+  "skill_files": [
+    "/home/user/ws/main4/armAmax/skill/CALIBRATION.md",
+    "/home/user/ws/main4/armAmax/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit submission",
+    "openreview ICLR 2026 sim-to-real dexterous manipulation teacher-student distillation",
+    "Domain Randomization via Entropy Maximization DORAEMON",
+    "SPA: 3D Spatial-Awareness Enables Effective Embodied Representation",
+    "Active Domain Randomization Stein variational policy gradient particles informative environment parameters",
+    "sim-to-real visuomotor policy RGB encoder auxiliary depth surface normal prediction simulation supervision manipulation 2025",
+    "monocular depth foundation model Depth Anything features robot policy sim-to-real transparent objects RGB-only grasping",
+    "distill privileged RL expert into diffusion policy student zero-shot sim-to-real dexterous hand RGB 2025",
+    "mid-level visual representations surface normals depth features improve generalization sim-to-real policy learning Sax Zamir",
+    "zero-shot sim-to-real bimanual dexterous hands RGB-only policy handover lifting 2026 arXiv",
+    "Das Nagaraj provably fast finite particle variants of SVGD stochastic approximation NeurIPS 2023"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://blog.iclr.cc/?p=1150",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://openreview.net/forum?id=wDDvJzvvBR",
+    "http://export.arxiv.org/api/query?id_list=2511.15200,2410.08208,2403.03954,2506.14317,2606.11767,2509.02530,2512.23705,2601.18923,2502.01800&max_results=9",
+    "https://arxiv.org/pdf/2511.15200v2",
+    "https://arxiv.org/abs/2410.08208",
+    "https://arxiv.org/html/2506.14317v3",
+    "https://arxiv.org/html/2502.01800v1",
+    "https://arxiv.org/html/2502.20396v2",
+    "https://arxiv.org/html/2509.02530v1",
+    "https://proceedings.mlr.press/v100/mehta20a.html"
+  ],
+  "n_searches": 11,
+  "n_fetches": 15,
+  "context_check": "yes: the system context outside this prompt contains an account username for a connected third-party service and a list of installed skill names (some related to robot-learning paper review and writing); it contains no information about this paper's authors or content, and none of it was used.",
+  "notes": [
+    "Search 3 was restricted to openreview.net and arxiv.org; search 4 to openreview.net; the others were unrestricted.",
+    "Search 11 was refused by the platform: its shared per-turn web-search limit had been reached by other agents. It is counted in n_searches but returned nothing. So 10 searches actually ran.",
+    "Fetch 8 (the arXiv export API) failed with robots_disallowed and returned nothing. It is counted in n_fetches.",
+    "Fetch 7 was the single OpenReview reachability check. It used a forum URL from search results for a paper not from ICLR 2027, and returned only a browser challenge.",
+    "Following the skill, trend-scan step 3.1 fell back to the CALIBRATION.md complaint digest (2026-11-17). That digest covers a different topic (VLA evaluation), so it was used only as a weak prior.",
+    "No openreview.net page of any ICLR 2027 paper was opened. Anonymous OpenReview PDFs that appeared in search results were not opened.",
+    "Trend-scan step 3.2(c) (simulator issue trackers and docs) was not performed: the search budget was exhausted.",
+    "The ICLR 2027 numeric rating scale was not on any fetched page and is marked UNVERIFIED in the review.",
+    "Figures are missing from paper.txt, so figure-dependent judgments are marked UNVERIFIED.",
+    "Only a single pass was run; the skill's step 9 (a second blind pass with a different model) was not.",
+    "No skill, plugin, connector, MCP or memory tool was invoked. ToolSearch was used only to load the built-in WebSearch and WebFetch tools.",
+    "No file outside /home/user/ws/main4/armAmax was read.",
+    "Statistics (Wilson intervals, Fisher tests, difference-in-differences CI, minimum detectable effect) were recomputed from the paper's reported counts with an inline Python snippet that read no files.",
+    "Verified citation errors: the VIRAL and SPA author lists in the paper do not match arXiv. The DP3 and VC-1 entries were suspected but not verified."
+  ]
+}

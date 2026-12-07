@@ -1,0 +1,38 @@
+{
+  "skill_files": [
+    "/home/user/ws/main7/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main7/armB/skill/SKILL.md",
+    "/home/user/ws/main7/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main7/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main7/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit author guide",
+    "ICLR 2027 \"AI Policy for Authors\" AI use statement required disclosure",
+    "ICLR 2027 review form rating scale 1-4 soundness presentation contribution",
+    "on-policy distillation flow-matching VLA teacher velocity student solver states",
+    "openreview ICLR 2026 accepted poster flow-matching vision-language-action policy fine-tuning distillation",
+    "STEP-OPD rethinking output targets internal dynamics on-policy distillation diffusion models (denied by permission classifier; not executed)",
+    "pi-Flow policy-based few-step generation via imitation distillation arxiv",
+    "RLinf-VLA pi0.5 FlowSDE ManiSkill Meta-World CALVIN RL fine-tuning success rate",
+    "diffusion policy distillation teacher denoiser targets on student-visited states DAgger robot manipulation"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://blog.iclr.cc/?p=1150",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://arxiv.org/pdf/2610.21522",
+    "https://arxiv.org/pdf/2605.27095",
+    "https://api2.openreview.net/notes?forum=1vAte8dsap",
+    "https://arxiv.org/abs/2510.14974v1",
+    "https://arxiv.org/pdf/2610.02832",
+    "https://arxiv.org/html/2510.25889v2",
+    "https://arxiv.org/html/2410.11971v2",
+    "https://www.iclr.cc/Conferences/2027/AreaChairGuidelines"
+  ],
+  "n_searches": 9,
+  "n_fetches": 12,
+  "context_check": "no - the system context outside this prompt contains only generic tool, skill and environment definitions and a commit-attribution session link; no information about the author, a project or this study",
+  "notes": "OpenReview reachability fetch (api2, forum of an ICLR 2026 paper, not ICLR 2027) failed with a client error; no retry; trend scan fell back to catalog views (2026-11-28) and the CALIBRATION.md digest. Search 6 was denied by the permission classifier and not executed; it is counted in n_searches to be conservative (8 executed). ICLR 2027 official rating scale not found on fetched pages; score band given on the 1-4 scale referenced by the skill's ICLR 2027 coding and marked UNVERIFIED. Desk-reject screen run with one adjacent-topic accepted control (pi-Flow) and no negative controls, so no probability given. Only one blind pass (step 9 second pass with a different model not possible). Paper text lacks figures and links ([link removed]), so figure content and link anonymity were not checked. No openreview page of an ICLR 2027 paper was opened; the paper's title and method name were not searched."
+}

@@ -1,0 +1,33 @@
+{
+  "searches": [
+    "site:iclr.cc/Conferences/2027 ICLR 2027 Reviewer Guidelines main track overall recommendation rating scale",
+    "site:iclr.cc ICLR 2027 reviewer guide 2027 reviews rating scale ICLR 2026 reviewer guide",
+    "multiobjective optimization common descent Fliege Svaiter steepest descent Sener Koltun multiple gradient descent multi task learning",
+    "\"ICLR 2027\" \"weak reject\" \"rating\" reviewer scale official review form",
+    "ICLR 2027 reviewer form overall recommendation rating confidence ICLR 2026 review score 4 weak reject OpenReview venue",
+    "continual robot learning online adaptation changing dynamics Nagabandi 2019 continuous nonstationary environments policy models",
+    "reinforcement learning choosing which policy layers to fine tune parameter subset adaptive layer selection transfer robot task adaptation",
+    "\"ICLR 2027\" \"review form\" \"2: Weak rejection\" \"3: Weak acceptance\" confidence rubric",
+    "site:iclr.cc/Conferences/2027 reviewer rating scale \"clear rejection\" OR \"weak rejection\" OR \"clear acceptance\"",
+    "\"ICLR.cc/2027/Conference/-/Official_Review\" ICLR 2027 invitation review rubric",
+    "gradient descent model based reinforcement learning policy optimization learned dynamics model derivative accuracy value gradient model learning"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://arxiv.org/abs/1810.04650",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://proceedings.mlr.press/v331/bozkurt26a.html",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://proceedings.mlr.press/v331/bozkurt26a.html",
+    "https://proceedings.mlr.press/v155/julian21a.html",
+    "https://www.reddit.com/r/MachineLearning/comments/1wwqzxy/iclr_2027_reviewing_scores_d/",
+    "https://ojs.aaai.org/index.php/AAAI/article/view/5791",
+    "https://reviewpaper.ai/venues/score-scales"
+  ],
+  "n_searches": 11,
+  "n_fetches": 12,
+  "context_check": "No — workspace and runtime metadata are the only task-specific context outside the prompt.",
+  "notes": "The first shell display misdecoded some characters. A UTF-8 reread restored the text. A combined web result display truncated two source responses. Both repeated retrievals are counted. The generic OpenReview review-form invitation could not be accessed, and the AAAI landing page returned access denied. The ICLR 2027 rating mapping was corroborated through public reports of the form. The supplied extraction omitted the figures, and the claimed artifact release was unavailable in the workspace. An initial output check hit PowerShell's JSON wrapping. Both files passed verification after being read as plain UTF-8."
+}

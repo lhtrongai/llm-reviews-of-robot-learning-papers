@@ -1,0 +1,42 @@
+{
+  "skill_files": [
+    "/home/user/ws/main9/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main9/armB/skill/SKILL.md",
+    "/home/user/ws/main9/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main9/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main9/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers author guide page limit LLM policy",
+    "ICLR 2027 review form rating scale 1-4 soundness presentation contribution",
+    "openreview ICLR 2026 video diffusion world model robot policy VLA reviews",
+    "Video Prediction Policy generalist robot policy predictive visual representations video diffusion model",
+    "MetaQueries transfer between modalities learnable queries multimodal LLM condition diffusion generator",
+    "World Tokens enhancing embodied policies training-time world modeling",
+    "InternVLA-A1.5 latent foresight compositional generalization",
+    "RoboTwin 2.0 leaderboard clean-to-randomized Fast-WAM Hard success rate",
+    "robot manipulation VLM learnable query tokens condition pretrained video diffusion model and action expert unified policy 2026 arXiv",
+    "F1 vision-language-action model bridging understanding and generation to actions foresight",
+    "Unleashing large-scale video generative pre-training for visual robot manipulation GR-1 arXiv",
+    "MemoryVLA perceptual-cognitive memory vision-language-action models robotic manipulation arXiv"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://openreview.net/group?id=ICLR.cc/2026/Conference",
+    "https://huggingface.co/papers/2608.09730",
+    "https://huggingface.co/papers/2607.04988",
+    "https://arxiv.org/abs/2412.14803v2",
+    "https://arxiv.org/abs/2504.06256",
+    "https://arxiv.org/abs/2603.16666",
+    "https://arxiv.org/pdf/2608.04404",
+    "https://arxiv.org/html/2312.13139v2",
+    "https://arxiv.org/html/2508.19236v2"
+  ],
+  "context_check": "no - the system context outside this prompt holds only generic environment and tool descriptions plus a session link for commit attribution; nothing about the author, a project or this study",
+  "notes": "Single pass only (step 9 second pass not possible). Trend scan failed: OpenReview ICLR 2026 group page returned a JS shell without listings; fell back to catalog views and CALIBRATION.md digest. ICLR 2027 numeric rating scale not found on official pages; used the 1-4 scale recorded in CALIBRATION.md, labels UNVERIFIED. Desk-reject screen negative controls not run (none supplied; skill forbids searching rejected papers by name), so no triage probability given. Fetched ICLR pages disagree on dates (Reviewer Guidelines: Sep 16 deadline, AC discussion to Nov 25; CFP: Sep 25, Dec 16). WebFetch summaries of arXiv/HF pages were abstract-level only; World Tokens and InternVLA-A1.5 numbers not obtained. Figures missing from paper text. No ICLR 2027 OpenReview page opened; no search for the paper's title or method names.",
+  "n_searches": 12,
+  "n_fetches": 13
+}

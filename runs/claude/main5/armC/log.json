@@ -1,0 +1,29 @@
+{
+  "searches": [
+    "ICLR 2027 reviewer guidelines",
+    "OGPO sample efficient full-finetuning of generative control policies off-policy critic",
+    "offline RL flow-matching VLA policy improvement critic pi0 2026 arXiv",
+    "policy-agnostic RL offline fine-tuning diffusion policy best-of-N critic sampling distillation",
+    "diffusion steering via reinforcement learning latent noise space DSRL VLA",
+    "offline RL policy extraction bottleneck AWR vs DDPG+BC \"value learning\" main bottleneck",
+    "Flow-GRPO online RL flow matching models SDE conversion GRPO",
+    "ReinFlow fine-tuning flow matching policy online reinforcement learning noise injection",
+    "ICLR 2027 review form rating scale soundness presentation contribution",
+    "ICLR 2026 review rating options 0 2 4 6 8 10 \"marginally below the acceptance threshold\""
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/abs/2605.03065",
+    "https://arxiv.org/pdf/2606.08015",
+    "https://arxiv.org/html/2605.00416v1",
+    "https://arxiv.org/pdf/2605.11151",
+    "https://arxiv.org/abs/2412.06685v1",
+    "https://blog.iclr.cc/?p=1150",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide",
+    "https://blog.iclr.cc/2026/03/31/a-retrospective-on-the"
+  ],
+  "n_searches": 10,
+  "n_fetches": 9,
+  "context_check": "no - system context holds only generic tool definitions, environment details and a session attribution link; nothing about the author, a project or this study",
+  "notes": "Could not verify the ICLR 2027 numeric rating/confidence scale from official pages (guidelines page does not list it); used recent ICLR 1-10 scale and stated this in the review. Paper text lacks figures, so Figures 2-3 were judged from extracted labels/captions only. The LWD/DIVL fetch was truncated at 100k characters (remaining text not read). No openreview.net pages opened; no searches for this paper's title or method names."
+}

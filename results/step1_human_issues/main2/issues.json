@@ -1,0 +1,392 @@
+{
+  "issues": [
+    {
+      "id": "I1",
+      "issue": "Novelty is limited: the method is a learned memory scorer plus engineering on top of EventVLA and existing memory mechanisms.",
+      "group": "e",
+      "kind": "Incremental over named work, or an assembly of existing components, without a matched comparison",
+      "reviewers": [
+        "R1",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "The novelty is narrower than the framing suggests."
+    },
+    {
+      "id": "I2",
+      "issue": "Related work only lists methods and does not analytically position [name of main2] against NativeMEM or Gated Memory Policy.",
+      "group": "e",
+      "kind": "Closely related prior work not cited or not positioned against",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "The related-work section largely lists existing methods without clearly explaining [name of main2]'s technical distinctions."
+    },
+    {
+      "id": "I3",
+      "issue": "Evaluation uses only very small memory capacities (K up to 5), so the advantage over long-history methods at equal budget is unclear.",
+      "group": "d",
+      "kind": "One model, one benchmark, one simulator or a few tasks generalized",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "Evaluation is limited to very small memory capacities."
+    },
+    {
+      "id": "I4",
+      "issue": "[name of main2]-Full's gains cannot be attributed to better memory decisions rather than extra trainable modules or manager capacity; a heuristic or random-plan control with the same modules is missing.",
+      "group": "b",
+      "kind": "A component is not isolated by an ablation",
+      "reviewers": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 3,
+      "severity": "major",
+      "quote": "Incomplete attribution of the Full variant's gains."
+    },
+    {
+      "id": "I5",
+      "issue": "Validation is narrow: one frozen backbone (EventVLA B3) and one simulated benchmark of eight tasks.",
+      "group": "d",
+      "kind": "One model, one benchmark, one simulator or a few tasks generalized",
+      "reviewers": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 3,
+      "severity": "major",
+      "quote": "Evaluation is restricted to one benchmark and one policy backbone."
+    },
+    {
+      "id": "I6",
+      "issue": "The short-horizon future-action loss proxy (offsets 1-8, later writes disabled) may not capture the value of information needed much later, and horizon sensitivity is not studied.",
+      "group": "g",
+      "kind": "The metric does not measure what the paper says",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "This short-horizon proxy may not capture the value of information needed much later"
+    },
+    {
+      "id": "I7",
+      "issue": "The regret bound is a standard finite-candidate bound on the proxy and gives no nontrivial guarantee about long-horizon task success.",
+      "group": "d",
+      "kind": "Claim true by definition, or evidence of the wrong kind",
+      "reviewers": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 3,
+      "severity": "major",
+      "quote": "The theory reads more like a sanity check than a contribution."
+    },
+    {
+      "id": "I8",
+      "issue": "Figures are hard to read (small text in Figure 2, whitespace in Figures 3-4, similar colors and overlapping curves in Figure 4).",
+      "group": "o",
+      "kind": "other",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "minor",
+      "quote": "Text in Figure 2 is too small to read comfortably."
+    },
+    {
+      "id": "I9",
+      "issue": "Baselines are only simple memory heuristics; no comparison with other memory-augmented VLA methods such as muVLA or MemoryVLA.",
+      "group": "b",
+      "kind": "The closest current method or benchmark is missing",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "The baselines are mostly simple memory replacement heuristics, such as FIFO"
+    },
+    {
+      "id": "I10",
+      "issue": "There is no analysis of what the learned manager actually retains, evicts, compresses or merges (no traces or decision statistics).",
+      "group": "a",
+      "kind": "Shows the effect without explaining the mechanism",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the paper provides almost no analysis of what the learned memory manager actually does."
+    },
+    {
+      "id": "I11",
+      "issue": "Sensitivity to memory horizon, distractor frequency and number of simultaneously relevant events is not studied.",
+      "group": "g",
+      "kind": "Floor or ceiling effects, single level",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "without studying sensitivity to memory horizon, distractor frequency"
+    },
+    {
+      "id": "I12",
+      "issue": "Fixed visual anchors outside the managed memory bank make the contribution of the dynamic memory hard to assess.",
+      "group": "b",
+      "kind": "A component is not isolated by an ablation",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the policy receives fixed visual anchors outside the managed memory bank"
+    },
+    {
+      "id": "I13",
+      "issue": "The effect of missed or incorrect proposals from the frozen EventVLA event detector is not investigated.",
+      "group": "a",
+      "kind": "Failure modes or operating limits not analysed",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the influence of missed or incorrectly proposed events is not investigated."
+    },
+    {
+      "id": "I14",
+      "issue": "Key implementation details (compressor, merger, latent reader, training schedule, candidate generation, feasibility repair, Eq. 5 weights) are missing, hindering reproduction.",
+      "group": "o",
+      "kind": "Missing parameters, protocols, code, checkpoints or per-episode results",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "These omissions make independent reproduction difficult."
+    },
+    {
+      "id": "I15",
+      "issue": "The data protocol is unreported: dataset sizes, split proportions, possible scene overlap across splits, expert versus teacher labels, utility-evaluation statistics.",
+      "group": "o",
+      "kind": "Missing parameters, protocols, code, checkpoints or per-episode results",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "do not report dataset sizes, split proportions, or the degree of overlap"
+    },
+    {
+      "id": "I16",
+      "issue": "Resource and latency accounting is incomplete (budgets per K, profiling settings, breakdown of manager latency in deployment).",
+      "group": "o",
+      "kind": "Missing parameters, protocols, code, checkpoints or per-episode results",
+      "reviewers": [
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "the resource and deployment evaluation lacks sufficient detail."
+    },
+    {
+      "id": "I17",
+      "issue": "EventVLA-specific terms and inherited mechanisms are not explained or separated from the new contributions; K is used before definition.",
+      "group": "o",
+      "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "without sufficiently distinguishing inherited mechanisms from the proposed contributions."
+    },
+    {
+      "id": "I18",
+      "issue": "Baseline specification is unclear (which B3 checkpoint, source of the 77.5% result, how Raw-FIFO and KEM-score relate to B3).",
+      "group": "o",
+      "kind": "Missing parameters, protocols, code, checkpoints or per-episode results",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Is Raw-FIFO equivalent to the original B3 memory-management strategy"
+    },
+    {
+      "id": "I19",
+      "issue": "The limitations section only lists future work instead of discussing consequences of the frozen event proposer, short horizon and candidate enumeration.",
+      "group": "f",
+      "kind": "A section the venue requires (for example a limitations section) missing or inadequate",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "The limitations section should also discuss the practical consequences"
+    },
+    {
+      "id": "I20",
+      "issue": "The matched-budget claim is not operationalized: K counts slots, Full and Select use different token and byte budgets, and raw baselines are not constrained to match.",
+      "group": "g",
+      "kind": "Unequal budgets across conditions",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "The “matched-budget” claim is not convincingly operationalized."
+    },
+    {
+      "id": "I21",
+      "issue": "Task-level gains are uneven, concentrated on Ordered Object Picking, while several tasks are near saturation.",
+      "group": "g",
+      "kind": "Floor or ceiling effects, single level",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "much of the difficult-task improvement is concentrated on Ordered Object Picking"
+    },
+    {
+      "id": "I22",
+      "issue": "Ablations are run only at K = 3 and lack confidence intervals.",
+      "group": "c",
+      "kind": "Single run, no seeds, no intervals, too few trials for the claimed difference",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "Ablations are only at K = 3 and lack confidence intervals."
+    },
+    {
+      "id": "I23",
+      "issue": "McNemar tests are not corrected for multiple comparisons across capacities.",
+      "group": "c",
+      "kind": "Intervals that ignore selection error or clustering",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "McNemar tests are reported for three K = 3 comparisons but not corrected"
+    },
+    {
+      "id": "I24",
+      "issue": "Fixed-event replay is scored with the same B3 action loss that trained the manager, so proxy and manager may share biases.",
+      "group": "g",
+      "kind": "Evaluation overlaps training or tuning",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the same B3 action loss that trained the manager"
+    },
+    {
+      "id": "I25",
+      "issue": "Counterfactual labels from a diffusion/flow head reusing one noise draw across candidates may be dominated by that single draw.",
+      "group": "g",
+      "kind": "The metric does not measure what the paper says",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "how do you prevent candidate labels from being dominated by a single noise draw"
+    }
+  ],
+  "per_reviewer": {
+    "R1": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8"
+    ],
+    "R2": [
+      "I5",
+      "I9",
+      "I10",
+      "I3",
+      "I11",
+      "I12",
+      "I4",
+      "I13",
+      "I17",
+      "I14",
+      "I15",
+      "I6",
+      "I7",
+      "I16",
+      "I8",
+      "I18",
+      "I19"
+    ],
+    "R3": [
+      "I1",
+      "I7",
+      "I20",
+      "I5",
+      "I21",
+      "I22",
+      "I23",
+      "I24",
+      "I16",
+      "I25",
+      "I4"
+    ]
+  },
+  "n_reviews": 3,
+  "ratings": {
+    "R1": {
+      "rating": 2,
+      "confidence": 3,
+      "presentation": 2,
+      "informativeness": 1,
+      "soundness": 3
+    },
+    "R2": {
+      "rating": 2,
+      "confidence": 4,
+      "presentation": 1,
+      "informativeness": 1,
+      "soundness": 1
+    },
+    "R3": {
+      "rating": 3,
+      "confidence": 3,
+      "presentation": 2,
+      "informativeness": 2,
+      "soundness": 3
+    }
+  },
+  "notes": [
+    "Paper: [name of main2], learned bounded episodic memory management for a frozen EventVLA policy, evaluated on eight RoboTwin-MeM tasks.",
+    "Severity rule: major = a substantive point in a reviewer's critical_weaknesses (all three reviewers rate 2-3, i.e. leaning reject); minor = presentation points, points flagged minor, or points raised only in questions or R2's 'Additional presentation and specification issues'.",
+    "Merging decisions: R3's question on ruling out extra manager parameters/compute (random feasible plan control) merged with R1/R2's request for heuristic management using the same compressor/merger/reader (I4). R3's unbroken-down manager latency merged with R2's resource/latency accounting (I16). R1's related-work positioning (I2, discussion) kept separate from R2's missing experimental comparison with memory-augmented VLAs (I9). R2's request to clarify K versus mixed-fidelity slots was coded as part of I14/I16 clarity, not merged with R3's substantive unequal-budget complaint (I20); a lenient coder could merge them, giving I20 two reviewers.",
+    "R2's questions on query weights and R3's question on query weights overlap but R3's question was coded as I25 (noise-draw label validity); R3 not added to I14.",
+    "Figure readability (I8) fits no catalog kind; coded group o, kind other.",
+    "I23 (no multiple-comparison correction) is only loosely matched to 'Intervals that ignore selection error or clustering'; a 'multiple comparisons' kind would fit better and could be added to the catalog.",
+    "I11 coded under g 'single level' because the complaint is that only one setting of memory horizon/distractor frequency is tested; d 'few tasks generalized' is a neighbouring alternative, as is d for I3."
+  ]
+}

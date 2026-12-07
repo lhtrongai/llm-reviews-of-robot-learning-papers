@@ -1,0 +1,49 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>\\gpt_runs\\main5\\armA\\skill\\CALIBRATION.md",
+                        "<WORKDIR>\\gpt_runs\\main5\\armA\\skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "ICLR 2026 OpenReview conference paper public official reviews offline reinforcement learning flow matching robot manipulation vision language action policy fine tuning ICLR 2026",
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 main track call for papers author guide reviewer guidelines review form rating AI policy checklist rebuttal revisions public reviews",
+                     "ICLR 2027 main track reviewer rating scale review form OpenReview author response reviewer guidelines paper checklist December 2026",
+                     "site:arxiv.org 2026 offline reinforcement learning flow matching vision language action robot policy post-training fixed replay value critic action gradient robotics",
+                     "site:arxiv.org 2026 generative control policies offline or off policy actor optimization diffusion flow matching critic scalar sampled trajectories robotic manipulation",
+                     "site:arxiv.org 2026 offline reinforcement learning critic learning pairwise action ranking perturbations replay demonstrations policy improvement",
+                     "site:openreview.net \"ICLR 2026\" offline reinforcement learning diffusion flow matching policy optimization robot policy continuous control",
+                     "site:iclr.cc/Conferences/2027 \"review form\" rating weak accept weak reject confidence reviewer ICLR 2027",
+                     "ICLR 2027 main track official review form strong accept weak accept weak reject reject confidence paper submission checklist revision OpenReview ICLR reviewer",
+                     "RoboTwin 2.0 official documentation GitHub evaluation clean50 simulation test seeds success checker policy issues manipulation",
+                     "DexJoCo official benchmark GitHub evaluation pi0.5 multi task policy success checker reset simulation dexterous manipulation issue",
+                     "site:iclr.cc OR site:blog.iclr.cc ICLR 2027 weak accept weak reject rating scale four levels official review form",
+                     "ICLR 2027 conference rating scale review form \"weak reject\" \"weak accept\" \"clear accept\" reviewer confidence",
+                     "site:github.com/RoboTwin-Platform/RoboTwin/issues RoboTwin 2.0 open_laptop success checker policy evaluation arm tag reset seeds",
+                     "2026 offline reinforcement learning flow matching vision language action action chunks critic guide velocity robot manipulation pretrained action expert fixed dataset after:2025-12-05 before:2026-11-24"
+                 ],
+    "fetches":  [
+                    "https://openreview.net/forum?id=eUGoqrZ6Ea",
+                    "https://openreview.net/challenge?redirect=/forum?id%3DeUGoqrZ6Ea",
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+                    "https://arxiv.org/abs/2606.08015",
+                    "https://arxiv.org/abs/2605.11151",
+                    "https://huggingface.co/docs/lerobot/en/robotwin",
+                    "https://dexjoco.github.io/",
+                    "https://www.aibyts.com/articles/iclr-2027-s-new-1-4-scale-a-2-2-3-is-better-than-it-feels-p-f55f4c28"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No. The context outside the prompt contains no author, project, or study information.",
+    "notes":  [
+                  "The ICLR 2026 public-review forum returned an OpenReview browser challenge. The local calibration digest supplied review trends. The fetch count includes the browser-challenge redirect and repeated opens of venue guides.",
+                  "The venue-level review form endpoint was inaccessible. The official review form and standalone checklist remain unverified. A secondary source supplied the ICLR 2027 rating labels.",
+                  "A generic topical search surfaced the reviewed manuscript\u0027s preprint. That result was excluded from the evidence and was never opened.",
+                  "The supplied extract lacks figure graphics and PDF metadata and redacts some links. Separate supplements and submission-form fields were unavailable."
+              ]
+}

@@ -1,0 +1,53 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main17\\armB\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main17\\armB\\skill\\references\\catalog-views.md",
+    "<WORKDIR>\\gpt_runs\\main17\\armB\\skill\\references\\complaint-catalog.md",
+    "<WORKDIR>\\gpt_runs\\main17\\armB\\skill\\references\\venue-review-criteria.md",
+    "<WORKDIR>\\gpt_runs\\main17\\armB\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc/Conferences/2027 ICLR 2027 call for papers author guide reviewer guidelines review form rating AI policy",
+    "site:iclr.cc/Conferences/2027 ICLR 2027 disclosure checklist submission quota rebuttal discussion public reviews",
+    "ICLR 2026 accepted vision language action inference acceleration robot manipulation token pruning OpenReview",
+    "site:openreview.net/forum SP-VLA joint model scheduling token pruning Accepted ICLR 2026",
+    "site:proceedings.iclr.cc/paper_files/paper/2026 vision-language-action acceleration efficient inference robotic manipulation token",
+    "site:iclr.cc/Conferences/2027 ICLR reviewer guide Review Form overall recommendation rating score review criteria checklist",
+    "site:iclr.cc/Conferences/2027/AuthorGuidelines page limit footnote submission limits concurrent submissions checklist ICLR 2027",
+    "ICLR 2027 official review form overall rating four point scale borderline accept reject review score program chairs",
+    "site:proceedings.iclr.cc ICLR 2026 Time Optimal Execution of Action Chunk Policies Beyond Demonstration Speed Figure 1 inference latency",
+    "ICLR 2026 Time Optimal Execution of Action Chunk Policies Beyond Demonstration Speed arxiv PDF Figure 1 RACE",
+    "site:iclr.cc/Conferences/2027/AuthorGuidelines dual submission desk rejection twenty submissions quotas reviewer paper checklist",
+    "2026 CogACT SimplerEnv vision language action inference acceleration joint token pruning model compression temporal caching conference arxiv",
+    "action sensitivity channel pruning structured vision language action model action Jacobian diffusion pruning score 2026 conference arxiv",
+    "site:github.com SimplerEnv CogACT visual matching control frequency seed evaluation episode initialization latency issues",
+    "site:iclr.cc/Conferences/2027 ICLR paper submission mandatory checklist review form score ethics desk reject"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://openreview.net/forum?id=RwdGIIjPlC",
+    "https://openreview.net/challenge?redirect=/forum?id%3DRwdGIIjPlC",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/4072543747a14bbed76284cf2c04b9e9-Paper-Conference.pdf",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/fab80bb9d97e9b9ff5c19f91f72838c6-Paper-Conference.pdf",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review&expired=true",
+    "https://github.com/simpler-env/SimplerEnv",
+    "https://arxiv.org/abs/2509.05614",
+    "https://arxiv.org/abs/2506.10100"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No. The surrounding context contains general agent instructions and workspace configuration.",
+  "notes": [
+    "The ICLR 2026 SP-VLA review forum redirected to an OpenReview browser challenge. The redirect is counted as a fetch. The live review sample was replaced with the dated local catalog.",
+    "Both ICLR 2026 proceedings PDF opens returned inaccessible. The positive triage controls used indexed accepted-version first-page text and Figure 1 descriptions.",
+    "The venue-level review-form invitation was inaccessible. The 1–4 overall scale was cross-checked against public aggregate descriptions. The exact form schema and separate submission checklist remain UNVERIFIED.",
+    "The manuscript is a text extraction. Figures, PDF layout and PDF metadata were unavailable, and no desk-rejected control could be verified.",
+    "The author and reviewer guides give conflicting full-paper deadline dates. The review records the Author Guidelines deadline and the Reviewer Guidelines recency cutoff separately."
+  ]
+}

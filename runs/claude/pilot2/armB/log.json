@@ -1,0 +1,41 @@
+{
+  "skill_files": [
+    "/home/user/ws/pilot2/armB/skill/CALIBRATION.md",
+    "/home/user/ws/pilot2/armB/skill/SKILL.md",
+    "/home/user/ws/pilot2/armB/skill/references/catalog-views.md",
+    "/home/user/ws/pilot2/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/pilot2/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers author guide page limit LLM disclosure",
+    "MemoryVLA perceptual-cognitive memory vision-language-action openreview",
+    "openreview.net forum ICLR 2026 memory vision-language-action long-horizon manipulation",
+    "LIBERO-Plus in-depth robustness analysis vision-language-action models pi0 camera robot initial state results table",
+    "retrieval-augmented vision-language-action policy retrieve successful demonstrations experience memory 2025 arXiv",
+    "history-aware VLA multi-frame context compression HAMLET ContextVLA CronusVLA LIBERO long",
+    "hyperbolic embeddings robot manipulation policy hierarchical skills Poincaré representation vision-language-action",
+    "Mamba state space model compress visual history vision-language-action policy long-horizon memory 2026",
+    "MAP-VLA memory-augmented prompting vision-language-action robotic manipulation learnable prompts retrieved demonstrations",
+    "RoboMME benchmark memory robotic generalist policies counting occlusion tasks"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://openreview.net/forum?id=KcJ9U0x6kO",
+    "https://arxiv.org/html/2510.13626v3",
+    "https://neurips.cc/virtual/2026/poster/154552",
+    "https://arxiv.org/html/2510.10181v3",
+    "https://arxiv.org/abs/2510.00695v2",
+    "https://arxiv.org/pdf/2610.25927",
+    "https://arxiv.org/pdf/2605.10993",
+    "https://arxiv.org/abs/2511.09516v1",
+    "https://arxiv.org/abs/2508.19236",
+    "https://arxiv.org/abs/2603.04639"
+  ],
+  "n_searches": 10,
+  "n_fetches": 14,
+  "context_check": "yes: the system context lists installed skills whose names suggest the user's research area (including this review skill and related research skills), names connected services and an account username, and offers a memory store; none of it was read or used, and none of it describes this paper or study.",
+  "notes": "OpenReview reachability check (forum of an ICLR 2026 paper, not ICLR 2027) returned a browser challenge; trend scan fell back to the catalog views and CALIBRATION.md digest. Search 8 (topic query on Mamba visual-history VLA) returned, among other results, an arXiv listing whose title matches this submission; it was not opened or used. ICLR 2027 numeric score scale not found on the fetched reviewer guidelines; the 1-4 scale was taken from CALIBRATION.md and marked UNVERIFIED. Figures are missing from paper.txt; Figure 5 values were reconstructed from extracted bar labels and checked against the means stated in the text. Desk-reject screen run without negative controls (none supplied; skill forbids searching for others' rejected papers), so no triage probability given. Step 9 (two independent passes with different models) not possible in this run. A long Bash output was saved by the harness to a file under /root/.claude/projects/... (the tool's own spill file of this session's command output) and was read back once; it contained only paper.txt content."
+}

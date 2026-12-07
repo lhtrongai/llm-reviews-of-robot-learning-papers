@@ -1,0 +1,36 @@
+{
+  "searches": [
+    "site:iclr.cc ICLR 2027 reviewer guidelines main conference review form rating score scale",
+    "site:iclr.cc ICLR 2027 reviewer guide AI policy review score recommendation main track",
+    "\"ICLR 2027\" \"rating\" \"confidence\" \"borderline\" review recommendation scale main conference",
+    "site:iclr.cc 2027 review form \"accept\" \"reject\" ratings review scores scale",
+    "robot imitation learning longitudinal noise injection learned covariance approximate learner errors corrective demonstrations Bayesian disturbance injection",
+    "robot teleoperation corrective demonstration active perturbation human collaborative adversarial data collection residual reinforcement learning shared autonomy",
+    "site:openreview.net OR site:iclr.cc \"ICLR 2027\" \"leaning reject\" \"clear reject\" review form rating -inurl:forum",
+    "\"ICLR 2027\" \"Official_Review\" rating invitation OpenReview 4 point",
+    "site:sciencedirect.com robotics imitation learning Bayesian noise demonstrations policy covariate shift Neural Networks 2023",
+    "site:roboticsproceedings.org shared autonomy teleoperation bounded residual control reinforcement learning pilot model",
+    "\"10.1016/j.neunet.2022.11.008\" pubmed repository manuscript state dependent disturbances",
+    "site:proceedings.mlr.press robot human intervention risk novelty gating error teleoperation imitation learning Hoque"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://proceedings.mlr.press/v78/laskey17a.html",
+    "https://arxiv.org/abs/2503.11646",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://proceedings.mlr.press/v78/laskey17a/laskey17a.pdf",
+    "https://www.sciencedirect.com/science/article/pii/S089360802200449X",
+    "https://roboticsproceedings.org/rss16/p072.pdf",
+    "https://winfredtai.github.io/iclr2027-score-stats/",
+    "https://openreview.net/invitation?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://pubmed.ncbi.nlm.nih.gov/36442373/",
+    "https://proceedings.mlr.press/v164/hoque22a.html",
+    "https://proceedings.mlr.press/v78/laskey17a/laskey17a.pdf"
+  ],
+  "n_searches": 12,
+  "n_fetches": 14,
+  "context_check": "No. No information about the author, a project, or this study.",
+  "notes": "The figure panels were unavailable in the supplied text. Initial console decoding and output truncation were resolved with explicit UTF-8 reads in chunks. The conference-level OpenReview invitation and API fetches were inaccessible, so the rating labels came from public aggregate review statistics. The Oh et al. publisher fetch was inaccessible and the PubMed fetch returned a browser challenge. Indexed publisher text supported the related-work description. A topical search incidentally returned an apparent match to the supplied manuscript, which was excluded from the assessment."
+}

@@ -1,0 +1,4 @@
+other                               n=123 top3 A 43.9 B 39.4 C 41.5 | full A 64.2 B 67.1 C 65.9 | B-A pts -1.52
+demoted by B rule (b4,o3,o1,b2)     n= 71 top3 A 37.3 B 26.8 C 39.4 | full A 70.4 B 62.0 C 70.4 | B-A pts -2.71
+promoted by B rule                  n= 75 top3 A 66.0 B 62.0 C 58.7 | full A 76.0 B 79.3 C 74.7 | B-A pts -0.80
+statistics (c)                      n= 17 top3 A 58.8 B 41.2 C 70.6 | full A 97.1 B 88.2 C 97.1 | B-A pts -1.49

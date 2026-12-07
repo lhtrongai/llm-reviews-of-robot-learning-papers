@@ -1,0 +1,1815 @@
+{
+ "paper_folder": "main10",
+ "grader_notes": [
+  "Top3/full extraction: all three reviews have an explicit Top 3 that points to ranked weaknesses; full list = numbered ranked weaknesses only.",
+  "Partial = 0.5 in primary metrics; sensitivity recomputes with partial = 0 and partial = 1.",
+  "Figures, PDF metadata were unavailable to the AI reviewers; figure-based issues (I3, I15) and Appendix-date/number oddities (I16) were not matched by any review.",
+  "Human baseline uses per_reviewer lists; a reviewer item that is the same issue id as a target is yes; cross-issue partials used: I17~I21; I2~I18; I2~I13; I1~I3; I3~I15"
+ ],
+ "consensus_issue_ids": [
+  "I2",
+  "I3",
+  "I5",
+  "I6",
+  "I9",
+  "I10",
+  "I11",
+  "I12",
+  "I21",
+  "I22"
+ ],
+ "reviews": {
+  "Z1": {
+   "top3_items": [
+    "W1",
+    "W2",
+    "W3"
+   ],
+   "top3_note": "Explicit Top 3 in section 5; items 1-3 correspond to ranked weaknesses W1, W2, W3.",
+   "note": "Desk-reject table marks the mandatory AI-use statement as FAIL (and section 7 flags it separately), but it is not in the ranked weakness list, so it is not counted as a full-list item (strict reading of RUBRIC.md).",
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Novelty over prior constrained methods and narrowing the fixed-multiplier motivation, but not SafeVLA iterative multiplier."
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Novelty over prior constrained methods and narrowing the fixed-multiplier motivation, but not SafeVLA iterative multiplier."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "Asks to relate measured occupancy shift to realized cost gap; real issue is explaining link to concrete robotic safety failures."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same: the two ablation labels leave the intervention undefined."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Same: Table 3 unresolved cross-reference."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "Same: claimed efficiency undetermined; asks for matched runtime vs baseline."
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Notes CPO already controls reward/cost surrogates under occupancy change; does not say the occupancy-shift challenge itself is well known."
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Notes CPO already controls reward/cost surrogates under occupancy change; does not say the occupancy-shift challenge itself is well known."
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W10",
+      "level": "partial",
+      "reason": "Asks to state conditions for the Appendix G duality argument; real issue is missing theorem statements in G and J."
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Cites the same checkpoint step numbers, but as a confound rather than asking why these numbers were chosen."
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Cites the same checkpoint step numbers, but as a confound rather than asking why these numbers were chosen."
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same: CVPO solve-then-fit exponential target, Q-to-A offset cancels, no matched comparison."
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same: CVPO solve-then-fit exponential target, Q-to-A offset cancels, no matched comparison."
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same: Eq. 4 uses reference pi_0, Eq. 14 uses current pi_k, relationship not derived."
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same: Eq. 4 uses reference pi_0, Eq. 14 uses current pi_k, relationship not derived."
+     }
+    },
+    "I20": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "Single simulator benchmark and transfer limits, but does not raise sim-to-real / real robots specifically."
+     }
+    },
+    "I21": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same confound: 1,808,366 vs 1,705,608-step checkpoints with different training lineages/settings."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same confound: 1,808,366 vs 1,705,608-step checkpoints with different training lineages/settings."
+     }
+    },
+    "I22": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same problem: best-under-budget checkpoints selected by observed success, independent validation unverified."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same problem: best-under-budget checkpoints selected by observed success, independent validation unverified."
+     }
+    },
+    "I23": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Same: best-under-budget SR interval spans zero and no independent training seeds."
+     }
+    },
+    "I24": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same gap: asks for d_i, delta_i, eps, C_max and observed KL/constraint checks after the supervised fit."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same gap: asks for d_i, delta_i, eps, C_max and observed KL/constraint checks after the supervised fit."
+     }
+    },
+    "I25": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Same: unclear counts/overlap of hard subsets and how they reconcile with Table 1."
+     }
+    }
+   },
+   "per_item": {
+    "W1": {
+     "title": "Headline comparison confounded by training lineage/settings and success-based checkpoint selection",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I21",
+       "level": "yes",
+       "reason": "Same confound: 1,808,366 vs 1,705,608-step checkpoints with different training lineages/settings."
+      },
+      {
+       "issue": "I22",
+       "level": "yes",
+       "reason": "Same problem: best-under-budget checkpoints selected by observed success, independent validation unverified."
+      },
+      {
+       "issue": "I17",
+       "level": "partial",
+       "reason": "Cites the same checkpoint step numbers, but as a confound rather than asking why these numbers were chosen."
+      }
+     ]
+    },
+    "W2": {
+     "title": "Safety theorem premises (sup-KL, tightened constraints) unverified for distilled policy; d, delta, eps, C_max not given",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I24",
+       "level": "yes",
+       "reason": "Same gap: asks for d_i, delta_i, eps, C_max and observed KL/constraint checks after the supervised fit."
+      }
+     ]
+    },
+    "W3": {
+     "title": "Novelty over CVPO/CPO unclear; Q-to-A cancels in Eq. 16; global (pi_0) vs local (pi_k) objective unlinked",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "Same: CVPO solve-then-fit exponential target, Q-to-A offset cancels, no matched comparison."
+      },
+      {
+       "issue": "I19",
+       "level": "yes",
+       "reason": "Same: Eq. 4 uses reference pi_0, Eq. 14 uses current pi_k, relationship not derived."
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Novelty over prior constrained methods and narrowing the fixed-multiplier motivation, but not SafeVLA iterative multiplier."
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "Notes CPO already controls reward/cost surrogates under occupancy change; does not say the occupancy-shift challenge itself is well known."
+      }
+     ]
+    },
+    "W4": {
+     "title": "Table 2 ablations (\"Remove Bellman correction\", \"Freeze occupancy\") undefined; missing fixed-lambda control",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Same: the two ablation labels leave the intervention undefined."
+      }
+     ]
+    },
+    "W5": {
+     "title": "Single aggregate CC hides per-channel discounted costs vs thresholds and early termination",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I24",
+       "level": "partial",
+       "reason": "Asks for cost aggregation and per-channel cost against d_i; overlaps the unreported cost scales/constraint checks only in part."
+      }
+     ]
+    },
+    "W6": {
+     "title": "Scope: one backbone, one simulator benchmark, unsupported OOD robustness, mechanism (occupancy shift vs cost gap) unmeasured",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I20",
+       "level": "partial",
+       "reason": "Single simulator benchmark and transfer limits, but does not raise sim-to-real / real robots specifically."
+      },
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Asks to relate measured occupancy shift to realized cost gap; real issue is explaining link to concrete robotic safety failures."
+      }
+     ]
+    },
+    "W7": {
+     "title": "Statistics: CI [-1.01,13.07] for best-under-budget, no independent training-seed replication, heavy-tailed cost",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I23",
+       "level": "yes",
+       "reason": "Same: best-under-budget SR interval spans zero and no independent training seeds."
+      }
+     ]
+    },
+    "W8": {
+     "title": "Subgroup arithmetic: hard25/hard49 cost totals exceed all-task total; overlaps and denominators unclear",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I25",
+       "level": "yes",
+       "reason": "Same: unclear counts/overlap of hard subsets and how they reconcile with Table 1."
+      }
+     ]
+    },
+    "W9": {
+     "title": "Empirical dual/distillation underspecified (candidate sampling, critic, statewise normalizer); efficiency advantage unmeasured vs baseline",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "Same: claimed efficiency undetermined; asks for matched runtime vs baseline."
+      },
+      {
+       "issue": "I24",
+       "level": "partial",
+       "reason": "Advantage/critic estimation unspecified overlaps part of the missing settings."
+      }
+     ]
+    },
+    "W10": {
+     "title": "Minor: Algorithm/prose step mismatch, unresolved Table 3 reference, flow-multiplier sign, LP mislabel, duality conditions",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Same: Table 3 unresolved cross-reference."
+      },
+      {
+       "issue": "I14",
+       "level": "partial",
+       "reason": "Asks to state conditions for the Appendix G duality argument; real issue is missing theorem statements in G and J."
+      }
+     ]
+    }
+   },
+   "metrics": {
+    "primary_partial_0.5": {
+     "top3_recall": 0.26,
+     "top3_recall_consensus": 0.25,
+     "full_recall_by_issue": 0.52,
+     "full_recall_consensus": 0.55,
+     "full_recall_weighted_by_n_reviewers": 0.5286,
+     "precision": 0.9
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.2,
+     "top3_recall_consensus": 0.2,
+     "full_recall_by_issue": 0.4,
+     "full_recall_consensus": 0.5,
+     "full_recall_weighted_by_n_reviewers": 0.4286,
+     "precision": 0.8
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.32,
+     "top3_recall_consensus": 0.3,
+     "full_recall_by_issue": 0.64,
+     "full_recall_consensus": 0.6,
+     "full_recall_weighted_by_n_reviewers": 0.6286,
+     "precision": 1.0
+    },
+    "n_weaknesses": 10,
+    "on_human_baseline_targets": {
+     "R1": {
+      "n_targets": 21,
+      "top3_recall": 0.3095,
+      "full_recall": 0.5952,
+      "top3_recall_p0": 0.2381,
+      "full_recall_p0": 0.4762,
+      "top3_recall_p1": 0.381,
+      "full_recall_p1": 0.7143
+     },
+     "R2": {
+      "n_targets": 20,
+      "top3_recall": 0.275,
+      "full_recall": 0.575,
+      "top3_recall_p0": 0.25,
+      "full_recall_p0": 0.5,
+      "top3_recall_p1": 0.3,
+      "full_recall_p1": 0.65
+     },
+     "R3": {
+      "n_targets": 19,
+      "top3_recall": 0.1842,
+      "full_recall": 0.3947,
+      "top3_recall_p0": 0.1053,
+      "full_recall_p0": 0.2632,
+      "top3_recall_p1": 0.2632,
+      "full_recall_p1": 0.5263
+     },
+     "mean": {
+      "top3_recall": 0.2562,
+      "full_recall": 0.5216,
+      "top3_recall_p0": 0.1978,
+      "full_recall_p0": 0.4131,
+      "top3_recall_p1": 0.3147,
+      "full_recall_p1": 0.6302
+     }
+    }
+   }
+  },
+  "Z2": {
+   "top3_items": [
+    "W1",
+    "W2",
+    "W3"
+   ],
+   "top3_note": "Explicit Top 3 in section 4, pointing to weaknesses 1, 2, 3.",
+   "note": "",
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Novelty over prior constrained methods, but names CVPO/CPO, not SafeVLA adaptive primal-dual."
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Novelty over prior constrained methods, but names CVPO/CPO, not SafeVLA adaptive primal-dual."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same: \"Freeze occupancy\" and \"Remove Bellman correction\" undefined."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W13",
+      "level": "yes",
+      "reason": "Same: unresolved Table ?? reference in Table 3."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Same: efficiency claim lacks matched compute/iteration comparison."
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Says CPO already uses old-policy occupancy with surrogate bounds; close to but not the same as \"occupancy shift already well known\"."
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Says CPO already uses old-policy occupancy with surrogate bounds; close to but not the same as \"occupancy shift already well known\"."
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "Asks to state duality assumptions in the appendix proofs; real issue is missing theorem statements."
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Cites the same checkpoint step numbers as a confound rather than asking why these were used."
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Cites the same checkpoint step numbers as a confound rather than asking why these were used."
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same: CVPO exponential target with KL fit; Q->A cancels; asks for matched CVPO comparison."
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same: CVPO exponential target with KL fit; Q->A cancels; asks for matched CVPO comparison."
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Same: reference-policy switch between global and local objectives without derivation."
+     }
+    },
+    "I20": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "Restrict claims to evaluated simulator conditions; does not raise real-robot validation."
+     }
+    },
+    "I21": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same confound across 1,808,366 vs 1,705,608 steps and different lineages/settings."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same confound across 1,808,366 vs 1,705,608 steps and different lineages/settings."
+     }
+    },
+    "I22": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same: budget comparison selects on observed success without independent validation split."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same: budget comparison selects on observed success without independent validation split."
+     }
+    },
+    "I23": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same: paired success interval -1.01 to +13.07 and asks for independent seeds."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same: paired success interval -1.01 to +13.07 and asks for independent seeds."
+     }
+    },
+    "I24": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same: asks for d_i, delta_i, eps and which KL/cost conditions accepted updates satisfy."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same: asks for d_i, delta_i, eps and which KL/cost conditions accepted updates satisfy."
+     }
+    },
+    "I25": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W11",
+      "level": "yes",
+      "reason": "Same: subgroup definitions, overlaps and denominators vs Table 1."
+     }
+    }
+   },
+   "per_item": {
+    "W1": {
+     "title": "Headline comparison confounds update rule with training lineage and checkpoint selection; CI spans zero; no seeds",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I21",
+       "level": "yes",
+       "reason": "Same confound across 1,808,366 vs 1,705,608 steps and different lineages/settings."
+      },
+      {
+       "issue": "I22",
+       "level": "yes",
+       "reason": "Same: budget comparison selects on observed success without independent validation split."
+      },
+      {
+       "issue": "I23",
+       "level": "yes",
+       "reason": "Same: paired success interval -1.01 to +13.07 and asks for independent seeds."
+      },
+      {
+       "issue": "I17",
+       "level": "partial",
+       "reason": "Cites the same checkpoint step numbers as a confound rather than asking why these were used."
+      }
+     ]
+    },
+    "W2": {
+     "title": "Safety theorem conditions unverified for distilled policy; d_i, delta_i, eps not specified",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I24",
+       "level": "yes",
+       "reason": "Same: asks for d_i, delta_i, eps and which KL/cost conditions accepted updates satisfy."
+      }
+     ]
+    },
+    "W3": {
+     "title": "Algorithmic increment over CVPO/CPO unclear; Q-to-A cancels in target",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "Same: CVPO exponential target with KL fit; Q->A cancels; asks for matched CVPO comparison."
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Novelty over prior constrained methods, but names CVPO/CPO, not SafeVLA adaptive primal-dual."
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "Says CPO already uses old-policy occupancy with surrogate bounds; close to but not the same as \"occupancy shift already well known\"."
+      }
+     ]
+    },
+    "W4": {
+     "title": "Ablations lack operational definitions; add fixed or iteratively updated multiplier control",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Same: \"Freeze occupancy\" and \"Remove Bellman correction\" undefined."
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Iteratively-updated-multiplier control would partly show what is added beyond adaptive primal-dual, framed as ablation."
+      }
+     ]
+    },
+    "W5": {
+     "title": "Empirical dual and distillation underspecified (actionwise advantages, partition normalization)",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I24",
+       "level": "partial",
+       "reason": "Advantage estimation unspecified overlaps part of the missing settings."
+      }
+     ]
+    },
+    "W6": {
+     "title": "Global objective uses pi_0, local steps use pi_k; update not derived for stated objective",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I19",
+       "level": "yes",
+       "reason": "Same: reference-policy switch between global and local objectives without derivation."
+      }
+     ]
+    },
+    "W7": {
+     "title": "Aggregate CC gives no per-constraint threshold comparison; cost scales; tail risk; hard25 4%",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I24",
+       "level": "partial",
+       "reason": "Asks to explain cost scales and thresholds; part of the unreported settings/constraint checks."
+      }
+     ]
+    },
+    "W8": {
+     "title": "OOD robustness claim beyond test protocol; restrict to simulator conditions",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I20",
+       "level": "partial",
+       "reason": "Restrict claims to evaluated simulator conditions; does not raise real-robot validation."
+      }
+     ]
+    },
+    "W9": {
+     "title": "Global dual claim should be narrowed to naive tilting; sign correction; strong-duality assumptions",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Challenges the fixed-multiplier/static-alignment motivation, but not the comparison to SafeVLA."
+      },
+      {
+       "issue": "I14",
+       "level": "partial",
+       "reason": "Asks to state duality assumptions in the appendix proofs; real issue is missing theorem statements."
+      }
+     ]
+    },
+    "W10": {
+     "title": "Efficiency asserted without measured comparison (env steps, GPU-hours)",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "Same: efficiency claim lacks matched compute/iteration comparison."
+      }
+     ]
+    },
+    "W11": {
+     "title": "Subgroup rates and denominators need reconciliation (hard25, 199 vs 200 tasks)",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I25",
+       "level": "yes",
+       "reason": "Same: subgroup definitions, overlaps and denominators vs Table 1."
+      }
+     ]
+    },
+    "W12": {
+     "title": "Dual convergence diagnostic incomplete (projected gradient/KKT residual)",
+     "in_top3": false,
+     "matches": "none"
+    },
+    "W13": {
+     "title": "Configuration incomplete; unresolved \"Table ??\"; beta naming; distillation step mislabel",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Same: unresolved Table ?? reference in Table 3."
+      },
+      {
+       "issue": "I24",
+       "level": "partial",
+       "reason": "Asks for solver/rollout settings; overlaps part of missing key settings."
+      }
+     ]
+    }
+   },
+   "metrics": {
+    "primary_partial_0.5": {
+     "top3_recall": 0.26,
+     "top3_recall_consensus": 0.25,
+     "full_recall_by_issue": 0.5,
+     "full_recall_consensus": 0.55,
+     "full_recall_weighted_by_n_reviewers": 0.5143,
+     "precision": 0.7692
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.2,
+     "top3_recall_consensus": 0.2,
+     "full_recall_by_issue": 0.4,
+     "full_recall_consensus": 0.5,
+     "full_recall_weighted_by_n_reviewers": 0.4286,
+     "precision": 0.6154
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.32,
+     "top3_recall_consensus": 0.3,
+     "full_recall_by_issue": 0.6,
+     "full_recall_consensus": 0.6,
+     "full_recall_weighted_by_n_reviewers": 0.6,
+     "precision": 0.9231
+    },
+    "n_weaknesses": 13,
+    "on_human_baseline_targets": {
+     "R1": {
+      "n_targets": 21,
+      "top3_recall": 0.3095,
+      "full_recall": 0.5952,
+      "top3_recall_p0": 0.2381,
+      "full_recall_p0": 0.4762,
+      "top3_recall_p1": 0.381,
+      "full_recall_p1": 0.7143
+     },
+     "R2": {
+      "n_targets": 20,
+      "top3_recall": 0.275,
+      "full_recall": 0.55,
+      "top3_recall_p0": 0.25,
+      "full_recall_p0": 0.5,
+      "top3_recall_p1": 0.3,
+      "full_recall_p1": 0.6
+     },
+     "R3": {
+      "n_targets": 19,
+      "top3_recall": 0.1842,
+      "full_recall": 0.3684,
+      "top3_recall_p0": 0.1053,
+      "full_recall_p0": 0.2632,
+      "top3_recall_p1": 0.2632,
+      "full_recall_p1": 0.4737
+     },
+     "mean": {
+      "top3_recall": 0.2562,
+      "full_recall": 0.5045,
+      "top3_recall_p0": 0.1978,
+      "full_recall_p0": 0.4131,
+      "top3_recall_p1": 0.3147,
+      "full_recall_p1": 0.596
+     }
+    }
+   }
+  },
+  "Z3": {
+   "top3_items": [
+    "W2",
+    "W3",
+    "W4"
+   ],
+   "top3_note": "Explicit Top 3 in section 5, pointing to weaknesses 2, 3, 4 (the BLOCK AI-use item W1 is not in the Top 3).",
+   "note": "",
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Names SafeVLA as prior with similar results, but not its iterative multiplier or the static-alignment motivation."
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Names SafeVLA as prior with similar results, but not its iterative multiplier or the static-alignment motivation."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "Asks to measure the link between occupancy drift and performance; real issue is explaining link to concrete safety failures."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Same: the two Table 2 ablation labels undefined."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same: ICLR 2027 mandatory AI-use statement absent."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Same: Table 3 unresolved reference."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Same: runtime reported without matched end-to-end timing against baseline."
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "Asks to state strong-duality conditions for Appendix G proof; real issue is missing theorem statements."
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Cites the same step numbers as a confound rather than asking why they were chosen."
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Cites the same step numbers as a confound rather than asking why they were chosen."
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same: CVPO precedent, Q->A cancels in Eq. 16, matched test needed."
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same: CVPO precedent, Q->A cancels in Eq. 16, matched test needed."
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I20": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Same: results are simulation-only and do not support broader claims; fix differs (scope vs real robot)."
+     }
+    },
+    "I21": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same confound across differently trained checkpoints."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same confound across differently trained checkpoints."
+     }
+    },
+    "I22": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same: selection by observed SR without independent validation split."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same: selection by observed SR without independent validation split."
+     }
+    },
+    "I23": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Same: CI [-1.01,13.07], p=0.1263, no independent seeds."
+     }
+    },
+    "I24": {
+     "top3": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same: budgets, radii, margins and post-distillation KL/constraint checks not reported."
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same: budgets, radii, margins and post-distillation KL/constraint checks not reported."
+     }
+    },
+    "I25": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Same: hard-subset membership/overlap and reconciliation with all-task rows."
+     }
+    }
+   },
+   "per_item": {
+    "W1": {
+     "title": "Mandatory AI-use disclosure section missing",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Same: ICLR 2027 mandatory AI-use statement absent."
+      }
+     ]
+    },
+    "W2": {
+     "title": "Headline comparison does not isolate update rule: different steps/lineages; best-under-budget selected by observed SR",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I21",
+       "level": "yes",
+       "reason": "Same confound across differently trained checkpoints."
+      },
+      {
+       "issue": "I22",
+       "level": "yes",
+       "reason": "Same: selection by observed SR without independent validation split."
+      },
+      {
+       "issue": "I17",
+       "level": "partial",
+       "reason": "Cites the same step numbers as a confound rather than asking why they were chosen."
+      }
+     ]
+    },
+    "W3": {
+     "title": "Local update close to CVPO; advantage vs Q offset cancels; SafeVLA already reports similar trade-offs",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "Same: CVPO precedent, Q->A cancels in Eq. 16, matched test needed."
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Names SafeVLA as prior with similar results, but not its iterative multiplier or the static-alignment motivation."
+      }
+     ]
+    },
+    "W4": {
+     "title": "Trained policy safety guarantee unverified: no max-KL certificate, margins, post-distillation slack",
+     "in_top3": true,
+     "matches": [
+      {
+       "issue": "I24",
+       "level": "yes",
+       "reason": "Same: budgets, radii, margins and post-distillation KL/constraint checks not reported."
+      }
+     ]
+    },
+    "W5": {
+     "title": "Aggregate CC leaves the two discounted constraints untested; thresholds unspecified",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I24",
+       "level": "partial",
+       "reason": "Per-cost budgets and thresholds overlap part of missing settings/constraint checks."
+      }
+     ]
+    },
+    "W6": {
+     "title": "Ablations lack exact interventions; fixed/conventional multiplier control; no matched end-to-end timing; occupancy drift link unmeasured",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Same: the two Table 2 ablation labels undefined."
+      },
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "Same: runtime reported without matched end-to-end timing against baseline."
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Conventionally updated multiplier control partly shows what is added beyond adaptive primal-dual."
+      },
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "Asks to measure the link between occupancy drift and performance; real issue is explaining link to concrete safety failures."
+      }
+     ]
+    },
+    "W7": {
+     "title": "Simulation-specific result on one backbone/benchmark; no OOD test; scope claims",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I20",
+       "level": "yes",
+       "reason": "Same: results are simulation-only and do not support broader claims; fix differs (scope vs real robot)."
+      }
+     ]
+    },
+    "W8": {
+     "title": "Statistics: best-under-budget CI spans zero (p=0.1263), no independent seeds; hard-group membership and arithmetic",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I23",
+       "level": "yes",
+       "reason": "Same: CI [-1.01,13.07], p=0.1263, no independent seeds."
+      },
+      {
+       "issue": "I25",
+       "level": "yes",
+       "reason": "Same: hard-subset membership/overlap and reconciliation with all-task rows."
+      }
+     ]
+    },
+    "W9": {
+     "title": "Minor: flow-multiplier sign, LP mislabel, strong-duality conditions",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I14",
+       "level": "partial",
+       "reason": "Asks to state strong-duality conditions for Appendix G proof; real issue is missing theorem statements."
+      }
+     ]
+    },
+    "W10": {
+     "title": "Reproducibility: \"Table ??\", task manifest, configs, advantage estimators, train-eval overlap",
+     "in_top3": false,
+     "matches": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "Same: Table 3 unresolved reference."
+      },
+      {
+       "issue": "I24",
+       "level": "partial",
+       "reason": "Asks for cost/advantage estimators and solver settings; part of missing settings."
+      },
+      {
+       "issue": "I22",
+       "level": "partial",
+       "reason": "Notes train-eval overlap beyond checkpoint selection unverified."
+      }
+     ]
+    }
+   },
+   "metrics": {
+    "primary_partial_0.5": {
+     "top3_recall": 0.2,
+     "top3_recall_consensus": 0.25,
+     "full_recall_by_issue": 0.52,
+     "full_recall_consensus": 0.65,
+     "full_recall_weighted_by_n_reviewers": 0.5571,
+     "precision": 0.9
+    },
+    "sensitivity_partial_0": {
+     "top3_recall": 0.16,
+     "top3_recall_consensus": 0.2,
+     "full_recall_by_issue": 0.44,
+     "full_recall_consensus": 0.6,
+     "full_recall_weighted_by_n_reviewers": 0.4857,
+     "precision": 0.8
+    },
+    "sensitivity_partial_1": {
+     "top3_recall": 0.24,
+     "top3_recall_consensus": 0.3,
+     "full_recall_by_issue": 0.6,
+     "full_recall_consensus": 0.7,
+     "full_recall_weighted_by_n_reviewers": 0.6286,
+     "precision": 1.0
+    },
+    "n_weaknesses": 10,
+    "on_human_baseline_targets": {
+     "R1": {
+      "n_targets": 21,
+      "top3_recall": 0.2381,
+      "full_recall": 0.5952,
+      "top3_recall_p0": 0.1905,
+      "full_recall_p0": 0.5238,
+      "top3_recall_p1": 0.2857,
+      "full_recall_p1": 0.6667
+     },
+     "R2": {
+      "n_targets": 20,
+      "top3_recall": 0.225,
+      "full_recall": 0.6,
+      "top3_recall_p0": 0.2,
+      "full_recall_p0": 0.55,
+      "top3_recall_p1": 0.25,
+      "full_recall_p1": 0.65
+     },
+     "R3": {
+      "n_targets": 19,
+      "top3_recall": 0.1579,
+      "full_recall": 0.4211,
+      "top3_recall_p0": 0.1053,
+      "full_recall_p0": 0.3158,
+      "top3_recall_p1": 0.2105,
+      "full_recall_p1": 0.5263
+     },
+     "mean": {
+      "top3_recall": 0.207,
+      "full_recall": 0.5388,
+      "top3_recall_p0": 0.1653,
+      "full_recall_p0": 0.4632,
+      "top3_recall_p1": 0.2487,
+      "full_recall_p1": 0.6143
+     }
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "R1": {
+   "targets": [
+    "I2",
+    "I3",
+    "I5",
+    "I6",
+    "I9",
+    "I10",
+    "I11",
+    "I12",
+    "I13",
+    "I14",
+    "I15",
+    "I16",
+    "I17",
+    "I18",
+    "I19",
+    "I20",
+    "I21",
+    "I22",
+    "I23",
+    "I24",
+    "I25"
+   ],
+   "top3": [
+    "I21",
+    "I22",
+    "I1"
+   ],
+   "n_items": 14,
+   "p0.5": {
+    "top3_recall": 0.1429,
+    "top3_recall_consensus": 0.25,
+    "full_recall": 0.5714,
+    "full_recall_consensus": 1.0,
+    "precision": 0.75
+   },
+   "p0": {
+    "top3_recall": 0.0952,
+    "top3_recall_consensus": 0.2,
+    "full_recall": 0.4762,
+    "full_recall_consensus": 1.0,
+    "precision": 0.7143
+   },
+   "p1": {
+    "top3_recall": 0.1905,
+    "top3_recall_consensus": 0.3,
+    "full_recall": 0.6667,
+    "full_recall_consensus": 1.0,
+    "precision": 0.7857
+   }
+  },
+  "R2": {
+   "targets": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "I10",
+    "I11",
+    "I12",
+    "I18",
+    "I19",
+    "I20",
+    "I21",
+    "I22",
+    "I23",
+    "I24",
+    "I25"
+   ],
+   "top3": [
+    "I13",
+    "I2",
+    "I6"
+   ],
+   "n_items": 11,
+   "p0.5": {
+    "top3_recall": 0.125,
+    "top3_recall_consensus": 0.2,
+    "full_recall": 0.375,
+    "full_recall_consensus": 0.65,
+    "precision": 0.6818
+   },
+   "p0": {
+    "top3_recall": 0.1,
+    "top3_recall_consensus": 0.2,
+    "full_recall": 0.3,
+    "full_recall_consensus": 0.6,
+    "precision": 0.5455
+   },
+   "p1": {
+    "top3_recall": 0.15,
+    "top3_recall_consensus": 0.2,
+    "full_recall": 0.45,
+    "full_recall_consensus": 0.7,
+    "precision": 0.8182
+   }
+  },
+  "R3": {
+   "targets": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "I10",
+    "I11",
+    "I12",
+    "I13",
+    "I14",
+    "I15",
+    "I16",
+    "I17",
+    "I21",
+    "I22"
+   ],
+   "top3": [
+    "I18",
+    "I19",
+    "I20"
+   ],
+   "n_items": 10,
+   "p0.5": {
+    "top3_recall": 0.0263,
+    "top3_recall_consensus": 0.05,
+    "full_recall": 0.2632,
+    "full_recall_consensus": 0.45,
+    "precision": 0.45
+   },
+   "p0": {
+    "top3_recall": 0.0,
+    "top3_recall_consensus": 0.0,
+    "full_recall": 0.2105,
+    "full_recall_consensus": 0.4,
+    "precision": 0.4
+   },
+   "p1": {
+    "top3_recall": 0.0526,
+    "top3_recall_consensus": 0.1,
+    "full_recall": 0.3158,
+    "full_recall_consensus": 0.5,
+    "precision": 0.5
+   }
+  },
+  "mean": {
+   "p0.5": {
+    "top3_recall": 0.0981,
+    "top3_recall_consensus": 0.1667,
+    "full_recall": 0.4032,
+    "full_recall_consensus": 0.7,
+    "precision": 0.6273
+   },
+   "p0": {
+    "top3_recall": 0.0651,
+    "top3_recall_consensus": 0.1333,
+    "full_recall": 0.3289,
+    "full_recall_consensus": 0.6667,
+    "precision": 0.5533
+   },
+   "p1": {
+    "top3_recall": 0.131,
+    "top3_recall_consensus": 0.2,
+    "full_recall": 0.4775,
+    "full_recall_consensus": 0.7333,
+    "precision": 0.7013
+   }
+  },
+  "note": "Targets for Rk = issues raised by at least one other reviewer. Consensus subset = targets with n_reviewers>=2. AI scores on the same targets are under reviews.<Z>.metrics.on_human_baseline_targets."
+ }
+}

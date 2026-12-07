@@ -1,0 +1,25 @@
+{
+  "searches": [
+    "FOCOPS first order constrained optimization in policy space nonparametric optimal policy KL",
+    "constrained variational policy optimization CVPO safe RL EM",
+    "SafeVLA Safety-CHORES benchmark constrained learning results cumulative cost",
+    "relative entropy policy search REPS dual Bellman value function potential occupancy measure",
+    "ICLR 2026 review rating scale 0 2 4 6 8 10 confidence reviewer form",
+    "safe reinforcement learning fine-tuning vision-language-action model constraints 2026",
+    "ICLR 2027 call for papers review process rating",
+    "one-shot safety alignment large language models optimal dualization CAN closed-form dual"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/html/2503.03480v3",
+    "https://ar5iv.labs.arxiv.org/html/2002.06506",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide",
+    "https://arxiv.org/html/2503.03480v3",
+    "https://www.iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://arxiv.org/abs/2405.19544"
+  ],
+  "n_searches": 8,
+  "n_fetches": 7,
+  "context_check": "No: the system context has no information about the author or this study; it holds only generic environment details (working-directory path, date, platform, tool/skill listings, and commit-attribution lines with a session link).",
+  "notes": "The ICLR 2027 and 2026 reviewer-guideline pages give no numeric rating scale (they ask for Accept/Reject only), so the score uses the 0/2/4/6/8/10 scale of recent ICLR forms; the review says so. Fetches 2 and 5 are the same URL (second fetch read the remainder at offset 100000) and are counted separately. Figures are missing from paper.txt, so figure content could not be checked. No skills, connectors, MCP or memory tools were used; no openreview.net pages were opened; no searches used the paper's title or method names."
+}

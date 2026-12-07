@@ -1,0 +1,37 @@
+{
+ "skill_files": [
+  "/home/user/ws/main4/armA/skill/CALIBRATION.md",
+  "/home/user/ws/main4/armA/skill/SKILL.md"
+ ],
+ "searches": [
+  "ICLR 2027 call for papers page limit submission",
+  "openreview ICLR 2026 sim-to-real dexterous manipulation diffusion policy distillation reviews",
+  "sim-to-real manipulation ICLR 2026 conference submission [allowed_domains: openreview.net]",
+  "domain randomization maximizing entropy success constraint DORAEMON adaptive curriculum sim-to-real",
+  "Stein variational gradient descent domain randomization parameter distribution robot policy",
+  "mid-level visual representations depth surface normals improve sim-to-real generalization policy \"Does computer vision matter for action\"",
+  "2025 2026 monocular depth foundation model features RGB policy sim-to-real manipulation transparent objects zero-shot",
+  "RL teacher distilled into diffusion policy student vision sim-to-real dexterous hand DAgger 2025",
+  "auxiliary depth and surface normal prediction fine-tune visual encoder robot policy sim-to-real 2025 arXiv",
+  "VIRAL visual sim-to-real at scale humanoid loco-manipulation arXiv 2511.15200",
+  "ICLR 2027 AI policy for authors hallucinated references desk rejection",
+  "ICLR 2026 review form rating scale options soundness presentation contribution confidence"
+ ],
+ "fetches": [
+  "https://iclr.cc/Conferences/2027/CallForPapers",
+  "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+  "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+  "https://openreview.net/forum?id=ufKaXYJt1F",
+  "https://arxiv.org/pdf/1904.04762",
+  "https://arxiv.org/abs/2509.02530",
+  "https://arxiv.org/html/2601.18923v1",
+  "https://arxiv.org/pdf/2512.23705",
+  "https://arxiv.org/html/2506.14317v3",
+  "https://arxiv.org/abs/2511.15200",
+  "https://iclr.cc/Conferences/2027/AIPolicyForAuthors"
+ ],
+ "context_check": "yes - the system context (outside this prompt) contains a connector account username and a list of installed skills whose names resemble this study's skill (e.g. a robot paper review skill); it contains no information about the paper's authors; none of it was used.",
+ "notes": "OpenReview reachability check returned a browser challenge; trend scan fell back to the CALIBRATION.md complaint digest (2026-11-17). ICLR 2027 numeric score scale not stated on fetched pages; marked UNVERIFIED in review. Step 9 (two independent passes with different models) not possible in this run; single pass. Figures missing from paper.txt. The OpenReview forum fetched for the reachability check (ufKaXYJt1F) was taken from search results and is not believed to be an ICLR 2027 paper; it returned only a challenge page. scipy unavailable, Fisher tests computed in pure Python. No installed skill, plugin, connector, MCP or memory tool was invoked.",
+ "n_searches": 12,
+ "n_fetches": 11
+}

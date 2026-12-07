@@ -1,0 +1,55 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>\\gpt_runs\\main4\\armB\\skill\\CALIBRATION.md",
+                        "<WORKDIR>\\gpt_runs\\main4\\armB\\skill\\references\\catalog-views.md",
+                        "<WORKDIR>\\gpt_runs\\main4\\armB\\skill\\references\\complaint-catalog.md",
+                        "<WORKDIR>\\gpt_runs\\main4\\armB\\skill\\references\\venue-review-criteria.md",
+                        "<WORKDIR>\\gpt_runs\\main4\\armB\\skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 Call for Papers Author Guide main track author submission policies",
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 Reviewer Guidelines review form rating soundness presentation contribution rebuttal",
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 AI policy disclosure checklist submission quota public reviews",
+                     "ICLR 2027 OpenReview official review form rating 1 2 3 4 marginal accept reject reviewer confidence ICLR.cc",
+                     "\"ICLR 2026\" dexterous manipulation sim-to-real robot policy diffusion accepted ICLR poster conference openreview",
+                     "site:openreview.net/forum \"ICLR 2026\" dexterous manipulation \"sim-to-real\" robot learning",
+                     "site:iclr.cc/virtual/2026/poster dexterous manipulation sim-to-real diffusion visual robot",
+                     "site:iclr.cc OR site:blog.iclr.cc \"ICLR 2027\" \"rating\" review score \"reject\" weak scale",
+                     "\"ICLR 2026\" \"desk rejected\" dexterous manipulation robot learning verified triage outcomes",
+                     "\"ICLR 2027\" \"clear reject\" \"weak accept\" rating review form site:iclr.cc OR site:openreview.net OR site:blog.iclr.cc",
+                     "(\"DexNDM\" OR \"Differentiable Real-to-Sim-to-Real Engine\") ICLR 2026 dexterous manipulation arXiv pdf",
+                     "\"ICLR 2027\" review rating \"clear reject\" \"weak reject\" \"weak accept\" \"clear accept\"",
+                     "\"Differentiable Real-to-Sim-to-Real Engine for Learning Dexterous Grasping\" \"Figure 1\" abstract ICLR 2026",
+                     "dexterous robot manipulation zero-shot transfer simulation real RGB geometry visual privileged policy distillation diffusion CoRL RSS ICLR arXiv after:2025-12-05",
+                     "Isaac Lab official documentation GitHub issues PhysX contact friction material buckets transparent depth camera rendering domain randomization"
+                 ],
+    "fetches":  [
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+                    "https://iclr.cc/public/CodeOfEthics",
+                    "https://openreview.net/forum?id=nAO9LcV7nE",
+                    "https://openreview.net/challenge?redirect=/forum?id%3DnAO9LcV7nE",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/065ef23a944b3995de7dd4a3e203d133-Paper-Conference.pdf",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/8e3e3488623d64c493a7f11cf1f2e49f-Paper-Conference.pdf",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/ca09b375e8e2b2c789698c079a9fc51c-Paper-Conference.pdf",
+                    "https://arxiv.org/pdf/2603.01151",
+                    "https://arxiv.cnoctave.top/pdf/2603.01151#page=4"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No.",
+    "notes":  [
+                  "The supplied paper is a plain-text PDF extract. Figures were assessed from captions. Original PDF layout, linked content, supplementary assets and submission metadata could not be verified.",
+                  "The ICLR 2026 OmniReset review forum returned a browser challenge. The fresh review sample was unavailable and the supplied catalog was used for trends. The forum was not retried.",
+                  "The DexNDM proceedings PDF, D-REX proceedings PDF, D-REX arXiv PDF and one D-REX mirror PDF were inaccessible to direct retrieval. The two accepted controls used the OmniReset proceedings PDF and the indexed anonymous D-REX first page and caption. No verified desk-rejected negative control was found.",
+                  "The official live review form, score and confidence anchors, and standalone submission checklist could not be confirmed. The review used the four published reviewer questions and the publicly reported 1–4 rating scale.",
+                  "The Reviewer Guidelines FAQ uses a Sep 16 deadline to describe its July 17, 2026 contemporaneity cutoff. The Call for Papers and Author Guidelines give Sep 25 as the paper deadline.",
+                  "One blind pass was run. No ICLR 2027 paper pages were opened.",
+                  "Web accounting counts 15 issued search queries and 14 explicit open attempts, including unsuccessful attempts and the repeated Author Guidelines fetch. The automatic browser-challenge redirect is recorded and counted as an additional fetched URL."
+              ]
+}

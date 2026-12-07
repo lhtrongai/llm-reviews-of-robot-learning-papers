@@ -1,0 +1,38 @@
+{
+  "skill_files": [
+    "/home/user/ws/main16/armA/skill/CALIBRATION.md",
+    "/home/user/ws/main16/armA/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit",
+    "ICLR 2027 review rating scale reviewers 2 4 6 8 AI policy for reviewers",
+    "openreview ICLR 2026 action chunking smoothness VLA reviews",
+    "Real-Time Robot Execution with Masked Action Chunking ICLR 2026 [allowed_domains: openreview.net]",
+    "minimum phase maximum phase FIR filter same magnitude response time-reversed coefficients group delay energy concentration",
+    "effect of control delay on vision-language-action policy success rate LIBERO latency injection study",
+    "post-hoc low-pass filter on learned policy actions phase lag degrades task performance robot smoothing study",
+    "Savitzky-Golay filter smoothing robot policy action chunks imitation learning",
+    "OpenVLA-OFT LIBERO results spatial object goal long success rate table",
+    "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success arxiv LIBERO 97.1%"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://www.iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://openreview.net/pdf/19038717c38630da036dbe146de9bbf66ddd1afc.pdf",
+    "https://arxiv.org/pdf/2609.13695",
+    "https://arxiv.org/pdf/2608.29432",
+    "https://arxiv.org/abs/2607.12992",
+    "https://ccrma.stanford.edu/~jos/fp/Maximum_Phase_Filters.html",
+    "https://arxiv.org/pdf/2605.08168",
+    "https://arxiv.org/abs/2410.16632",
+    "https://arxiv.org/html/2506.05165v1",
+    "https://arxiv.org/pdf/2606.00537",
+    "https://openvla-oft.github.io"
+  ],
+  "n_searches": 10,
+  "n_fetches": 14,
+  "context_check": "no - the system context holds only generic environment/tool configuration (working directory, platform, available tools/skills, session attribution link), no information about the author, a project or this study",
+  "notes": "OpenReview reachability fetch (an ICLR 2026 camera-ready PDF, not an ICLR 2027 page) failed with client_error; trend scan fell back to the CALIBRATION.md complaint digest of 2026-11-17. ICLR 2027 numeric score scale not found on fetched pages; ICLR 2026-style scale used and marked UNVERIFIED. Step 9 (two independent passes with different models) not possible; single pass. Figures absent from paper text. Search 4 returned several openreview PDFs that may be ICLR 2027 submissions; none were opened. No installed skills, plugins, connectors, MCP or memory tools were used."
+}

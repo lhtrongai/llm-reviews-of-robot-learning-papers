@@ -1,0 +1,48 @@
+{
+  "skill_files": [
+    "skill\\CALIBRATION.md",
+    "skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc ICLR 2027 call for papers main track reviewer guide review form score rebuttal",
+    "site:iclr.cc ICLR 2027 author guide AI policy checklist page limit public reviews",
+    "site:openreview.net/forum ICLR 2026 camera viewpoint robust visuomotor manipulation multiview policy learning",
+    "site:openreview.net/forum \"ICLR 2026\" viewpoint robot manipulation camera policy multi-view visual",
+    "site:iclr.cc/Conferences/2027 ICLR \"confidence\" \"accept\" \"reject\" review recommendation rating scale review form",
+    "site:iclr.cc/Conferences/2027 ICLR submission checklist reviews public rejected OpenReview author discussion double blind",
+    "site:arxiv.org 2026 camera viewpoint robustness robot manipulation unknown camera pose multi-view representation visual imitation learning",
+    "site:iclr.cc/virtual/2026 robot manipulation viewpoint shift multi-view representation visuomotor policies",
+    "ICLR 2027 official review form rating score scale weak reject marginally below acceptance threshold 2027 reviewers",
+    "site:openreview.net/forum ICLR 2026 view-invariant action representation contrastive robot manipulation unknown camera pose Jeong",
+    "site:github.com LIBERO benchmark camera pose occlusion viewpoint changed rendering success evaluation issue LIBERO-Plus",
+    "site:github.com MetaWorld camera pose translation azimuth viewpoint robot manipulation visual observations see corner github issue stable",
+    "Jeong Chun Kim 2026 contrastive latent action viewpoint robot manipulation ICLR visual imitation proceedings",
+    "LIBERO-Plus CVPR 2026 camera viewpoint occlusion evaluation benchmark official repository Fei camera perturbation",
+    "Meta-World benchmark camera position orientation visual observations documentation GitHub Farama camera rotations occlusion"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://openreview.net/forum?id=a5rZNSuRbp",
+    "https://openreview.net/challenge?redirect=/forum?id%3Da5rZNSuRbp",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/abs/2611.32162",
+    "https://arxiv.org/abs/2611.29068",
+    "https://arxiv.org/abs/2609.32762",
+    "https://github.com/sylvestf/LIBERO-plus",
+    "https://github.com/farama-foundation/metaworld/blob/main/docs/evaluation/evaluation.md",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No",
+  "notes": [
+    "The one ICLR 2026 review-forum probe redirected to an OpenReview browser challenge. The fetch list includes the automatic redirect. The public review scan used the local 2026-11-16/17 calibration digest.",
+    "The exact OpenReview review form, a standalone paper checklist, and the numeric rebuttal comment limit remained unverified. The four-point scale came from two search-result sources. The call and author guide supplied the submission deadline because the reviewer FAQ listed a different date.",
+    "The supplied text lacks figures, original PDF layout and metadata, supplemental artifacts, and submission-form declarations. The run used a single pass and omitted author questions per the request."
+  ]
+}

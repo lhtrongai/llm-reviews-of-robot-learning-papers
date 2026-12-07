@@ -1,0 +1,37 @@
+{
+  "issues": [
+    {"id": "I1", "issue": "The method is compared only against its own backbones, with no comparison to alternative test-time selection or action-chunk execution methods (BID, MG-Select, RoboMonkey, V-GPS, TACO, CoVer-VLA, adaptive chunking, aggregation).", "group": "b", "kind": "The closest current method or benchmark is missing", "reviewers": ["R1", "R3"], "n_reviewers": 2, "severity": "major", "quote": "There is no comparison with other test-time scaling methods, and no compute-matched trade-off."},
+    {"id": "I2", "issue": "Closely related test-time selection methods (BID, MG-Select, TACO) are not even cited.", "group": "e", "kind": "Closely related prior work not cited or not positioned against", "reviewers": ["R1"], "n_reviewers": 1, "severity": "minor", "quote": "BID, MG-Select and TACO are not even cited."},
+    {"id": "I3", "issue": "There is no compute-matched comparison of success against total cost (online latency for all backbones plus offline supervision), and latency is reported for OpenVLA only.", "group": "g", "kind": "Unequal budgets across conditions", "reviewers": ["R1", "R3"], "n_reviewers": 2, "severity": "major", "quote": "It never puts success against total cost next to these alternatives."},
+    {"id": "I4", "issue": "The offline supervision pipeline (many branch rollouts per candidate, task-specific anomaly definitions, a separate evaluator per backbone) is costly and its scaling to new tasks, embodiments and backbones is not addressed.", "group": "a", "kind": "Does not scale", "reviewers": ["R1", "R2"], "n_reviewers": 2, "severity": "major", "quote": "Offline supervision cost could be substantial (NKR branch rollouts with per-candidate branching)."},
+    {"id": "I5", "issue": "Individual components are not ablated: Tchebycheff versus weighted sum, pairwise loss, probability-only training, temperature calibration, roughness term and preference search; only objective removal is tested.", "group": "b", "kind": "A component is not isolated by an ablation", "reviewers": ["R1", "R3"], "n_reviewers": 2, "severity": "major", "quote": "The paper never tests Tchebycheff against a weighted sum"},
+    {"id": "I6", "issue": "The two theoretical propositions are standard or hold by construction, so they do not justify the design.", "group": "d", "kind": "Claim true by definition, or evidence of the wrong kind", "reviewers": ["R1"], "n_reviewers": 1, "severity": "minor", "quote": "The two propositions are standard or hold by construction"},
+    {"id": "I7", "issue": "It is not explained how the evaluator and anomaly labels were obtained for the real-robot experiments, where branch rollouts are impossible.", "group": "o", "kind": "Missing parameters, protocols, code, checkpoints or per-episode results", "reviewers": ["R1", "R2"], "n_reviewers": 2, "severity": "minor", "quote": "How was the evaluator trained for the real-robot experiments without branch rollouts?"},
+    {"id": "I8", "issue": "Calibration and anomaly avoidance are central motivations, but no held-out calibration error, executed anomaly rates or roughness before and after selection are reported.", "group": "d", "kind": "A claimed consequence or downstream benefit that is never tested", "reviewers": ["R1", "R3"], "n_reviewers": 2, "severity": "major", "quote": "The empirical evidence for probability calibration and risk reduction is limited."},
+    {"id": "I9", "issue": "Cross-backbone transfer of the evaluator (Figure 7) is unexplained given that its input features are backbone-specific.", "group": "o", "kind": "Reads like an internal log; undefined terms; experiments not connected to the main question", "reviewers": ["R1"], "n_reviewers": 1, "severity": "minor", "quote": "How does cross-backbone transfer (Figure 7) work when the evaluator's input features are backbone-specific?"},
+    {"id": "I10", "issue": "The success-probability target is computed with a reference continuation policy that differs from the closed-loop reselecting policy, which may bias the target.", "group": "g", "kind": "The metric does not measure what the paper says", "reviewers": ["R2"], "n_reviewers": 1, "severity": "major", "quote": "The continuation policy π_ref used for supervision differs from the closed-loop policy"},
+    {"id": "I11", "issue": "Local anomalies are defined per task without a standardized operational definition or detailed detection and labeling protocol.", "group": "o", "kind": "Missing parameters, protocols, code, checkpoints or per-episode results", "reviewers": ["R2"], "n_reviewers": 1, "severity": "major", "quote": "The local anomaly definition is task-specific and not operationally standardized."},
+    {"id": "I12", "issue": "Results are not shown to be robust to alternative anomaly definitions.", "group": "g", "kind": "Metric thresholds, weights or exclusion rules chosen by hand without sensitivity analysis", "reviewers": ["R2"], "n_reviewers": 1, "severity": "major", "quote": "does not ... show robustness to alternative anomaly definitions"}
+  ],
+  "per_reviewer": {
+    "R1": ["I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8", "I9"],
+    "R2": ["I4", "I10", "I11", "I12", "I7"],
+    "R3": ["I1", "I3", "I5", "I8"]
+  },
+  "n_reviews": 3,
+  "ratings": {
+    "R1": {"rating": 1, "confidence": 3},
+    "R2": {"rating": 3, "confidence": 3},
+    "R3": {"rating": 2, "confidence": 2}
+  },
+  "notes": [
+    "Severity rule applied: headline items in a reviewer's critical_weaknesses count as major (all three ratings are low); sub-points inside a headline (missing citations, standard propositions, real-robot supervision) and points raised only in questions count as minor.",
+    "I1 merges R1's named test-time scaling selectors with R3's adaptive chunk execution and aggregation strategies: both object that results compare each backbone only with itself plus S2S.",
+    "I3 includes R3 because R3 asks for comparisons under matched inference budgets and supervision; R1 states it more strongly.",
+    "I8 includes R1 on the basis of the question asking for calibration error; R3 raises it as a full weakness.",
+    "R3's remark that repeated reselection changes the state distribution overlaps with R2's I10 (training target vs closed-loop policy); coded under I8 for R3 only, conservatively not merged into I10.",
+    "R3's point that positive weighted sums also give nondominated minimizers is coded under I5 (ablation of scalarization), not I6, although it partly supports R1's claim that the guarantee is standard.",
+    "R1's need for a resettable simulator could also fit a1 'unrealistic premise'; folded into I4 because R1 presents it as part of pipeline cost and scalability.",
+    "R1 gives presentation 1 but states no clarity complaint in text, so none was coded. R3 flags ethics review 'Yes' without any stated reason."
+  ]
+}

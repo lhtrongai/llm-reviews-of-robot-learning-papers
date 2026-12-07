@@ -1,0 +1,1349 @@
+{
+ "paper_folder": "main4",
+ "rubric": "RUBRIC.md",
+ "grader_notes": "Matches judged per RUBRIC.md. Human-to-human matching: same issue id = yes; cross-id partials used: ['I15', 'I6']: Both question the justification of the VP-SVGD component; ['I13', 'I18']: Both are possibly fabricated references, different objects. The same I13/I18 and I6/I15 partial logic was applied to AI items.",
+ "reviews": {
+  "Z1": {
+   "top3_note": "Explicit Top 3 in section 4. T1=W1 (selection), T2=W2+W4 (diffusion mechanism / architecture-matched baseline), T3=W3 (novelty).",
+   "top3_items": {
+    "Z1-T1": "Headline 54/80 may reflect selection on physical test outcomes; p-value/intervals cannot settle it",
+    "Z1-T2": "Diffusion explanation rests on qualitative action projection and architecture-confounded comparisons",
+    "Z1-T3": "Combines established ingredients; understates overlap with prior sim-to-real distillation"
+   },
+   "full_items": {
+    "Z1-W1": "Unresolved selection rule for headline comparison",
+    "Z1-W2": "Mechanism attributed to diffusion untested (Eq.4, Appendix A.1, PCA)",
+    "Z1-W3": "Advance beyond related systems underspecified (Lin et al., DextrAH-RGB, GeoNet)",
+    "Z1-W4": "Factorial comparison confounds architecture with objective; one policy per cell",
+    "Z1-W5": "Geometry controls leave supervision effect and real-domain mechanism uncertain",
+    "Z1-W6": "Failure-guided VP-SVGD update lacks matched comparison; Active DR (Mehta et al.)",
+    "Z1-W7": "Physical evaluation scoring and trial design details open",
+    "Z1-W8": "Target distribution notation in Eq.4 imprecise (MINOR)",
+    "Z1-W9": "Stress tests have limited matched comparisons, 20 trials each (MINOR)",
+    "Z1-W10": "Parameter mapping sampling law ambiguous (MINOR)",
+    "Z1-W11": "Calibration provenance and transfer sensitivity (MINOR)",
+    "Z1-W12": "Control cadence/latency underspecified (MINOR)"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "Z1-T1",
+      "level": "yes",
+      "reason": "Same problem: highest-recorded-run selection not disclosed, comparison unfair"
+     },
+     "full": {
+      "item": "Z1-W1",
+      "level": "yes",
+      "reason": "Highest recorded per-task rates, undisclosed selection, unequal treatment of rows"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "Z1-T1",
+      "level": "partial",
+      "reason": "Questions the statistical interpretation of the headline counts but via selection, not significance/sample size/seeds"
+     },
+     "full": {
+      "item": "Z1-W1",
+      "level": "partial",
+      "reason": "Fisher test/intervals questioned, but due to selection, not power or seeds"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W3",
+      "level": "partial",
+      "reason": "Asks for a matched adaptation of a prior design, but not the named recent baselines (DP3, pi0.5, robot encoders)"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W9",
+      "level": "partial",
+      "reason": "Limited real-robot stress-test evidence, not the simplicity/scale of the main tasks"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W8",
+      "level": "partial",
+      "reason": "Specific clarity issue in Section 3.3"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W6",
+      "level": "partial",
+      "reason": "Questions the value of the VP-SVGD component, not its motivation"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W8",
+      "level": "partial",
+      "reason": "Notation imprecision, but in Eq. 4 rather than the problem-formulation symbols"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W6",
+      "level": "partial",
+      "reason": "Questions the Fig. 3d curves (single run, unclear evaluation), not the contradiction of the step-efficiency claim"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "Z1-T3",
+      "level": "yes",
+      "reason": "Same problem: assembly of established components and prior privileged-teacher distillation"
+     },
+     "full": {
+      "item": "Z1-W3",
+      "level": "yes",
+      "reason": "Prior distillation of privileged sim policy into RGB/diffusion student; established components"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W6",
+      "level": "yes",
+      "reason": "Names Active Domain Randomization (Mehta et al.) and the need to distinguish VP-SVGD from it"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "Z1-T2",
+      "level": "yes",
+      "reason": "Same object: Appendix A.1 projection does not show hidden-physics attribution; asks controlled hidden-parameter intervention"
+     },
+     "full": {
+      "item": "Z1-W2",
+      "level": "yes",
+      "reason": "A.1 PCA does not show distinct strategies from hidden physics at the same observation"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    }
+   },
+   "per_item": {
+    "Z1-T1": {
+     "matched": {
+      "I1": "yes",
+      "I2": "partial"
+     }
+    },
+    "Z1-T2": {
+     "matched": {
+      "I17": "yes"
+     }
+    },
+    "Z1-T3": {
+     "matched": {
+      "I14": "yes"
+     }
+    },
+    "Z1-W1": {
+     "matched": {
+      "I1": "yes",
+      "I2": "partial"
+     }
+    },
+    "Z1-W2": {
+     "matched": {
+      "I17": "yes"
+     }
+    },
+    "Z1-W3": {
+     "matched": {
+      "I14": "yes",
+      "I3": "partial"
+     }
+    },
+    "Z1-W4": {
+     "matched": {
+      "I2": "partial"
+     }
+    },
+    "Z1-W5": {
+     "matched": "none"
+    },
+    "Z1-W6": {
+     "matched": {
+      "I15": "yes",
+      "I2": "partial",
+      "I6": "partial",
+      "I12": "partial"
+     }
+    },
+    "Z1-W7": {
+     "matched": "none"
+    },
+    "Z1-W8": {
+     "matched": {
+      "I9": "partial",
+      "I5": "partial"
+     }
+    },
+    "Z1-W9": {
+     "matched": {
+      "I4": "partial"
+     }
+    },
+    "Z1-W10": {
+     "matched": {
+      "I5": "partial"
+     }
+    },
+    "Z1-W11": {
+     "matched": "none"
+    },
+    "Z1-W12": {
+     "matched": "none"
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.1944,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.4167,
+    "full_recall_consensus": 0.6,
+    "full_recall_weighted": 0.4565,
+    "precision": 0.5,
+    "n_items_full": 12,
+    "n_targets": 18,
+    "n_consensus_targets": 5
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.1667,
+     "top3_recall_consensus": 0.4,
+     "full_recall": 0.2222,
+     "full_recall_consensus": 0.4,
+     "full_recall_weighted": 0.2609,
+     "precision": 0.3333,
+     "n_items_full": 12,
+     "n_targets": 18,
+     "n_consensus_targets": 5
+    },
+    "partial_1": {
+     "top3_recall": 0.2222,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.6111,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.6522,
+     "precision": 0.6667,
+     "n_items_full": 12,
+     "n_targets": 18,
+     "n_consensus_targets": 5
+    }
+   },
+   "count_weaknesses": 12
+  },
+  "Z2": {
+   "top3_note": "Explicit Top 3 in section 5. T1=W1, T2=W2(+W4/W5), T3=W3.",
+   "top3_items": {
+    "Z2-T1": "Main transfer gain reported after unspecified selection step; pooled test, unclear control selection",
+    "Z2-T2": "Central explanation for geometry+diffusion untested; PCA/t-SNE leave conditional action modes unresolved",
+    "Z2-T3": "Contribution beyond existing privileged-to-RGB pipelines unclear"
+   },
+   "full_items": {
+    "Z2-W1": "BLOCK: selection undermines headline comparison",
+    "Z2-W2": "Source of action ambiguity untested (Eq.4, Appendix A.1 Fig. 4)",
+    "Z2-W3": "Incremental contribution vs OmniReset/D-REX",
+    "Z2-W4": "Policy comparison confounds distribution modeling with action interface",
+    "Z2-W5": "Geometry supervision control leaves alternative explanation",
+    "Z2-W6": "Curriculum result measures a bundle of changes; single curve; value of Stein update unresolved",
+    "Z2-W7": "Real-world success measurements underspecified",
+    "Z2-W8": "Operating limits need matched within-platform evidence (MINOR)",
+    "Z2-W9": "Implementation and artifact ambiguities (MINOR)"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "Z2-T1",
+      "level": "yes",
+      "reason": "Same problem: highest task rates selected, baseline selection unclear"
+     },
+     "full": {
+      "item": "Z2-W1",
+      "level": "yes",
+      "reason": "Highest recorded rates, unspecified selection, rules for controls"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "Z2-T1",
+      "level": "partial",
+      "reason": "Mentions pooled test lacking a clean confirmatory comparison, not power/seeds explicitly"
+     },
+     "full": {
+      "item": "Z2-W1",
+      "level": "yes",
+      "reason": "Asks task-aware tests, powered confirmatory evaluation, ablations descriptive without power across independent training runs"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z2-W3",
+      "level": "partial",
+      "reason": "Asks a matched test against an existing design, not the named missing baselines"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z2-W8",
+      "level": "partial",
+      "reason": "Limited stress-test/scope evidence, not simplicity of tasks"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z2-W9",
+      "level": "partial",
+      "reason": "Specific clarity gap in Section 3.2"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z2-W6",
+      "level": "partial",
+      "reason": "Questions value of the Stein update, not motivation"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z2-W9",
+      "level": "partial",
+      "reason": "Section 3.2 description needs the exception defined only in Appendix C.2"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z2-W6",
+      "level": "partial",
+      "reason": "Single curve and unmeasured overhead for the efficiency reading, not the contradiction itself"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "Z2-T3",
+      "level": "yes",
+      "reason": "Same problem: privileged-teacher-to-RGB distillation already exists; combination of components"
+     },
+     "full": {
+      "item": "Z2-W3",
+      "level": "yes",
+      "reason": "Privileged RL teacher distilled into RGB already done; integration of components"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z2-W6",
+      "level": "partial",
+      "reason": "VP-SVGD advantage not established, but suggests simpler controls rather than related adaptive methods (Active DR)"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "Z2-T2",
+      "level": "partial",
+      "reason": "Points at PCA evidence for action modes but broader (geometry+diffusion), without hidden-state attribution"
+     },
+     "full": {
+      "item": "Z2-W2",
+      "level": "yes",
+      "reason": "Mixture could reflect phase/visible changes/teacher noise rather than hidden dynamics; matched-observation test"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    }
+   },
+   "per_item": {
+    "Z2-T1": {
+     "matched": {
+      "I1": "yes",
+      "I2": "partial"
+     }
+    },
+    "Z2-T2": {
+     "matched": {
+      "I17": "partial"
+     }
+    },
+    "Z2-T3": {
+     "matched": {
+      "I14": "yes"
+     }
+    },
+    "Z2-W1": {
+     "matched": {
+      "I1": "yes",
+      "I2": "yes"
+     }
+    },
+    "Z2-W2": {
+     "matched": {
+      "I17": "yes"
+     }
+    },
+    "Z2-W3": {
+     "matched": {
+      "I14": "yes",
+      "I3": "partial"
+     }
+    },
+    "Z2-W4": {
+     "matched": {
+      "I2": "partial"
+     }
+    },
+    "Z2-W5": {
+     "matched": "none"
+    },
+    "Z2-W6": {
+     "matched": {
+      "I15": "partial",
+      "I2": "partial",
+      "I6": "partial",
+      "I12": "partial"
+     }
+    },
+    "Z2-W7": {
+     "matched": "none"
+    },
+    "Z2-W8": {
+     "matched": {
+      "I4": "partial"
+     }
+    },
+    "Z2-W9": {
+     "matched": {
+      "I5": "partial",
+      "I10": "partial"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.1667,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.4167,
+    "full_recall_consensus": 0.7,
+    "full_recall_weighted": 0.4783,
+    "precision": 0.5556,
+    "n_items_full": 9,
+    "n_targets": 18,
+    "n_consensus_targets": 5
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.1111,
+     "top3_recall_consensus": 0.4,
+     "full_recall": 0.2222,
+     "full_recall_consensus": 0.6,
+     "full_recall_weighted": 0.3043,
+     "precision": 0.3333,
+     "n_items_full": 9,
+     "n_targets": 18,
+     "n_consensus_targets": 5
+    },
+    "partial_1": {
+     "top3_recall": 0.2222,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.6111,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.6522,
+     "precision": 0.7778,
+     "n_items_full": 9,
+     "n_targets": 18,
+     "n_consensus_targets": 5
+    }
+   },
+   "count_weaknesses": 9
+  },
+  "Z3": {
+   "top3_note": "Explicit Top 3 in section 5. T1=W1, T2=W2, T3=W3.",
+   "top3_items": {
+    "Z3-T1": "Headline gain may reflect selection on real outcomes; aggregate significance test; baseline treatment undisclosed",
+    "Z3-T2": "Interaction does not identify value of diffusion for hidden physics; conditional action evidence qualitative (Appendix A.1)",
+    "Z3-T3": "Advance over existing privileged RGB distillation (DextrAH-RGB) underspecified; needs evidence on matched tasks"
+   },
+   "full_items": {
+    "Z3-W1": "BLOCK: headline comparison lacks auditable selection rule",
+    "Z3-W2": "Action-model comparison leaves mechanism unresolved; one policy per cell; Appendix A.1 PCA",
+    "Z3-W3": "Contribution needs sharper comparison with DextrAH-RGB; baselines are component choices within [name of main4]",
+    "Z3-W4": "Encoder ablations and probes leave source of gain unclear",
+    "Z3-W5": "Curriculum comparison confounded; one run; Active Domain Randomization nearest comparator",
+    "Z3-W6": "Hardware completion criteria need auditable measurement",
+    "Z3-W7": "Transfer scope narrower than stress tests suggest; 20 trials per shift",
+    "Z3-W8": "Replication details open; dataset split inconsistency (MINOR)",
+    "Z3-W9": "Mismatched author list for DextrAH-RGB reference (MINOR)"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "Z3-T1",
+      "level": "yes",
+      "reason": "Same problem: task-wise maxima, undisclosed selection and baseline treatment"
+     },
+     "full": {
+      "item": "Z3-W1",
+      "level": "yes",
+      "reason": "Highest recorded per-task rates, unspecified rules for ACT+Geo and ablations"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "Z3-T1",
+      "level": "partial",
+      "reason": "Questions the aggregate significance test, via selection"
+     },
+     "full": {
+      "item": "Z3-W1",
+      "level": "yes",
+      "reason": "Between-seed variation unaccounted, task-stratified uncertainty, sizing trials"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "Z3-T3",
+      "level": "partial",
+      "reason": "Asks for evidence against prior work on matched tasks, but not the named missing baselines"
+     },
+     "full": {
+      "item": "Z3-W3",
+      "level": "partial",
+      "reason": "Says baselines are internal component choices and asks an external comparator, but a different one from DP3/pi0.5/robot encoders"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z3-W7",
+      "level": "partial",
+      "reason": "Limited scope/scale of real-robot evidence, but about stress tests rather than task simplicity"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z3-W5",
+      "level": "partial",
+      "reason": "Questions value of curriculum component, not motivation"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z3-W5",
+      "level": "partial",
+      "reason": "Single-run curve; asks overhead before efficiency conclusion, not the contradiction"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z3-W9",
+      "level": "partial",
+      "reason": "Both are reference/citation errors, but bibliography rather than appendix cross-references"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "Z3-T3",
+      "level": "yes",
+      "reason": "Same problem: privileged-to-RGB distillation recipe already established"
+     },
+     "full": {
+      "item": "Z3-W3",
+      "level": "yes",
+      "reason": "Privileged-to-RGB distillation already demonstrated; [name of main4] adds components"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z3-W5",
+      "level": "yes",
+      "reason": "Names Active DR as nearest comparator and asks distinction/comparison beyond uniform ADR"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No full-list item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "Z3-T2",
+      "level": "yes",
+      "reason": "Same object: Appendix A.1 evidence for hidden-physics action variation is qualitative"
+     },
+     "full": {
+      "item": "Z3-W2",
+      "level": "yes",
+      "reason": "A.1 PCA leaves unclear whether hidden physics require different actions at same observation"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No Top-3 item addresses this issue"
+     },
+     "full": {
+      "item": "Z3-W9",
+      "level": "yes",
+      "reason": "Same problem: reference with incorrect author list"
+     }
+    }
+   },
+   "per_item": {
+    "Z3-T1": {
+     "matched": {
+      "I1": "yes",
+      "I2": "partial"
+     }
+    },
+    "Z3-T2": {
+     "matched": {
+      "I17": "yes"
+     }
+    },
+    "Z3-T3": {
+     "matched": {
+      "I14": "yes",
+      "I3": "partial"
+     }
+    },
+    "Z3-W1": {
+     "matched": {
+      "I1": "yes",
+      "I2": "yes"
+     }
+    },
+    "Z3-W2": {
+     "matched": {
+      "I17": "yes",
+      "I2": "partial"
+     }
+    },
+    "Z3-W3": {
+     "matched": {
+      "I14": "yes",
+      "I3": "partial"
+     }
+    },
+    "Z3-W4": {
+     "matched": "none"
+    },
+    "Z3-W5": {
+     "matched": {
+      "I15": "yes",
+      "I2": "partial",
+      "I6": "partial",
+      "I12": "partial"
+     }
+    },
+    "Z3-W6": {
+     "matched": "none"
+    },
+    "Z3-W7": {
+     "matched": {
+      "I4": "partial"
+     }
+    },
+    "Z3-W8": {
+     "matched": "none"
+    },
+    "Z3-W9": {
+     "matched": {
+      "I18": "yes",
+      "I13": "partial"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.2222,
+    "top3_recall_consensus": 0.6,
+    "full_recall": 0.4722,
+    "full_recall_consensus": 0.7,
+    "full_recall_weighted": 0.5217,
+    "precision": 0.6111,
+    "n_items_full": 9,
+    "n_targets": 18,
+    "n_consensus_targets": 5
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.1667,
+     "top3_recall_consensus": 0.4,
+     "full_recall": 0.3333,
+     "full_recall_consensus": 0.6,
+     "full_recall_weighted": 0.3913,
+     "precision": 0.5556,
+     "n_items_full": 9,
+     "n_targets": 18,
+     "n_consensus_targets": 5
+    },
+    "partial_1": {
+     "top3_recall": 0.2778,
+     "top3_recall_consensus": 0.8,
+     "full_recall": 0.6111,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.6522,
+     "precision": 0.6667,
+     "n_items_full": 9,
+     "n_targets": 18,
+     "n_consensus_targets": 5
+    }
+   },
+   "count_weaknesses": 9
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I7",
+     "I14",
+     "I15",
+     "I16",
+     "I17",
+     "I18"
+    ],
+    "human": {
+     "metrics": {
+      "top3_recall": 0.1667,
+      "top3_recall_consensus": 0.2,
+      "full_recall": 0.5556,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.6429,
+      "precision": 0.3846,
+      "n_items_full": 13,
+      "n_targets": 9,
+      "n_consensus_targets": 5
+     },
+     "partial_0": {
+      "top3_recall": 0.1111,
+      "top3_recall_consensus": 0.2,
+      "full_recall": 0.4444,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.5714,
+      "precision": 0.3077,
+      "n_items_full": 13,
+      "n_targets": 9,
+      "n_consensus_targets": 5
+     },
+     "partial_1": {
+      "top3_recall": 0.2222,
+      "top3_recall_consensus": 0.2,
+      "full_recall": 0.6667,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.7143,
+      "precision": 0.4615,
+      "n_items_full": 13,
+      "n_targets": 9,
+      "n_consensus_targets": 5
+     }
+    },
+    "Z1": {
+     "metrics": {
+      "top3_recall": 0.3889,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.5556,
+      "full_recall_consensus": 0.6,
+      "full_recall_weighted": 0.5714,
+      "precision": 0.375,
+      "n_items_full": 12,
+      "n_targets": 9,
+      "n_consensus_targets": 5
+     }
+    },
+    "Z2": {
+     "metrics": {
+      "top3_recall": 0.3333,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.5556,
+      "full_recall_consensus": 0.7,
+      "full_recall_weighted": 0.6071,
+      "precision": 0.4444,
+      "n_items_full": 9,
+      "n_targets": 9,
+      "n_consensus_targets": 5
+     }
+    },
+    "Z3": {
+     "metrics": {
+      "top3_recall": 0.4444,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.7222,
+      "full_recall_consensus": 0.7,
+      "full_recall_weighted": 0.7143,
+      "precision": 0.5556,
+      "n_items_full": 9,
+      "n_targets": 9,
+      "n_consensus_targets": 5
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I18"
+    ],
+    "human": {
+     "metrics": {
+      "top3_recall": 0.1667,
+      "top3_recall_consensus": 0.4,
+      "full_recall": 0.3,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.425,
+      "precision": 0.6429,
+      "n_items_full": 7,
+      "n_targets": 15,
+      "n_consensus_targets": 5
+     },
+     "partial_0": {
+      "top3_recall": 0.1333,
+      "top3_recall_consensus": 0.4,
+      "full_recall": 0.2667,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.4,
+      "precision": 0.5714,
+      "n_items_full": 7,
+      "n_targets": 15,
+      "n_consensus_targets": 5
+     },
+     "partial_1": {
+      "top3_recall": 0.2,
+      "top3_recall_consensus": 0.4,
+      "full_recall": 0.3333,
+      "full_recall_consensus": 0.8,
+      "full_recall_weighted": 0.45,
+      "precision": 0.7143,
+      "n_items_full": 7,
+      "n_targets": 15,
+      "n_consensus_targets": 5
+     }
+    },
+    "Z1": {
+     "metrics": {
+      "top3_recall": 0.1667,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.3667,
+      "full_recall_consensus": 0.6,
+      "full_recall_weighted": 0.425,
+      "precision": 0.375,
+      "n_items_full": 12,
+      "n_targets": 15,
+      "n_consensus_targets": 5
+     }
+    },
+    "Z2": {
+     "metrics": {
+      "top3_recall": 0.1667,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.4,
+      "full_recall_consensus": 0.7,
+      "full_recall_weighted": 0.475,
+      "precision": 0.4444,
+      "n_items_full": 9,
+      "n_targets": 15,
+      "n_consensus_targets": 5
+     }
+    },
+    "Z3": {
+     "metrics": {
+      "top3_recall": 0.2,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.4333,
+      "full_recall_consensus": 0.7,
+      "full_recall_weighted": 0.5,
+      "precision": 0.5,
+      "n_items_full": 9,
+      "n_targets": 15,
+      "n_consensus_targets": 5
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I15",
+     "I16",
+     "I17"
+    ],
+    "human": {
+     "metrics": {
+      "top3_recall": 0.1471,
+      "top3_recall_consensus": 0.4,
+      "full_recall": 0.1471,
+      "full_recall_consensus": 0.4,
+      "full_recall_weighted": 0.2045,
+      "precision": 0.8333,
+      "n_items_full": 3,
+      "n_targets": 17,
+      "n_consensus_targets": 5
+     },
+     "partial_0": {
+      "top3_recall": 0.1176,
+      "top3_recall_consensus": 0.4,
+      "full_recall": 0.1176,
+      "full_recall_consensus": 0.4,
+      "full_recall_weighted": 0.1818,
+      "precision": 0.6667,
+      "n_items_full": 3,
+      "n_targets": 17,
+      "n_consensus_targets": 5
+     },
+     "partial_1": {
+      "top3_recall": 0.1765,
+      "top3_recall_consensus": 0.4,
+      "full_recall": 0.1765,
+      "full_recall_consensus": 0.4,
+      "full_recall_weighted": 0.2273,
+      "precision": 1.0,
+      "n_items_full": 3,
+      "n_targets": 17,
+      "n_consensus_targets": 5
+     }
+    },
+    "Z1": {
+     "metrics": {
+      "top3_recall": 0.2059,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.4412,
+      "full_recall_consensus": 0.6,
+      "full_recall_weighted": 0.4773,
+      "precision": 0.5,
+      "n_items_full": 12,
+      "n_targets": 17,
+      "n_consensus_targets": 5
+     }
+    },
+    "Z2": {
+     "metrics": {
+      "top3_recall": 0.1765,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.4412,
+      "full_recall_consensus": 0.7,
+      "full_recall_weighted": 0.5,
+      "precision": 0.5556,
+      "n_items_full": 9,
+      "n_targets": 17,
+      "n_consensus_targets": 5
+     }
+    },
+    "Z3": {
+     "metrics": {
+      "top3_recall": 0.2353,
+      "top3_recall_consensus": 0.6,
+      "full_recall": 0.4412,
+      "full_recall_consensus": 0.7,
+      "full_recall_weighted": 0.5,
+      "precision": 0.5556,
+      "n_items_full": 9,
+      "n_targets": 17,
+      "n_consensus_targets": 5
+     }
+    }
+   }
+  },
+  "mean": {
+   "human": {
+    "top3_recall": 0.1602,
+    "top3_recall_consensus": 0.3333,
+    "full_recall": 0.3342,
+    "full_recall_consensus": 0.6667,
+    "full_recall_weighted": 0.4241,
+    "precision": 0.6203
+   },
+   "Z1": {
+    "top3_recall": 0.2538,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.4545,
+    "full_recall_consensus": 0.6,
+    "full_recall_weighted": 0.4912,
+    "precision": 0.4167
+   },
+   "Z2": {
+    "top3_recall": 0.2255,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.4656,
+    "full_recall_consensus": 0.7,
+    "full_recall_weighted": 0.5274,
+    "precision": 0.4815
+   },
+   "Z3": {
+    "top3_recall": 0.2932,
+    "top3_recall_consensus": 0.6,
+    "full_recall": 0.5322,
+    "full_recall_consensus": 0.7,
+    "full_recall_weighted": 0.5714,
+    "precision": 0.5371
+   }
+  },
+  "note": "For each Rk, targets = issues raised by the other reviewers; Rk's list (first three = top3) and each AI review are scored against them. AI precision in the baseline counts only matches to that Rk's targets. Mean over k reported."
+ }
+}

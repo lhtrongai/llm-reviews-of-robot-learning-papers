@@ -1,0 +1,725 @@
+{
+ "paper": "main15",
+ "grader_notes": [
+  "Full list = numbered weaknesses (section 3/4) plus the Top-3 restatements; precision computed over numbered weaknesses only (Top-3 items restate them).",
+  "Partial = 0.5 in main metrics; sensitivity with partial=0 and partial=1.",
+  "Weighted recall uses n_reviewers from issues.json (by issue, weight n_reviewers).",
+  "Questions sections were not counted as weaknesses."
+ ],
+ "reviews": {
+  "Z1": {
+   "top3_note": "Explicit Top 3 (section 4)",
+   "top3_items": {
+    "T1": "rho=1 presented as predictor of loss of benefit; contamination study never measures attraction-only on contaminated checkpoints",
+    "T2": "Default sampler is existing two-score extrapolation; need sharper novelty claim",
+    "T3": "Reproducibility across training runs and robustness of same-backbone advantage unclear"
+   },
+   "full_items": {
+    "W1": "MAJOR: validity threshold (rho=1) stronger than evidence; Prop 2 sufficient only; contaminated 62.8 vs clean attraction-only 63.3; validate pretraining prediction prospectively",
+    "W2": "MAJOR: scope/novelty of guidance result overstated (DIPOLE, DNG, ContraDiff)",
+    "W3": "MAJOR: training variability and model selection; repeat over independent seeds and trajectory draws",
+    "W4": "MAJOR: action-level correction unverified; contrast energy and rollout coverage show association only",
+    "W5": "MAJOR: coverage audit validity (late pose divergence vs decisive contact); screening and per-operator denominators",
+    "W6": "MAJOR: latent diagnostics underspecified",
+    "W7": "MINOR: comparison settings (single-gain sweeps, DPO objective, budget ablation, original Cosmos Policy planner)",
+    "W8": "MINOR: future-target ablation confounds routing and updates",
+    "W9": "MINOR: label-granularity and long-horizon claims need narrower wording",
+    "W10": "MINOR: label-information analysis hard to interpret",
+    "W11": "MINOR: timing is upper-bound measurement"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "Asks for comparison to the full Cosmos Policy planner and sweeps, not complete training implementations of outcome-guidance methods"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "Same audit and touches the procedure screen (127/152) but critiques metric validity, not manual effort/applicability"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Predictive value of the threshold, but not the pre-training audit prediction"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Asks to validate any pretraining prediction prospectively since Prop 2 depends on scaffold-residual coupling (post-training)"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Same: robustness across training runs"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same gap: no variation over training seeds and sampled demonstrations"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same problem: contrast energy/rollouts do not show how guidance changes actions"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Challenges rho=1 as predictor of lost benefit"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Says Prop 2 is only a sufficient local bound with no success-rate prediction past it"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Exactly the missing attraction-only run on contaminated checkpoints"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same confound: contaminated CALM compared with clean checkpoint attraction-only; asks both rules on every checkpoint"
+     }
+    }
+   },
+   "per_item": {
+    "W1": {
+     "I6": "yes",
+     "I7": "yes",
+     "I3": "yes"
+    },
+    "W2": "none",
+    "W3": {
+     "I4": "yes"
+    },
+    "W4": {
+     "I5": "yes"
+    },
+    "W5": {
+     "I2": "partial"
+    },
+    "W6": "none",
+    "W7": {
+     "I1": "partial"
+    },
+    "W8": "none",
+    "W9": "none",
+    "W10": "none",
+    "W11": "none",
+    "T1": {
+     "I7": "yes",
+     "I6": "yes",
+     "I3": "partial"
+    },
+    "T2": "none",
+    "T3": {
+     "I4": "yes"
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.8571,
+     "full_recall_consensus": 0.8333,
+     "top3_recall_weighted": 0.5,
+     "full_recall_weighted": 0.85,
+     "precision": 0.3636,
+     "n_weaknesses": 11
+    },
+    "sens_partial0": {
+     "top3_recall": 0.4286,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.7143,
+     "full_recall_consensus": 0.6667,
+     "top3_recall_weighted": 0.4,
+     "full_recall_weighted": 0.7,
+     "precision": 0.2727,
+     "n_weaknesses": 11
+    },
+    "sens_partial1": {
+     "top3_recall": 0.5714,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "top3_recall_weighted": 0.6,
+     "full_recall_weighted": 1.0,
+     "precision": 0.4545,
+     "n_weaknesses": 11
+    }
+   }
+  },
+  "Z2": {
+   "top3_note": "Explicit Top 3 (section 5)",
+   "top3_items": {
+    "T1": "Benefit of repulsion at 50% replacement unresolved; attraction-only reference from different checkpoint; Prop 2 sufficient",
+    "T2": "Pre-training audit has limited validation as a detector of correctable failures",
+    "T3": "Guidance overlaps with two-branch/binary-outcome methods; matched split-head comparison"
+   },
+   "full_items": {
+    "W1": "MAJOR: boundary experiment uses clean checkpoint attraction-only 63.3 vs contaminated 62.8; bound sufficient only; ratio>1 leaves cutoff unresolved",
+    "W2": "MAJOR: coverage audit validity; tosses pass; procedure-complete conditioning; test whether pre-training audit predicts guidance benefit on held-out pool",
+    "W3": "MAJOR: novelty vs AFIL/TraceFlow; DIPOLE-style reproduction changes objective; split-head comparison",
+    "W4": "MAJOR: alignment and 82% contrast energy show association, not that guiding those coordinates causes gain",
+    "W5": "MAJOR: claims beyond evidence: one arm/backbone, single-stage long-horizon failures, audit denominators; scope to screened pools",
+    "W6": "MAJOR: baseline execution details, budgets, per-backbone rows",
+    "W7": "MINOR: statistics: no training-seed or demonstration-resampling variation; secondary comparisons",
+    "W8": "MINOR: clarity/reproducibility package, LIBERO checker"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Asks for a matched comparison isolating the training design, but framed as novelty, not complete training implementations"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Asks for matched comparison to separate parameter sharing, related to separating training contributions, but framed as novelty and acknowledges full DIPOLE reproduction"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Notes procedure-completion screen and all-attempt rates, not manual effort/applicability"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Questions what passing the pre-training audit means for correctability, but argues via coverage validity rather than predicting CALM benefit"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Fix explicitly asks to test whether the pre-training audit predicts a guidance benefit on a held-out pool"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Same: no training-seed or demonstration-resampling variation"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same: contrast-energy diagnostics do not show how guidance changes actions"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Prop 2 only a sufficient local condition"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "States exact-field bound is only a sufficient condition; cutoff for benefit unresolved"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same confound"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same confound; asks to toggle repulsion on each contaminated checkpoint"
+     }
+    }
+   },
+   "per_item": {
+    "W1": {
+     "I7": "yes",
+     "I6": "yes"
+    },
+    "W2": {
+     "I3": "yes",
+     "I2": "partial"
+    },
+    "W3": {
+     "I1": "partial"
+    },
+    "W4": {
+     "I5": "yes"
+    },
+    "W5": {
+     "I2": "partial"
+    },
+    "W6": "none",
+    "W7": {
+     "I4": "yes"
+    },
+    "W8": "none",
+    "T1": {
+     "I7": "yes",
+     "I6": "yes"
+    },
+    "T2": {
+     "I3": "partial"
+    },
+    "T3": {
+     "I1": "partial"
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.4286,
+     "top3_recall_consensus": 0.1667,
+     "full_recall": 0.8571,
+     "full_recall_consensus": 0.8333,
+     "top3_recall_weighted": 0.35,
+     "full_recall_weighted": 0.85,
+     "precision": 0.625,
+     "n_weaknesses": 8
+    },
+    "sens_partial0": {
+     "top3_recall": 0.2857,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.7143,
+     "full_recall_consensus": 0.6667,
+     "top3_recall_weighted": 0.2,
+     "full_recall_weighted": 0.7,
+     "precision": 0.5,
+     "n_weaknesses": 8
+    },
+    "sens_partial1": {
+     "top3_recall": 0.5714,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "top3_recall_weighted": 0.5,
+     "full_recall_weighted": 1.0,
+     "precision": 0.75,
+     "n_weaknesses": 8
+    }
+   }
+  },
+  "Z3": {
+   "top3_note": "Explicit Top 3 (section 5)",
+   "top3_items": {
+    "T1": "Scaffold ratio has yet to predict when repulsion helps; Eq.4 under assumptions; attraction from different checkpoint",
+    "T2": "Audit detects similarity to success path more than locating failure cause; procedure screen removes early drops",
+    "T3": "Algorithmic difference from adaptive failure-guided denoising small without matched comparison"
+   },
+   "full_items": {
+    "W1": "MAJOR: threshold \"as validity condition predicts\" overreaches sufficient bound; 62.8 vs clean 63.3 attraction-only; null branch changes with contamination",
+    "W2": "MAJOR: audit measurement validity; procedure rules; tosses pass; blind annotation of first errors",
+    "W3": "MAJOR: novelty vs Failing Forward; Table 15 compares coefficients on CALM checkpoints; compare a trained shared-backbone adaptive-guidance variant",
+    "W4": "MAJOR: claims beyond evidence; one backbone/robot; test prospective pool ranking on held-out operator/source/policy",
+    "W5": "MAJOR: statistics: no between-training-seed variance; repeat with independent training draws",
+    "W6": "MAJOR: baselines: prefix-only control, routing confound, timing budgets",
+    "W7": "MINOR: population assumption of one-direction identity; learned-field collinearity",
+    "W8": "MINOR: reproducibility of corpus, boundary distance, splits"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Missing matched comparison to closest failure-guided method, framed as novelty rather than full training implementations"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Same: related methods only applied as guidance coefficients on CALM checkpoints; asks for a trained variant with same data"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Touches the procedure screen of the audit, but critiques validity not effort/applicability"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Discusses procedure rules and 127/152 count, but critiques localization validity not effort/applicability"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Predictive value of the threshold, not of the pre-training audit"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Asks to test prospective pool ranking, i.e. whether the audit predicts benefit before training"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Same: no seed variance; repeat with independent training draws"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Notes angle/ratio do not measure effect of sampled action on contact success, but not about contrast energy/trajectories over execution"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same overreach of sufficient bound"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same: bound is sufficient only; present threshold as alignment guarantee, not performance boundary"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same confound"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same confound; notes null branch changes with contamination; test both rules on each mixture"
+     }
+    }
+   },
+   "per_item": {
+    "W1": {
+     "I6": "yes",
+     "I7": "yes",
+     "I5": "partial"
+    },
+    "W2": {
+     "I2": "partial"
+    },
+    "W3": {
+     "I1": "yes"
+    },
+    "W4": {
+     "I3": "yes",
+     "I2": "partial"
+    },
+    "W5": {
+     "I4": "yes"
+    },
+    "W6": "none",
+    "W7": "none",
+    "W8": "none",
+    "T1": {
+     "I6": "yes",
+     "I7": "yes",
+     "I3": "partial"
+    },
+    "T2": {
+     "I2": "partial"
+    },
+    "T3": {
+     "I1": "partial"
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.8571,
+     "full_recall_consensus": 0.8333,
+     "top3_recall_weighted": 0.45,
+     "full_recall_weighted": 0.85,
+     "precision": 0.5625,
+     "n_weaknesses": 8
+    },
+    "sens_partial0": {
+     "top3_recall": 0.2857,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.7143,
+     "full_recall_consensus": 0.6667,
+     "top3_recall_weighted": 0.2,
+     "full_recall_weighted": 0.7,
+     "precision": 0.5,
+     "n_weaknesses": 8
+    },
+    "sens_partial1": {
+     "top3_recall": 0.7143,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "top3_recall_weighted": 0.7,
+     "full_recall_weighted": 1.0,
+     "precision": 0.625,
+     "n_weaknesses": 8
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "note": "Rk own issue list matched to other reviewers' issues by identity (yes); no cross-issue partials applied since related pairs (I2/I3, I6/I7) are raised by the same reviewers.",
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7"
+    ],
+    "top3": [
+     "I1",
+     "I2",
+     "I3"
+    ],
+    "full": [
+     "I1",
+     "I2",
+     "I3"
+    ],
+    "top3_recall": 0.3333,
+    "full_recall": 0.3333,
+    "top3_recall_consensus": 0.6667,
+    "full_recall_consensus": 0.6667,
+    "precision": 0.6667,
+    "n_weaknesses": 3,
+    "ai_on_same_targets": {
+     "Z1": {
+      "top3_recall": 0.5833,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.9167,
+      "full_recall_consensus": 0.8333,
+      "top3_recall_weighted": 0.5556,
+      "full_recall_weighted": 0.8889,
+      "precision": 0.3182,
+      "n_weaknesses": 11
+     },
+     "Z2": {
+      "top3_recall": 0.4167,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.9167,
+      "full_recall_consensus": 0.8333,
+      "top3_recall_weighted": 0.3333,
+      "full_recall_weighted": 0.8889,
+      "precision": 0.5625,
+      "n_weaknesses": 8
+     },
+     "Z3": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.8333,
+      "full_recall_consensus": 0.8333,
+      "top3_recall_weighted": 0.4444,
+      "full_recall_weighted": 0.8333,
+      "precision": 0.4375,
+      "n_weaknesses": 8
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I6",
+     "I7"
+    ],
+    "top3": [
+     "I2",
+     "I3",
+     "I4"
+    ],
+    "full": [
+     "I2",
+     "I3",
+     "I4",
+     "I5"
+    ],
+    "top3_recall": 0.5,
+    "full_recall": 0.5,
+    "top3_recall_consensus": 1.0,
+    "full_recall_consensus": 1.0,
+    "precision": 0.75,
+    "n_weaknesses": 4,
+    "ai_on_same_targets": {
+     "Z1": {
+      "top3_recall": 0.5833,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.8333,
+      "full_recall_consensus": 0.8333,
+      "top3_recall_weighted": 0.5556,
+      "full_recall_weighted": 0.8333,
+      "precision": 0.2727,
+      "n_weaknesses": 11
+     },
+     "Z2": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.8333,
+      "full_recall_consensus": 0.8333,
+      "top3_recall_weighted": 0.3889,
+      "full_recall_weighted": 0.8333,
+      "precision": 0.5,
+      "n_weaknesses": 8
+     },
+     "Z3": {
+      "top3_recall": 0.5833,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.9167,
+      "full_recall_consensus": 0.8333,
+      "top3_recall_weighted": 0.5,
+      "full_recall_weighted": 0.8889,
+      "precision": 0.5625,
+      "n_weaknesses": 8
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5"
+    ],
+    "top3": [
+     "I6",
+     "I7",
+     "I4"
+    ],
+    "full": [
+     "I6",
+     "I7",
+     "I4"
+    ],
+    "top3_recall": 0.2,
+    "full_recall": 0.2,
+    "top3_recall_consensus": 0.3333,
+    "full_recall_consensus": 0.3333,
+    "precision": 0.3333,
+    "n_weaknesses": 3,
+    "ai_on_same_targets": {
+     "Z1": {
+      "top3_recall": 0.3,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.8,
+      "full_recall_consensus": 0.8333,
+      "top3_recall_weighted": 0.375,
+      "full_recall_weighted": 0.8125,
+      "precision": 0.3636,
+      "n_weaknesses": 11
+     },
+     "Z2": {
+      "top3_recall": 0.2,
+      "top3_recall_consensus": 0.1667,
+      "full_recall": 0.8,
+      "full_recall_consensus": 0.8333,
+      "top3_recall_weighted": 0.1875,
+      "full_recall_weighted": 0.8125,
+      "precision": 0.5,
+      "n_weaknesses": 8
+     },
+     "Z3": {
+      "top3_recall": 0.3,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.8,
+      "full_recall_consensus": 0.8333,
+      "top3_recall_weighted": 0.3125,
+      "full_recall_weighted": 0.8125,
+      "precision": 0.5,
+      "n_weaknesses": 8
+     }
+    }
+   }
+  },
+  "mean_over_k": {
+   "human": {
+    "top3_recall": 0.3444,
+    "full_recall": 0.3444,
+    "precision": 0.5833
+   },
+   "Z1": {
+    "top3_recall": 0.4889,
+    "full_recall": 0.85,
+    "precision": 0.3182
+   },
+   "Z2": {
+    "top3_recall": 0.3722,
+    "full_recall": 0.85,
+    "precision": 0.5208
+   },
+   "Z3": {
+    "top3_recall": 0.4611,
+    "full_recall": 0.85,
+    "precision": 0.5
+   }
+  }
+ }
+}

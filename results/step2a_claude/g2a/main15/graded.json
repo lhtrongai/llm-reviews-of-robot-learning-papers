@@ -1,0 +1,1142 @@
+{
+ "paper": "main15",
+ "grader_note": "Top3 taken from each review's explicit 'Top 3 complaints' section (T1-T3); full list = all ranked weaknesses (W/numbered items). Precision computed over full-list items with item score = best match level. Consensus = n_reviewers>=2 (I2,I3,I4).",
+ "issues": [
+  "I1",
+  "I2",
+  "I3",
+  "I4",
+  "I5",
+  "I6",
+  "I7"
+ ],
+ "consensus_issues": [
+  "I2",
+  "I3",
+  "I4"
+ ],
+ "reviews": {
+  "X1": {
+   "top3_items": {
+    "T1": "Limited methodological novelty (W1)",
+    "T2": "Theory-to-practice link rests on constructed data and author-built reference; last-mile partly product of envelope and procedure screen (W2+W4)",
+    "T3": "Generalization from one backbone, one robot, teleoperated failures (W3)"
+   },
+   "n_weaknesses": 10,
+   "best_match_per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "Says closest methods are only emulated/not run, but its fix is sampling AFIL's rule on the checkpoint, not complete training implementations separating training from inference"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Criticises the procedure screen and envelope design of the audit (bias), not its manual effort or applicability"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Same problem: per-task tolerances, fixed procedure, hand-written event rules; step 1 does not transfer to non-fixed-procedure tasks"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Says the condition is confirmed only on scripted replays the audit is built to flag, touching whether the audit predicts benefit, but not pre-training prediction"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "W2(a): audit shown to detect its designed perturbation, 'not that it predicts which natural failure pools help'; no pre-training-diagnosability point"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Names single training run per method with intervals covering rollout noise only; failure-subset variation not mentioned"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Says success falls gradually rather than at rho=1, so the threshold claim is over-read"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "W2(b): Prop. 2 is a sufficient bound, not a phase boundary; success declines gradually, so 'gain lost above one' overreaches"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Criticises the contamination experiment as evidence, but not the attraction-field confound in the comparison"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Criticises contamination data as built to fail the condition; does not raise that contamination also changes the attraction field / wrong comparison"
+     }
+    }
+   },
+   "ai_items": {
+    "top3:T1": {
+     "summary": "Limited methodological novelty (W1)",
+     "matches": "none"
+    },
+    "top3:T2": {
+     "summary": "Theory-to-practice link rests on constructed data and author-built reference; last-mile partly product of envelope and procedure screen (W2+W4)",
+     "matches": {
+      "I6": "yes",
+      "I2": "partial",
+      "I3": "partial",
+      "I7": "partial"
+     }
+    },
+    "top3:T3": {
+     "summary": "Generalization from one backbone, one robot, teleoperated failures (W3)",
+     "matches": "none"
+    },
+    "full:W1": {
+     "summary": "Algorithm incremental over named work; theory elementary identity",
+     "matches": "none"
+    },
+    "full:W2": {
+     "summary": "Validity condition tested only on constructed off-scaffold data; threshold at one over-read; rho-hat depends on author choices",
+     "matches": {
+      "I6": "yes",
+      "I3": "partial",
+      "I7": "partial"
+     }
+    },
+    "full:W3": {
+     "summary": "Generalization: one backbone, one robot, teleoperation failures only",
+     "matches": "none"
+    },
+    "full:W4": {
+     "summary": "Last-mile regularity partly built into the audit (envelope design, procedure screen) and partly expected",
+     "matches": {
+      "I2": "partial"
+     }
+    },
+    "full:W5": {
+     "summary": "Single training run per method; secondary claims inside noise",
+     "matches": {
+      "I4": "yes"
+     }
+    },
+    "full:W6": {
+     "summary": "Guidance weights possibly selected on evaluation initializations",
+     "matches": "none"
+    },
+    "full:W7": {
+     "summary": "Baselines for closest methods emulated; prefix-imitation baseline missing",
+     "matches": {
+      "I1": "partial"
+     }
+    },
+    "full:W8": {
+     "summary": "Audit and gate rely on hand-specified per-task structure; does not transfer to tasks without fixed procedure",
+     "matches": {
+      "I2": "yes"
+     }
+    },
+    "full:W9": {
+     "summary": "Clarity and reproducibility gaps (3K corpus, operator count, jargon)",
+     "matches": "none"
+    },
+    "full:W10": {
+     "summary": "Thin limitations; CALM's own failures not analysed",
+     "matches": "none"
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.3571,
+    "top3_recall_consensus": 0.3333,
+    "full_recall_by_issue": 0.6429,
+    "full_recall_consensus": 0.8333,
+    "full_recall_weighted_by_n_reviewers": 0.7,
+    "precision": 0.4
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.1429,
+     "top3_recall_consensus": 0.0,
+     "full_recall_by_issue": 0.4286,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n_reviewers": 0.5,
+     "precision": 0.3
+    },
+    "partial_1": {
+     "top3_recall": 0.5714,
+     "top3_recall_consensus": 0.6667,
+     "full_recall_by_issue": 0.8571,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9,
+     "precision": 0.5
+    }
+   }
+  },
+  "X2": {
+   "top3_items": {
+    "T1": "Limited novelty of the method; Prop. 1 Bayes identity, Prop. 2 Cauchy-Schwarz",
+    "T2": "Statistical robustness: single training seed, hyperparameters swept on eval, borderline same-backbone gap",
+    "T3": "Generality of last-mile regime and validity test: teleop failures with procedure screening, scripted replays, one WAM backbone"
+   },
+   "n_weaknesses": 11,
+   "best_match_per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "1",
+      "level": "yes",
+      "reason": "Asks for a RECAP/CFGRL-style model trained on the same data 'not only the (2,0) rule on CALM's checkpoint' and an AFIL-style two-head model: same missing full-implementation comparison"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Mentions procedure screening and contact-tightening envelope, but as generality of the regime, not audit effort/applicability"
+     },
+     "full": {
+      "item": "7",
+      "level": "partial",
+      "reason": "Points at the procedure screen and hand-set envelope, but as bias, not effort/applicability"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Names single training seed for real-robot evidence"
+     },
+     "full": {
+      "item": "3",
+      "level": "yes",
+      "reason": "Each method trained once; CIs cover rollout noise only; asks for 3 seeds"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Puts the rho>1 'breakdown' in quotes, doubting it, but only via scripted data; no sufficient-condition/converse point"
+     },
+     "full": {
+      "item": "5",
+      "level": "yes",
+      "reason": "Says success falls smoothly with no change at rho=1, so 'loses the gain above one, as predicted' overstates the evidence"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Criticises the contamination (scripted replay) test, not the attraction-only comparison confound"
+     },
+     "full": {
+      "item": "5",
+      "level": "partial",
+      "reason": "Says scripted replays differ from natural failures in many ways besides scaffold mismatch (a confound), but not the attraction-field / comparison confound"
+     }
+    }
+   },
+   "ai_items": {
+    "top3:T1": {
+     "summary": "Limited novelty of the method; Prop. 1 Bayes identity, Prop. 2 Cauchy-Schwarz",
+     "matches": "none"
+    },
+    "top3:T2": {
+     "summary": "Statistical robustness: single training seed, hyperparameters swept on eval, borderline same-backbone gap",
+     "matches": {
+      "I4": "yes"
+     }
+    },
+    "top3:T3": {
+     "summary": "Generality of last-mile regime and validity test: teleop failures with procedure screening, scripted replays, one WAM backbone",
+     "matches": {
+      "I2": "partial",
+      "I6": "partial",
+      "I7": "partial"
+     }
+    },
+    "full:1": {
+     "summary": "Method close to existing outcome-conditioned CFG and negative guidance; asks head-to-head with trained RECAP/CFGRL and AFIL-style models",
+     "matches": {
+      "I1": "yes"
+     }
+    },
+    "full:2": {
+     "summary": "Theory thin relative to presentation; 45 deg threshold has no link to task success",
+     "matches": {
+      "I6": "partial"
+     }
+    },
+    "full:3": {
+     "summary": "Single training seed; hyperparameters selected on evaluation set",
+     "matches": {
+      "I4": "yes"
+     }
+    },
+    "full:4": {
+     "summary": "Headline confounded by backbone; closest control not clearly beaten; missing Cosmos planning baseline",
+     "matches": "none"
+    },
+    "full:5": {
+     "summary": "Validity-condition evidence small, synthetic, correlational; no regime change at rho=1; rho-hat depends on analyst choices",
+     "matches": {
+      "I6": "yes",
+      "I7": "partial"
+     }
+    },
+    "full:6": {
+     "summary": "Training failures are teleoperation failures, not the policy's own",
+     "matches": "none"
+    },
+    "full:7": {
+     "summary": "Parts of the audit built to find the effect (envelope, procedure screen, conservative counts, undocumented 3K corpus)",
+     "matches": {
+      "I2": "partial"
+     }
+    },
+    "full:8": {
+     "summary": "Small long-horizon and simulation effects presented as confirmations",
+     "matches": {
+      "I4": "partial"
+     }
+    },
+    "full:9": {
+     "summary": "Missing reproducibility and baseline details",
+     "matches": "none"
+    },
+    "full:10": {
+     "summary": "Guidance extrapolates past success mean; CALM's failure modes not analysed",
+     "matches": "none"
+    },
+    "full:11": {
+     "summary": "Writing density and strong wording",
+     "matches": "none"
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.3571,
+    "top3_recall_consensus": 0.5,
+    "full_recall_by_issue": 0.5714,
+    "full_recall_consensus": 0.5,
+    "full_recall_weighted_by_n_reviewers": 0.55,
+    "precision": 0.4091
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.1429,
+     "top3_recall_consensus": 0.3333,
+     "full_recall_by_issue": 0.4286,
+     "full_recall_consensus": 0.3333,
+     "full_recall_weighted_by_n_reviewers": 0.4,
+     "precision": 0.2727
+    },
+    "partial_1": {
+     "top3_recall": 0.5714,
+     "top3_recall_consensus": 0.6667,
+     "full_recall_by_issue": 0.7143,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n_reviewers": 0.7,
+     "precision": 0.5455
+    }
+   }
+  },
+  "X3": {
+   "top3_items": {
+    "T1": "Limited novelty / incremental over named work (W1)",
+    "T2": "Generality beyond one setup: one robot, one backbone, teleop failures, single seed with 30 rollouts per task (W2)",
+    "T3": "Validity of last-mile analysis and stress test: envelope tightens at contact; contamination does not isolate rho; 'predicts' over-claimed (W3+W4)"
+   },
+   "n_weaknesses": 10,
+   "best_match_per_issue": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Notes AFIL and FACT are not compared, but fix is a rule row on the same checkpoint; not complete training implementations"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Criticises the hand-designed envelope of the audit as biasing, not its effort or applicability"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Points at hand-set envelope, 0.6 threshold, W=10 and the procedure screen as bias, not effort/applicability to tasks without fixed procedure"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Explicitly names a single training seed as a limitation of the evidence"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Each method trained once; asks for more training seeds"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Says mechanism claim relies on qualitative rollouts and distance-to-scaffold, not evidence of how actions change; asks for per-phase action differences"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Says 'the validity condition predicts the loss' is over-claimed"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Prop. 2 gives only a lower bound; rho>1 does not imply misalignment; 'loses gain above one as predicted' over-claimed"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Says the scripted contamination does not isolate rho, a confound in the same experiment, but not the attraction-field/comparison confound"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Says contamination changes several things at once (generator, magnitude, direction) so it does not isolate rho; misses the attraction-field / attraction-only comparison confound"
+     }
+    }
+   },
+   "ai_items": {
+    "top3:T1": {
+     "summary": "Limited novelty / incremental over named work (W1)",
+     "matches": "none"
+    },
+    "top3:T2": {
+     "summary": "Generality beyond one setup: one robot, one backbone, teleop failures, single seed with 30 rollouts per task (W2)",
+     "matches": {
+      "I4": "yes"
+     }
+    },
+    "top3:T3": {
+     "summary": "Validity of last-mile analysis and stress test: envelope tightens at contact; contamination does not isolate rho; 'predicts' over-claimed (W3+W4)",
+     "matches": {
+      "I6": "yes",
+      "I7": "partial",
+      "I2": "partial"
+     }
+    },
+    "full:W1": {
+     "summary": "Novelty of theory and method thin relative to named work; AFIL, FACT not compared",
+     "matches": {
+      "I1": "partial"
+     }
+    },
+    "full:W2": {
+     "summary": "Claims beyond one robot, one lab, one backbone and expert-teleop failures",
+     "matches": "none"
+    },
+    "full:W3": {
+     "summary": "Last-mile audit partly true by construction; unjustified thresholds; inconsistencies",
+     "matches": {
+      "I2": "partial"
+     }
+    },
+    "full:W4": {
+     "summary": "Validity-condition test confounded; rho=1 threshold over-interpreted; Prop. 2 only a lower bound",
+     "matches": {
+      "I6": "yes",
+      "I7": "partial"
+     }
+    },
+    "full:W5": {
+     "summary": "Hyperparameters may use eval set; baseline budgets unspecified; no offline-RL/advantage-conditioned Cosmos baseline",
+     "matches": {
+      "I1": "partial"
+     }
+    },
+    "full:W6": {
+     "summary": "Part of the gain not explained by the contrast; mechanism claims rest on qualitative rollouts and distance-to-scaffold",
+     "matches": {
+      "I5": "yes",
+      "I1": "partial"
+     }
+    },
+    "full:W7": {
+     "summary": "Single training seed; small per-cell samples behind secondary claims",
+     "matches": {
+      "I4": "yes"
+     }
+    },
+    "full:W8": {
+     "summary": "Dense presentation with coined terms",
+     "matches": "none"
+    },
+    "full:W9": {
+     "summary": "Reproducibility: code, data, evaluation blinding",
+     "matches": "none"
+    },
+    "full:W10": {
+     "summary": "Local theory covers only part of sampling",
+     "matches": "none"
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.4286,
+    "top3_recall_consensus": 0.5,
+    "full_recall_by_issue": 0.6429,
+    "full_recall_consensus": 0.5,
+    "full_recall_weighted_by_n_reviewers": 0.6,
+    "precision": 0.45
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.2857,
+     "top3_recall_consensus": 0.3333,
+     "full_recall_by_issue": 0.4286,
+     "full_recall_consensus": 0.3333,
+     "full_recall_weighted_by_n_reviewers": 0.4,
+     "precision": 0.3
+    },
+    "partial_1": {
+     "top3_recall": 0.5714,
+     "top3_recall_consensus": 0.6667,
+     "full_recall_by_issue": 0.8571,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n_reviewers": 0.8,
+     "precision": 0.6
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "note": "For each real reviewer Rk, targets = issues raised by other reviewers. Rk's own issues matched to targets: identical issue = yes; I3<->I6 graded partial (same area: validity condition's predictive claim, different problem); all other pairs no. Consensus = original n_reviewers>=2 within targets.",
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7"
+    ],
+    "own_list": [
+     "I1",
+     "I2",
+     "I3"
+    ],
+    "human": {
+     "top3_recall": 0.4167,
+     "top3_recall_consensus": 0.6667,
+     "full_recall_by_issue": 0.4167,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n_reviewers": 0.5,
+     "precision": 0.6667
+    },
+    "human_matches": {
+     "I2": {
+      "level": "yes",
+      "via": "I2"
+     },
+     "I3": {
+      "level": "yes",
+      "via": "I3"
+     },
+     "I4": {
+      "level": "no",
+      "via": null
+     },
+     "I5": {
+      "level": "no",
+      "via": null
+     },
+     "I6": {
+      "level": "partial",
+      "via": "I3"
+     },
+     "I7": {
+      "level": "no",
+      "via": null
+     }
+    },
+    "human_sensitivity": {
+     "partial_0": {
+      "top3_recall": 0.3333,
+      "top3_recall_consensus": 0.6667,
+      "full_recall_by_issue": 0.3333,
+      "full_recall_consensus": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.4444,
+      "precision": 0.6667
+     },
+     "partial_1": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 0.6667,
+      "full_recall_by_issue": 0.5,
+      "full_recall_consensus": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.5556,
+      "precision": 0.6667
+     }
+    },
+    "ai": {
+     "X1": {
+      "partial_0.5": {
+       "top3_recall": 0.4167,
+       "top3_recall_consensus": 0.3333,
+       "full_recall_by_issue": 0.6667,
+       "full_recall_consensus": 0.8333,
+       "full_recall_weighted_by_n_reviewers": 0.7222,
+       "precision": 0.4
+      },
+      "partial_0": {
+       "top3_recall": 0.1667,
+       "top3_recall_consensus": 0.0,
+       "full_recall_by_issue": 0.5,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n_reviewers": 0.5556,
+       "precision": 0.3
+      },
+      "partial_1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 0.6667,
+       "full_recall_by_issue": 0.8333,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.8889,
+       "precision": 0.5
+      }
+     },
+     "X2": {
+      "partial_0.5": {
+       "top3_recall": 0.4167,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.5,
+       "full_recall_consensus": 0.5,
+       "full_recall_weighted_by_n_reviewers": 0.5,
+       "precision": 0.4091
+      },
+      "partial_0": {
+       "top3_recall": 0.1667,
+       "top3_recall_consensus": 0.3333,
+       "full_recall_by_issue": 0.3333,
+       "full_recall_consensus": 0.3333,
+       "full_recall_weighted_by_n_reviewers": 0.3333,
+       "precision": 0.2727
+      },
+      "partial_1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 0.6667,
+       "full_recall_by_issue": 0.6667,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n_reviewers": 0.6667,
+       "precision": 0.5455
+      }
+     },
+     "X3": {
+      "partial_0.5": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.6667,
+       "full_recall_consensus": 0.5,
+       "full_recall_weighted_by_n_reviewers": 0.6111,
+       "precision": 0.45
+      },
+      "partial_0": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 0.3333,
+       "full_recall_by_issue": 0.5,
+       "full_recall_consensus": 0.3333,
+       "full_recall_weighted_by_n_reviewers": 0.4444,
+       "precision": 0.3
+      },
+      "partial_1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 0.6667,
+       "full_recall_by_issue": 0.8333,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n_reviewers": 0.7778,
+       "precision": 0.6
+      }
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I6",
+     "I7"
+    ],
+    "own_list": [
+     "I2",
+     "I3",
+     "I4",
+     "I5"
+    ],
+    "human": {
+     "top3_recall": 0.5833,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.5833,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7222,
+     "precision": 0.75
+    },
+    "human_matches": {
+     "I1": {
+      "level": "no",
+      "via": null
+     },
+     "I2": {
+      "level": "yes",
+      "via": "I2"
+     },
+     "I3": {
+      "level": "yes",
+      "via": "I3"
+     },
+     "I4": {
+      "level": "yes",
+      "via": "I4"
+     },
+     "I6": {
+      "level": "partial",
+      "via": "I3"
+     },
+     "I7": {
+      "level": "no",
+      "via": null
+     }
+    },
+    "human_sensitivity": {
+     "partial_0": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.5,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.6667,
+      "precision": 0.75
+     },
+     "partial_1": {
+      "top3_recall": 0.6667,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.6667,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.7778,
+      "precision": 0.75
+     }
+    },
+    "ai": {
+     "X1": {
+      "partial_0.5": {
+       "top3_recall": 0.4167,
+       "top3_recall_consensus": 0.3333,
+       "full_recall_by_issue": 0.75,
+       "full_recall_consensus": 0.8333,
+       "full_recall_weighted_by_n_reviewers": 0.7778,
+       "precision": 0.4
+      },
+      "partial_0": {
+       "top3_recall": 0.1667,
+       "top3_recall_consensus": 0.0,
+       "full_recall_by_issue": 0.5,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n_reviewers": 0.5556,
+       "precision": 0.3
+      },
+      "partial_1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 0.6667,
+       "full_recall_by_issue": 1.0,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 1.0,
+       "precision": 0.5
+      }
+     },
+     "X2": {
+      "partial_0.5": {
+       "top3_recall": 0.4167,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.6667,
+       "full_recall_consensus": 0.5,
+       "full_recall_weighted_by_n_reviewers": 0.6111,
+       "precision": 0.4091
+      },
+      "partial_0": {
+       "top3_recall": 0.1667,
+       "top3_recall_consensus": 0.3333,
+       "full_recall_by_issue": 0.5,
+       "full_recall_consensus": 0.3333,
+       "full_recall_weighted_by_n_reviewers": 0.4444,
+       "precision": 0.2727
+      },
+      "partial_1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 0.6667,
+       "full_recall_by_issue": 0.8333,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n_reviewers": 0.7778,
+       "precision": 0.5455
+      }
+     },
+     "X3": {
+      "partial_0.5": {
+       "top3_recall": 0.5,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.5833,
+       "full_recall_consensus": 0.5,
+       "full_recall_weighted_by_n_reviewers": 0.5556,
+       "precision": 0.45
+      },
+      "partial_0": {
+       "top3_recall": 0.3333,
+       "top3_recall_consensus": 0.3333,
+       "full_recall_by_issue": 0.3333,
+       "full_recall_consensus": 0.3333,
+       "full_recall_weighted_by_n_reviewers": 0.3333,
+       "precision": 0.3
+      },
+      "partial_1": {
+       "top3_recall": 0.6667,
+       "top3_recall_consensus": 0.6667,
+       "full_recall_by_issue": 0.8333,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n_reviewers": 0.7778,
+       "precision": 0.6
+      }
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5"
+    ],
+    "own_list": [
+     "I6",
+     "I7",
+     "I4"
+    ],
+    "human": {
+     "top3_recall": 0.3,
+     "top3_recall_consensus": 0.5,
+     "full_recall_by_issue": 0.3,
+     "full_recall_consensus": 0.5,
+     "full_recall_weighted_by_n_reviewers": 0.375,
+     "precision": 0.5
+    },
+    "human_matches": {
+     "I1": {
+      "level": "no",
+      "via": null
+     },
+     "I2": {
+      "level": "no",
+      "via": null
+     },
+     "I3": {
+      "level": "partial",
+      "via": "I6"
+     },
+     "I4": {
+      "level": "yes",
+      "via": "I4"
+     },
+     "I5": {
+      "level": "no",
+      "via": null
+     }
+    },
+    "human_sensitivity": {
+     "partial_0": {
+      "top3_recall": 0.2,
+      "top3_recall_consensus": 0.3333,
+      "full_recall_by_issue": 0.2,
+      "full_recall_consensus": 0.3333,
+      "full_recall_weighted_by_n_reviewers": 0.25,
+      "precision": 0.3333
+     },
+     "partial_1": {
+      "top3_recall": 0.4,
+      "top3_recall_consensus": 0.6667,
+      "full_recall_by_issue": 0.4,
+      "full_recall_consensus": 0.6667,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "precision": 0.6667
+     }
+    },
+    "ai": {
+     "X1": {
+      "partial_0.5": {
+       "top3_recall": 0.2,
+       "top3_recall_consensus": 0.3333,
+       "full_recall_by_issue": 0.6,
+       "full_recall_consensus": 0.8333,
+       "full_recall_weighted_by_n_reviewers": 0.6875,
+       "precision": 0.4
+      },
+      "partial_0": {
+       "top3_recall": 0.0,
+       "top3_recall_consensus": 0.0,
+       "full_recall_by_issue": 0.4,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n_reviewers": 0.5,
+       "precision": 0.3
+      },
+      "partial_1": {
+       "top3_recall": 0.4,
+       "top3_recall_consensus": 0.6667,
+       "full_recall_by_issue": 0.8,
+       "full_recall_consensus": 1.0,
+       "full_recall_weighted_by_n_reviewers": 0.875,
+       "precision": 0.5
+      }
+     },
+     "X2": {
+      "partial_0.5": {
+       "top3_recall": 0.3,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.5,
+       "full_recall_consensus": 0.5,
+       "full_recall_weighted_by_n_reviewers": 0.5,
+       "precision": 0.4091
+      },
+      "partial_0": {
+       "top3_recall": 0.2,
+       "top3_recall_consensus": 0.3333,
+       "full_recall_by_issue": 0.4,
+       "full_recall_consensus": 0.3333,
+       "full_recall_weighted_by_n_reviewers": 0.375,
+       "precision": 0.2727
+      },
+      "partial_1": {
+       "top3_recall": 0.4,
+       "top3_recall_consensus": 0.6667,
+       "full_recall_by_issue": 0.6,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n_reviewers": 0.625,
+       "precision": 0.5455
+      }
+     },
+     "X3": {
+      "partial_0.5": {
+       "top3_recall": 0.3,
+       "top3_recall_consensus": 0.5,
+       "full_recall_by_issue": 0.6,
+       "full_recall_consensus": 0.5,
+       "full_recall_weighted_by_n_reviewers": 0.5625,
+       "precision": 0.45
+      },
+      "partial_0": {
+       "top3_recall": 0.2,
+       "top3_recall_consensus": 0.3333,
+       "full_recall_by_issue": 0.4,
+       "full_recall_consensus": 0.3333,
+       "full_recall_weighted_by_n_reviewers": 0.375,
+       "precision": 0.3
+      },
+      "partial_1": {
+       "top3_recall": 0.4,
+       "top3_recall_consensus": 0.6667,
+       "full_recall_by_issue": 0.8,
+       "full_recall_consensus": 0.6667,
+       "full_recall_weighted_by_n_reviewers": 0.75,
+       "precision": 0.6
+      }
+     }
+    }
+   }
+  },
+  "mean_over_k": {
+   "human": {
+    "top3_recall": 0.4333,
+    "top3_recall_consensus": 0.7222,
+    "full_recall_by_issue": 0.4333,
+    "full_recall_consensus": 0.7222,
+    "full_recall_weighted_by_n_reviewers": 0.5324,
+    "precision": 0.6389
+   },
+   "human_partial_0": {
+    "top3_recall": 0.3444,
+    "top3_recall_consensus": 0.6667,
+    "full_recall_by_issue": 0.3444,
+    "full_recall_consensus": 0.6667,
+    "full_recall_weighted_by_n_reviewers": 0.4537,
+    "precision": 0.5833
+   },
+   "human_partial_1": {
+    "top3_recall": 0.5222,
+    "top3_recall_consensus": 0.7778,
+    "full_recall_by_issue": 0.5222,
+    "full_recall_consensus": 0.7778,
+    "full_recall_weighted_by_n_reviewers": 0.6111,
+    "precision": 0.6945
+   },
+   "X1": {
+    "top3_recall": 0.3445,
+    "top3_recall_consensus": 0.3333,
+    "full_recall_by_issue": 0.6722,
+    "full_recall_consensus": 0.8333,
+    "full_recall_weighted_by_n_reviewers": 0.7292,
+    "precision": 0.4
+   },
+   "X1_partial_0": {
+    "top3_recall": 0.1111,
+    "top3_recall_consensus": 0.0,
+    "full_recall_by_issue": 0.4667,
+    "full_recall_consensus": 0.6667,
+    "full_recall_weighted_by_n_reviewers": 0.5371,
+    "precision": 0.3
+   },
+   "X1_partial_1": {
+    "top3_recall": 0.5778,
+    "top3_recall_consensus": 0.6667,
+    "full_recall_by_issue": 0.8778,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.9213,
+    "precision": 0.5
+   },
+   "X2": {
+    "top3_recall": 0.3778,
+    "top3_recall_consensus": 0.5,
+    "full_recall_by_issue": 0.5556,
+    "full_recall_consensus": 0.5,
+    "full_recall_weighted_by_n_reviewers": 0.537,
+    "precision": 0.4091
+   },
+   "X2_partial_0": {
+    "top3_recall": 0.1778,
+    "top3_recall_consensus": 0.3333,
+    "full_recall_by_issue": 0.4111,
+    "full_recall_consensus": 0.3333,
+    "full_recall_weighted_by_n_reviewers": 0.3842,
+    "precision": 0.2727
+   },
+   "X2_partial_1": {
+    "top3_recall": 0.5778,
+    "top3_recall_consensus": 0.6667,
+    "full_recall_by_issue": 0.7,
+    "full_recall_consensus": 0.6667,
+    "full_recall_weighted_by_n_reviewers": 0.6898,
+    "precision": 0.5455
+   },
+   "X3": {
+    "top3_recall": 0.4333,
+    "top3_recall_consensus": 0.5,
+    "full_recall_by_issue": 0.6167,
+    "full_recall_consensus": 0.5,
+    "full_recall_weighted_by_n_reviewers": 0.5764,
+    "precision": 0.45
+   },
+   "X3_partial_0": {
+    "top3_recall": 0.2889,
+    "top3_recall_consensus": 0.3333,
+    "full_recall_by_issue": 0.4111,
+    "full_recall_consensus": 0.3333,
+    "full_recall_weighted_by_n_reviewers": 0.3842,
+    "precision": 0.3
+   },
+   "X3_partial_1": {
+    "top3_recall": 0.5778,
+    "top3_recall_consensus": 0.6667,
+    "full_recall_by_issue": 0.8222,
+    "full_recall_consensus": 0.6667,
+    "full_recall_weighted_by_n_reviewers": 0.7685,
+    "precision": 0.6
+   }
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+  "skill_files": [
+    "skill\\CALIBRATION.md",
+    "skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc/Conferences/2027 ICLR 2027 Call for Papers Author Guide Submission main conference page limit checklist",
+    "site:iclr.cc/Conferences/2027 ICLR 2027 Reviewer Guidelines review form rating scale rebuttal revision public reviews",
+    "site:iclr.cc/Conferences/2027 ICLR 2027 AI policy for reviewers authors paper checklist",
+    "site:openreview.net/forum ICLR 2026 Conference vision language action robot visual token pruning VLA efficiency reviews",
+    "ICLR 2027 official reviewer guidelines review form rating scale confidence borderline recommendation main conference OpenReview",
+    "vision language action visual token pruning action sensitivity continuous robot manipulation efficient inference 2026 arXiv benchmark",
+    "ICLR 2026 CVPR 2026 vision language action learned differentiable token pruning OpenVLA OFT LIBERO robot manipulation proceedings",
+    "LIBERO robot manipulation benchmark OpenVLA-OFT official GitHub evaluation rollout horizons initial states action chunk simulator issues",
+    "ICLR 2027 review form four point overall rating clear reject leaning reject leaning accept clear accept official policy -site:openreview.net/forum",
+    "ICLR 2027 ICLR blog review form rating scale confidence paper checklist rationale review scoring official guidelines -site:openreview.net/forum",
+    "vision language action mechanistic interpretability action direction feed forward layer robot steering CoRL action conditioned pruning peer reviewed 2026",
+    "Meta-World official documentation Sawyer benchmark MT50 evaluation horizon terminate on success reproducibility GitHub issue",
+    "site:iclr.cc/Conferences/2027 ICLR 2027 paper checklist reproducibility statement AI use ethics submission required",
+    "LightVLA Jiang differentiable token pruning OpenVLA conference publication ICLR 2026 CVPR proceedings",
+    "LIBERO-Plus benchmark OpenVLA-OFT camera perturbation initial states LIBERO robustness evaluation protocol GitHub issue"
+  ],
+  "fetches": [
+    "https://openreview.net/forum?id=ea6j8k8Rnw",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://arxiv.org/abs/2509.12594",
+    "https://arxiv.org/abs/2509.22093",
+    "https://ijcai.org/proceedings/2026/228",
+    "https://arxiv.org/abs/2610.08133",
+    "https://github.com/moojink/openvla-oft/blob/main/experiments/robot/libero/run_libero_eval.py",
+    "https://github.com/farama-foundation/metaworld/blob/main/docs/introduction/basic_usage.md"
+  ],
+  "n_searches": 15,
+  "n_fetches": 14,
+  "context_check": "no",
+  "notes": [
+    "The single ICLR 2026 review-page request redirected to the OpenReview browser challenge at https://openreview.net/challenge?redirect=/forum?id%3Dea6j8k8Rnw. No review text was retrieved. No retry was made. The local 2026-11-17 complaint digest served as the fallback.",
+    "The ICLR 2027 venue-level review invitation request returned an internal error. The exact form, official numeric anchors, standalone checklist and any separate rebuttal comment length limit remain unverified. A secondary scale description was visible in search results.",
+    "The reviewer FAQ gives a different full-paper deadline from the call and Author Guidelines. The audit identifies both statements.",
+    "The text extraction omits figures, PDF metadata and supplementary materials. One blind pass was run as requested.",
+    "Search totals count individual queries in submission order. Fetch totals count each explicit URL request, including blocked and failed requests. The browser-challenge redirect was automatic within one explicit request."
+  ]
+}

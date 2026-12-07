@@ -1,0 +1,48 @@
+{
+  "skill_files": [
+    "skill\\CALIBRATION.md",
+    "skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc/Conferences/2027 ICLR 2027 call papers author guide reviewer scoring review form checklist rebuttal public reviews",
+    "ICLR 2027 reviewer guidelines rating score scale review form AI policy reviewers rebuttal public reviews ICLR.cc",
+    "site:openreview.net/forum ICLR 2026 robot vision language action test time inference compute candidate actions reviews",
+    "ICLR 2026 best of N inference robot manipulation action policy verifier OpenReview site:openreview.net/forum",
+    "robot vision language action policies inference time compute sampling action chunks verification success reward simulator branch rollouts 2026 arxiv",
+    "2026 robot manipulation reranking sampled action chunks frozen policy candidate selection value safety constraint pi0 RoboCasa LIBERO arxiv CoRL RSS",
+    "test time scaling vision language action model candidate verifier 2026 conference proceedings ICLR ICML CoRL robot manipulation",
+    "ICLR 2027 official review form rating \"clear reject\" \"leaning accept\" confidence review soundness contribution conference",
+    "site:iclr.cc OR site:blog.iclr.cc ICLR 2027 \"checklist\" paper submission reproducibility reviewer review rating four point",
+    "LIBERO Plus official GitHub success criteria benchmarks camera perturbation object layouts language rephrasing validation impossible task simulator",
+    "RoboCasa official docs simulation evaluate 24 atomic tasks robocasa v0.1 v0.2 success horizon benchmark splits initial conditions",
+    "ICLR 2027 review form \"Informativeness\" rating recommendation ICLR official program chairs site:iclr.cc OR site:blog.iclr.cc OR site:docs.openreview.net",
+    "site:proceedings.iclr.cc 2026 training free test time sampling VLA robot actions stochastic selection similarity",
+    "site:github.com RLBench issues restore simulator state task success initial random variation action mode absolute relative CoppeliaSim LIBERO Plus evaluation",
+    "test time sampling without verifier action chunk agreement frozen vision language action policies ICLR 2026 published"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://openreview.net/forum?id=o3HYrfai5D",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://reviewpaper.ai/deadlines/iclr-2028",
+    "https://arxiv.org/abs/2602.12281",
+    "https://www.microsoft.com/en-us/research/publication/diver-decision-critical-verifier-learning-for-vla-test-time-scaling/?lang=fr-ca",
+    "https://reviewpaper.ai/venues/iclr",
+    "https://arxiv.org/abs/2510.05681",
+    "https://arxiv.org/abs/2611.29553",
+    "https://github.com/huggingface/lerobot/issues/4152"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "no — generic workspace and environment metadata only",
+  "notes": [
+    "The ICLR 2026 review forum returned a browser challenge and redirected to https://openreview.net/challenge?redirect=/forum?id%3Do3HYrfai5D. Used the local calibration digest without retrying.",
+    "The exact-year venue-level official review form endpoint was inaccessible. The rating band uses a contemporaneous secondary reconstruction. No standalone official submission checklist was verified.",
+    "The supplied paper is a text extraction. Figure graphics, PDF metadata, hyperlink destinations and supplementary material were unavailable. This was one blind pass as requested."
+  ]
+}

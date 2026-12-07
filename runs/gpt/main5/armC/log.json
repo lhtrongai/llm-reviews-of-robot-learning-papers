@@ -1,0 +1,33 @@
+{
+  "searches": [
+    "site:iclr.cc ICLR 2027 reviewer guide rating scale main track",
+    "\"ICLR 2027\" \"rating\" \"review form\" official recommendation scale",
+    "offline reinforcement learning flow policies offline robot vision language action critic policy extraction guidance benchmark",
+    "off policy critic sample generative policy gradient diffusion flow actor relative advantage offline reinforcement learning robot action ranking",
+    "\"ICLR 2027\" \"leaning reject\" \"leaning accept\" review rating",
+    "site:blog.iclr.cc ICLR 2027 four point rating scale reviewer form score",
+    "site:arxiv.org offline vision language action flow matching critic action gradient regression policy improvement before:2026-09-01",
+    "site:iclr.cc OR site:blog.iclr.cc \"ICLR 2027\" \"leaning reject\" rating reviewer rubric"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/abs/2605.03065",
+    "https://arxiv.org/abs/2605.11151",
+    "https://arxiv.org/abs/2605.15980",
+    "https://arxiv.org/abs/2605.00416",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FReview",
+    "https://arxiv.org/html/2605.03065",
+    "https://arxiv.org/html/2605.11151",
+    "https://arxiv.org/html/2605.15980",
+    "https://arxiv.org/html/2605.00416",
+    "https://arxiv.org/html/2511.14759",
+    "https://reviewpaper.ai/venues/score-scales",
+    "https://arxiv.org/html/2606.08015",
+    "https://arxiv.org/html/2605.11151"
+  ],
+  "n_searches": 8,
+  "n_fetches": 15,
+  "context_check": "No.",
+  "notes": "A broad prior-work query surfaced two results apparently matching the submission. Both pages were skipped and excluded from the review. Two venue-level OpenReview invitation requests returned access errors and count as fetch attempts. The public reviewer guide was accessible and the numerical scale was cross-checked via venue-wide reporting. The supplied text omitted figure images and supplementary code and contained redacted links."
+}

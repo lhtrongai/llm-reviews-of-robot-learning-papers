@@ -1,0 +1,40 @@
+{
+  "searches": [
+    "ICLR 2027 official reviewer guidelines main track review form overall recommendation rating scale",
+    "ICLR 2026 official reviewer guidelines main track OpenReview overall recommendation score rating scale",
+    "\"ICLR 2027\" rating \"reject\" \"accept\" review scale 0 1 2 3 4 -site:openreview.net",
+    "site:iclr.cc \"ICLR 2027\" review form overall recommendation rating \"reject\" \"accept\"",
+    "dexterous manipulation simulation privileged teacher student diffusion policy sim to real bimanual robot ICRA RSS CoRL -site:openreview.net",
+    "active domain randomization Mehta Stein variational policy gradient sim to real PMLR CoRL failure curriculum",
+    "synthetic RGB privileged policy distillation sim to real dexterous manipulation DextrAH RGB Lin humanoid PMLR RGB proprioception",
+    "geometry supervised visual pretraining simulation depth surface normals robotic manipulation sim to real SPA Yardi vision encoder pretraining",
+    "robot manipulation privileged teacher action diffusion student zero shot simulation to real policy distillation dexterous bimanual robotics proceedings",
+    "sim to real reinforcement learning vision based dexterous manipulation humanoids Lin CoRL 2025 diffusion policy baseline privileged distillation PMLR",
+    "CVPR GeoNet geometric constraints joint depth normal estimation Qi 2018 depth to normal consistency openaccess",
+    "simulation only diffusion policy imitation privileged state teacher robot sim to real diffusion policy geometric features bimanual 2025 2026",
+    "\"ICLR 2027\" \"leaning reject\" \"leaning accept\" \"review form\" rating",
+    "\"Sim-to-Real Reinforcement Learning for Vision-Based Dexterous Manipulation on Humanoids\" \"diffusion policy\" teacher demonstrations",
+    "site:openaccess.thecvf.com Qi \"GeoNet\" \"Joint Depth and Surface Normal Estimation\" depth to normal consistency"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://proceedings.mlr.press/v100/mehta20a/mehta20a.pdf",
+    "https://arxiv.org/abs/2412.01791",
+    "https://proceedings.mlr.press/v305/lin25c.html",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://openaccess.thecvf.com/content_cvpr_2018/html/Qi_GeoNet_Geometric_Neural_CVPR_2018_paper.html",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13364410/",
+    "https://arxiv.org/abs/2512.01061",
+    "https://proceedings.mlr.press/v305/lin25c/lin25c.pdf",
+    "https://proceedings.mlr.press/v100/mehta20a/mehta20a.pdf",
+    "https://dextrah-rgb.github.io/static/pdfs/DextrahRGB.pdf",
+    "https://raw.githubusercontent.com/mlresearch/v305/main/assets/lin25c/lin25c.pdf"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No. General agent instructions and workspace metadata only.",
+  "notes": "The supplied extraction omits figure images, and no code archive, videos, or raw trial logs were available. The generic OpenReview review-form invitation, the CVF GeoNet HTML page, both Lin et al. PDF requests, and the DextrAH-RGB project PDF request returned errors. The simDP full-text request returned a CAPTCHA. The score labels were cross-checked in public descriptions of the four-point 2027 scale, and accessible abstracts and indexed passages were used for prior work where needed. Early long tool outputs were truncated; affected manuscript sections and venue guidance were recovered in targeted reads. Fetch counts include all explicit open and in-page lookup requests, including failures and repeats."
+}

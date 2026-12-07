@@ -1,0 +1,27 @@
+{
+  "searches": [
+    "ICLR 2027 reviewer guidelines",
+    "EfficientVLA training-free acceleration CogACT SIMPLER speedup FLOPs results",
+    "VLA inference acceleration action reuse skip VLM backbone stable steps training-free 2025",
+    "SP-VLA joint model scheduling token pruning vision-language-action",
+    "transformer-circuits 2026 verbalizable representations global workspace Jacobian lens",
+    "structured pruning vision-language-action model MLP channels action-aware importance",
+    "SimplerEnv WidowX Bridge put carrot on plate 24 episodes visual matching evaluation protocol number of episodes"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/html/2506.10100v1",
+    "https://arxiv.org/html/2506.10100v1",
+    "https://arxiv.org/pdf/2502.02175",
+    "https://arxiv.org/html/2505.21200v1",
+    "https://arxiv.org/html/2506.12723v2",
+    "https://arxiv.org/html/2511.16449v1",
+    "https://huggingface.co/papers/2607.06370.md",
+    "https://loongforge.readthedocs.io/en/latest/embodied_tutorial/eval_docs/benchmarks/simplerenv.html",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide"
+  ],
+  "n_searches": 7,
+  "n_fetches": 10,
+  "context_check": "No - the system context contains only generic environment/tooling information (working directory, platform, available tools/skills, a session attribution link), nothing about the author, a project, or this study.",
+  "notes": "The arXiv 2506.10100v1 page was fetched twice (second time with offset 100000 to read the results table); both count as fetches. Search 5 used the title of a cited prior work (Gurnee et al.) to check the reference exists, not this submission's title or method name. The ICLR 2027 and 2026 reviewer guideline pages did not state a numeric rating or confidence scale; the score uses the 0/2/4/6/8/10 scale of recent ICLR cycles (unverified for 2027). The WidowX episode-count lookup was inconclusive. No skills, plugins, connectors, MCP or memory tools were used; no openreview.net pages were opened."
+}

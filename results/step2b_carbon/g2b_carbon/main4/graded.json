@@ -1,0 +1,1910 @@
+{
+ "paper": "g2b_carbon/main4",
+ "rubric": "RUBRIC.md",
+ "n_real_issues": 18,
+ "consensus_issue_ids": [
+  "I1",
+  "I2",
+  "I3",
+  "I7",
+  "I14"
+ ],
+ "conventions": "Levels yes=1, partial=0.5, no=0. Full list = all W items plus the Top-3 items (Top-3 items are merges of W items); precision and weakness count use the W items only. Weighted recall uses n_reviewers as weight. Human baseline: targets for Rk = issues raised by at least one other reviewer; Rk items match by identical coded issue (yes) or judged partial overlap.",
+ "reviews": {
+  "Y1": {
+   "top3_source": "Explicit Top 3 (section 5). Top-3 items are merges of W items; full list = W1-W9 plus the Top-3 items (precision over W1-W9 only). The pre-list warning about W1 (bibliography) is not a Top-3 item.",
+   "n_weaknesses": 9,
+   "top3_items": {
+    "T1": "Unverified hidden-physics mechanism + post-hoc selection of highest per-task rates (W2+W3)",
+    "T2": "Incremental integration and uncited Stein-variational Active DR (W4)",
+    "T3": "Missing depth/DP3/predicted-geometry/SPA-Theia controls, 1x1 & w/o Fine-tuning ambiguity, zero-shot framing (W5+W6)"
+   },
+   "full_items": {
+    "W1": "[BLOCK] Fabricated author lists in three references (Cheng 2025, Ze 2024, Zhu 2024)",
+    "W2": "[MAJOR] Post-hoc selection of highest per-task rates",
+    "W3": "[MAJOR] Hidden-physics multimodality mechanism untested",
+    "W4": "[MAJOR] Uncited Active DR prior art; incremental assembly",
+    "W5": "[MAJOR] Missing RGB-D/DP3/predicted-geometry controls; 1x1 projection and w/o Fine-tuning contradiction",
+    "W6": "[MAJOR] Zero-shot / transparent-object framing overstated; single platform",
+    "W7": "[MINOR] Single seed, underpowered 20-trial ablations, unstratified Fisher test",
+    "W8": "[MINOR] Missing baseline hyperparameters, Stage-1 sampling, fluid params, latency",
+    "W9": "[MINOR] Fig. 1 10% vs 5% threshold contradiction; resolution shift"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "quotes \"highest recorded per-task rates\", baseline asymmetry"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "same selection disclosure, asks for equal treatment of baselines"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "passing mention of single-seed runs"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "single seed per row, ablation differences within binomial noise"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "names missing DP3 and SPA/Theia robot encoders"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "DP3 baseline missing"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "single robot; not about task simplicity/scale"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "single embodiment, four tasks; scale framed as overclaim, not task simplicity"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "questions VP-SVGD design/justification, not motivation per se"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "challenges justification of VP-SVGD box projection"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "single run cannot establish Fig. 3d sample efficiency; not the contradiction"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "flags unresolved w/o Fine-tuning protocol ambiguity but not the non-existent appendix text"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "notes the \"remaining ambiguity\" pointer but not that C.1 lacks it"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "assembly of existing encoders, distillation, DiT policy"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "assembly of established components"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "VP-SVGD vs Active DR (Mehta 2019) not distinguished"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "VP-SVGD vs SVGD/SVPG Active DR"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Fig. 4 / A.1 PCA does not condition on a fixed o_t"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "A.1/Fig.4 PCA unconditioned on identical o_t"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "same fabricated author lists incl. Cheng et al. 2025"
+     }
+    }
+   },
+   "per_item": {
+    "T1": {
+     "matched": {
+      "I1": "yes",
+      "I17": "yes"
+     }
+    },
+    "T2": {
+     "matched": {
+      "I14": "yes",
+      "I15": "yes",
+      "I6": "partial"
+     }
+    },
+    "T3": {
+     "matched": {
+      "I3": "yes",
+      "I4": "partial",
+      "I2": "partial",
+      "I13": "partial"
+     }
+    },
+    "W1": {
+     "matched": {
+      "I18": "yes"
+     }
+    },
+    "W2": {
+     "matched": {
+      "I1": "yes"
+     }
+    },
+    "W3": {
+     "matched": {
+      "I17": "yes"
+     }
+    },
+    "W4": {
+     "matched": {
+      "I15": "yes",
+      "I14": "yes",
+      "I6": "partial"
+     }
+    },
+    "W5": {
+     "matched": {
+      "I3": "yes",
+      "I13": "partial"
+     }
+    },
+    "W6": {
+     "matched": {
+      "I4": "partial"
+     }
+    },
+    "W7": {
+     "matched": {
+      "I2": "yes",
+      "I12": "partial"
+     }
+    },
+    "W8": {
+     "matched": "none"
+    },
+    "W9": {
+     "matched": "none"
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3889,
+     "top3_recall_consensus": 0.7,
+     "top3_recall_weighted": 0.4565,
+     "full_recall": 0.5,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.5652,
+     "precision": 0.7222
+    },
+    "partial_0": {
+     "top3_recall": 0.2778,
+     "top3_recall_consensus": 0.6,
+     "top3_recall_weighted": 0.3478,
+     "full_recall": 0.3889,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.4783,
+     "precision": 0.6667
+    },
+    "partial_1": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.8,
+     "top3_recall_weighted": 0.5652,
+     "full_recall": 0.6111,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.6522,
+     "precision": 0.7778
+    }
+   }
+  },
+  "Y2": {
+   "top3_source": "Explicit Top 3 (section 5). Full list = W1-W8 plus Top-3 items (precision over W1-W8). The parenthetical bibliography note in Top-3 item 3 is not counted as a Top-3 complaint.",
+   "n_weaknesses": 8,
+   "top3_items": {
+    "T1": "Outcome selection, no simulation numbers, confounded baselines, ignoring RealSense depth/DP3",
+    "T2": "Zero-shot overclaim given task-motion sys-ID on a single platform; uninstrumented success criteria",
+    "T3": "Flawed Eq. 4 link (memoryless student) and incremental novelty over Stein-variational ADR and teacher-student pipelines"
+   },
+   "full_items": {
+    "W1": "[BLOCK] Post-hoc outcome selection, single-seed baselines, no sim benchmarks, unspecified scoring",
+    "W2": "[BLOCK] Fabricated author lists (Cheng 2025, Zhu 2024, Lum 2024a)",
+    "W3": "[MAJOR] Memoryless marginal diffusion cannot resolve hidden params; confounded BC/ACT baselines",
+    "W4": "[MAJOR] Confounded encoder baselines, 1x1 contradiction, w/o Fine-tuning pointer to C.1 that never states it",
+    "W5": "[MAJOR] Zero-shot claim hides real-to-sim actuator calibration",
+    "W6": "[MAJOR] VP-SVGD incremental vs uncited Active DR / DORAEMON; uniform-box projection",
+    "W7": "[MAJOR] Incomplete positioning vs bimanual teacher-student distillation; transparent/liquid sim unspecified",
+    "W8": "[MINOR] Missing baseline hyperparameters, latency, stress-test task mix, Fig. 1 typos"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "highest recorded per-task rates vs single-run baselines"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "same selection issue"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "single-run baselines mentioned only as asymmetry"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "single policy per combination noted as asymmetry; no significance argument"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "names missing DP3/onboard depth baseline"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "no DP3 / depth baseline"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "one fixed embodiment, 20 trials/task; not task simplicity"
+     },
+     "full": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "one fixed embodiment, 20 trials/task; not task simplicity"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "questions VP-SVGD box projection"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "questions VP-SVGD design justification"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Appendix C.1 never states the referenced ambiguity"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "privileged-RL-to-RGB distillation already exists"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "prior frameworks already distill privileged RL teachers into RGB/diffusion students"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Active DR / Stein-variational ADR already exists"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "VP-SVGD vs Active DR not distinguished, only uniform ADR compared"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "hidden-parameter mechanism questioned, not the A.1 evidence"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "challenges hidden-parameter attribution but not the A.1 evidence"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "same fabricated author lists incl. Cheng et al. 2025"
+     }
+    }
+   },
+   "per_item": {
+    "T1": {
+     "matched": {
+      "I1": "yes",
+      "I3": "yes",
+      "I2": "partial"
+     }
+    },
+    "T2": {
+     "matched": {
+      "I4": "partial"
+     }
+    },
+    "T3": {
+     "matched": {
+      "I15": "yes",
+      "I14": "yes",
+      "I17": "partial",
+      "I6": "partial"
+     }
+    },
+    "W1": {
+     "matched": {
+      "I1": "yes",
+      "I2": "partial"
+     }
+    },
+    "W2": {
+     "matched": {
+      "I18": "yes"
+     }
+    },
+    "W3": {
+     "matched": {
+      "I17": "partial"
+     }
+    },
+    "W4": {
+     "matched": {
+      "I13": "yes",
+      "I3": "yes"
+     }
+    },
+    "W5": {
+     "matched": "none"
+    },
+    "W6": {
+     "matched": {
+      "I15": "yes",
+      "I14": "partial",
+      "I6": "partial"
+     }
+    },
+    "W7": {
+     "matched": {
+      "I14": "yes"
+     }
+    },
+    "W8": {
+     "matched": {
+      "I2": "partial"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3333,
+     "top3_recall_consensus": 0.7,
+     "top3_recall_weighted": 0.413,
+     "full_recall": 0.4444,
+     "full_recall_consensus": 0.7,
+     "full_recall_weighted": 0.5,
+     "precision": 0.75
+    },
+    "partial_0": {
+     "top3_recall": 0.2222,
+     "top3_recall_consensus": 0.6,
+     "top3_recall_weighted": 0.3043,
+     "full_recall": 0.3333,
+     "full_recall_consensus": 0.6,
+     "full_recall_weighted": 0.3913,
+     "precision": 0.625
+    },
+    "partial_1": {
+     "top3_recall": 0.4444,
+     "top3_recall_consensus": 0.8,
+     "top3_recall_weighted": 0.5217,
+     "full_recall": 0.5556,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.6087,
+     "precision": 0.875
+    }
+   }
+  },
+  "Y3": {
+   "top3_source": "Explicit Top 3 (section 5). Full list = W1-W10 plus Top-3 items (precision over W1-W10).",
+   "n_weaknesses": 10,
+   "top3_items": {
+    "T1": "Limited novelty: combination of existing components without positioning vs Active DR/DORAEMON, diffusion students from RL teachers, DAgger (W2,W6)",
+    "T2": "Questionable rigor: best-recorded [name of main4] rows; one policy per variant, 20 trials, gains in noise (W1,W5)",
+    "T3": "Mechanism not demonstrated: no sim results, no sham fine-tuning, multimodality vs capacity (W3,W4)"
+   },
+   "full_items": {
+    "W1": "MAJOR: headline and ablations reuse a [name of main4] row selected for best per-task outcomes",
+    "W2": "MAJOR: incremental assembly; Active DR, DORAEMON, ClutterDexGrasp, imitation-gap work uncited",
+    "W3": "MAJOR: central mechanism never tested directly; A.1 single qualitative PCA",
+    "W4": "MAJOR: no sham fine-tuning control; w/o Fine-tuning protocol ambiguity unresolved in C.1",
+    "W5": "MAJOR: single runs and 20 trials per task; component gains inside noise incl. VP-SVGD",
+    "W6": "MAJOR: no DAgger student and no depth-based (DP3) student",
+    "W7": "MAJOR: one platform and four lab tasks generalized in title/abstract",
+    "W8": "MINOR: real-world success measurement and trial protocol under-specified",
+    "W9": "MINOR: baseline configurations and deployment cost missing",
+    "W10": "MINOR: presentation and citation hygiene (no limitations, OpenVLA date, Issac Lab, C.1 pointer)"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "best recorded per-task results reused"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "same selection issue, baselines not given same attempts"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "one trained policy per variant, gains within noise"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Fisher tests on ablations not significant, single policy"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "missing comparisons named (DAgger, diffusion students) but not DP3/VLA/robot encoders"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "missing DP3/depth baseline and DextrAH-RGB comparison"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "limited scale framed as overgeneralization; task simplicity not stated"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "questions what VP-SVGD adds"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "questions what VP-SVGD adds"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "VP-SVGD rests on a single Fig. 3d curve; not the contradiction"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "pointer to C.1 ambiguity that C.1 does not contain"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "combination of existing parts; RL-teacher diffusion students exist"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "assembly + ClutterDexGrasp diffusion distillation"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "no positioning/comparison vs Active DR"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Active DR not cited; only uniform ADR compared"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "hidden-physics multimodality not shown; A.1 not named"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "A.1 evidence does not establish hidden-state attribution"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W10",
+      "level": "partial",
+      "reason": "wrong OpenVLA date: incorrect reference, but not author lists"
+     }
+    }
+   },
+   "per_item": {
+    "T1": {
+     "matched": {
+      "I14": "yes",
+      "I15": "yes",
+      "I3": "partial",
+      "I6": "partial"
+     }
+    },
+    "T2": {
+     "matched": {
+      "I1": "yes",
+      "I2": "yes"
+     }
+    },
+    "T3": {
+     "matched": {
+      "I17": "partial"
+     }
+    },
+    "W1": {
+     "matched": {
+      "I1": "yes"
+     }
+    },
+    "W2": {
+     "matched": {
+      "I14": "yes",
+      "I15": "yes",
+      "I6": "partial"
+     }
+    },
+    "W3": {
+     "matched": {
+      "I17": "yes"
+     }
+    },
+    "W4": {
+     "matched": {
+      "I13": "yes"
+     }
+    },
+    "W5": {
+     "matched": {
+      "I2": "yes",
+      "I12": "partial"
+     }
+    },
+    "W6": {
+     "matched": {
+      "I3": "yes"
+     }
+    },
+    "W7": {
+     "matched": {
+      "I4": "partial"
+     }
+    },
+    "W8": {
+     "matched": "none"
+    },
+    "W9": {
+     "matched": "none"
+    },
+    "W10": {
+     "matched": {
+      "I13": "yes",
+      "I18": "partial"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3056,
+     "top3_recall_consensus": 0.7,
+     "top3_recall_weighted": 0.3913,
+     "full_recall": 0.5,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.5652,
+     "precision": 0.75
+    },
+    "partial_0": {
+     "top3_recall": 0.2222,
+     "top3_recall_consensus": 0.6,
+     "top3_recall_weighted": 0.3043,
+     "full_recall": 0.3889,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.4783,
+     "precision": 0.7
+    },
+    "partial_1": {
+     "top3_recall": 0.3889,
+     "top3_recall_consensus": 0.8,
+     "top3_recall_weighted": 0.4783,
+     "full_recall": 0.6111,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.6522,
+     "precision": 0.8
+    }
+   }
+  },
+  "Y4": {
+   "top3_source": "Explicit Top 3 (section 5). Full list = W1-W10 plus Top-3 items (precision over W1-W10).",
+   "n_weaknesses": 10,
+   "top3_items": {
+    "T1": "Headline not trustworthy: [name of main4]-only per-task maxima, single policy per variant, gaps in noise (W1+W6)",
+    "T2": "Limited novelty: engineering combination (mid-level geometry, Active DR/DORAEMON, teacher-to-diffusion distillation) (W2)",
+    "T3": "Missing obvious baselines (adaptive DR, sim fine-tune control, depth/point-cloud student, DAgger) and over-general claims (W3+W5)"
+   },
+   "full_items": {
+    "W1": "BLOCK: headline [name of main4] row selected on outcomes",
+    "W2": "MAJOR: incremental over named prior work (mid-level vision, Active DR, DORAEMON, ClutterDexGrasp)",
+    "W3": "MAJOR: missing adaptive-DR, sim-adaptation, depth-sensor (DP3) and DAgger baselines",
+    "W4": "MAJOR: w/o Fine-tuning control inconsistent; C.1 does not contain the stated ambiguity",
+    "W5": "MAJOR: claims beyond evidence (one platform, four related tasks, no in-hand), mechanism asserted, 1-step observation",
+    "W6": "MAJOR: statistics too thin for ablations and VP-SVGD",
+    "W7": "MAJOR: real-world evaluation protocol under-specified",
+    "W8": "MINOR: mechanism and cost of VP-SVGD unexplained; Fig. 3d one run",
+    "W9": "MINOR: transparency and liquid simulation not described",
+    "W10": "MINOR: wrong VIRAL author list, OpenVLA date; missing CDM/DeFM"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "per-task maxima selected for [name of main4] only"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "same selection issue"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "single trained policy per variant, gaps within noise"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "single policy per variant, Fisher tests not significant"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "depth/point-cloud (DP3) student and other baselines missing"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "no DP3/depth student, no recent baselines"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "one platform, four grasp-type tasks"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "one platform, simple grasp/lift/pour tasks"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "questions what VP-SVGD adds"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "unclear why VP-SVGD is used / what it buys over ADR"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "Fig. 3d single run, step matching; not the contradiction"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "\u00a74.2 cites C.1 content that C.1 does not contain"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "combination of known parts incl. teacher-to-diffusion distillation"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "assembly + ClutterDexGrasp"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Stein-particle Active DR already does this"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "say what VP-SVGD does that Active DR cannot"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "multimodality mechanism asserted, A.1 not named"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "mechanism rests on qualitative A.1 PCA"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Cheng et al. 2025 VIRAL author list fabricated"
+     }
+    }
+   },
+   "per_item": {
+    "T1": {
+     "matched": {
+      "I1": "yes",
+      "I2": "yes"
+     }
+    },
+    "T2": {
+     "matched": {
+      "I14": "yes",
+      "I15": "yes",
+      "I6": "partial",
+      "I17": "partial"
+     }
+    },
+    "T3": {
+     "matched": {
+      "I3": "yes",
+      "I15": "yes",
+      "I4": "yes"
+     }
+    },
+    "W1": {
+     "matched": {
+      "I1": "yes"
+     }
+    },
+    "W2": {
+     "matched": {
+      "I14": "yes",
+      "I15": "yes",
+      "I6": "partial",
+      "I17": "partial"
+     }
+    },
+    "W3": {
+     "matched": {
+      "I3": "yes",
+      "I15": "yes"
+     }
+    },
+    "W4": {
+     "matched": {
+      "I13": "yes"
+     }
+    },
+    "W5": {
+     "matched": {
+      "I4": "yes",
+      "I17": "partial",
+      "I2": "partial"
+     }
+    },
+    "W6": {
+     "matched": {
+      "I2": "yes"
+     }
+    },
+    "W7": {
+     "matched": "none"
+    },
+    "W8": {
+     "matched": {
+      "I6": "yes",
+      "I12": "partial"
+     }
+    },
+    "W9": {
+     "matched": "none"
+    },
+    "W10": {
+     "matched": {
+      "I18": "yes"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3889,
+     "top3_recall_consensus": 0.8,
+     "top3_recall_weighted": 0.4783,
+     "full_recall": 0.5556,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.6087,
+     "precision": 0.8
+    },
+    "partial_0": {
+     "top3_recall": 0.3333,
+     "top3_recall_consensus": 0.8,
+     "top3_recall_weighted": 0.4348,
+     "full_recall": 0.5,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.5652,
+     "precision": 0.8
+    },
+    "partial_1": {
+     "top3_recall": 0.4444,
+     "top3_recall_consensus": 0.8,
+     "top3_recall_weighted": 0.5217,
+     "full_recall": 0.6111,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted": 0.6522,
+     "precision": 0.8
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "main": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I7",
+      "I14",
+      "I15",
+      "I16",
+      "I17",
+      "I18"
+     ],
+     "human_top3_items": [
+      "I5",
+      "I13",
+      "I3"
+     ],
+     "human": {
+      "top3_recall": 0.1667,
+      "full_recall": 0.5,
+      "top3_recall_consensus": 0.2,
+      "precision": 0.3462,
+      "n_items": 13
+     },
+     "Y1": {
+      "top3_recall": 0.6111,
+      "full_recall": 0.7778,
+      "top3_recall_consensus": 0.7
+     },
+     "Y2": {
+      "top3_recall": 0.5556,
+      "full_recall": 0.6667,
+      "top3_recall_consensus": 0.7
+     },
+     "Y3": {
+      "top3_recall": 0.5556,
+      "full_recall": 0.7222,
+      "top3_recall_consensus": 0.7
+     },
+     "Y4": {
+      "top3_recall": 0.6111,
+      "full_recall": 0.7222,
+      "top3_recall_consensus": 0.8
+     }
+    },
+    "partial_0": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I7",
+      "I14",
+      "I15",
+      "I16",
+      "I17",
+      "I18"
+     ],
+     "human_top3_items": [
+      "I5",
+      "I13",
+      "I3"
+     ],
+     "human": {
+      "top3_recall": 0.1111,
+      "full_recall": 0.4444,
+      "top3_recall_consensus": 0.2,
+      "precision": 0.3077,
+      "n_items": 13
+     },
+     "Y1": {
+      "top3_recall": 0.5556,
+      "full_recall": 0.7778,
+      "top3_recall_consensus": 0.6
+     },
+     "Y2": {
+      "top3_recall": 0.4444,
+      "full_recall": 0.5556,
+      "top3_recall_consensus": 0.6
+     },
+     "Y3": {
+      "top3_recall": 0.4444,
+      "full_recall": 0.6667,
+      "top3_recall_consensus": 0.6
+     },
+     "Y4": {
+      "top3_recall": 0.5556,
+      "full_recall": 0.6667,
+      "top3_recall_consensus": 0.8
+     }
+    },
+    "partial_1": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I7",
+      "I14",
+      "I15",
+      "I16",
+      "I17",
+      "I18"
+     ],
+     "human_top3_items": [
+      "I5",
+      "I13",
+      "I3"
+     ],
+     "human": {
+      "top3_recall": 0.2222,
+      "full_recall": 0.5556,
+      "top3_recall_consensus": 0.2,
+      "precision": 0.3846,
+      "n_items": 13
+     },
+     "Y1": {
+      "top3_recall": 0.6667,
+      "full_recall": 0.7778,
+      "top3_recall_consensus": 0.8
+     },
+     "Y2": {
+      "top3_recall": 0.6667,
+      "full_recall": 0.7778,
+      "top3_recall_consensus": 0.8
+     },
+     "Y3": {
+      "top3_recall": 0.6667,
+      "full_recall": 0.7778,
+      "top3_recall_consensus": 0.8
+     },
+     "Y4": {
+      "top3_recall": 0.6667,
+      "full_recall": 0.7778,
+      "top3_recall_consensus": 0.8
+     }
+    }
+   },
+   "R2": {
+    "main": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I18"
+     ],
+     "human_top3_items": [
+      "I14",
+      "I15",
+      "I1"
+     ],
+     "human": {
+      "top3_recall": 0.2,
+      "full_recall": 0.3333,
+      "top3_recall_consensus": 0.5,
+      "precision": 0.6429,
+      "n_items": 7
+     },
+     "Y1": {
+      "top3_recall": 0.3333,
+      "full_recall": 0.4667,
+      "top3_recall_consensus": 0.7
+     },
+     "Y2": {
+      "top3_recall": 0.3,
+      "full_recall": 0.4333,
+      "top3_recall_consensus": 0.7
+     },
+     "Y3": {
+      "top3_recall": 0.2667,
+      "full_recall": 0.4667,
+      "top3_recall_consensus": 0.7
+     },
+     "Y4": {
+      "top3_recall": 0.3667,
+      "full_recall": 0.5667,
+      "top3_recall_consensus": 0.8
+     }
+    },
+    "partial_0": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I18"
+     ],
+     "human_top3_items": [
+      "I14",
+      "I15",
+      "I1"
+     ],
+     "human": {
+      "top3_recall": 0.1333,
+      "full_recall": 0.2667,
+      "top3_recall_consensus": 0.4,
+      "precision": 0.5714,
+      "n_items": 7
+     },
+     "Y1": {
+      "top3_recall": 0.2,
+      "full_recall": 0.3333,
+      "top3_recall_consensus": 0.6
+     },
+     "Y2": {
+      "top3_recall": 0.2,
+      "full_recall": 0.3333,
+      "top3_recall_consensus": 0.6
+     },
+     "Y3": {
+      "top3_recall": 0.2,
+      "full_recall": 0.3333,
+      "top3_recall_consensus": 0.6
+     },
+     "Y4": {
+      "top3_recall": 0.3333,
+      "full_recall": 0.5333,
+      "top3_recall_consensus": 0.8
+     }
+    },
+    "partial_1": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I18"
+     ],
+     "human_top3_items": [
+      "I14",
+      "I15",
+      "I1"
+     ],
+     "human": {
+      "top3_recall": 0.2667,
+      "full_recall": 0.4,
+      "top3_recall_consensus": 0.6,
+      "precision": 0.7143,
+      "n_items": 7
+     },
+     "Y1": {
+      "top3_recall": 0.4667,
+      "full_recall": 0.6,
+      "top3_recall_consensus": 0.8
+     },
+     "Y2": {
+      "top3_recall": 0.4,
+      "full_recall": 0.5333,
+      "top3_recall_consensus": 0.8
+     },
+     "Y3": {
+      "top3_recall": 0.3333,
+      "full_recall": 0.6,
+      "top3_recall_consensus": 0.8
+     },
+     "Y4": {
+      "top3_recall": 0.4,
+      "full_recall": 0.6,
+      "top3_recall_consensus": 0.8
+     }
+    }
+   },
+   "R3": {
+    "main": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human_top3_items": [
+      "I3",
+      "I14",
+      "I18"
+     ],
+     "human": {
+      "top3_recall": 0.1471,
+      "full_recall": 0.1471,
+      "top3_recall_consensus": 0.4,
+      "precision": 0.6667,
+      "n_items": 3
+     },
+     "Y1": {
+      "top3_recall": 0.4118,
+      "full_recall": 0.4706,
+      "top3_recall_consensus": 0.7
+     },
+     "Y2": {
+      "top3_recall": 0.3529,
+      "full_recall": 0.4118,
+      "top3_recall_consensus": 0.7
+     },
+     "Y3": {
+      "top3_recall": 0.3235,
+      "full_recall": 0.5,
+      "top3_recall_consensus": 0.7
+     },
+     "Y4": {
+      "top3_recall": 0.4118,
+      "full_recall": 0.5294,
+      "top3_recall_consensus": 0.8
+     }
+    },
+    "partial_0": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human_top3_items": [
+      "I3",
+      "I14",
+      "I18"
+     ],
+     "human": {
+      "top3_recall": 0.1176,
+      "full_recall": 0.1176,
+      "top3_recall_consensus": 0.4,
+      "precision": 0.6667,
+      "n_items": 3
+     },
+     "Y1": {
+      "top3_recall": 0.2941,
+      "full_recall": 0.3529,
+      "top3_recall_consensus": 0.6
+     },
+     "Y2": {
+      "top3_recall": 0.2353,
+      "full_recall": 0.2941,
+      "top3_recall_consensus": 0.6
+     },
+     "Y3": {
+      "top3_recall": 0.2353,
+      "full_recall": 0.4118,
+      "top3_recall_consensus": 0.6
+     },
+     "Y4": {
+      "top3_recall": 0.3529,
+      "full_recall": 0.4706,
+      "top3_recall_consensus": 0.8
+     }
+    },
+    "partial_1": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human_top3_items": [
+      "I3",
+      "I14",
+      "I18"
+     ],
+     "human": {
+      "top3_recall": 0.1765,
+      "full_recall": 0.1765,
+      "top3_recall_consensus": 0.4,
+      "precision": 0.6667,
+      "n_items": 3
+     },
+     "Y1": {
+      "top3_recall": 0.5294,
+      "full_recall": 0.5882,
+      "top3_recall_consensus": 0.8
+     },
+     "Y2": {
+      "top3_recall": 0.4706,
+      "full_recall": 0.5294,
+      "top3_recall_consensus": 0.8
+     },
+     "Y3": {
+      "top3_recall": 0.4118,
+      "full_recall": 0.5882,
+      "top3_recall_consensus": 0.8
+     },
+     "Y4": {
+      "top3_recall": 0.4706,
+      "full_recall": 0.5882,
+      "top3_recall_consensus": 0.8
+     }
+    }
+   }
+  },
+  "mean_over_k": {
+   "main": {
+    "human": {
+     "top3_recall": 0.1713,
+     "full_recall": 0.3268,
+     "top3_recall_consensus": 0.3667,
+     "precision": 0.5519,
+     "n_items": 7.6667
+    },
+    "Y1": {
+     "top3_recall": 0.4521,
+     "full_recall": 0.5717,
+     "top3_recall_consensus": 0.7
+    },
+    "Y2": {
+     "top3_recall": 0.4028,
+     "full_recall": 0.5039,
+     "top3_recall_consensus": 0.7
+    },
+    "Y3": {
+     "top3_recall": 0.3819,
+     "full_recall": 0.563,
+     "top3_recall_consensus": 0.7
+    },
+    "Y4": {
+     "top3_recall": 0.4632,
+     "full_recall": 0.6061,
+     "top3_recall_consensus": 0.8
+    }
+   },
+   "partial_0": {
+    "human": {
+     "top3_recall": 0.1207,
+     "full_recall": 0.2762,
+     "top3_recall_consensus": 0.3333,
+     "precision": 0.5153,
+     "n_items": 7.6667
+    },
+    "Y1": {
+     "top3_recall": 0.3499,
+     "full_recall": 0.488,
+     "top3_recall_consensus": 0.6
+    },
+    "Y2": {
+     "top3_recall": 0.2932,
+     "full_recall": 0.3943,
+     "top3_recall_consensus": 0.6
+    },
+    "Y3": {
+     "top3_recall": 0.2932,
+     "full_recall": 0.4706,
+     "top3_recall_consensus": 0.6
+    },
+    "Y4": {
+     "top3_recall": 0.4139,
+     "full_recall": 0.5569,
+     "top3_recall_consensus": 0.8
+    }
+   },
+   "partial_1": {
+    "human": {
+     "top3_recall": 0.2218,
+     "full_recall": 0.3774,
+     "top3_recall_consensus": 0.4,
+     "precision": 0.5885,
+     "n_items": 7.6667
+    },
+    "Y1": {
+     "top3_recall": 0.5543,
+     "full_recall": 0.6553,
+     "top3_recall_consensus": 0.8
+    },
+    "Y2": {
+     "top3_recall": 0.5124,
+     "full_recall": 0.6135,
+     "top3_recall_consensus": 0.8
+    },
+    "Y3": {
+     "top3_recall": 0.4706,
+     "full_recall": 0.6553,
+     "top3_recall_consensus": 0.8
+    },
+    "Y4": {
+     "top3_recall": 0.5124,
+     "full_recall": 0.6553,
+     "top3_recall_consensus": 0.8
+    }
+   }
+  },
+  "human_partial_judgments": "R1 I3,I6 -> I15 partial; R2 I15 -> I3, I6 partial; R3 I3, I14 -> I15 partial. Bibliography (I18) vs appendix cross-refs (I13) judged no."
+ }
+}

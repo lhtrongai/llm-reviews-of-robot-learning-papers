@@ -1,0 +1,50 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>\\gpt_runs\\main1\\armA\\skill\\CALIBRATION.md",
+                        "<WORKDIR>\\gpt_runs\\main1\\armA\\skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 call for papers reviewer guidelines review form author guide AI policy checklist",
+                     "site:iclr.cc ICLR 2027 main track review rating rebuttal discussion revision public reviews submission requirements",
+                     "site:openreview.net/forum \"ICLR 2026\" dexterous manipulation benchmark simulation real robot -2027",
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 reviewer rating review form borderline accept reject rating scale checklist",
+                     "site:iclr.cc/Conferences/2027 paper checklist reproducibility submission required main track ICLR 2027",
+                     "site:arxiv.org 2026 robot laboratory automation chemistry manipulation benchmark real world simulation dexterous multi-finger",
+                     "site:arxiv.org 2026 scientific laboratory embodied robot manipulation benchmark long horizon workflows data real labware simulation",
+                     "site:openreview.net benchmark dexterous manipulation long horizon compositional skills simulation multi embodiment 2026 -2027",
+                     "site:proceedings.iclr.cc/paper_files/paper/2026 benchmark robot manipulation long horizon skills compositional generalization state reset simulation",
+                     "site:docs.isaacsim.omniverse.nvidia.com robot manipulation contact offsets solver iterations friction GPU particles release notes 6.0",
+                     "site:github.com/isaac-sim grasp contact object geometry friction penetration manipulation issue simulated robot hand",
+                     "ICLR 2027 main track OpenReview official review rating scale numerical recommendation marginally below acceptance threshold 2026",
+                     "ICLR 2027 official review form score rating 0 2 4 6 8 10 2027 OpenReview rubric",
+                     "Isaac Sim simulation physics collision contact offset particle liquids documentation release notes NVIDIA",
+                     "site:neurips.cc scientific robotics chemical lab simulation particle liquids long horizon task scene generation 2025 2026 benchmark"
+                 ],
+    "fetches":  [
+                    "https://openreview.net/forum?id=80vjyj5o7l",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://arxiv.org/abs/2606.31037",
+                    "https://arxiv.org/abs/2601.13232",
+                    "https://arxiv.org/abs/2612.01851",
+                    "https://arxiv.org/abs/2612.05836",
+                    "https://arxiv.org/abs/2607.08751",
+                    "https://docs.isaacsim.omniverse.nvidia.com/latest/physics/simulation_fundamentals.html",
+                    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No. The pre-run system context contained workspace and operating configuration only.",
+    "notes":  [
+                  "A generic prior-work query incidentally displayed author metadata for the submission. The result was excluded from the evidence, and its page was not fetched. The review header is marked NOT BLIND.",
+                  "The ICLR 2026 OpenReview forum redirected automatically to a browser challenge. That URL request counts once. No live public reviews were used, and the supplied 2026-11-17 digest provided aggregate trends.",
+                  "The venue-level review-form fetch failed. The official full form and a separate paper checklist remain UNVERIFIED. Two current secondary search results corroborated the rating scale.",
+                  "The ICLR 2027 author and area chair guidance give different dates for the end of revisions. An extension beyond the author guide\u0027s date remains UNVERIFIED.",
+                  "Figures and PDF metadata were unavailable in the text extraction. The run was limited to a single pass as requested."
+              ]
+}

@@ -1,0 +1,2083 @@
+{
+ "rubric": "RUBRIC.md",
+ "n_real_issues": 19,
+ "consensus_issues": [
+  "I1",
+  "I4",
+  "I6",
+  "I11",
+  "I13",
+  "I14"
+ ],
+ "notes": [
+  "No review gave an explicit single flat Top-3 list; each gives a \"Top 3 complaints\" section whose entries cite weakness ids (W#). Top-3 item set = the union of weaknesses cited in those three entries, so \"top3\" lists several W items.",
+  "Item scores: yes=1, partial=0.5, no=0. Precision per item = best match over issues.",
+  "Human baseline: partial credit allowed between related pairs (I1/I2, I11/I18, I6/I15, I3/I4)."
+ ],
+ "reviews": {
+  "X1": {
+   "n_weaknesses": 12,
+   "top3_items": [
+    "W1",
+    "W3",
+    "W2",
+    "W4",
+    "W5"
+   ],
+   "items": {
+    "W1": {
+     "matched_issues": [
+      {
+       "issue": "I17",
+       "level": "yes",
+       "reason": "only one long-horizon workflow"
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "hierarchy too thin to support composition claims"
+      }
+     ]
+    },
+    "W2": {
+     "matched_issues": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "DP near zero suggests misconfiguration; extra VLAs dismissed"
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "no baseline uses the hierarchy"
+      }
+     ]
+    },
+    "W3": {
+     "matched_issues": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "first-step Seq vs Ind gaps, no CIs"
+      },
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "Seq/Ind gap not attributable to failure propagation"
+      }
+     ]
+    },
+    "W4": {
+     "matched_issues": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "sim covers only 6 atomic and 2 compositional tasks"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "sim value as real-eval stand-in unsupported, not sim-data-helps-real"
+      }
+     ]
+    },
+    "W5": {
+     "matched_issues": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "success tolerances and reset/initialization protocol not given"
+      }
+     ]
+    },
+    "W6": {
+     "matched_issues": "none"
+    },
+    "W7": {
+     "matched_issues": [
+      {
+       "issue": "I15",
+       "level": "partial",
+       "reason": "no lab-specific state-dependence or compliance metrics"
+      }
+     ]
+    },
+    "W8": {
+     "matched_issues": [
+      {
+       "issue": "I19",
+       "level": "partial",
+       "reason": "unclear whether atomic data are segments of compositional demos"
+      }
+     ]
+    },
+    "W9": {
+     "matched_issues": "none"
+    },
+    "W10": {
+     "matched_issues": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "six training tasks for novel-object test not named"
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "ablations narrow"
+      }
+     ]
+    },
+    "W11": {
+     "matched_issues": [
+      {
+       "issue": "I14",
+       "level": "partial",
+       "reason": "related work thin, missing RoboChemist etc."
+      }
+     ]
+    },
+    "W12": {
+     "matched_issues": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "citation formatting broken (citet vs citep)"
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "training details duplicated Sec 3-4 and App A"
+      }
+     ]
+    }
+   },
+   "issues": {
+    "I1": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "DP near zero suggests misconfiguration; extra VLAs dismissed"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "DP near zero suggests misconfiguration; extra VLAs dismissed"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "six training tasks for novel-object test not named"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "success tolerances and reset/initialization protocol not given"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "success tolerances and reset/initialization protocol not given"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "sim value as real-eval stand-in unsupported, not sim-data-helps-real"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "sim value as real-eval stand-in unsupported, not sim-data-helps-real"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "hierarchy too thin to support composition claims"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "hierarchy too thin to support composition claims"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W12",
+      "level": "yes",
+      "reason": "training details duplicated Sec 3-4 and App A"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W12",
+      "level": "yes",
+      "reason": "citation formatting broken (citet vs citep)"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "first-step Seq vs Ind gaps, no CIs"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "first-step Seq vs Ind gaps, no CIs"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "sim covers only 6 atomic and 2 compositional tasks"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "sim covers only 6 atomic and 2 compositional tasks"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W11",
+      "level": "partial",
+      "reason": "related work thin, missing RoboChemist etc."
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "no lab-specific state-dependence or compliance metrics"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "only one long-horizon workflow"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "only one long-horizon workflow"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Seq/Ind gap not attributable to failure propagation"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Seq/Ind gap not attributable to failure propagation"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "unclear whether atomic data are segments of compositional demos"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.3684210526315789,
+     "top3_recall_consensus": 0.5833333333333334,
+     "full_recall_by_issue": 0.6052631578947368,
+     "full_recall_consensus": 0.6666666666666666,
+     "full_recall_weighted_by_n_reviewers": 0.6481481481481481,
+     "precision": 0.7083333333333334,
+     "top3_recall_vs_human_targets": 0.40808823529411764,
+     "full_recall_vs_human_targets": 0.6153074866310161
+    },
+    "partial0": {
+     "top3_recall": 0.3157894736842105,
+     "top3_recall_consensus": 0.5,
+     "full_recall_by_issue": 0.47368421052631576,
+     "full_recall_consensus": 0.5,
+     "full_recall_weighted_by_n_reviewers": 0.5185185185185185,
+     "precision": 0.5833333333333334,
+     "top3_recall_vs_human_targets": 0.35249554367201424,
+     "full_recall_vs_human_targets": 0.47381907308377896
+    },
+    "partial1": {
+     "top3_recall": 0.42105263157894735,
+     "top3_recall_consensus": 0.6666666666666666,
+     "full_recall_by_issue": 0.7368421052631579,
+     "full_recall_consensus": 0.8333333333333334,
+     "full_recall_weighted_by_n_reviewers": 0.7777777777777778,
+     "precision": 0.8333333333333334,
+     "top3_recall_vs_human_targets": 0.46368092691622104,
+     "full_recall_vs_human_targets": 0.7567959001782532
+    }
+   }
+  },
+  "X2": {
+   "n_weaknesses": 10,
+   "top3_items": [
+    "W2",
+    "W1",
+    "W6",
+    "W3",
+    "W4"
+   ],
+   "items": {
+    "W1": {
+     "matched_issues": [
+      {
+       "issue": "I17",
+       "level": "yes",
+       "reason": "single long-horizon workflow"
+      },
+      {
+       "issue": "I16",
+       "level": "yes",
+       "reason": "dexterity premise untested, no gripper control"
+      },
+      {
+       "issue": "I15",
+       "level": "partial",
+       "reason": "generic pick/place ops"
+      }
+     ]
+    },
+    "W2": {
+     "matched_issues": [
+      {
+       "issue": "I14",
+       "level": "yes",
+       "reason": "incremental over LabUtopia/AutoBio, RoboChemist missing"
+      }
+     ]
+    },
+    "W3": {
+     "matched_issues": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "sim only 6/26 atomic, 2/10 compositional"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "no co-training or sim-to-real transfer shown"
+      }
+     ]
+    },
+    "W4": {
+     "matched_issues": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "no per-task tolerances, judge, protocol"
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "task-design validation claim unsupported"
+      }
+     ]
+    },
+    "W5": {
+     "matched_issues": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "Seq/Ind confounded by policy and start state"
+      },
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "first-step Seq vs Ind gaps"
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "different data/step budgets across columns"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "no failure taxonomy/breakdown, untested causes"
+      }
+     ]
+    },
+    "W6": {
+     "matched_issues": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "DP at floor, likely misconfigured; dropped VLAs"
+      }
+     ]
+    },
+    "W7": {
+     "matched_issues": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "six Table 8 training tasks not named"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "flags unseen funnel > trained specialist anomaly"
+      }
+     ]
+    },
+    "W8": {
+     "matched_issues": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "no intervals, noise-level differences"
+      }
+     ]
+    },
+    "W9": {
+     "matched_issues": [
+      {
+       "issue": "I19",
+       "level": "partial",
+       "reason": "8K count may double-count segments"
+      },
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "how 50 initial states drawn"
+      }
+     ]
+    },
+    "W10": {
+     "matched_issues": "none"
+    }
+   },
+   "issues": {
+    "I1": {
+     "top3": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "DP at floor, likely misconfigured; dropped VLAs"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "DP at floor, likely misconfigured; dropped VLAs"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "no failure taxonomy/breakdown, untested causes"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "six Table 8 training tasks not named"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "no per-task tolerances, judge, protocol"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "no per-task tolerances, judge, protocol"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "no co-training or sim-to-real transfer shown"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "no co-training or sim-to-real transfer shown"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "task-design validation claim unsupported"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "task-design validation claim unsupported"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "first-step Seq vs Ind gaps"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "sim only 6/26 atomic, 2/10 compositional"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "sim only 6/26 atomic, 2/10 compositional"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "different data/step budgets across columns"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "incremental over LabUtopia/AutoBio, RoboChemist missing"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "incremental over LabUtopia/AutoBio, RoboChemist missing"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "generic pick/place ops"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "generic pick/place ops"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "dexterity premise untested, no gripper control"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "dexterity premise untested, no gripper control"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "single long-horizon workflow"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "single long-horizon workflow"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Seq/Ind confounded by policy and start state"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "8K count may double-count segments"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.39473684210526316,
+     "top3_recall_consensus": 0.5833333333333334,
+     "full_recall_by_issue": 0.631578947368421,
+     "full_recall_consensus": 0.8333333333333334,
+     "full_recall_weighted_by_n_reviewers": 0.7037037037037037,
+     "precision": 0.85,
+     "top3_recall_vs_human_targets": 0.4348819073083779,
+     "full_recall_vs_human_targets": 0.6765262923351159
+    },
+    "partial0": {
+     "top3_recall": 0.3157894736842105,
+     "top3_recall_consensus": 0.5,
+     "full_recall_by_issue": 0.47368421052631576,
+     "full_recall_consensus": 0.6666666666666666,
+     "full_recall_weighted_by_n_reviewers": 0.5555555555555556,
+     "precision": 0.8,
+     "top3_recall_vs_human_targets": 0.35372103386809267,
+     "full_recall_vs_human_targets": 0.5148172905525846
+    },
+    "partial1": {
+     "top3_recall": 0.47368421052631576,
+     "top3_recall_consensus": 0.6666666666666666,
+     "full_recall_by_issue": 0.7894736842105263,
+     "full_recall_consensus": 1,
+     "full_recall_weighted_by_n_reviewers": 0.8518518518518519,
+     "precision": 0.9,
+     "top3_recall_vs_human_targets": 0.516042780748663,
+     "full_recall_vs_human_targets": 0.8382352941176471
+    }
+   }
+  },
+  "X3": {
+   "n_weaknesses": 10,
+   "top3_items": [
+    "W5",
+    "W4",
+    "W1",
+    "W2",
+    "W3",
+    "W7",
+    "W6"
+   ],
+   "items": {
+    "W1": {
+     "matched_issues": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "Seq/Ind confounded, unconditional"
+      },
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "first-step gaps beyond binomial noise"
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "different policies, training budgets"
+      }
+     ]
+    },
+    "W2": {
+     "matched_issues": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "no atomic-chaining baseline to show hierarchy helps"
+      }
+     ]
+    },
+    "W3": {
+     "matched_issues": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "DP floor, config problem, dropped VLAs"
+      }
+     ]
+    },
+    "W4": {
+     "matched_issues": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "sim only 6 atomic and 2 compositional"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "sim-real unified claim untested"
+      }
+     ]
+    },
+    "W5": {
+     "matched_issues": [
+      {
+       "issue": "I14",
+       "level": "yes",
+       "reason": "incremental, RoboChemist/Labimus/LabUtopia"
+      }
+     ]
+    },
+    "W6": {
+     "matched_issues": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "tolerances, judge not specified"
+      },
+      {
+       "issue": "I15",
+       "level": "partial",
+       "reason": "binary success ignores transferred amount, no lab metric"
+      }
+     ]
+    },
+    "W7": {
+     "matched_issues": [
+      {
+       "issue": "I17",
+       "level": "yes",
+       "reason": "single workflow"
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "task-design validation not backed by experiment"
+      }
+     ]
+    },
+    "W8": {
+     "matched_issues": [
+      {
+       "issue": "I19",
+       "level": "partial",
+       "reason": "8K count / which demos train which level"
+      }
+     ]
+    },
+    "W9": {
+     "matched_issues": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "no intervals, single-task ablations"
+      }
+     ]
+    },
+    "W10": {
+     "matched_issues": [
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "Ablation Study ablates no benchmark component"
+      }
+     ]
+    }
+   },
+   "issues": {
+    "I1": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "DP floor, config problem, dropped VLAs"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "DP floor, config problem, dropped VLAs"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "tolerances, judge not specified"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "tolerances, judge not specified"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "sim-real unified claim untested"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "sim-real unified claim untested"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "no atomic-chaining baseline to show hierarchy helps"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "no atomic-chaining baseline to show hierarchy helps"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "first-step gaps beyond binomial noise"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "first-step gaps beyond binomial noise"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "sim only 6 atomic and 2 compositional"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "sim only 6 atomic and 2 compositional"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "different policies, training budgets"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "different policies, training budgets"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "incremental, RoboChemist/Labimus/LabUtopia"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "incremental, RoboChemist/Labimus/LabUtopia"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "binary success ignores transferred amount, no lab metric"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "binary success ignores transferred amount, no lab metric"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "single workflow"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "single workflow"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Seq/Ind confounded, unconditional"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Seq/Ind confounded, unconditional"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "8K count / which demos train which level"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.9166666666666666,
+     "full_recall_by_issue": 0.5263157894736842,
+     "full_recall_consensus": 0.9166666666666666,
+     "full_recall_weighted_by_n_reviewers": 0.6481481481481481,
+     "precision": 0.9,
+     "top3_recall_vs_human_targets": 0.5751448306595366,
+     "full_recall_vs_human_targets": 0.6001002673796791
+    },
+    "partial0": {
+     "top3_recall": 0.42105263157894735,
+     "top3_recall_consensus": 0.8333333333333334,
+     "full_recall_by_issue": 0.42105263157894735,
+     "full_recall_consensus": 0.8333333333333334,
+     "full_recall_weighted_by_n_reviewers": 0.5555555555555556,
+     "precision": 0.8,
+     "top3_recall_vs_human_targets": 0.4939839572192513,
+     "full_recall_vs_human_targets": 0.4939839572192513
+    },
+    "partial1": {
+     "top3_recall": 0.5789473684210527,
+     "top3_recall_consensus": 1,
+     "full_recall_by_issue": 0.631578947368421,
+     "full_recall_consensus": 1,
+     "full_recall_weighted_by_n_reviewers": 0.7407407407407407,
+     "precision": 1,
+     "top3_recall_vs_human_targets": 0.6563057040998218,
+     "full_recall_vs_human_targets": 0.7062165775401069
+    }
+   }
+  },
+  "X4": {
+   "n_weaknesses": 10,
+   "top3_items": [
+    "W2",
+    "W7",
+    "W5",
+    "W3",
+    "W4",
+    "W6",
+    "W1"
+   ],
+   "items": {
+    "W1": {
+     "matched_issues": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "conditional vs unconditional, start states"
+      },
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "first-step Seq vs Ind gaps"
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "different policies/training"
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "no atomic-to-composition split test"
+      }
+     ]
+    },
+    "W2": {
+     "matched_issues": [
+      {
+       "issue": "I14",
+       "level": "yes",
+       "reason": "incremental over LabUtopia, RoboChemist; first claims"
+      }
+     ]
+    },
+    "W3": {
+     "matched_issues": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "tolerances, judge, fixed initial configs missing"
+      }
+     ]
+    },
+    "W4": {
+     "matched_issues": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "sim only 6 atomic, 2 compositional"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "sim-real claim unvalidated"
+      }
+     ]
+    },
+    "W5": {
+     "matched_issues": [
+      {
+       "issue": "I17",
+       "level": "yes",
+       "reason": "one long-horizon workflow"
+      }
+     ]
+    },
+    "W6": {
+     "matched_issues": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "DP near zero, misconfig, dropped VLAs"
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "no hierarchical baseline"
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "asymmetric conditioning across models"
+      }
+     ]
+    },
+    "W7": {
+     "matched_issues": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "no evidence the hierarchy/task design adds value"
+      }
+     ]
+    },
+    "W8": {
+     "matched_issues": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "no CIs, noise-level comparisons"
+      }
+     ]
+    },
+    "W9": {
+     "matched_issues": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "six training tasks not named, novel 100ml not novel"
+      },
+      {
+       "issue": "I19",
+       "level": "partial",
+       "reason": "8K count double-counting"
+      }
+     ]
+    },
+    "W10": {
+     "matched_issues": "none"
+    }
+   },
+   "issues": {
+    "I1": {
+     "top3": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "DP near zero, misconfig, dropped VLAs"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "DP near zero, misconfig, dropped VLAs"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "six training tasks not named, novel 100ml not novel"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "tolerances, judge, fixed initial configs missing"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "tolerances, judge, fixed initial configs missing"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "sim-real claim unvalidated"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "sim-real claim unvalidated"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "no evidence the hierarchy/task design adds value"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "no evidence the hierarchy/task design adds value"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "first-step Seq vs Ind gaps"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "first-step Seq vs Ind gaps"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "sim only 6 atomic, 2 compositional"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "sim only 6 atomic, 2 compositional"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "asymmetric conditioning across models"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "different policies/training"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "incremental over LabUtopia, RoboChemist; first claims"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "incremental over LabUtopia, RoboChemist; first claims"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "one long-horizon workflow"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "one long-horizon workflow"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "conditional vs unconditional, start states"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "conditional vs unconditional, start states"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "8K count double-counting"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.47368421052631576,
+     "top3_recall_consensus": 0.9166666666666666,
+     "full_recall_by_issue": 0.5526315789473685,
+     "full_recall_consensus": 0.9166666666666666,
+     "full_recall_weighted_by_n_reviewers": 0.6666666666666666,
+     "precision": 0.9,
+     "top3_recall_vs_human_targets": 0.5495766488413547,
+     "full_recall_vs_human_targets": 0.6149732620320856
+    },
+    "partial0": {
+     "top3_recall": 0.42105263157894735,
+     "top3_recall_consensus": 0.8333333333333334,
+     "full_recall_by_issue": 0.47368421052631576,
+     "full_recall_consensus": 0.8333333333333334,
+     "full_recall_weighted_by_n_reviewers": 0.5925925925925926,
+     "precision": 0.9,
+     "top3_recall_vs_human_targets": 0.4939839572192513,
+     "full_recall_vs_human_targets": 0.5344251336898396
+    },
+    "partial1": {
+     "top3_recall": 0.5263157894736842,
+     "top3_recall_consensus": 1,
+     "full_recall_by_issue": 0.631578947368421,
+     "full_recall_consensus": 1,
+     "full_recall_weighted_by_n_reviewers": 0.7407407407407407,
+     "precision": 0.9,
+     "top3_recall_vs_human_targets": 0.6051693404634582,
+     "full_recall_vs_human_targets": 0.6955213903743316
+    }
+   }
+  },
+  "X5": {
+   "n_weaknesses": 10,
+   "top3_items": [
+    "W1",
+    "W3",
+    "W2",
+    "W4",
+    "W5",
+    "W6",
+    "W7"
+   ],
+   "items": {
+    "W1": {
+     "matched_issues": [
+      {
+       "issue": "I14",
+       "level": "yes",
+       "reason": "incremental over Labimus, LabUtopia, RoboChemist"
+      }
+     ]
+    },
+    "W2": {
+     "matched_issues": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "first-step gaps between Seq and Ind"
+      },
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "cumulative Seq SR confounded; conditional rates"
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "different policies"
+      }
+     ]
+    },
+    "W3": {
+     "matched_issues": [
+      {
+       "issue": "I17",
+       "level": "yes",
+       "reason": "single workflow at 0%"
+      },
+      {
+       "issue": "I16",
+       "level": "yes",
+       "reason": "dexterity not shown needed, no gripper control"
+      },
+      {
+       "issue": "I19",
+       "level": "partial",
+       "reason": "unique demonstrations count"
+      }
+     ]
+    },
+    "W4": {
+     "matched_issues": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "DP floor, misconfigured, VLAs unreported"
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "no baseline uses hierarchy"
+      }
+     ]
+    },
+    "W5": {
+     "matched_issues": [
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "sim only 6 atomic, 2 compositional"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "sim-real validity, not sim-helps-real"
+      }
+     ]
+    },
+    "W6": {
+     "matched_issues": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "tolerances, judge, binary success"
+      },
+      {
+       "issue": "I15",
+       "level": "partial",
+       "reason": "no quantitative lab accuracy metric"
+      }
+     ]
+    },
+    "W7": {
+     "matched_issues": [
+      {
+       "issue": "I4",
+       "level": "partial",
+       "reason": "randomization ranges / eval protocol in fix"
+      }
+     ]
+    },
+    "W8": {
+     "matched_issues": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "no intervals, run variance"
+      }
+     ]
+    },
+    "W9": {
+     "matched_issues": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Table 8 six training tasks unnamed, protocol"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "novel objects beat in-distribution policies, unexplained"
+      }
+     ]
+    },
+    "W10": {
+     "matched_issues": "none"
+    }
+   },
+   "issues": {
+    "I1": {
+     "top3": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "DP floor, misconfigured, VLAs unreported"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "DP floor, misconfigured, VLAs unreported"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "novel objects beat in-distribution policies, unexplained"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "Table 8 six training tasks unnamed, protocol"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "tolerances, judge, binary success"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "tolerances, judge, binary success"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "sim-real validity, not sim-helps-real"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "sim-real validity, not sim-helps-real"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "no baseline uses hierarchy"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "no baseline uses hierarchy"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": ""
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "first-step gaps between Seq and Ind"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "first-step gaps between Seq and Ind"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "sim only 6 atomic, 2 compositional"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "sim only 6 atomic, 2 compositional"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "different policies"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "different policies"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "incremental over Labimus, LabUtopia, RoboChemist"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "incremental over Labimus, LabUtopia, RoboChemist"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "no quantitative lab accuracy metric"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "no quantitative lab accuracy metric"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "dexterity not shown needed, no gripper control"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "dexterity not shown needed, no gripper control"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "single workflow at 0%"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "single workflow at 0%"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "cumulative Seq SR confounded; conditional rates"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "cumulative Seq SR confounded; conditional rates"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "unique demonstrations count"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "unique demonstrations count"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5526315789473685,
+     "top3_recall_consensus": 0.8333333333333334,
+     "full_recall_by_issue": 0.631578947368421,
+     "full_recall_consensus": 0.8333333333333334,
+     "full_recall_weighted_by_n_reviewers": 0.7037037037037037,
+     "precision": 0.85,
+     "top3_recall_vs_human_targets": 0.6158645276292335,
+     "full_recall_vs_human_targets": 0.6765262923351159
+    },
+    "partial0": {
+     "top3_recall": 0.42105263157894735,
+     "top3_recall_consensus": 0.6666666666666666,
+     "full_recall_by_issue": 0.47368421052631576,
+     "full_recall_consensus": 0.6666666666666666,
+     "full_recall_weighted_by_n_reviewers": 0.5555555555555556,
+     "precision": 0.8,
+     "top3_recall_vs_human_targets": 0.4743761140819964,
+     "full_recall_vs_human_targets": 0.5148172905525846
+    },
+    "partial1": {
+     "top3_recall": 0.6842105263157895,
+     "top3_recall_consensus": 1,
+     "full_recall_by_issue": 0.7894736842105263,
+     "full_recall_consensus": 1,
+     "full_recall_weighted_by_n_reviewers": 0.8518518518518519,
+     "precision": 0.9,
+     "top3_recall_vs_human_targets": 0.7573529411764706,
+     "full_recall_vs_human_targets": 0.8382352941176471
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "method": "rotate over R1..R3; targets = issues raised by other reviewers; own list scored vs targets",
+  "targets": {
+   "R1": [
+    "I1",
+    "I4",
+    "I6",
+    "I11",
+    "I13",
+    "I14",
+    "I15",
+    "I16",
+    "I17",
+    "I18",
+    "I19"
+   ],
+   "R2": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "I10",
+    "I11",
+    "I12",
+    "I13",
+    "I14",
+    "I17",
+    "I18",
+    "I19"
+   ],
+   "R3": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "I10",
+    "I11",
+    "I12",
+    "I13",
+    "I14",
+    "I15",
+    "I16"
+   ]
+  },
+  "metrics_mean_over_k": {
+   "main": {
+    "top3": 0.12694964349376114,
+    "full": 0.4452985739750446,
+    "top3_cons": 0.2777777777777778,
+    "full_cons": 0.8333333333333334
+   },
+   "partial0": {
+    "top3": 0.09157754010695188,
+    "full": 0.3341131907308378,
+    "top3_cons": 0.2222222222222222,
+    "full_cons": 0.7777777777777778
+   },
+   "partial1": {
+    "top3": 0.1623217468805704,
+    "full": 0.5564839572192514,
+    "top3_cons": 0.3333333333333333,
+    "full_cons": 0.888888888888889
+   }
+  }
+ }
+}

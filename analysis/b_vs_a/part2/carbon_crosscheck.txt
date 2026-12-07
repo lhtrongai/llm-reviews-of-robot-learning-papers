@@ -1,0 +1,8 @@
+arms {'carbon/armB', 'claude/armB', 'carbon/armA', 'claude/armA'}
+['carbon/armA', 'carbon/armB', 'claude/armA', 'claude/armB']
+carbon/armB minus carbon/armA {'total': -1.35, 'demoted': 0.34, 'rank': -0.14, 'cover': -1.21}
+claude/armB minus claude/armA {'total': -5.31, 'demoted': -2.97, 'rank': -4.11, 'cover': -1.2}
+carbon/armA demoted-kind top3 45.5 n 22
+carbon/armB demoted-kind top3 47.7 n 22
+claude/armA demoted-kind top3 40.9 n 22
+claude/armB demoted-kind top3 29.5 n 22

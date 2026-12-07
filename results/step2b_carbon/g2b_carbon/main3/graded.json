@@ -1,0 +1,1417 @@
+{
+ "paper": "main3 ([name of main3] video-to-humanoid with tracking-feedback DPO)",
+ "grader_notes": "Graded per RUBRIC.md. Reviews are named Y1-Y4 in this folder (the rubric calls them X1, X2, ...). Item ids: T1-T3 = the review's own Top 3 (section 5) in order; W1..Wn = full weakness list (section 4). Top-3 items that combine several W items are graded on their own text only. Precision = mean over full-list items of the best match level (yes 1, partial 0.5). Consensus issues (n_reviewers>=2): I10 only.",
+ "issue_ids": [
+  "I1",
+  "I2",
+  "I3",
+  "I4",
+  "I5",
+  "I6",
+  "I7",
+  "I8",
+  "I9",
+  "I10",
+  "I11"
+ ],
+ "reviews": {
+  "Y1": {
+   "top3_source": "Explicit Top 3 (section 5); Top-3 items are composites of W items and are graded on their own text.",
+   "n_weaknesses_full": 10,
+   "top3_items": {
+    "T1": "Incremental novelty over RLPF, PhysMoDPO, RoboMirror, NMR (W3)",
+    "T2": "Missing DPO controls (SFT-only, rejection sampling, best-of-M); tiny EMDB/RICH gains; design choices on test set (W1, W5)",
+    "T3": "Measurement validity (same tracker as reward, Trk. MPJPE rewards easier motion), shared adapted retargeter, weak retrained baselines, qualitative real-robot claims (W2, W4, W6)"
+   },
+   "full_items": {
+    "W1": "DPO not isolated from SFT term and cheaper selection baselines; missing SFT-only, DPO-only, best-of-M, continued training",
+    "W2": "Executability metrics coupled to the training signal; can reward easy rather than faithful motion",
+    "W3": "Incremental novelty over RLPF, PhysMoDPO, RoboMirror, NMR, BeyondRetarget",
+    "W4": "Baseline fairness: retrained baselines worse, direct-human-tracking rows, adapted GMR shared by GT and training, different SLAM",
+    "W5": "Design choices selected on the test set; EMDB/RICH filtered by retargetability without reporting how many removed",
+    "W6": "Real-world and teleoperation claims qualitative; all quantitative results in MuJoCo; no comparison to monocular teleoperation",
+    "W7": "No insight into why direct generation beats reconstruct-then-retarget; no ablation separating retargeter supervision, data, losses; no failure-mode analysis",
+    "W8": "No uncertainty measures; segment and 2AFC counts not reported; scaling on three points",
+    "W9": "Clarity and reproducibility (name collision, plots only, p and s_k, licensing, code)",
+    "W10": "Human study design (rater pool, blinding, trial counts)"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Names the missing SFT-only control given the dominant SFT term in Eq. 12."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Explicitly requests SFT-only (lambda_DPO=0) on the preferred samples."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Notes evaluation uses the same tracker as the reward, but not that the feedback tracker itself should be varied."
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Evaluation with the same tracker as the reward; acknowledges cross-tracker test but does not ask to vary the feedback tracker."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Real-robot and teleoperation claims are qualitative only; all quantitative results simulated."
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Same problem: physical evaluation limited to simulation, no hardware evidence."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "Asks for a failure-mode analysis, but of baseline vs [name of main3] failures, not common failed actions on the video-only set."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Points at the undocumented filtering of EMDB/RICH and asks how many sequences were removed."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Raises shared-retargeter targets and weak retrained baselines, i.e. baseline fairness, not a controlled isolation of direct robot-space generation."
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Same problem: gain of direct robot-space generation not isolated from same-retargeter supervision and data."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "States Trk. MPJPE can reward easier motions and does not measure fidelity."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same problem: tracking reward/metric does not measure video fidelity and may favour less dynamic motion."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Questions whether DPO adds beyond plain supervised selection, but does not ask for a compute-matched pre-training control."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Requests continued training of the pre-trained model for the same number of steps, i.e. compute-matched control."
+     }
+    }
+   },
+   "per_item": {
+    "top3": {
+     "T1": {
+      "matched_issues": "none"
+     },
+     "T2": {
+      "matched_issues": {
+       "I1": "yes",
+       "I11": "partial"
+      }
+     },
+     "T3": {
+      "matched_issues": {
+       "I10": "yes",
+       "I3": "yes",
+       "I2": "partial",
+       "I9": "partial"
+      }
+     }
+    },
+    "full": {
+     "W1": {
+      "matched_issues": {
+       "I1": "yes",
+       "I11": "yes"
+      }
+     },
+     "W2": {
+      "matched_issues": {
+       "I10": "yes",
+       "I2": "partial"
+      }
+     },
+     "W3": {
+      "matched_issues": "none"
+     },
+     "W4": {
+      "matched_issues": {
+       "I9": "partial"
+      }
+     },
+     "W5": {
+      "matched_issues": {
+       "I7": "yes"
+      }
+     },
+     "W6": {
+      "matched_issues": {
+       "I3": "yes"
+      }
+     },
+     "W7": {
+      "matched_issues": {
+       "I9": "yes",
+       "I6": "partial"
+      }
+     },
+     "W8": {
+      "matched_issues": {
+       "I7": "partial"
+      }
+     },
+     "W9": {
+      "matched_issues": "none"
+     },
+     "W10": {
+      "matched_issues": "none"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.4091,
+    "top3_recall_consensus": 1.0,
+    "full_recall_by_issue": 0.6364,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.6667,
+    "top3_recall_weighted_by_n_reviewers": 0.4583,
+    "precision": 0.6,
+    "precision_top3_items": 0.6667
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.2727,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.5455,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.5833,
+     "top3_recall_weighted_by_n_reviewers": 0.3333,
+     "precision": 0.5,
+     "precision_top3_items": 0.6667
+    },
+    "partial_1": {
+     "top3_recall": 0.5455,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7273,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.75,
+     "top3_recall_weighted_by_n_reviewers": 0.5833,
+     "precision": 0.7,
+     "precision_top3_items": 0.6667
+    }
+   }
+  },
+  "Y2": {
+   "top3_source": "Explicit Top 3 (section 5).",
+   "n_weaknesses_full": 8,
+   "top3_items": {
+    "T1": "Zero quantitative real-robot evaluation; object/scene tasks in Fig. 1 without perception; online sim does not match hardware (W1)",
+    "T2": "DPO not isolated (no SFT-only); negligible EMDB/RICH gains; Video-only metrics measure self-trackability not video fidelity; tuning on Video-only (W2)",
+    "T3": "Baseline fairness, circular adapted-GMR ground truth, claim to bypass retargeting while training on GMR labels, incremental novelty, missing PHUMA/NMR/RoboMirror (W3, W4)"
+   },
+   "full_items": {
+    "W1": "[BLOCK] Hardware and loco-manipulation claims with zero quantitative real-robot experiments; scene/object blindness; online sim mismatch",
+    "W2": "DPO not isolated from SFT; near-zero gains on filtered 250-frame EMDB/RICH; self-trackability metrics; Video-only tuned on and mislabeled OOD",
+    "W3": "Circular adapted-GMR supervision/GT, missing PHUMA/NMR/RoboMirror/VideoMimic baselines, degraded retrained baselines, baselines absent from Fig. 5",
+    "W4": "Incremental synthesis; overclaimed reconstruction/retargeting-free framing (amortized offline retargeting); no robot-space vs human-space DPO comparison",
+    "W5": "No failure-mode or operating-limit analysis; superficial limitations",
+    "W6": "No uncertainty intervals, seeds, sample sizes; post-filtering EMDB/RICH counts omitted; 2AFC details",
+    "W7": "Missing hyperparameters, damping equation, 10 s delay, [name of main3] name collision",
+    "W8": "HumanPlus not cited"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Names the missing SFT-only ablation given lambda_SFT 40x lambda_DPO."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "No SFT-only (lambda_DPO=0) ablation."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Notes reliance on the fine-tuned pi_track for the gap, related to single-tracker dependence, but for evaluation not feedback."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "All numbers from MuJoCo/kinematics; no real-robot evaluation."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Every quantitative result simulated; no hardware evaluation."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Model has no object/scene perception while object/scene tasks are shown, i.e. not task-oriented behaviour."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "No scene or object observations despite object tasks; framework is motion imitation only."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "20% of Video-only rollouts fail with no breakdown of when and why."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Aggressive filtering of EMDB/RICH; asks for unfiltered results."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Ties ceiling to 250-frame segments and asks for full-sequence EMDB/RICH results."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Challenges the bypass-retargeting claim given GMR training labels and only GMR baselines."
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same problem: training labels come from GMR and no comparison isolates robot-space generation vs human-space + retargeting."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Succ./Trk. MPJPE measure self-trackability, not fidelity to the input video."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Rewards and metrics measure self-consistency that damped motion maximizes; no video-alignment metric."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Questions what DPO adds beyond supervised training but asks for SFT-only, not compute-matched pre-training."
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Asks for SFT-only and best-of-K controls, not compute-matched pre-training."
+     }
+    }
+   },
+   "per_item": {
+    "top3": {
+     "T1": {
+      "matched_issues": {
+       "I3": "yes",
+       "I4": "yes"
+      }
+     },
+     "T2": {
+      "matched_issues": {
+       "I1": "yes",
+       "I10": "yes",
+       "I11": "partial"
+      }
+     },
+     "T3": {
+      "matched_issues": {
+       "I9": "yes"
+      }
+     }
+    },
+    "full": {
+     "W1": {
+      "matched_issues": {
+       "I3": "yes",
+       "I4": "yes"
+      }
+     },
+     "W2": {
+      "matched_issues": {
+       "I1": "yes",
+       "I10": "yes",
+       "I8": "yes",
+       "I7": "yes",
+       "I11": "partial"
+      }
+     },
+     "W3": {
+      "matched_issues": {
+       "I9": "partial",
+       "I2": "partial"
+      }
+     },
+     "W4": {
+      "matched_issues": {
+       "I9": "yes"
+      }
+     },
+     "W5": {
+      "matched_issues": {
+       "I6": "yes",
+       "I4": "partial"
+      }
+     },
+     "W6": {
+      "matched_issues": {
+       "I7": "yes"
+      }
+     },
+     "W7": {
+      "matched_issues": "none"
+     },
+     "W8": {
+      "matched_issues": "none"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.5,
+    "top3_recall_consensus": 1.0,
+    "full_recall_by_issue": 0.8182,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.8333,
+    "top3_recall_weighted_by_n_reviewers": 0.5417,
+    "precision": 0.6875,
+    "precision_top3_items": 1.0
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.4545,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7273,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.75,
+     "top3_recall_weighted_by_n_reviewers": 0.5,
+     "precision": 0.625,
+     "precision_top3_items": 1.0
+    },
+    "partial_1": {
+     "top3_recall": 0.5455,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.9091,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9167,
+     "top3_recall_weighted_by_n_reviewers": 0.5833,
+     "precision": 0.75,
+     "precision_top3_items": 1.0
+    }
+   }
+  },
+  "Y3": {
+   "top3_source": "Explicit Top 3 (section 5).",
+   "n_weaknesses_full": 8,
+   "top3_items": {
+    "T1": "Confounded DPO attribution (SFT 40x, added in-domain videos, negligible EMDB/RICH gains) and reward hacking with no video-alignment check (W1, W2)",
+    "T2": "Unfair/incomplete baselines and overstated retargeting-free positioning (distills adapted GMR); missing NMR, PhysMoDPO, OnlineHMR+GMR, Fast SAM 3D Body+GMR (W3, W4)",
+    "T3": "Simulation-only quantitative evidence vs hardware and loco-manipulation claims; scene-blind; static base-of-support filtering of EMDB/RICH (W5, W6)"
+   },
+   "full_items": {
+    "W1": "[BLOCK] Post-training gains confounded between DPO, 40x SFT term, and 8,000 in-domain videos; no SFT-only, DPO-only, fine-tuning-without-feedback, best-of-K",
+    "W2": "[BLOCK] Video-only rewards and metrics allow motion damping without measuring video alignment",
+    "W3": "Skewed baselines: degraded retrained baselines, asymmetric adapted GMR, baselines absent from Fig. 5, missing NMR/PHUMA/OnlineHMR/RoboMirror",
+    "W4": "Overstated reconstruction-free/retargeting-free framing (100% supervision from adapted GMR); incremental novelty; shallow mechanism analysis",
+    "W5": "Hardware, loco-manipulation, general claims beyond simulation-only, single-embodiment, scene-blind evidence",
+    "W6": "Static-balance filtering of EMDB/RICH (share discarded omitted); 250-frame resets and ceiling; early-termination aggregation",
+    "W7": "No variance estimates; incomplete 2AFC statistics",
+    "W8": "Reproducibility: >120-frame inference, online approximations, missing Trk. MPJPE, post-training compute unreported, [name of main3] naming"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "SFT term dominates and no SFT-only control."
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Explicitly asks for best-of-128 SFT-only."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Notes baselines omitted from external-tracker evaluation; tracker dependence for evaluation, not feedback."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "All quantitative metrics in MuJoCo."
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "100% of quantitative experiments in MuJoCo; no real-robot metrics or long-horizon drift."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Scene/object interactions shown with scene-blind policies."
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Neither generator nor tracker perceives scene or objects; object tasks only via open-loop setup."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Points at the EMDB/RICH screening, but as a bias, not as undocumented counts and action types."
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Asks for the retention rate of sequences after the EMDB/RICH screening."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "Mentions 250-frame resets contributing to the 100% RICH ceiling, but does not ask about longer continuous sequences."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Overstated retargeting-free claim given GMR distillation, with baseline comparisons that do not isolate it."
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same problem: training motions come from GMR, so the bypass-retargeting benefit is not established."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Video-only rewards/metrics have no video-alignment check and reward conservative damping."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same problem: tracking rewards ignore video fidelity, improvement may come from damped motion."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Raises that gains may come from supervised training and extra data, not a compute-matched pre-training control."
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Asks for fine-tuning without tracker feedback, close to but not an explicit compute-matched pre-training control."
+     }
+    }
+   },
+   "per_item": {
+    "top3": {
+     "T1": {
+      "matched_issues": {
+       "I1": "yes",
+       "I10": "yes",
+       "I11": "partial"
+      }
+     },
+     "T2": {
+      "matched_issues": {
+       "I9": "yes"
+      }
+     },
+     "T3": {
+      "matched_issues": {
+       "I3": "yes",
+       "I4": "yes",
+       "I7": "partial"
+      }
+     }
+    },
+    "full": {
+     "W1": {
+      "matched_issues": {
+       "I1": "yes",
+       "I11": "partial"
+      }
+     },
+     "W2": {
+      "matched_issues": {
+       "I10": "yes"
+      }
+     },
+     "W3": {
+      "matched_issues": {
+       "I9": "partial",
+       "I2": "partial"
+      }
+     },
+     "W4": {
+      "matched_issues": {
+       "I9": "yes"
+      }
+     },
+     "W5": {
+      "matched_issues": {
+       "I3": "yes",
+       "I4": "yes"
+      }
+     },
+     "W6": {
+      "matched_issues": {
+       "I7": "yes",
+       "I8": "partial"
+      }
+     },
+     "W7": {
+      "matched_issues": "none"
+     },
+     "W8": {
+      "matched_issues": {
+       "I11": "partial"
+      }
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.5455,
+    "top3_recall_consensus": 1.0,
+    "full_recall_by_issue": 0.6818,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.7083,
+    "top3_recall_weighted_by_n_reviewers": 0.5833,
+    "precision": 0.75,
+    "precision_top3_items": 1.0
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.4545,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.5455,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.5833,
+     "top3_recall_weighted_by_n_reviewers": 0.5,
+     "precision": 0.625,
+     "precision_top3_items": 1.0
+    },
+    "partial_1": {
+     "top3_recall": 0.6364,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8182,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8333,
+     "top3_recall_weighted_by_n_reviewers": 0.6667,
+     "precision": 0.875,
+     "precision_top3_items": 1.0
+    }
+   }
+  },
+  "Y4": {
+   "top3_source": "Explicit Top 3 (section 5).",
+   "n_weaknesses_full": 10,
+   "top3_items": {
+    "T1": "Incremental over RLPF/PhysMoDPO; novelty reduces to video conditioning and robot-space generation with no matched comparison (W1)",
+    "T2": "Post-training gain not isolated (DPO + dominant SFT + new in-domain data; no rejection-sampling SFT or best-of-M) and not cleanly measured (reward tracker, tuned on test split) (W2, W3)",
+    "T3": "Real-robot and teleoperation claims not quantified; all executability in MuJoCo (W4)"
+   },
+   "full_items": {
+    "W1": "Post-training incremental over RLPF and PhysMoDPO with no matched comparison",
+    "W2": "Source of post-training gain not isolated: no SFT-only, random-pair DPO, best-of-M; extra 28k steps on new data",
+    "W3": "Evaluation overlaps post-training and tuning; main executability metrics are the training rewards; Fig. 5 limited",
+    "W4": "Real-world and teleoperation claims qualitative; all quantitative results in MuJoCo with one robot",
+    "W5": "Fidelity-executability trade-off not measured; tracking reward can be raised by easier motions",
+    "W6": "Statistics: single runs, test sizes after filtering not given, 250-frame segments, RICH ceiling, scaling on three points",
+    "W7": "No failure-mode analysis (remaining 20% video-only failures, per-category results) or what post-training changes",
+    "W8": "Missing PHUMA/NMR retargeter baselines and RoboMirror/RoboGhost positioning",
+    "W9": "Hand-set filtering rules on test sets and reward constants without sensitivity; share removed not reported",
+    "W10": "Reproducibility and clarity gaps (code, licensing, damping, test-set sizes, plots only, compute)"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "No rejection-sampling SFT control despite the dominant SFT term."
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Explicitly asks for SFT only on the best tracked candidate."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Evaluation uses the reward tracker; does not ask to vary the feedback tracker."
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Metrics use the same tracker as the reward; asks for an unseen tracker as evaluator rather than varying the feedback tracker."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "All quantitative executability in MuJoCo; hardware evidence qualitative."
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same problem: physical evaluation limited to simulation."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Same problem: failures on the video-only set not characterized."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Number of EMDB/RICH test sequences after filtering is not given."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "Notes 250-frame segments and the 100% RICH ceiling, but does not ask about longer continuous sequences."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Says the robot-space difference is never shown to matter, but in the context of post-training novelty, not a controlled human-space + GMR comparison."
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Notes robot-space vs human-space difference is never shown to matter, framed as post-training novelty."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Metric-validity concern (evaluation with the reward tracker) without naming easier/less dynamic motions or video fidelity."
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Same problem, same object."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Bundled extra data/training noted, but no compute-matched pre-training control requested."
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Lists 28k extra training steps as a confound but does not ask for a compute-matched pre-training control."
+     }
+    }
+   },
+   "per_item": {
+    "top3": {
+     "T1": {
+      "matched_issues": {
+       "I9": "partial"
+      }
+     },
+     "T2": {
+      "matched_issues": {
+       "I1": "yes",
+       "I2": "partial",
+       "I10": "partial",
+       "I11": "partial"
+      }
+     },
+     "T3": {
+      "matched_issues": {
+       "I3": "yes"
+      }
+     }
+    },
+    "full": {
+     "W1": {
+      "matched_issues": {
+       "I9": "partial"
+      }
+     },
+     "W2": {
+      "matched_issues": {
+       "I1": "yes",
+       "I11": "partial"
+      }
+     },
+     "W3": {
+      "matched_issues": {
+       "I2": "partial",
+       "I10": "partial"
+      }
+     },
+     "W4": {
+      "matched_issues": {
+       "I3": "yes"
+      }
+     },
+     "W5": {
+      "matched_issues": {
+       "I10": "yes"
+      }
+     },
+     "W6": {
+      "matched_issues": {
+       "I7": "yes",
+       "I8": "partial"
+      }
+     },
+     "W7": {
+      "matched_issues": {
+       "I6": "yes"
+      }
+     },
+     "W8": {
+      "matched_issues": {
+       "I9": "partial"
+      }
+     },
+     "W9": {
+      "matched_issues": {
+       "I7": "yes"
+      }
+     },
+     "W10": {
+      "matched_issues": {
+       "I7": "partial"
+      }
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.3636,
+    "top3_recall_consensus": 0.5,
+    "full_recall_by_issue": 0.6364,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.6667,
+    "top3_recall_weighted_by_n_reviewers": 0.375,
+    "precision": 0.8,
+    "precision_top3_items": 0.8333
+   },
+   "sensitivity": {
+    "partial_0": {
+     "top3_recall": 0.1818,
+     "top3_recall_consensus": 0.0,
+     "full_recall_by_issue": 0.4545,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.5,
+     "top3_recall_weighted_by_n_reviewers": 0.1667,
+     "precision": 0.6,
+     "precision_top3_items": 0.6667
+    },
+    "partial_1": {
+     "top3_recall": 0.5455,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8182,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8333,
+     "top3_recall_weighted_by_n_reviewers": 0.5833,
+     "precision": 1.0,
+     "precision_top3_items": 1.0
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "method": "For each real reviewer Rk, targets = issues raised by the other reviewers (union). Rk own list (first three = top3) is scored against targets with the same rules; issue-to-issue matches: identical issue = yes; I1 vs I11 = partial (close call noted in issues.json); all others no. AI reviews are scored against the same targets (reusing the per-issue best matches above). Means over k reported.",
+  "issue_matches_used": {
+   "I1-I11": {
+    "level": "partial",
+    "reason": "Both question what DPO adds beyond supervised training, but ask for different controls (SFT-only vs compute-matched pre-training)."
+   }
+  },
+  "per_reviewer": {
+   "R1": {
+    "human": {
+     "targets": [
+      "I9",
+      "I10",
+      "I11"
+     ],
+     "top3_recall": 0.1667,
+     "top3_recall_consensus": 0.0,
+     "full_recall_by_issue": 0.1667,
+     "full_recall_consensus": 0.0,
+     "precision": 0.0625,
+     "n_items": 8,
+     "per_target_best": {
+      "I9": [
+       "I1",
+       "no"
+      ],
+      "I10": [
+       "I1",
+       "no"
+      ],
+      "I11": [
+       "I1",
+       "partial"
+      ]
+     }
+    },
+    "ai": {
+     "Y1": {
+      "top3_recall": 0.6667,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 1.0,
+      "full_recall_consensus": 1.0
+     },
+     "Y2": {
+      "top3_recall": 0.8333,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.8333,
+      "full_recall_consensus": 1.0
+     },
+     "Y3": {
+      "top3_recall": 0.8333,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.8333,
+      "full_recall_consensus": 1.0
+     },
+     "Y4": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 0.5,
+      "full_recall_by_issue": 0.6667,
+      "full_recall_consensus": 1.0
+     }
+    }
+   },
+   "R2": {
+    "human": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I10",
+      "I11"
+     ],
+     "top3_recall": 0.1,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.1,
+     "full_recall_consensus": 1.0,
+     "precision": 0.5,
+     "n_items": 2,
+     "per_target_best": {
+      "I1": [
+       "I9",
+       "no"
+      ],
+      "I2": [
+       "I9",
+       "no"
+      ],
+      "I3": [
+       "I9",
+       "no"
+      ],
+      "I4": [
+       "I9",
+       "no"
+      ],
+      "I5": [
+       "I9",
+       "no"
+      ],
+      "I6": [
+       "I9",
+       "no"
+      ],
+      "I7": [
+       "I9",
+       "no"
+      ],
+      "I8": [
+       "I9",
+       "no"
+      ],
+      "I10": [
+       "I10",
+       "yes"
+      ],
+      "I11": [
+       "I9",
+       "no"
+      ]
+     }
+    },
+    "ai": {
+     "Y1": {
+      "top3_recall": 0.4,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.6,
+      "full_recall_consensus": 1.0
+     },
+     "Y2": {
+      "top3_recall": 0.45,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.8,
+      "full_recall_consensus": 1.0
+     },
+     "Y3": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.65,
+      "full_recall_consensus": 1.0
+     },
+     "Y4": {
+      "top3_recall": 0.35,
+      "top3_recall_consensus": 0.5,
+      "full_recall_by_issue": 0.65,
+      "full_recall_consensus": 1.0
+     }
+    }
+   },
+   "R3": {
+    "human": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10"
+     ],
+     "top3_recall": 0.15,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.15,
+     "full_recall_consensus": 1.0,
+     "precision": 0.75,
+     "n_items": 2,
+     "per_target_best": {
+      "I1": [
+       "I11",
+       "partial"
+      ],
+      "I2": [
+       "I10",
+       "no"
+      ],
+      "I3": [
+       "I10",
+       "no"
+      ],
+      "I4": [
+       "I10",
+       "no"
+      ],
+      "I5": [
+       "I10",
+       "no"
+      ],
+      "I6": [
+       "I10",
+       "no"
+      ],
+      "I7": [
+       "I10",
+       "no"
+      ],
+      "I8": [
+       "I10",
+       "no"
+      ],
+      "I9": [
+       "I10",
+       "no"
+      ],
+      "I10": [
+       "I10",
+       "yes"
+      ]
+     }
+    },
+    "ai": {
+     "Y1": {
+      "top3_recall": 0.4,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.6,
+      "full_recall_consensus": 1.0
+     },
+     "Y2": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.85,
+      "full_recall_consensus": 1.0
+     },
+     "Y3": {
+      "top3_recall": 0.55,
+      "top3_recall_consensus": 1.0,
+      "full_recall_by_issue": 0.7,
+      "full_recall_consensus": 1.0
+     },
+     "Y4": {
+      "top3_recall": 0.35,
+      "top3_recall_consensus": 0.5,
+      "full_recall_by_issue": 0.65,
+      "full_recall_consensus": 1.0
+     }
+    }
+   }
+  },
+  "mean_over_k": {
+   "partial_0.5": {
+    "human": {
+     "top3_recall": 0.1389,
+     "top3_recall_consensus": 0.6667,
+     "full_recall_by_issue": 0.1389,
+     "full_recall_consensus": 0.6667,
+     "precision": 0.4375
+    },
+    "Y1": {
+     "top3_recall": 0.4889,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7333,
+     "full_recall_consensus": 1.0
+    },
+    "Y2": {
+     "top3_recall": 0.5944,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8278,
+     "full_recall_consensus": 1.0
+    },
+    "Y3": {
+     "top3_recall": 0.6278,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7278,
+     "full_recall_consensus": 1.0
+    },
+    "Y4": {
+     "top3_recall": 0.4,
+     "top3_recall_consensus": 0.5,
+     "full_recall_by_issue": 0.6556,
+     "full_recall_consensus": 1.0
+    }
+   },
+   "partial_0": {
+    "human": {
+     "top3_recall": 0.0667,
+     "top3_recall_consensus": 0.6667,
+     "full_recall_by_issue": 0.0667,
+     "full_recall_consensus": 0.6667,
+     "precision": 0.3333
+    },
+    "Y1": {
+     "top3_recall": 0.3111,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.6667,
+     "full_recall_consensus": 1.0
+    },
+    "Y2": {
+     "top3_recall": 0.5222,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.7222,
+     "full_recall_consensus": 1.0
+    },
+    "Y3": {
+     "top3_recall": 0.5222,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.5889,
+     "full_recall_consensus": 1.0
+    },
+    "Y4": {
+     "top3_recall": 0.1333,
+     "top3_recall_consensus": 0.0,
+     "full_recall_by_issue": 0.4444,
+     "full_recall_consensus": 1.0
+    }
+   },
+   "partial_1": {
+    "human": {
+     "top3_recall": 0.2111,
+     "top3_recall_consensus": 0.6667,
+     "full_recall_by_issue": 0.2111,
+     "full_recall_consensus": 0.6667,
+     "precision": 0.5417
+    },
+    "Y1": {
+     "top3_recall": 0.6667,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8,
+     "full_recall_consensus": 1.0
+    },
+    "Y2": {
+     "top3_recall": 0.6667,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.9333,
+     "full_recall_consensus": 1.0
+    },
+    "Y3": {
+     "top3_recall": 0.7333,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8667,
+     "full_recall_consensus": 1.0
+    },
+    "Y4": {
+     "top3_recall": 0.6667,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.8667,
+     "full_recall_consensus": 1.0
+    }
+   }
+  }
+ },
+ "summary": {
+  "Y1": {
+   "top3_recall": 0.4091,
+   "precision": 0.6,
+   "full_recall": 0.6364,
+   "n_weaknesses": 10
+  },
+  "Y2": {
+   "top3_recall": 0.5,
+   "precision": 0.6875,
+   "full_recall": 0.8182,
+   "n_weaknesses": 8
+  },
+  "Y3": {
+   "top3_recall": 0.5455,
+   "precision": 0.75,
+   "full_recall": 0.6818,
+   "n_weaknesses": 8
+  },
+  "Y4": {
+   "top3_recall": 0.3636,
+   "precision": 0.8,
+   "full_recall": 0.6364,
+   "n_weaknesses": 10
+  }
+ }
+}

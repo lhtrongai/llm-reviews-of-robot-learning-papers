@@ -1,0 +1,34 @@
+{
+  "skill_files": [
+    "/home/user/ws/main18/armA/skill/CALIBRATION.md",
+    "/home/user/ws/main18/armA/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit reviewer guide",
+    "trainable visual token pruning vision-language-action model 2026 arXiv",
+    "ICLR 2027 review form rating scale soundness presentation contribution",
+    "openreview token pruning vision-language-action efficient VLA ICLR 2026 reviews",
+    "openreview.net forum \"differentiable token pruning\" vision-language-action",
+    "visual token pruning feed-forward network value vectors key-value memory multimodal LLM",
+    "token importance from FFN down-projection value vectors pruning vision transformer action-aware VLA interpretability",
+    "mechanistic interpretability steering vision-language-action models FFN neurons action semantics CoRL 2025",
+    "action-aware visual token selection VLA fine-tuning LIBERO token retention 2026 pruning gradient saliency"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://openreview.net/group?id=ICLR.cc/2026/Conference",
+    "https://arxiv.org/abs/2509.12594v2",
+    "https://arxiv.org/abs/2511.16449v2",
+    "https://arxiv.org/html/2509.05614v2",
+    "https://arxiv.org/abs/2509.00328",
+    "https://iclr.cc/virtual/2026/poster/10008304",
+    "https://arxiv.org/pdf/2603.22991",
+    "https://arxiv.org/html/2509.12594v2"
+  ],
+  "n_searches": 9,
+  "n_fetches": 11,
+  "context_check": "No - the system context contains no information about the paper's authors or this study; it holds only generic environment/tool descriptions and session attribution lines (a session URL for git commits), none about the author or study.",
+  "notes": "OpenReview reachability check returned a JS shell with no content (counted as blocked); per skill fell back to the CALIBRATION.md complaint digest (2026-11-16/17). ICLR 2027 numeric score scale could not be verified (one search); band given on recent-ICLR scale marked UNVERIFIED. AI policy pages for authors/reviewers not fetched (budget). Step 9 second independent pass with another model not possible in this run. Figures missing from paper.txt. A similarly named Nov-2026 arXiv preprint (2611.08827) appeared in a topical search result and was deliberately not opened to avoid possible de-blinding. Reviewer guidelines page mentions a Sep 16 deadline while CFP says Sep 25; noted as unresolved."
+}

@@ -1,0 +1,55 @@
+{
+  "skill_files": [
+    "/home/user/ws/main1/armBmax/skill/CALIBRATION.md",
+    "/home/user/ws/main1/armBmax/skill/SKILL.md",
+    "/home/user/ws/main1/armBmax/skill/references/catalog-views.md",
+    "/home/user/ws/main1/armBmax/skill/references/complaint-catalog.md",
+    "/home/user/ws/main1/armBmax/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "LabUtopia high-fidelity simulation hierarchical benchmark scientific embodied agents openreview",
+    "AutoBio simulation benchmark robotic automation digital biology laboratory openreview reviews",
+    "robot chemist vision-language-action real-world chemical experiments long-horizon glassware manipulation 2025",
+    "evaluating real-world robot manipulation policies in simulation real-to-sim correlation SIMPLER",
+    "CALVIN benchmark long-horizon language-conditioned manipulation chained tasks average length metric",
+    "chaining dexterous policies long-horizon manipulation multi-finger hand sub-policies transition feasibility",
+    "large-scale real-world dexterous hand teleoperation manipulation dataset benchmark multi-embodiment 2025",
+    "iclr.cc virtual 2026 poster benchmark dataset robot manipulation real-world dexterous",
+    "ManiSkill-HAB benchmark low-level manipulation home rearrangement tasks ICLR 2025",
+    "RoboTwin dual-arm benchmark generative digital twins real-world and simulation data",
+    "BioProVLA-Agent protocol-driven vision-enhanced VLA embodied multi-agent biological laboratory manipulation",
+    "3D Diffusion Policy dexterous hand real-world imitation learning few demonstrations point cloud",
+    "ICLR 2027 review form rating scale 1-4 changes reviewers blog",
+    "lerobot diffusion policy real robot low success rate zero success issue github"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://mlanthology.org/iclr/2026/lan2026iclr-autobio/",
+    "https://openreview.net/forum?id=UUE6HEtjhu",
+    "https://arxiv.org/html/2505.14030v1",
+    "https://arxiv.org/html/2412.13211v3",
+    "https://proceedings.mlr.press/v305/zhang25i.html",
+    "https://arxiv.org/html/2604.15671",
+    "https://arxiv.org/pdf/2606.13578",
+    "https://blog.iclr.cc/?p=1150",
+    "https://prismix.dev/news/06803887a0b1"
+  ],
+  "n_searches": 14,
+  "n_fetches": 13,
+  "context_check": "yes: outside this prompt the system context holds a relayed message from the project owner about browser tooling (not about the paper), names of installed custom skills, a connected-account username in tool instructions, a project memory folder reference (not opened) and a session link; nothing about this paper's content, its authors' notes or its authorship, and none of it was used.",
+  "notes": [
+    "OpenReview answered the single reachability fetch (an ICLR 2026 forum, AutoBio) with a browser challenge; no retries. The review-trend scan therefore fell back to catalog-views.md and complaint-catalog.md (2026-11-28) and the CALIBRATION.md digest.",
+    "Desk-reject screen: positive controls were AutoBio (ICLR 2026, arXiv v1 first page, an earlier version than the camera-ready) and ManiSkill-HAB (ICLR 2025, arXiv v3). Negative controls could not be run: the user supplied none, and searching for other people's desk-rejected submissions is not allowed. The verdict is given without a probability.",
+    "The ICLR 2027 numeric rating scale is not on the official pages fetched. The 1-4 scale used comes from an unofficial aggregator (prismix.dev) and agrees with CALIBRATION.md; it is marked UNVERIFIED.",
+    "The official ICLR 2027 pages disagree on the full-paper deadline: the Reviewer Guide FAQ says 16 Sep 2026, the Call for Papers 25 Sep 2026.",
+    "WebFetch returns a helper model's summary, not raw pages, so official wording is quoted only where it came back verbatim.",
+    "The paper text has no figures; Figures 1-5 were judged from captions and labels only.",
+    "Search 1 contains the words 'hierarchical benchmark' because it is LabUtopia's own title (a cited prior work); these words also appear in this paper's title. No search result concerned this paper. No ICLR 2027 OpenReview page was opened.",
+    "Search 14 (an issue-tracker check on LeRobot Diffusion Policy failures) found no specific report.",
+    "Step 9 of the skill (a second blind pass with a different model) was not run. CALIBRATION.md was not modified.",
+    "WebSearch and WebFetch were loaded with ToolSearch. No skill, plugin, connector, MCP or memory tool was invoked. 1 search and 2 fetches of the budget were left unused."
+  ]
+}

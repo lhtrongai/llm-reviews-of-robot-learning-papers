@@ -1,0 +1,34 @@
+{
+  "skill_files": [
+    "/home/user/ws/pilot2/armA/skill/CALIBRATION.md",
+    "/home/user/ws/pilot2/armA/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit submission deadline",
+    "openreview ICLR 2026 memory vision-language-action reviews",
+    "MemoryVLA perceptual-cognitive memory openreview forum ICLR 2026 (allowed_domains: openreview.net)",
+    "vision-language-action model compress past visual history frames memory token long-horizon 2026 arXiv",
+    "ContextVLA amortized multi-frame context; HAMLET history-aware vision-language-action; MemoryBank VLA past observations compression",
+    "MAP-VLA memory-augmented prompting vision-language-action retrieval prompt tokens demonstrations",
+    "LIBERO-Plus in-depth robustness analysis vision-language-action models pi0 results table camera robot initial state",
+    "LIBERO-plus github sylvestf leaderboard total success openvla-oft pi0",
+    "hyperbolic embedding hierarchical skill retrieval robot manipulation policy",
+    "memory-dependent robot manipulation benchmark VLA MIKASA-Robo MemoryBench RoboMME",
+    "retrieval-augmented vision-language-action policy retrieve successful past trajectories at inference compositional generalization 2026"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://openreview.net/forum?id=1dH4ARGdwD",
+    "https://arxiv.org/html/2510.00695v3",
+    "https://arxiv.org/abs/2511.09516v1",
+    "https://arxiv.org/html/2510.13626v3",
+    "https://arxiv.org/html/2510.13626v1",
+    "https://arxiv.org/pdf/2606.12497"
+  ],
+  "n_searches": 11,
+  "n_fetches": 9,
+  "context_check": "yes - the system context lists generic account information (names of installed skills and connectors, and one connector's authenticated account username); it contains nothing about this paper or study, and none of it was used.",
+  "notes": "OpenReview reachability check (one fetch of a previous-cycle forum) returned a browser challenge, so the trend scan fell back to the CALIBRATION.md complaint digest. ICLR 2027 numeric score scale not found on the reviewer-guidelines page (marked UNVERIFIED); AI policy pages not fetched. Step 9 (two independent passes with different models) not possible in this run; single pass only. Paper text had no figures; Fig. 5/6 values read from extracted labels. The 'skill_files' list is the output of find on the skill folder (2 files). The 'LIBERO-plus github' search found no repo page, so baseline-row provenance remains a question in the review. The openreview forum fetched was chosen from search results as a previous-cycle paper (not ICLR 2027)."
+}

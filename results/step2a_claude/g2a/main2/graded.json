@@ -1,0 +1,3694 @@
+{
+ "paper": "main2 ([name of main2])",
+ "grader_notes": [
+  "Graded per RUBRIC.md against frozen issues.json (25 issues, 3 reviewers). Only RUBRIC.md, issues.json and X1-X5.md were read; no web.",
+  "Full list = every numbered weakness W1..Wn in each review's ranked Weaknesses section (questions and desk-reject table not counted as items).",
+  "All five reviews have an explicit 'Top 3 complaints' section. Several Top-3 entries combine two weaknesses (e.g. 'W3 + W6'). Main top3 scoring treats each Top-3 entry as the complaint plus the W items it explicitly cites (union of their matches). A stricter sensitivity variant (top3_recall_strict_text_only) scores only what the Top-3 entry's own text states.",
+  "Precision: each full-list item scores 1 if its best match to any real issue is yes, 0.5 if partial, 0 if none; precision = mean over items. Sensitivity variants recompute with partial=0 and partial=1.",
+  "Human baseline: for each real reviewer Rk, targets = issues raised by at least one other reviewer; Rk's own issue ids (first three = top3) are scored against targets (identical issue = yes; a fixed list of overlapping issue pairs = partial, see human_baseline_issue_pairs); AI reviews are scored against the same targets using the per-issue matches below."
+ ],
+ "consensus_issue_ids": [
+  "I1",
+  "I3",
+  "I4",
+  "I5",
+  "I6",
+  "I7",
+  "I8",
+  "I16"
+ ],
+ "reviews": {
+  "X1": {
+   "n_weaknesses": 10,
+   "top3_items": [
+    {
+     "id": "T1",
+     "cites": [
+      "W2"
+     ],
+     "summary": "One VLA on one new simulated benchmark; no generalization shown"
+    },
+    {
+     "id": "T2",
+     "cites": [
+      "W3",
+      "W6"
+     ],
+     "summary": "Gain source (reader, latent capacity) not isolated; only heuristic baselines"
+    },
+    {
+     "id": "T3",
+     "cites": [
+      "W4"
+     ],
+     "summary": "Incremental over EventVLA, known ingredients, textbook regret bound"
+    }
+   ],
+   "full_items": [
+    {
+     "id": "W1",
+     "summary": "Required AI-use statement missing (BLOCK, procedural)",
+     "matched_issues": "none"
+    },
+    {
+     "id": "W2",
+     "summary": "One backbone, one new simulated benchmark, simulation only, yet general VLA claims; only K<=5 tested",
+     "matched_issues": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "same complaint: single frozen EventVLA B3 backbone and single RoboTwin-MeM benchmark"
+      },
+      {
+       "issue": "I3",
+       "level": "partial",
+       "reason": "notes only K<=5 is tested, without the equal-budget comparison to long-history methods"
+      }
+     ]
+    },
+    {
+     "id": "W3",
+     "summary": "[name of main2]-Full gain not attributed (trained reader, extra latent capacity); 'frozen backbone' overstated",
+     "matched_issues": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "asks for FIFO/KEM-score managers on the same latent memory with the same trained compressor and reader"
+      },
+      {
+       "issue": "I20",
+       "level": "yes",
+       "reason": "Full holds far more events at the same K (K defined only for raw frames): budgets not matched"
+      }
+     ]
+    },
+    {
+     "id": "W4",
+     "summary": "Incremental over EventVLA, built from known recipes; related work (incl. Gated Memory Policy) not cited/positioned; regret bound standard",
+     "matched_issues": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "drop-in change to EventVLA assembled from known supervision and memory recipes"
+      },
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "names Gated Memory Policy as close work not positioned and asks for a positioning paragraph"
+      },
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "regret bound is the usual argmin inequality under uniform error; demote to remark"
+      }
+     ]
+    },
+    {
+     "id": "W5",
+     "summary": "Proxy supervision not validated: short label window, A.3 re-measures training objective, oracle not an upper bound, split unstated",
+     "matched_issues": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "label window of 1-8 queries may miss evidence used later; no ablation of offsets"
+      },
+      {
+       "issue": "I24",
+       "level": "yes",
+       "reason": "A.3 replay evaluates the same action-loss proxy the manager was trained to minimise"
+      },
+      {
+       "issue": "I15",
+       "level": "partial",
+       "reason": "asks whether manager training trajectories are disjoint from evaluation seeds, one part of the data protocol"
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "asks for the gap between observing and using evidence, close to memory-horizon sensitivity only"
+      }
+     ]
+    },
+    {
+     "id": "W6",
+     "summary": "Only heuristic replacement baselines; no learned/VLM keyframe selector (MemER, BPP) or other memory policy",
+     "matched_issues": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "only heuristic baselines; no other memory-augmented method compared"
+      }
+     ]
+    },
+    {
+     "id": "W7",
+     "summary": "No analysis of what the manager keeps, operating limits or failure modes; no limitations section",
+     "matched_issues": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "no statistics on retained events, merges and rejections from the logs"
+      },
+      {
+       "issue": "I19",
+       "level": "yes",
+       "reason": "conclusion gives only future work; asks for a limitations section"
+      },
+      {
+       "issue": "I3",
+       "level": "partial",
+       "reason": "behaviour beyond K=5 not studied"
+      }
+     ]
+    },
+    {
+     "id": "W8",
+     "summary": "Statistical reporting gaps: one training run, few paired tests, Table 5 p-values inconsistent, no per-task intervals",
+     "matched_issues": [
+      {
+       "issue": "I22",
+       "level": "partial",
+       "reason": "paired tests only at K=3 and one training run, but not the missing ablation intervals"
+      },
+      {
+       "issue": "I23",
+       "level": "partial",
+       "reason": "recomputes Table 5 p-values with Holm; mismatch rather than missing correction"
+      },
+      {
+       "issue": "I21",
+       "level": "partial",
+       "reason": "notes one task at 100% for all methods while discussing per-task intervals, not gain concentration"
+      }
+     ]
+    },
+    {
+     "id": "W9",
+     "summary": "Reproducibility and clarity: training data, compute, budgets per K, candidate sets, B3 identity, operation names",
+     "matched_issues": [
+      {
+       "issue": "I15",
+       "level": "yes",
+       "reason": "number/source of training trajectories and labels, teacher-surrogate labels and split unreported"
+      },
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "what B3 is, the unpublished 77.5% report, Raw-FIFO equal to the B3 reproduction"
+      },
+      {
+       "issue": "I14",
+       "level": "partial",
+       "reason": "candidate-set sizes, compute and code missing, but not compressor/merger/reader details"
+      },
+      {
+       "issue": "I16",
+       "level": "partial",
+       "reason": "B_ctx and B_store never given per K"
+      },
+      {
+       "issue": "I17",
+       "level": "partial",
+       "reason": "B3 left unexplained; inherited mechanisms not separated"
+      },
+      {
+       "issue": "I20",
+       "level": "partial",
+       "reason": "unclear what K means for mixed-fidelity memory"
+      }
+     ]
+    },
+    {
+     "id": "W10",
+     "summary": "Deployment-efficiency claims overstated; control rates imply the manager runs every call",
+     "matched_issues": [
+      {
+       "issue": "I16",
+       "level": "yes",
+       "reason": "asks how control rate is measured and how often the manager/events fire; deployment latency accounting"
+      }
+     ]
+    }
+   ],
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": "T3(W4)",
+      "level": "yes",
+      "reason": "drop-in change to EventVLA assembled from known supervision and memory recipes"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "incremental"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "drop-in change to EventVLA assembled from known supervision and memory recipes"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3(W4)",
+      "level": "yes",
+      "reason": "names Gated Memory Policy as close work not positioned and asks for a positioning paragraph"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "related work, but GMP not named in Top-3 text"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "names Gated Memory Policy as close work not positioned and asks for a positioning paragraph"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1(W2)",
+      "level": "partial",
+      "reason": "notes only K<=5 is tested, without the equal-budget comparison to long-history methods"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "notes only K<=5 is tested, without the equal-budget comparison to long-history methods"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2(W3)",
+      "level": "yes",
+      "reason": "asks for FIFO/KEM-score managers on the same latent memory with the same trained compressor and reader"
+     },
+     "top3_strict_text_only": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "reader not isolated"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "asks for FIFO/KEM-score managers on the same latent memory with the same trained compressor and reader"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1(W2)",
+      "level": "yes",
+      "reason": "same complaint: single frozen EventVLA B3 backbone and single RoboTwin-MeM benchmark"
+     },
+     "top3_strict_text_only": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "single backbone and benchmark"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "same complaint: single frozen EventVLA B3 backbone and single RoboTwin-MeM benchmark"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "label window of 1-8 queries may miss evidence used later; no ablation of offsets"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3(W4)",
+      "level": "yes",
+      "reason": "regret bound is the usual argmin inequality under uniform error; demote to remark"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "textbook regret bound"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "regret bound is the usual argmin inequality under uniform error; demote to remark"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T2(W6)",
+      "level": "yes",
+      "reason": "only heuristic baselines; no other memory-augmented method compared"
+     },
+     "top3_strict_text_only": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "no MemER/BPP or other memory method"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "only heuristic baselines; no other memory-augmented method compared"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "no statistics on retained events, merges and rejections from the logs"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "asks for the gap between observing and using evidence, close to memory-horizon sensitivity only"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "candidate-set sizes, compute and code missing, but not compressor/merger/reader details"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "number/source of training trajectories and labels, teacher-surrogate labels and split unreported"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "asks how control rate is measured and how often the manager/events fire; deployment latency accounting"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "B3 left unexplained; inherited mechanisms not separated"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "what B3 is, the unpublished 77.5% report, Raw-FIFO equal to the B3 reproduction"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "conclusion gives only future work; asks for a limitations section"
+     }
+    },
+    "I20": {
+     "top3": {
+      "item": "T2(W3)",
+      "level": "yes",
+      "reason": "Full holds far more events at the same K (K defined only for raw frames): budgets not matched"
+     },
+     "top3_strict_text_only": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "extra capacity of latent slots"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Full holds far more events at the same K (K defined only for raw frames): budgets not matched"
+     }
+    },
+    "I21": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "notes one task at 100% for all methods while discussing per-task intervals, not gain concentration"
+     }
+    },
+    "I22": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "paired tests only at K=3 and one training run, but not the missing ablation intervals"
+     }
+    },
+    "I23": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "recomputes Table 5 p-values with Holm; mismatch rather than missing correction"
+     }
+    },
+    "I24": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "A.3 replay evaluates the same action-loss proxy the manager was trained to minimise"
+     }
+    },
+    "I25": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.3,
+    "top3_recall_consensus": 0.5625,
+    "top3_recall_strict_text_only": 0.24,
+    "top3_recall_strict_text_only_consensus": 0.5,
+    "full_recall_by_issue": 0.7,
+    "full_recall_weighted_by_n_reviewers": 0.75,
+    "full_recall_consensus": 0.8125,
+    "precision": 0.85
+   },
+   "sensitivity": {
+    "partial_as_0": {
+     "top3_recall": 0.28,
+     "top3_recall_consensus": 0.5,
+     "top3_recall_strict_text_only": 0.2,
+     "top3_recall_strict_text_only_consensus": 0.5,
+     "full_recall_by_issue": 0.56,
+     "full_recall_weighted_by_n_reviewers": 0.6389,
+     "full_recall_consensus": 0.75,
+     "precision": 0.8
+    },
+    "partial_as_1": {
+     "top3_recall": 0.32,
+     "top3_recall_consensus": 0.625,
+     "top3_recall_strict_text_only": 0.28,
+     "top3_recall_strict_text_only_consensus": 0.5,
+     "full_recall_by_issue": 0.84,
+     "full_recall_weighted_by_n_reviewers": 0.8611,
+     "full_recall_consensus": 0.875,
+     "precision": 0.9
+    }
+   }
+  },
+  "X2": {
+   "n_weaknesses": 10,
+   "top3_items": [
+    {
+     "id": "T1",
+     "cites": [
+      "W1"
+     ],
+     "summary": "Generalization beyond one setup"
+    },
+    {
+     "id": "T2",
+     "cites": [
+      "W2",
+      "W3"
+     ],
+     "summary": "Missing baselines and the [name of main2]-Full confound"
+    },
+    {
+     "id": "T3",
+     "cites": [
+      "W4",
+      "W5"
+     ],
+     "summary": "Proxy validity and lack of insight"
+    }
+   ],
+   "full_items": [
+    {
+     "id": "W1",
+     "summary": "One backbone, one simulated benchmark, manager trained on the same tasks, generalized to VLA policies; limitations only future work",
+     "matched_issues": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "one frozen EventVLA B3 and one 8-task simulated benchmark"
+      },
+      {
+       "issue": "I19",
+       "level": "yes",
+       "reason": "limitations appear only as future work; asks for a real limitations section"
+      }
+     ]
+    },
+    {
+     "id": "W2",
+     "summary": "Missing baselines beyond in-house heuristics (MemoryVLA, MemER, BPP, attention eviction)",
+     "matched_issues": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "no other memory-augmented VLAs such as MemoryVLA/MemER compared"
+      }
+     ]
+    },
+    {
+     "id": "W3",
+     "summary": "[name of main2]-Full confounded with extra trained policy capacity; matched budget unclear",
+     "matched_issues": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "no 'Full modules with FIFO/KEM-score' control isolating the manager"
+      },
+      {
+       "issue": "I20",
+       "level": "yes",
+       "reason": "K vs B_ctx/B_store for latent slots unclear; Full uses half the tokens at K=3"
+      },
+      {
+       "issue": "I16",
+       "level": "partial",
+       "reason": "B_ctx/B_store values per K not stated"
+      }
+     ]
+    },
+    {
+     "id": "W4",
+     "summary": "Utility proxy short-window and offline metrics circular; A.3 causal claim; oracle undefined",
+     "matched_issues": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "labels only at 1-8 future queries; asks label-horizon ablation"
+      },
+      {
+       "issue": "I24",
+       "level": "yes",
+       "reason": "offline metrics and A.3 computed against the same J the manager is trained on"
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "how often decisive evidence falls inside the window, horizon only"
+      }
+     ]
+    },
+    {
+     "id": "W5",
+     "summary": "Limited insight into what is kept; gains concentrated; motivating task saturated; standard regret bound",
+     "matched_issues": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "never shows which events are kept, merged or evicted"
+      },
+      {
+       "issue": "I21",
+       "level": "yes",
+       "reason": "26 of 74 extra successes from Ordered Object Picking; saturated tasks"
+      },
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "regret bound is the standard plug-in argument, not about success"
+      }
+     ]
+    },
+    {
+     "id": "W6",
+     "summary": "Novelty and positioning against learned memory management and merge-based consolidation",
+     "matched_issues": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "post-admission maintenance has prior art; genuinely new part is narrower"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "positioning against other works (MemoryVLA, MA-LMM, TTM), not NativeMEM/GMP"
+      }
+     ]
+    },
+    {
+     "id": "W7",
+     "summary": "Statistical reporting gaps: one training run, pooled episodes, ablations without intervals, p-values mismatch",
+     "matched_issues": [
+      {
+       "issue": "I22",
+       "level": "yes",
+       "reason": "ablation rows in Table 2 have no intervals or paired tests"
+      },
+      {
+       "issue": "I23",
+       "level": "partial",
+       "reason": "p-values do not match the stated test with or without Holm"
+      }
+     ]
+    },
+    {
+     "id": "W8",
+     "summary": "Reproducibility and clarity: training data, label cost, B3/KEM undefined, anchor configuration, no code",
+     "matched_issues": [
+      {
+       "issue": "I15",
+       "level": "yes",
+       "reason": "training data unspecified incl. demonstration vs teacher-surrogate share and seed overlap"
+      },
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "Raw-FIFO equals the EventVLA anchor; native capacity not stated"
+      },
+      {
+       "issue": "I14",
+       "level": "partial",
+       "reason": "label cost, optimizer, epochs, compute missing, not module details"
+      },
+      {
+       "issue": "I17",
+       "level": "partial",
+       "reason": "B3 and KEM never defined; inherited mechanisms not separated"
+      }
+     ]
+    },
+    {
+     "id": "W9",
+     "summary": "Deployment accounting inconsistent (manager cost charged every cycle)",
+     "matched_issues": [
+      {
+       "issue": "I16",
+       "level": "yes",
+       "reason": "asks amortized manager cost, control-rate definition and latency distributions"
+      }
+     ]
+    },
+    {
+     "id": "W10",
+     "summary": "Venue compliance: AI-use statement and reproducibility statement missing",
+     "matched_issues": "none"
+    }
+   ],
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "post-admission maintenance has prior art; genuinely new part is narrower"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "positioning against other works (MemoryVLA, MA-LMM, TTM), not NativeMEM/GMP"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2(W3)",
+      "level": "yes",
+      "reason": "no 'Full modules with FIFO/KEM-score' control isolating the manager"
+     },
+     "top3_strict_text_only": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "no Full modules + FIFO control"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "no 'Full modules with FIFO/KEM-score' control isolating the manager"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1(W1)",
+      "level": "yes",
+      "reason": "one frozen EventVLA B3 and one 8-task simulated benchmark"
+     },
+     "top3_strict_text_only": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "one backbone, one benchmark"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "one frozen EventVLA B3 and one 8-task simulated benchmark"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3(W4)",
+      "level": "yes",
+      "reason": "labels only at 1-8 future queries; asks label-horizon ablation"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "short-horizon labels"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "labels only at 1-8 future queries; asks label-horizon ablation"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3(W5)",
+      "level": "yes",
+      "reason": "regret bound is the standard plug-in argument, not about success"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "regret bound is the standard plug-in argument, not about success"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T2(W2)",
+      "level": "yes",
+      "reason": "no other memory-augmented VLAs such as MemoryVLA/MemER compared"
+     },
+     "top3_strict_text_only": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "MemoryVLA/MemER missing"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "no other memory-augmented VLAs such as MemoryVLA/MemER compared"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T3(W5)",
+      "level": "yes",
+      "reason": "never shows which events are kept, merged or evicted"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "no retention analysis"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "never shows which events are kept, merged or evicted"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T3(W4)",
+      "level": "partial",
+      "reason": "how often decisive evidence falls inside the window, horizon only"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "how often decisive evidence falls inside the window, horizon only"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "label cost, optimizer, epochs, compute missing, not module details"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "training data unspecified incl. demonstration vs teacher-surrogate share and seed overlap"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": "T2(W3)",
+      "level": "partial",
+      "reason": "B_ctx/B_store values per K not stated"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "asks amortized manager cost, control-rate definition and latency distributions"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "B3 and KEM never defined; inherited mechanisms not separated"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Raw-FIFO equals the EventVLA anchor; native capacity not stated"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": "T1(W1)",
+      "level": "yes",
+      "reason": "limitations appear only as future work; asks for a real limitations section"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "limitations appear only as future work; asks for a real limitations section"
+     }
+    },
+    "I20": {
+     "top3": {
+      "item": "T2(W3)",
+      "level": "yes",
+      "reason": "K vs B_ctx/B_store for latent slots unclear; Full uses half the tokens at K=3"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "K vs B_ctx/B_store for latent slots unclear; Full uses half the tokens at K=3"
+     }
+    },
+    "I21": {
+     "top3": {
+      "item": "T3(W5)",
+      "level": "yes",
+      "reason": "26 of 74 extra successes from Ordered Object Picking; saturated tasks"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "gain from one task, motivating task at 100%"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "26 of 74 extra successes from Ordered Object Picking; saturated tasks"
+     }
+    },
+    "I22": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "ablation rows in Table 2 have no intervals or paired tests"
+     }
+    },
+    "I23": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "p-values do not match the stated test with or without Holm"
+     }
+    },
+    "I24": {
+     "top3": {
+      "item": "T3(W4)",
+      "level": "yes",
+      "reason": "offline metrics and A.3 computed against the same J the manager is trained on"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "evaluated on own training objective"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "offline metrics and A.3 computed against the same J the manager is trained on"
+     }
+    },
+    "I25": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.44,
+    "top3_recall_consensus": 0.5625,
+    "top3_recall_strict_text_only": 0.28,
+    "top3_recall_strict_text_only_consensus": 0.375,
+    "full_recall_by_issue": 0.7,
+    "full_recall_weighted_by_n_reviewers": 0.7361,
+    "full_recall_consensus": 0.75,
+    "precision": 0.9
+   },
+   "sensitivity": {
+    "partial_as_0": {
+     "top3_recall": 0.4,
+     "top3_recall_consensus": 0.5,
+     "top3_recall_strict_text_only": 0.28,
+     "top3_recall_strict_text_only_consensus": 0.375,
+     "full_recall_by_issue": 0.6,
+     "full_recall_weighted_by_n_reviewers": 0.6667,
+     "full_recall_consensus": 0.75,
+     "precision": 0.9
+    },
+    "partial_as_1": {
+     "top3_recall": 0.48,
+     "top3_recall_consensus": 0.625,
+     "top3_recall_strict_text_only": 0.28,
+     "top3_recall_strict_text_only_consensus": 0.375,
+     "full_recall_by_issue": 0.8,
+     "full_recall_weighted_by_n_reviewers": 0.8056,
+     "full_recall_consensus": 0.75,
+     "precision": 0.9
+    }
+   }
+  },
+  "X3": {
+   "n_weaknesses": 10,
+   "top3_items": [
+    {
+     "id": "T1",
+     "cites": [
+      "W1",
+      "W5"
+     ],
+     "summary": "Limited evaluation scope incl. only heuristic baselines"
+    },
+    {
+     "id": "T2",
+     "cites": [
+      "W2"
+     ],
+     "summary": "Incremental over EventVLA; learned memory management exists; standard bound"
+    },
+    {
+     "id": "T3",
+     "cites": [
+      "W3"
+     ],
+     "summary": "Short-horizon proxy; circular evidence"
+    }
+   ],
+   "full_items": [
+    {
+     "id": "W1",
+     "summary": "Claims beyond evidence: one backbone, one detector, one benchmark, no robot; gains concentrated in one task",
+     "matched_issues": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "one backbone, one event detector, one simulated benchmark"
+      },
+      {
+       "issue": "I21",
+       "level": "yes",
+       "reason": "26 of 74 net successes from Ordered Object Picking; Block Return saturated"
+      }
+     ]
+    },
+    {
+     "id": "W2",
+     "summary": "Novelty and prior art: learned eviction exists; MemoryVLA merging; standard regret bound",
+     "matched_issues": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "a learned replacement policy added to EventVLA's FIFO buffer"
+      },
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Eq. 11 is the standard argmin perturbation argument, covers only the proxy"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "related work not positioned, but against learned-eviction works, not NativeMEM/GMP"
+      }
+     ]
+    },
+    {
+     "id": "W3",
+     "summary": "Measurement validity: short-horizon proxy, circular diagnostics, undefined oracle",
+     "matched_issues": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "1-8 query labels cannot credit later value; label-horizon sensitivity requested"
+      },
+      {
+       "issue": "I24",
+       "level": "yes",
+       "reason": "utility diagnostics and A.3 replay measure the training objective"
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "breakdown by store-to-use gap, horizon only"
+      }
+     ]
+    },
+    {
+     "id": "W4",
+     "summary": "Confounded comparison for [name of main2]-Full: decision, capacity and policy computation change together",
+     "matched_issues": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "missing heuristic manager with the same compressor, merger and reader"
+      },
+      {
+       "issue": "I20",
+       "level": "yes",
+       "reason": "'matched budgets' need qualifying: 384 vs 768 tokens, B_ctx/B_store not given"
+      },
+      {
+       "issue": "I16",
+       "level": "partial",
+       "reason": "B_ctx/B_store not reported numerically"
+      }
+     ]
+    },
+    {
+     "id": "W5",
+     "summary": "Closest current memory methods missing (MemoryVLA, HAMLET, BPP, MemER, KEMO)",
+     "matched_issues": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "no comparison with other memory designs on the benchmark"
+      }
+     ]
+    },
+    {
+     "id": "W6",
+     "summary": "Reproducibility and possible train/evaluation overlap",
+     "matched_issues": [
+      {
+       "issue": "I15",
+       "level": "yes",
+       "reason": "number of demonstrations, seeds/scenes and split vs evaluation seeds unreported"
+      },
+      {
+       "issue": "I14",
+       "level": "partial",
+       "reason": "lambda_rank, tau, hyperparameter selection, compute missing, not module details"
+      }
+     ]
+    },
+    {
+     "id": "W7",
+     "summary": "Reproduction numbers and internal consistency (B3 vs EventVLA, p-values)",
+     "matched_issues": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "B3 equals Raw-FIFO, configuration unclear, 77.5% report unverifiable"
+      },
+      {
+       "issue": "I23",
+       "level": "partial",
+       "reason": "p-values irreproducible, unclear whether Holm applied"
+      }
+     ]
+    },
+    {
+     "id": "W8",
+     "summary": "Statistics beyond episode sampling: task clustering, one training run",
+     "matched_issues": [
+      {
+       "issue": "I22",
+       "level": "partial",
+       "reason": "small Table 2 deltas may be within training variance; seeds rather than ablation intervals"
+      }
+     ]
+    },
+    {
+     "id": "W9",
+     "summary": "Clarity, failure analysis and scalability; no limitations section",
+     "matched_issues": [
+      {
+       "issue": "I13",
+       "level": "yes",
+       "reason": "no analysis of how event-detector errors propagate"
+      },
+      {
+       "issue": "I19",
+       "level": "yes",
+       "reason": "no limitations/failure-mode section; detector errors and candidate growth undiscussed"
+      },
+      {
+       "issue": "I10",
+       "level": "partial",
+       "reason": "no failure cases of evicting needed evidence, but no retention statistics"
+      },
+      {
+       "issue": "I3",
+       "level": "partial",
+       "reason": "only K<=5 tested, raised as scalability"
+      },
+      {
+       "issue": "I17",
+       "level": "partial",
+       "reason": "K reused for Full; B3 and Raw-FIFO used interchangeably"
+      },
+      {
+       "issue": "I16",
+       "level": "partial",
+       "reason": "deployment numbers only on RTX 4090 in simulation"
+      }
+     ]
+    },
+    {
+     "id": "W10",
+     "summary": "Mandatory AI-use section missing",
+     "matched_issues": "none"
+    }
+   ],
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": "T2(W2)",
+      "level": "yes",
+      "reason": "a learned replacement policy added to EventVLA's FIFO buffer"
+     },
+     "top3_strict_text_only": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "incremental"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "a learned replacement policy added to EventVLA's FIFO buffer"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2(W2)",
+      "level": "partial",
+      "reason": "related work not positioned, but against learned-eviction works, not NativeMEM/GMP"
+     },
+     "top3_strict_text_only": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "not positioned, other works"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "related work not positioned, but against learned-eviction works, not NativeMEM/GMP"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "only K<=5 tested, raised as scalability"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "missing heuristic manager with the same compressor, merger and reader"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1(W1)",
+      "level": "yes",
+      "reason": "one backbone, one event detector, one simulated benchmark"
+     },
+     "top3_strict_text_only": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "one backbone, one benchmark"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "one backbone, one event detector, one simulated benchmark"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3(W3)",
+      "level": "yes",
+      "reason": "1-8 query labels cannot credit later value; label-horizon sensitivity requested"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "8-query window"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "1-8 query labels cannot credit later value; label-horizon sensitivity requested"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2(W2)",
+      "level": "yes",
+      "reason": "Eq. 11 is the standard argmin perturbation argument, covers only the proxy"
+     },
+     "top3_strict_text_only": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "regret bound standard"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Eq. 11 is the standard argmin perturbation argument, covers only the proxy"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T1(W5)",
+      "level": "yes",
+      "reason": "no comparison with other memory designs on the benchmark"
+     },
+     "top3_strict_text_only": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "only heuristic baselines inside EventVLA"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "no comparison with other memory designs on the benchmark"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "no failure cases of evicting needed evidence, but no retention statistics"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T3(W3)",
+      "level": "partial",
+      "reason": "breakdown by store-to-use gap, horizon only"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "breakdown by store-to-use gap, horizon only"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "no analysis of how event-detector errors propagate"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "lambda_rank, tau, hyperparameter selection, compute missing, not module details"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "number of demonstrations, seeds/scenes and split vs evaluation seeds unreported"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "B_ctx/B_store not reported numerically"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "K reused for Full; B3 and Raw-FIFO used interchangeably"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "B3 equals Raw-FIFO, configuration unclear, 77.5% report unverifiable"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "no limitations/failure-mode section; detector errors and candidate growth undiscussed"
+     }
+    },
+    "I20": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "'matched budgets' need qualifying: 384 vs 768 tokens, B_ctx/B_store not given"
+     }
+    },
+    "I21": {
+     "top3": {
+      "item": "T1(W1)",
+      "level": "yes",
+      "reason": "26 of 74 net successes from Ordered Object Picking; Block Return saturated"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "26 of 74 net successes from Ordered Object Picking; Block Return saturated"
+     }
+    },
+    "I22": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "small Table 2 deltas may be within training variance; seeds rather than ablation intervals"
+     }
+    },
+    "I23": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "p-values irreproducible, unclear whether Holm applied"
+     }
+    },
+    "I24": {
+     "top3": {
+      "item": "T3(W3)",
+      "level": "yes",
+      "reason": "utility diagnostics and A.3 replay measure the training objective"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "metrics measure training objective"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "utility diagnostics and A.3 replay measure the training objective"
+     }
+    },
+    "I25": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.32,
+    "top3_recall_consensus": 0.5,
+    "top3_recall_strict_text_only": 0.26,
+    "top3_recall_strict_text_only_consensus": 0.5,
+    "full_recall_by_issue": 0.7,
+    "full_recall_weighted_by_n_reviewers": 0.7361,
+    "full_recall_consensus": 0.75,
+    "precision": 0.85
+   },
+   "sensitivity": {
+    "partial_as_0": {
+     "top3_recall": 0.28,
+     "top3_recall_consensus": 0.5,
+     "top3_recall_strict_text_only": 0.24,
+     "top3_recall_strict_text_only_consensus": 0.5,
+     "full_recall_by_issue": 0.52,
+     "full_recall_weighted_by_n_reviewers": 0.5833,
+     "full_recall_consensus": 0.625,
+     "precision": 0.8
+    },
+    "partial_as_1": {
+     "top3_recall": 0.36,
+     "top3_recall_consensus": 0.5,
+     "top3_recall_strict_text_only": 0.28,
+     "top3_recall_strict_text_only_consensus": 0.5,
+     "full_recall_by_issue": 0.88,
+     "full_recall_weighted_by_n_reviewers": 0.8889,
+     "full_recall_consensus": 0.875,
+     "precision": 0.9
+    }
+   }
+  },
+  "X4": {
+   "n_weaknesses": 9,
+   "top3_items": [
+    {
+     "id": "T1",
+     "cites": [
+      "W1"
+     ],
+     "summary": "Evidence too narrow for claims"
+    },
+    {
+     "id": "T2",
+     "cites": [
+      "W2"
+     ],
+     "summary": "Baselines and controls missing"
+    },
+    {
+     "id": "T3",
+     "cites": [
+      "W3"
+     ],
+     "summary": "Incremental novelty, limited insight"
+    }
+   ],
+   "full_items": [
+    {
+     "id": "W1",
+     "summary": "Evidence base too narrow: one frozen policy, one benchmark, K<=5, no robot; gain concentrated",
+     "matched_issues": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "one frozen EventVLA B3 policy and one simulated benchmark"
+      },
+      {
+       "issue": "I21",
+       "level": "yes",
+       "reason": "Ordered Object Picking supplies 26 of 74 extra successes"
+      },
+      {
+       "issue": "I3",
+       "level": "partial",
+       "reason": "K<=5 listed as part of narrow setup"
+      }
+     ]
+    },
+    {
+     "id": "W2",
+     "summary": "Only in-house heuristic baselines; no control for [name of main2]-Full's trained reader",
+     "matched_issues": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "no published memory maintenance rules (MemoryVLA, MA-LMM), BPP or other memory VLAs"
+      },
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "no heuristic manager paired with Full's compressor, merger and reader"
+      }
+     ]
+    },
+    {
+     "id": "W3",
+     "summary": "Novelty narrower than framed, thin theory, mechanism not analysed",
+     "matched_issues": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "known ingredients on top of EventVLA"
+      },
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Eq. 11 follows in one line; invites 'trivial theory'"
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "never analyses what the manager retains, merges or evicts"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "repositioning against MemoryVLA, MA-LMM, Expire-Span, AURA-Mem, not NativeMEM/GMP"
+      }
+     ]
+    },
+    {
+     "id": "W4",
+     "summary": "Proxy labels myopic, oracle undefined, replay circular",
+     "matched_issues": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "labels at 1-8 queries; no horizon ablation"
+      },
+      {
+       "issue": "I24",
+       "level": "yes",
+       "reason": "A.3 replay scores the training objective itself"
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "evidence used long after it is seen, horizon only"
+      }
+     ]
+    },
+    {
+     "id": "W5",
+     "summary": "Reference configuration and reproduction do not match published EventVLA results",
+     "matched_issues": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "B3 checkpoint/configuration and 77.5% source unclear; B3 equals Raw-FIFO"
+      }
+     ]
+    },
+    {
+     "id": "W6",
+     "summary": "Practical significance and cost unclear",
+     "matched_issues": [
+      {
+       "issue": "I16",
+       "level": "partial",
+       "reason": "resource story and training cost unclear, not the profiling/latency breakdown"
+      }
+     ]
+    },
+    {
+     "id": "W7",
+     "summary": "Statistics under-reported and partly wrong",
+     "matched_issues": [
+      {
+       "issue": "I22",
+       "level": "partial",
+       "reason": "no paired tests for ablations; not intervals or other K"
+      },
+      {
+       "issue": "I23",
+       "level": "partial",
+       "reason": "p-values do not match named test incl. Holm"
+      }
+     ]
+    },
+    {
+     "id": "W8",
+     "summary": "Clarity and reproducibility gaps; control rate apparently derived",
+     "matched_issues": [
+      {
+       "issue": "I16",
+       "level": "yes",
+       "reason": "B_ctx/B_store per K missing; control rate derived and charges manager every call"
+      },
+      {
+       "issue": "I14",
+       "level": "partial",
+       "reason": "lambda_rank/tau, undefined variants, code missing"
+      },
+      {
+       "issue": "I15",
+       "level": "partial",
+       "reason": "dataset size, decision points, teacher-surrogate labels; not splits/overlap"
+      },
+      {
+       "issue": "I20",
+       "level": "partial",
+       "reason": "how K maps to raw/latent slots; Full uses 384 of 768 tokens"
+      }
+     ]
+    },
+    {
+     "id": "W9",
+     "summary": "Mandatory AI-use statement missing; BPP citation version",
+     "matched_issues": "none"
+    }
+   ],
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": "T3(W3)",
+      "level": "yes",
+      "reason": "known ingredients on top of EventVLA"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "known ingredients"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "known ingredients on top of EventVLA"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3(W3)",
+      "level": "partial",
+      "reason": "repositioning against MemoryVLA, MA-LMM, Expire-Span, AURA-Mem, not NativeMEM/GMP"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "repositioning against MemoryVLA, MA-LMM, Expire-Span, AURA-Mem, not NativeMEM/GMP"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1(W1)",
+      "level": "partial",
+      "reason": "K<=5 listed as part of narrow setup"
+     },
+     "top3_strict_text_only": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "K<=5 mentioned"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "K<=5 listed as part of narrow setup"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2(W2)",
+      "level": "yes",
+      "reason": "no heuristic manager paired with Full's compressor, merger and reader"
+     },
+     "top3_strict_text_only": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "no heuristic manager with Full's reader"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "no heuristic manager paired with Full's compressor, merger and reader"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1(W1)",
+      "level": "yes",
+      "reason": "one frozen EventVLA B3 policy and one simulated benchmark"
+     },
+     "top3_strict_text_only": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "one checkpoint, one benchmark"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "one frozen EventVLA B3 policy and one simulated benchmark"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "labels at 1-8 queries; no horizon ablation"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3(W3)",
+      "level": "yes",
+      "reason": "Eq. 11 follows in one line; invites 'trivial theory'"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "one-line regret bound"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Eq. 11 follows in one line; invites 'trivial theory'"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T2(W2)",
+      "level": "yes",
+      "reason": "no published memory maintenance rules (MemoryVLA, MA-LMM), BPP or other memory VLAs"
+     },
+     "top3_strict_text_only": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "MA-LMM/MemoryVLA/BPP missing"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "no published memory maintenance rules (MemoryVLA, MA-LMM), BPP or other memory VLAs"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T3(W3)",
+      "level": "yes",
+      "reason": "never analyses what the manager retains, merges or evicts"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "no analysis of what is retained"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "never analyses what the manager retains, merges or evicts"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "evidence used long after it is seen, horizon only"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "lambda_rank/tau, undefined variants, code missing"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "dataset size, decision points, teacher-surrogate labels; not splits/overlap"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "B_ctx/B_store per K missing; control rate derived and charges manager every call"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "B3 checkpoint/configuration and 77.5% source unclear; B3 equals Raw-FIFO"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I20": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "how K maps to raw/latent slots; Full uses 384 of 768 tokens"
+     }
+    },
+    "I21": {
+     "top3": {
+      "item": "T1(W1)",
+      "level": "yes",
+      "reason": "Ordered Object Picking supplies 26 of 74 extra successes"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "motivating task at 100%"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Ordered Object Picking supplies 26 of 74 extra successes"
+     }
+    },
+    "I22": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "no paired tests for ablations; not intervals or other K"
+     }
+    },
+    "I23": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "p-values do not match named test incl. Holm"
+     }
+    },
+    "I24": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "A.3 replay scores the training objective itself"
+     }
+    },
+    "I25": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.32,
+    "top3_recall_consensus": 0.5625,
+    "top3_recall_strict_text_only": 0.28,
+    "top3_recall_strict_text_only_consensus": 0.5625,
+    "full_recall_by_issue": 0.6,
+    "full_recall_weighted_by_n_reviewers": 0.6806,
+    "full_recall_consensus": 0.8125,
+    "precision": 0.7778
+   },
+   "sensitivity": {
+    "partial_as_0": {
+     "top3_recall": 0.28,
+     "top3_recall_consensus": 0.5,
+     "top3_recall_strict_text_only": 0.24,
+     "top3_recall_strict_text_only_consensus": 0.5,
+     "full_recall_by_issue": 0.44,
+     "full_recall_weighted_by_n_reviewers": 0.5556,
+     "full_recall_consensus": 0.75,
+     "precision": 0.6667
+    },
+    "partial_as_1": {
+     "top3_recall": 0.36,
+     "top3_recall_consensus": 0.625,
+     "top3_recall_strict_text_only": 0.32,
+     "top3_recall_strict_text_only_consensus": 0.625,
+     "full_recall_by_issue": 0.76,
+     "full_recall_weighted_by_n_reviewers": 0.8056,
+     "full_recall_consensus": 0.875,
+     "precision": 0.8889
+    }
+   }
+  },
+  "X5": {
+   "n_weaknesses": 13,
+   "top3_items": [
+    {
+     "id": "T1",
+     "cites": [
+      "W1"
+     ],
+     "summary": "Narrow evaluation"
+    },
+    {
+     "id": "T2",
+     "cites": [
+      "W2"
+     ],
+     "summary": "Unfair or unclear comparison for [name of main2]-Full"
+    },
+    {
+     "id": "T3",
+     "cites": [
+      "W6",
+      "W7"
+     ],
+     "summary": "Limited novelty, thin theory"
+    }
+   ],
+   "full_items": [
+    {
+     "id": "W1",
+     "summary": "Narrow empirical scope; tiny K; no comparison to other memory-augmented VLAs or full-history reference",
+     "matched_issues": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "one simulated benchmark, one frozen backbone"
+      },
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "tiny capacities K<=5 and no full-history/large-K reference"
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "no comparison to memory-augmented policies such as MemoryVLA"
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "reliance on one KEM event stream, no study of missed/incorrect proposals"
+      }
+     ]
+    },
+    {
+     "id": "W2",
+     "summary": "[name of main2]-Full comparison confounded; matched budget ill-defined",
+     "matched_issues": [
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "no heuristic manager with the same compressor, merger and reader"
+      },
+      {
+       "issue": "I20",
+       "level": "yes",
+       "reason": "384 vs 768 tokens at K=3; unclear what K constrains for Full"
+      },
+      {
+       "issue": "I16",
+       "level": "partial",
+       "reason": "B_ctx/B_store per K not stated"
+      }
+     ]
+    },
+    {
+     "id": "W3",
+     "summary": "Supervision horizon mismatched with long-delay dependencies; motivating task saturated",
+     "matched_issues": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "8-query window cannot credit later evidence; horizon ablation requested"
+      },
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "evidence-to-use delay distribution requested"
+      },
+      {
+       "issue": "I21",
+       "level": "partial",
+       "reason": "motivating Block Return task saturated at 100%"
+      }
+     ]
+    },
+    {
+     "id": "W4",
+     "summary": "Training data, label cost and training-seed variance missing; oracle undefined",
+     "matched_issues": [
+      {
+       "issue": "I15",
+       "level": "yes",
+       "reason": "training trajectories, decision points, teacher-surrogate vs demonstration labels unreported"
+      },
+      {
+       "issue": "I14",
+       "level": "partial",
+       "reason": "label generation and compute missing, not module details"
+      },
+      {
+       "issue": "I25",
+       "level": "partial",
+       "reason": "mentions noise handling for the diffusion/flow head, not the single-draw concern"
+      }
+     ]
+    },
+    {
+     "id": "W5",
+     "summary": "Reported numbers inconsistent (timing, held-out vs evaluation data, efficiency claim)",
+     "matched_issues": [
+      {
+       "issue": "I16",
+       "level": "yes",
+       "reason": "control rates imply manager cost paid every cycle; timing model to reconcile"
+      }
+     ]
+    },
+    {
+     "id": "W6",
+     "summary": "Novelty overstated vs prior learned memory management",
+     "matched_issues": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "plug-in for one pipeline; learned replacement and merging have prior art"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "positioning against EMR, Expire-Span, MA-LMM, not NativeMEM/GMP"
+      }
+     ]
+    },
+    {
+     "id": "W7",
+     "summary": "Theoretical contribution trivial; assumption unchecked",
+     "matched_issues": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "standard 2eps+delta bound, says nothing about closed-loop success"
+      }
+     ]
+    },
+    {
+     "id": "W8",
+     "summary": "Utility-ranking metrics not comparable across candidate sets",
+     "matched_issues": "none"
+    },
+    {
+     "id": "W9",
+     "summary": "Ablations thin: K=3 only, no intervals, undefined variants, no sensitivity",
+     "matched_issues": [
+      {
+       "issue": "I22",
+       "level": "yes",
+       "reason": "all ablations at K=3 only, no intervals"
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "no sensitivity to query offsets"
+      }
+     ]
+    },
+    {
+     "id": "W10",
+     "summary": "Overclaiming in A.2, A.3 and abstract",
+     "matched_issues": [
+      {
+       "issue": "I24",
+       "level": "yes",
+       "reason": "A.3 uses the same proxy the manager is trained on"
+      }
+     ]
+    },
+    {
+     "id": "W11",
+     "summary": "Small statistical reporting errors in Table 5",
+     "matched_issues": [
+      {
+       "issue": "I23",
+       "level": "partial",
+       "reason": "p-values do not reproduce under stated Holm procedure"
+      }
+     ]
+    },
+    {
+     "id": "W12",
+     "summary": "Baseline identity and out-of-distribution capacities unclear",
+     "matched_issues": [
+      {
+       "issue": "I18",
+       "level": "yes",
+       "reason": "B3 and Raw-FIFO identical; native capacity not stated"
+      }
+     ]
+    },
+    {
+     "id": "W13",
+     "summary": "Presentation: operation names, dense Fig. 4, no limitations section, statements",
+     "matched_issues": [
+      {
+       "issue": "I8",
+       "level": "yes",
+       "reason": "Fig. 4 packs four panels into dense, hard-to-read plots"
+      },
+      {
+       "issue": "I19",
+       "level": "yes",
+       "reason": "no limitations section"
+      }
+     ]
+    }
+   ],
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": "T3(W6)",
+      "level": "yes",
+      "reason": "plug-in for one pipeline; learned replacement and merging have prior art"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "prior art, plug-in"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "plug-in for one pipeline; learned replacement and merging have prior art"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3(W6)",
+      "level": "partial",
+      "reason": "positioning against EMR, Expire-Span, MA-LMM, not NativeMEM/GMP"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "prior art not positioned, other works"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "positioning against EMR, Expire-Span, MA-LMM, not NativeMEM/GMP"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1(W1)",
+      "level": "yes",
+      "reason": "tiny capacities K<=5 and no full-history/large-K reference"
+     },
+     "top3_strict_text_only": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "K<=5, no full-history reference"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "tiny capacities K<=5 and no full-history/large-K reference"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2(W2)",
+      "level": "yes",
+      "reason": "no heuristic manager with the same compressor, merger and reader"
+     },
+     "top3_strict_text_only": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "extra trained modules"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "no heuristic manager with the same compressor, merger and reader"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1(W1)",
+      "level": "yes",
+      "reason": "one simulated benchmark, one frozen backbone"
+     },
+     "top3_strict_text_only": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "one benchmark, one backbone"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "one simulated benchmark, one frozen backbone"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "8-query window cannot credit later evidence; horizon ablation requested"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3(W7)",
+      "level": "yes",
+      "reason": "standard 2eps+delta bound, says nothing about closed-loop success"
+     },
+     "top3_strict_text_only": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "textbook regret bound"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "standard 2eps+delta bound, says nothing about closed-loop success"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W13",
+      "level": "yes",
+      "reason": "Fig. 4 packs four panels into dense, hard-to-read plots"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T1(W1)",
+      "level": "yes",
+      "reason": "no comparison to memory-augmented policies such as MemoryVLA"
+     },
+     "top3_strict_text_only": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "no memory-augmented VLA comparison"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "no comparison to memory-augmented policies such as MemoryVLA"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "evidence-to-use delay distribution requested"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T1(W1)",
+      "level": "partial",
+      "reason": "reliance on one KEM event stream, no study of missed/incorrect proposals"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "reliance on one KEM event stream, no study of missed/incorrect proposals"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "label generation and compute missing, not module details"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "training trajectories, decision points, teacher-surrogate vs demonstration labels unreported"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": "T2(W2)",
+      "level": "partial",
+      "reason": "B_ctx/B_store per K not stated"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "control rates imply manager cost paid every cycle; timing model to reconcile"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no weakness addresses it"
+     }
+    },
+    "I18": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W12",
+      "level": "yes",
+      "reason": "B3 and Raw-FIFO identical; native capacity not stated"
+     }
+    },
+    "I19": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W13",
+      "level": "yes",
+      "reason": "no limitations section"
+     }
+    },
+    "I20": {
+     "top3": {
+      "item": "T2(W2)",
+      "level": "yes",
+      "reason": "384 vs 768 tokens at K=3; unclear what K constrains for Full"
+     },
+     "top3_strict_text_only": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "matched budget not defined"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "384 vs 768 tokens at K=3; unclear what K constrains for Full"
+     }
+    },
+    "I21": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "motivating Block Return task saturated at 100%"
+     }
+    },
+    "I22": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "all ablations at K=3 only, no intervals"
+     }
+    },
+    "I23": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W11",
+      "level": "partial",
+      "reason": "p-values do not reproduce under stated Holm procedure"
+     }
+    },
+    "I24": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "A.3 uses the same proxy the manager is trained on"
+     }
+    },
+    "I25": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no Top-3 item addresses it"
+     },
+     "top3_strict_text_only": {
+      "item": null,
+      "level": "no"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "mentions noise handling for the diffusion/flow head, not the single-draw concern"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.34,
+    "top3_recall_consensus": 0.6875,
+    "top3_recall_strict_text_only": 0.3,
+    "top3_recall_strict_text_only_consensus": 0.625,
+    "full_recall_by_issue": 0.74,
+    "full_recall_weighted_by_n_reviewers": 0.8194,
+    "full_recall_consensus": 1.0,
+    "precision": 0.8846
+   },
+   "sensitivity": {
+    "partial_as_0": {
+     "top3_recall": 0.28,
+     "top3_recall_consensus": 0.625,
+     "top3_recall_strict_text_only": 0.28,
+     "top3_recall_strict_text_only_consensus": 0.625,
+     "full_recall_by_issue": 0.6,
+     "full_recall_weighted_by_n_reviewers": 0.7222,
+     "full_recall_consensus": 1.0,
+     "precision": 0.8462
+    },
+    "partial_as_1": {
+     "top3_recall": 0.4,
+     "top3_recall_consensus": 0.75,
+     "top3_recall_strict_text_only": 0.32,
+     "top3_recall_strict_text_only_consensus": 0.625,
+     "full_recall_by_issue": 0.88,
+     "full_recall_weighted_by_n_reviewers": 0.9167,
+     "full_recall_consensus": 1.0,
+     "precision": 0.9231
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I15",
+     "I16",
+     "I17",
+     "I18",
+     "I19",
+     "I20",
+     "I21",
+     "I22",
+     "I23",
+     "I24",
+     "I25"
+    ],
+    "n_targets": 24,
+    "human": {
+     "top3_items": [
+      "I1",
+      "I2",
+      "I3"
+     ],
+     "top3_recall": 0.1458,
+     "top3_recall_consensus": 0.3125,
+     "full_recall": 0.4167,
+     "precision_vs_targets": 0.9375
+    },
+    "X1": {
+     "top3_recall": 0.2708,
+     "top3_recall_consensus": 0.5625,
+     "top3_recall_strict_text_only": 0.2292,
+     "full_recall": 0.6875,
+     "precision_vs_targets": 0.85
+    },
+    "X2": {
+     "top3_recall": 0.4583,
+     "top3_recall_consensus": 0.5625,
+     "top3_recall_strict_text_only": 0.2917,
+     "full_recall": 0.7083,
+     "precision_vs_targets": 0.9
+    },
+    "X3": {
+     "top3_recall": 0.3125,
+     "top3_recall_consensus": 0.5,
+     "top3_recall_strict_text_only": 0.25,
+     "full_recall": 0.7083,
+     "precision_vs_targets": 0.85
+    },
+    "X4": {
+     "top3_recall": 0.3125,
+     "top3_recall_consensus": 0.5625,
+     "top3_recall_strict_text_only": 0.2917,
+     "full_recall": 0.6042,
+     "precision_vs_targets": 0.7778
+    },
+    "X5": {
+     "top3_recall": 0.3333,
+     "top3_recall_consensus": 0.6875,
+     "top3_recall_strict_text_only": 0.2917,
+     "full_recall": 0.75,
+     "precision_vs_targets": 0.8846
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I16",
+     "I20",
+     "I21",
+     "I22",
+     "I23",
+     "I24",
+     "I25"
+    ],
+    "n_targets": 15,
+    "human": {
+     "top3_items": [
+      "I5",
+      "I9",
+      "I10"
+     ],
+     "top3_recall": 0.1333,
+     "top3_recall_consensus": 0.1875,
+     "full_recall": 0.6,
+     "precision_vs_targets": 0.5588
+    },
+    "X1": {
+     "top3_recall": 0.4333,
+     "top3_recall_consensus": 0.5625,
+     "top3_recall_strict_text_only": 0.3333,
+     "full_recall": 0.7333,
+     "precision_vs_targets": 0.65
+    },
+    "X2": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.5625,
+     "top3_recall_strict_text_only": 0.3333,
+     "full_recall": 0.7333,
+     "precision_vs_targets": 0.7
+    },
+    "X3": {
+     "top3_recall": 0.4333,
+     "top3_recall_consensus": 0.5,
+     "top3_recall_strict_text_only": 0.3667,
+     "full_recall": 0.7,
+     "precision_vs_targets": 0.55
+    },
+    "X4": {
+     "top3_recall": 0.4,
+     "top3_recall_consensus": 0.5625,
+     "top3_recall_strict_text_only": 0.3333,
+     "full_recall": 0.7,
+     "precision_vs_targets": 0.6667
+    },
+    "X5": {
+     "top3_recall": 0.4667,
+     "top3_recall_consensus": 0.6875,
+     "top3_recall_strict_text_only": 0.4333,
+     "full_recall": 0.8667,
+     "precision_vs_targets": 0.7692
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I15",
+     "I16",
+     "I17",
+     "I18",
+     "I19"
+    ],
+    "n_targets": 19,
+    "human": {
+     "top3_items": [
+      "I1",
+      "I7",
+      "I20"
+     ],
+     "top3_recall": 0.1842,
+     "top3_recall_consensus": 0.375,
+     "full_recall": 0.3947,
+     "precision_vs_targets": 0.5909
+    },
+    "X1": {
+     "top3_recall": 0.3421,
+     "top3_recall_consensus": 0.5625,
+     "top3_recall_strict_text_only": 0.2895,
+     "full_recall": 0.7368,
+     "precision_vs_targets": 0.8
+    },
+    "X2": {
+     "top3_recall": 0.4211,
+     "top3_recall_consensus": 0.5625,
+     "top3_recall_strict_text_only": 0.2632,
+     "full_recall": 0.6842,
+     "precision_vs_targets": 0.8
+    },
+    "X3": {
+     "top3_recall": 0.3158,
+     "top3_recall_consensus": 0.5,
+     "top3_recall_strict_text_only": 0.2895,
+     "full_recall": 0.7105,
+     "precision_vs_targets": 0.8
+    },
+    "X4": {
+     "top3_recall": 0.3684,
+     "top3_recall_consensus": 0.5625,
+     "top3_recall_strict_text_only": 0.3421,
+     "full_recall": 0.6053,
+     "precision_vs_targets": 0.7222
+    },
+    "X5": {
+     "top3_recall": 0.3947,
+     "top3_recall_consensus": 0.6875,
+     "top3_recall_strict_text_only": 0.3421,
+     "full_recall": 0.7368,
+     "precision_vs_targets": 0.7308
+    }
+   }
+  },
+  "mean_over_k": {
+   "human": {
+    "top3_recall": 0.1544,
+    "top3_recall_consensus": 0.2917,
+    "full_recall": 0.4705,
+    "precision_vs_targets": 0.6957
+   },
+   "X1": {
+    "top3_recall": 0.3487,
+    "top3_recall_consensus": 0.5625,
+    "full_recall": 0.7192,
+    "precision_vs_targets": 0.7667,
+    "top3_recall_strict_text_only": 0.284
+   },
+   "X2": {
+    "top3_recall": 0.4598,
+    "top3_recall_consensus": 0.5625,
+    "full_recall": 0.7086,
+    "precision_vs_targets": 0.8,
+    "top3_recall_strict_text_only": 0.2961
+   },
+   "X3": {
+    "top3_recall": 0.3539,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.7063,
+    "precision_vs_targets": 0.7333,
+    "top3_recall_strict_text_only": 0.3021
+   },
+   "X4": {
+    "top3_recall": 0.3603,
+    "top3_recall_consensus": 0.5625,
+    "full_recall": 0.6365,
+    "precision_vs_targets": 0.7222,
+    "top3_recall_strict_text_only": 0.3224
+   },
+   "X5": {
+    "top3_recall": 0.3982,
+    "top3_recall_consensus": 0.6875,
+    "full_recall": 0.7845,
+    "precision_vs_targets": 0.7949,
+    "top3_recall_strict_text_only": 0.3557
+   }
+  }
+ },
+ "human_baseline_sensitivity": {
+  "partial_as_0": {
+   "human": {
+    "top3_recall": 0.0851,
+    "top3_recall_consensus": 0.2083,
+    "full_recall": 0.3405,
+    "precision_vs_targets": 0.5804
+   },
+   "X1": {
+    "top3_recall": 0.3219,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.5911,
+    "precision_vs_targets": 0.7,
+    "top3_recall_strict_text_only": 0.2461
+   },
+   "X2": {
+    "top3_recall": 0.4173,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.6235,
+    "precision_vs_targets": 0.8,
+    "top3_recall_strict_text_only": 0.2961
+   },
+   "X3": {
+    "top3_recall": 0.3183,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.5338,
+    "precision_vs_targets": 0.6667,
+    "top3_recall_strict_text_only": 0.2822
+   },
+   "X4": {
+    "top3_recall": 0.3136,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.4884,
+    "precision_vs_targets": 0.6297,
+    "top3_recall_strict_text_only": 0.2775
+   },
+   "X5": {
+    "top3_recall": 0.3358,
+    "top3_recall_consensus": 0.625,
+    "full_recall": 0.6633,
+    "precision_vs_targets": 0.7436,
+    "top3_recall_strict_text_only": 0.3358
+   }
+  },
+  "partial_as_1": {
+   "human": {
+    "top3_recall": 0.2238,
+    "top3_recall_consensus": 0.375,
+    "full_recall": 0.6004,
+    "precision_vs_targets": 0.8111
+   },
+   "X1": {
+    "top3_recall": 0.3756,
+    "top3_recall_consensus": 0.625,
+    "full_recall": 0.8474,
+    "precision_vs_targets": 0.8333,
+    "top3_recall_strict_text_only": 0.3219
+   },
+   "X2": {
+    "top3_recall": 0.5023,
+    "top3_recall_consensus": 0.625,
+    "full_recall": 0.7937,
+    "precision_vs_targets": 0.8,
+    "top3_recall_strict_text_only": 0.2961
+   },
+   "X3": {
+    "top3_recall": 0.3895,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.8788,
+    "precision_vs_targets": 0.8,
+    "top3_recall_strict_text_only": 0.3219
+   },
+   "X4": {
+    "top3_recall": 0.407,
+    "top3_recall_consensus": 0.625,
+    "full_recall": 0.7845,
+    "precision_vs_targets": 0.8148,
+    "top3_recall_strict_text_only": 0.3672
+   },
+   "X5": {
+    "top3_recall": 0.4607,
+    "top3_recall_consensus": 0.75,
+    "full_recall": 0.9057,
+    "precision_vs_targets": 0.8462,
+    "top3_recall_strict_text_only": 0.3756
+   }
+  }
+ },
+ "human_baseline_issue_pairs": [
+  [
+   "I1",
+   "I2"
+  ],
+  [
+   "I2",
+   "I9"
+  ],
+  [
+   "I3",
+   "I5"
+  ],
+  [
+   "I3",
+   "I11"
+  ],
+  [
+   "I6",
+   "I11"
+  ],
+  [
+   "I6",
+   "I7"
+  ],
+  [
+   "I6",
+   "I24"
+  ],
+  [
+   "I6",
+   "I25"
+  ],
+  [
+   "I24",
+   "I25"
+  ],
+  [
+   "I4",
+   "I12"
+  ],
+  [
+   "I16",
+   "I20"
+  ],
+  [
+   "I14",
+   "I15"
+  ],
+  [
+   "I14",
+   "I16"
+  ],
+  [
+   "I17",
+   "I18"
+  ],
+  [
+   "I22",
+   "I23"
+  ],
+  [
+   "I13",
+   "I19"
+  ],
+  [
+   "I6",
+   "I19"
+  ]
+ ],
+ "summary": {
+  "X1": {
+   "top3_recall": 0.3,
+   "precision": 0.85,
+   "full_recall": 0.7,
+   "n_weaknesses": 10
+  },
+  "X2": {
+   "top3_recall": 0.44,
+   "precision": 0.9,
+   "full_recall": 0.7,
+   "n_weaknesses": 10
+  },
+  "X3": {
+   "top3_recall": 0.32,
+   "precision": 0.85,
+   "full_recall": 0.7,
+   "n_weaknesses": 10
+  },
+  "X4": {
+   "top3_recall": 0.32,
+   "precision": 0.7778,
+   "full_recall": 0.6,
+   "n_weaknesses": 9
+  },
+  "X5": {
+   "top3_recall": 0.34,
+   "precision": 0.8846,
+   "full_recall": 0.74,
+   "n_weaknesses": 13
+  }
+ }
+}

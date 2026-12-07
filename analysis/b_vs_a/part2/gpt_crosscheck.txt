@@ -1,0 +1,8 @@
+unparsed []
+papers 20
+total 0.68 CI95 -2.2 3.34
+rank 0.58 CI95 -2.14 3.12
+cover 0.09 CI95 -1.81 1.98
+demoted -0.46 CI95 -1.81 0.77
+gpt/armA top3 34.9 full 65.2 demoted-kind top3 28.9 n 71
+gpt/armB top3 35.6 full 66.5 demoted-kind top3 26.8 n 71

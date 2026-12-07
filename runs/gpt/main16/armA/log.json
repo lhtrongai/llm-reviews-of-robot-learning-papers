@@ -1,0 +1,50 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>\\gpt_runs\\main16\\armA\\skill\\CALIBRATION.md",
+                        "<WORKDIR>\\gpt_runs\\main16\\armA\\skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc ICLR 2027 main conference call for papers submission page limit checklist anonymity",
+                     "site:iclr.cc/Conferences/2027 ICLR reviewer guidelines official review form rating score AI policy rebuttal review visibility",
+                     "site:openreview.net/forum \"ICLR 2026\" robot manipulation action chunking closed loop inference reviews",
+                     "ICLR 2027 official review form recommendation rating score scale 1 2 4 6 8 10 ICLR reviewer guidelines",
+                     "site:iclr.cc/Conferences/2027 ICLR paper checklist required AI use statement public reviews withdrawn revision author response",
+                     "site:openreview.net/forum \"ICLR 2026\" robot manipulation action chunking temporal consistency execution",
+                     "site:arxiv.org/abs 2026 robot manipulation action chunking closed loop smoothing causal filtering phase lag action execution",
+                     "robot manipulation chunked actions smooth real time execution latency temporal consistency 2026 conference proceedings Robotics Science and Systems CoRL",
+                     "site:github.com LIBERO benchmark initial reset states control frequency episode horizon robot manipulation simulator evaluation issue",
+                     "site:github.com SimplerEnv robot benchmark control frequency gripper action aggregation evaluation issue manipulation",
+                     "site:arxiv.org 2026 robot continuous control action output smoothing phase lag causal low pass controller",
+                     "site:proceedings.iclr.cc/paper_files/paper/2026 robot action chunk execution continuity inference latency stable robot manipulation",
+                     "LIBERO-Plus benchmark robot policy robustness simulation reset variation 2026 evaluation standardized benchmark LIBERO",
+                     "site:robosuite.ai docs operational space controller delta input clipping control frequency simulation robot manipulation",
+                     "learned robot controller policy output filtering moving average exponential smoothing phase lag control performance CAPS Mysore"
+                 ],
+    "fetches":  [
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://openreview.net/forum?id=r0RGJ1j9on",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://winfredtai.github.io/iclr2027-score-stats/",
+                    "https://iclr.cc/public/CodeOfEthics",
+                    "https://arxiv.org/html/2606.00537v1",
+                    "https://arxiv.org/abs/2605.30612",
+                    "https://github.com/huggingface/lerobot/issues/4152",
+                    "https://arxiv.org/html/2606.00537v1",
+                    "https://arxiv.org/abs/2605.30612",
+                    "https://robosuite.ai/docs/modules/controllers.html"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No",
+    "notes":  [
+                  "The ICLR 2026 REMAC OpenReview forum returned a browser challenge at https://openreview.net/challenge?redirect=/forum?id%3Dr0RGJ1j9on. The run used the local 2026-11-17 digest for review trends.",
+                  "The official live ICLR 2027 review form and a standalone submission checklist could not be verified. The rating labels came from an exact-year public aggregate, and the author guide supplied submission requirements.",
+                  "Figures, full PDF properties, and separate supplements were unavailable. The supplied paper text and its captions were used.",
+                  "Combined tool output was truncated during retrieval. Overlapping paper slices were read separately and the search audit retains every submitted query.",
+                  "Searches count submitted query entries. Fetches count explicit URL opens, including repeated and blocked requests. The browser-challenge redirect was automatic."
+              ]
+}

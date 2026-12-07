@@ -1,0 +1,27 @@
+{
+  "searches": [
+    "site:iclr.cc ICLR 2027 reviewer guide review rating scale main conference ICLR 2027",
+    "ICLR 2027 official review form overall recommendation rating scale \"reject\" \"confidence\" OpenReview",
+    "robot visuomotor imitation learning temporal ensembling adjacent timesteps bias low cost bimanual manipulation Zhao Robotics Science and Systems 2023",
+    "robot learned controllers action smoothing output moving average finite impulse response anomalous behavior Mysore ICRA 2021 post processing policy",
+    "site:iclr.cc OR site:blog.iclr.cc \"ICLR 2027\" \"leaning reject\" review score four point rating",
+    "site:openreview.net OR site:docs.openreview.net ICLR.cc 2027 Conference Official_Review invitation rating 4 review form \"Leaning accept\"",
+    "discrete time signal processing reversed FIR coefficients same magnitude minimum phase maximum phase group delay lecture control"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://winfredtai.github.io/iclr2027-score-stats/",
+    "https://www.roboticsproceedings.org/rss19/p016.pdf",
+    "https://cs-people.bu.edu/rmancuso/files/papers/ICRA21_1616_FI.pdf",
+    "https://spseducation.tue.nl/disciplines/statisticalsignalprocessing_rational_recap/",
+    "https://api2.openreview.net/invitations?prefix=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://www.roboticsproceedings.org/rss19/p016.pdf",
+    "https://cs-people.bu.edu/rmancuso/files/papers/ICRA21_1616_FI.pdf"
+  ],
+  "n_searches": 7,
+  "n_fetches": 10,
+  "context_check": "No — general operating instructions and workspace metadata only.",
+  "notes": "Figures were absent from the supplied text. Raw rollouts and supplementary artifacts were unavailable for verification. Both venue-level OpenReview API requests and the TU Eindhoven page were inaccessible. The repeated Mysore et al. PDF passage lookup failed after a successful initial PDF access. The overall rating uses a public report of the 2027 scale and confidence uses the requested five-point scale. The fetch count includes failed requests and repeat URL accesses. An initial section-heading search missed the extraction's formatting and some combined output was truncated. Section-specific reads recovered the text."
+}

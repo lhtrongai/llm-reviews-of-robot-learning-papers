@@ -1,0 +1,52 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>\\gpt_runs\\main15\\armA\\skill\\CALIBRATION.md",
+                        "<WORKDIR>\\gpt_runs\\main15\\armA\\skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 call for papers author guide reviewer guidelines review form score scale AI policy rebuttal",
+                     "ICLR 2026 OpenReview reviews robot manipulation learning from failed demonstrations outcome conditioned diffusion policy real robot",
+                     "ICLR 2026 OpenReview review robot manipulation learning from suboptimal demonstrations offline reinforcement learning real robot policies",
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 mandatory paper checklist submission review form rating scale soundness contribution reviewer",
+                     "2026 arxiv robot manipulation diffusion policy learned success failure negative guidance two branch offline failed demonstrations binary outcomes",
+                     "2026 arxiv robot manipulation world action models learning from failed robot trajectories binary outcomes unsuccessful demonstrations",
+                     "2026 robot learning manipulation coarse trajectory outcome fine grained robot near miss failure credit assignment site:proceedings.iclr.cc",
+                     "ICLR 2027 review form overall recommendation rating scale official review invitation confidence ICLR 2027 site:iclr.cc OR site:docs.openreview.net OR site:api2.openreview.net",
+                     "robot policy diffusion reinforcement learning reward maximizing minimizing classifiers offline guidance 2026",
+                     "robot manipulation imitation learning failure negative guidance terminal binary outcomes flow matching 2026 arxiv",
+                     "LIBERO RoboCasa robomimic robot benchmark success termination horizon object predicates simulator failure documented GitHub",
+                     "ICLR 2027 official review OpenReview overall score scale numeric recommendation weak accept weak reject paper checklist site:iclr.cc OR site:blog.iclr.cc OR site:docs.openreview.net",
+                     "2026 robot diffusion policy offline reinforcement learning contrasting reward maximizing and minimizing policies NeurIPS arXiv",
+                     "LIBERO benchmark official GitHub issue initial states success condition horizon evaluation robot manipulation contacts",
+                     "RoboCasa robomimic benchmark official documentation simulation evaluation horizon task success object predicates policy episodes"
+                 ],
+    "fetches":  [
+                    "https://openreview.net/forum?id=FqDmvMZish",
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+                    "https://github.com/Lifelong-Robot-Learning/LIBERO/issues/157",
+                    "https://arxiv.org/abs/2605.08434",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://arxiv.org/abs/2608.10232"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No. No additional author, project, or study information.",
+    "notes":  [
+                  "The ICLR 2026 OpenReview forum returned a browser challenge. The web tool redirected to https://openreview.net/challenge?redirect=/forum?id%3DFqDmvMZish within that request. The review used the November 17, 2026 calibration digest for trends.",
+                  "The exact-year venue-level review-form invitation URL was inaccessible. The numeric scale and a standalone checklist remain unverified.",
+                  "The ICLR 2026 proceedings index was inaccessible to the page lookup. Prior work was assessed using available search results and primary-source pages.",
+                  "The Reviewer Guidelines FAQ gives a submission date that differs from the Call for Papers and Author Guidelines. The review uses the date from the latter two sources.",
+                  "The paper extract omits figure panels and usable embedded link targets. The PDF layout, supplement and submission-side declarations remain unverified. The request specified one blind pass.",
+                  "The web counts include each explicit search query and each URL open or page lookup, including repeats and unsuccessful attempts.",
+                  "The draft arithmetic concern for Table 9 was withdrawn after a direct check of all 17 rows confirmed the displayed totals."
+              ]
+}

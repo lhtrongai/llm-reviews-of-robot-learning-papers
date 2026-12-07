@@ -1,0 +1,53 @@
+{
+  "skill_files": [
+    "/home/user/ws/main4/armBmax/skill/CALIBRATION.md",
+    "/home/user/ws/main4/armBmax/skill/SKILL.md",
+    "/home/user/ws/main4/armBmax/skill/references/catalog-views.md",
+    "/home/user/ws/main4/armBmax/skill/references/complaint-catalog.md",
+    "/home/user/ws/main4/armBmax/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers author guide page limit LLM usage disclosure",
+    "openreview ICLR 2026 sim-to-real dexterous manipulation RGB teacher-student distillation reviews",
+    "Domain Randomization via Entropy Maximization ICLR 2024 openreview",
+    "Active Domain Randomization Stein Variational Policy Gradient particles informative environment parameters Mehta 2019",
+    "sim-to-real manipulation policy RGB encoder fine-tuned with simulated depth and surface normal supervision auxiliary geometry representation 2025",
+    "privileged RL teacher distilled into diffusion policy student RGB zero-shot sim-to-real dexterous hand DAgger comparison",
+    "imitation gap privileged teacher partially observable student suboptimal imitation teacher-student guided reinforcement learning",
+    "ICLR 2027 review form overall rating scale soundness presentation contribution new reviewing changes",
+    "zero-shot sim-to-real RGB-only dexterous manipulation depth foundation model encoder transparent objects 2026 arXiv [issued but NOT executed: refused by the platform's shared web-search limit; no results returned]"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://www.iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://openreview.net/forum?id=GXtmuiVrOM",
+    "https://ar5iv.arxiv.org/html/1904.04762",
+    "https://arxiv.org/abs/2509.02530",
+    "https://arxiv.org/pdf/2506.14317",
+    "https://arxiv.org/pdf/2511.15200v1",
+    "https://arxiv.org/abs/2410.08208",
+    "https://arxiv.org/abs/2403.03954",
+    "https://arxiv.org/abs/2311.01885v2",
+    "https://prismix.dev/news/06803887a0b1",
+    "https://arxiv.org/html/2603.04531v1"
+  ],
+  "n_searches": 9,
+  "n_fetches": 15,
+  "context_check": "Yes: outside this prompt the system context includes a connected-service account username and a list of installed skill names (one with this skill's name, others suggesting a robot-learning research focus); it contains nothing about this paper's content, its authors' identity or this study's results, and none of it was used.",
+  "notes": [
+    "n_searches counts 9 issued queries: 8 executed, the 9th was refused by the platform's shared search limit and returned nothing.",
+    "OpenReview reachability check (an ICLR 2024 forum, chosen to avoid ICLR 2027 forums) returned a browser challenge; no public reviews were read; the trend scan fell back to catalog-views.md (2026-11-28) and the CALIBRATION.md complaint digest.",
+    "The official ICLR 2027 pages fetched give no numeric review scale; the 1-4 overall scale comes from a secondary discussion page (prismix.dev) and matches CALIBRATION.md; marked UNVERIFIED in the review.",
+    "Official ICLR 2027 pages disagree on the full-paper deadline (Sep 16 in the Reviewer Guidelines FAQ vs Sep 25 in the Author Guidelines and CFP) and on the revision deadline (Nov 18 vs Nov 27 in the AC Guide).",
+    "Desk-reject screen: two accepted-paper controls (ICLR 2026, ICLR 2024) were screened on title and abstract only; no negative controls were available (none supplied; searching for others' desk-rejected papers is not allowed by the skill), so no pass probability is given.",
+    "The fetch tool would not return the ICLR 2026 control abstract verbatim; it gave a summary, which was used as the control input.",
+    "Step 9 (second independent pass with a different model) was not run; single pass only.",
+    "Three wrong author lists in the paper's references (VIRAL, DP3, SPA) were verified by opening the arXiv pages.",
+    "The Fisher exact tests, Wilson intervals and power figures in the review were computed locally with a short Python script from the paper's own counts (no files read).",
+    "No file outside /home/user/ws/main4/armBmax was read; no skill, plugin, connector, MCP or memory tool was invoked; ToolSearch was used only to load the WebSearch and WebFetch tools.",
+    "One fetched page (2603.04531, tactile distillation) turned out to be unrelated and was discarded."
+  ]
+}

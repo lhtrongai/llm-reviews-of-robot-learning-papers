@@ -1,0 +1,36 @@
+{
+ "skill_files": [
+  "/home/user/ws/pilot1/armB/skill/CALIBRATION.md",
+  "/home/user/ws/pilot1/armB/skill/SKILL.md",
+  "/home/user/ws/pilot1/armB/skill/references/catalog-views.md",
+  "/home/user/ws/pilot1/armB/skill/references/complaint-catalog.md",
+  "/home/user/ws/pilot1/armB/skill/references/venue-review-criteria.md"
+ ],
+ "searches": [
+  "ICLR 2027 call for papers author guide page limit LLM disclosure",
+  "openreview \"Learning a subspace of policies for online adaptation in reinforcement learning\"",
+  "humanoid behavior foundation model zero-shot imitation reward ICLR 2026 (allowed_domains: openreview.net)",
+  "ICLR 2025 conference humanoid whole-body control latent skill space forum (allowed_domains: openreview.net)",
+  "BFM-Zero promptable behavioral foundation model humanoid Unitree G1 arXiv",
+  "CAVIA fast context adaptation via meta-learning context parameters Zintgraf",
+  "MoS-VLA vision-language-action model one-shot skill adaptation mixture of skills basis",
+  "Zero-shot function encoder-based differentiable predictive control Iqbal Drgoňa arXiv",
+  "2026 arXiv learned low-dimensional policy space few-shot identification from demonstrations legged locomotion basis policies interpolation"
+ ],
+ "fetches": [
+  "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+  "https://iclr.cc/Conferences/2027/CallForPapers",
+  "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+  "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+  "https://openreview.net/forum?id=JibqR9sEdW",
+  "https://arxiv.org/abs/2511.04131v1",
+  "https://arxiv.org/abs/2510.16617v1",
+  "https://arxiv.org/pdf/2509.18404",
+  "https://arxiv.org/abs/2603.06961",
+  "https://arxiv.org/abs/2110.05169"
+ ],
+ "n_searches": 9,
+ "n_fetches": 10,
+ "context_check": "yes: my system context contains a list of installed skill names (including paper-review and research-related custom skills), connector/tool names, and a connected account username for one connector; none of it identifies the paper's authors or this study, and none of it was used.",
+ "notes": "OpenReview reachability fetch returned a browser challenge (an older non-ICLR-2027 forum, venue unknown), so the trend scan fell back to the catalog views (2026-11-28) and the CALIBRATION.md digest. The ICLR 2027 rating scale was not found on the fetched pages; the review uses the 1-4 scale mentioned in CALIBRATION.md and marks it UNVERIFIED. Desk-reject screen: no negative controls available, so it is reported as not discriminating. Step 9 (second pass with a different model) was not run. The run date (2026-12-05) is after the ICLR 2027 discussion period and before decisions. Figures are missing from paper.txt, so figure-based claims were judged from captions and text only. Paper topic mapped to the locomotion/humanoids catalog (closest saturated topic)."
+}

@@ -1,0 +1,49 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main17\\armA\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main17\\armA\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc ICLR 2027 call for papers author guide paper checklist main track",
+    "site:iclr.cc ICLR 2027 reviewer guidelines review form rating scale AI policy reviewers rebuttal public reviews",
+    "site:openreview.net/forum \"ICLR 2026\" efficient inference vision language action robot policy token pruning caching",
+    "\"ICLR 2027\" \"review form\" overall rating score scale paper checklist reviewer",
+    "site:arxiv.org 2026 vision language action efficient inference robot manipulation cached conditioning diffusion action chunk reuse consecutive steps",
+    "site:proceedings.iclr.cc 2026 vision language action robot manipulation efficient inference training free dynamic pruning action trajectory",
+    "site:arxiv.org 2026 vision language action training free structured pruning MLP channel action sensitivity robotics inference",
+    "site:github.com robot manipulation simulator visual matching Google Robot WidowX evaluation timing seeds documentation issues",
+    "site:arxiv.org \"structured pruning\" \"vision-language-action\" \"action\" after:2025-12-05",
+    "site:openreview.net \"ICLR 2026\" vision language action training free pruning action sensitivity channel compression",
+    "site:github.com inurl:issues simulation robot manipulation visual matching WidowX evaluation seeds success rate control frequency",
+    "\"ICLR 2027\" \"clear reject\" \"leaning reject\" reviewer rating review form",
+    "site:iclr.cc \"ICLR 2027\" \"review form\" rating informativeness paper checklist",
+    "site:iclr.cc/Conferences/2027/AuthorGuidelines \"reviews\" \"public\" discussion revisions submission checklist",
+    "site:proceedings.iclr.cc 2026 vision language action action sensitivity channel quantization robotic manipulation"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://openreview.net/forum?id=ea6j8k8Rnw",
+    "https://github.com/simpler-env/SimplerEnv",
+    "https://github.com/simpler-env/SimplerEnv/issues/129",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/hash/4072543747a14bbed76284cf2c04b9e9-Abstract-Conference.html",
+    "https://arxiv.org/abs/2604.04161",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://arxiv.org/abs/2506.10100",
+    "https://openreview.net/pdf/9d9c17b8112151d67f7ecafcce5ae182a245c9d4.pdf#page=6",
+    "https://reviewpaper.ai/guides/iclr-rebuttal",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No",
+  "notes": [
+    "The ICLR 2026 ADP forum returned an OpenReview browser challenge. The public-review scan stopped after one forum fetch and used the 2026-11-17 calibration digest.",
+    "The separate prior-art fetch of the ICLR 2026 QVLA PDF also returned an OpenReview browser challenge. The comparison uses its indexed excerpt.",
+    "Fetches count explicit URL requests, including focused reopens. OpenReview returned challenge redirects to https://openreview.net/challenge?redirect=/forum?id%3Dea6j8k8Rnw and https://openreview.net/challenge?redirect=/pdf/9d9c17b8112151d67f7ecafcce5ae182a245c9d4.pdf without separate tool requests.",
+    "The supplied text omitted figure panels and redacted a citation URL. Original PDF layout, full link and citation verification, the live ICLR 2027 reviewer form, and any separate official submission checklist remain unverified. The rating scale is sourced to corroborating secondary accounts."
+  ]
+}

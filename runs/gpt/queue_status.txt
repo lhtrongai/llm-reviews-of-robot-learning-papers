@@ -1,0 +1,140 @@
+2026-12-05 18:50:54 queue start: arms A,B (40 runs, done ones skipped)
+2026-12-05 18:50:54 main1_armA attempt 1 start
+2026-12-05 19:01:20 main1_armA ok
+2026-12-05 19:01:20 main1_armB attempt 1 start
+2026-12-05 19:12:50 main1_armB ok
+2026-12-05 19:12:50 main2_armA attempt 1 start
+2026-12-05 19:23:29 main2_armA ok
+2026-12-05 19:23:29 main2_armB attempt 1 start
+2026-12-05 19:36:37 main2_armB ok
+2026-12-05 19:36:37 main3_armA attempt 1 start
+2026-12-05 19:46:55 main3_armA ok
+2026-12-05 19:46:55 main3_armB attempt 1 start
+2026-12-05 20:01:49 main3_armB ok
+2026-12-05 20:01:49 main4_armA attempt 1 start
+2026-12-05 20:13:55 main4_armA ok
+2026-12-05 20:13:55 main4_armB attempt 1 start
+2026-12-05 20:27:11 main4_armB ok
+2026-12-05 20:27:11 main5_armA attempt 1 start
+2026-12-05 20:37:01 main5_armA ok
+2026-12-05 20:37:01 main5_armB attempt 1 start
+2026-12-05 20:49:23 main5_armB ok
+2026-12-05 20:49:24 5-hour limit at 95.0% - waiting until 12/05/2026 21:53:53
+2026-12-05 22:23:59 queue start: arms A,B (40 runs, done ones skipped)
+2026-12-05 22:23:59 main6_armA attempt 1 start
+2026-12-05 22:36:07 main6_armA ok
+2026-12-05 22:36:08 main6_armB attempt 1 start
+2026-12-05 22:51:41 main6_armB ok
+2026-12-05 22:51:41 main7_armA attempt 1 start
+2026-12-05 23:01:04 main7_armA ok
+2026-12-05 23:01:04 main7_armB attempt 1 start
+2026-12-05 23:12:05 main7_armB ok
+2026-12-05 23:12:05 main8_armA attempt 1 start
+2026-12-05 23:24:54 main8_armA ok
+2026-12-05 23:24:54 main8_armB attempt 1 start
+2026-12-05 23:36:45 main8_armB ok
+2026-12-05 23:36:45 main9_armA attempt 1 start
+2026-12-05 23:48:02 main9_armA ok
+2026-12-05 23:48:02 main9_armB attempt 1 start
+2026-12-05 23:59:49 main9_armB ok
+2026-12-05 23:59:49 main10_armA attempt 1 start
+2026-12-06 00:09:24 main10_armA ok
+2026-12-06 00:09:24 main10_armB attempt 1 start
+2026-12-06 00:23:42 main10_armB ok
+2026-12-06 00:23:43 5-hour limit at 94.0% - waiting until 12/06/2026 03:26:09
+2026-12-06 03:26:09 main11_armA attempt 1 start
+2026-12-06 03:36:58 main11_armA ok
+2026-12-06 03:36:58 main11_armB attempt 1 start
+2026-12-06 03:52:30 main11_armB ok
+2026-12-06 03:52:30 main12_armA attempt 1 start
+2026-12-06 04:03:17 main12_armA ok
+2026-12-06 04:03:17 main12_armB attempt 1 start
+2026-12-06 04:15:12 main12_armB ok
+2026-12-06 04:15:12 main13_armA attempt 1 start
+2026-12-06 04:25:24 main13_armA ok
+2026-12-06 04:25:25 main13_armB attempt 1 start
+2026-12-06 04:36:36 main13_armB ok
+2026-12-06 04:36:36 main14_armA attempt 1 start
+2026-12-06 07:22:38 main14_armA ok
+2026-12-06 07:22:39 main14_armB attempt 1 start
+2026-12-06 08:44:47 queue start: arms A,B (40 runs, done ones skipped)
+2026-12-06 08:44:47 main14_armB attempt 1 start
+2026-12-06 08:44:48 main14_armB failed (exit 3) - rerun from scratch
+2026-12-06 08:44:48 main14_armB attempt 2 start
+2026-12-06 08:44:48 main14_armB FAILED twice (exit 3) - queue stopped. Tell Claude.
+2026-12-06 08:46:54 queue start: arms A,B (40 runs, done ones skipped)
+2026-12-06 08:46:54 main14_armB attempt 1 start
+2026-12-06 19:41:33 queue start: arms A,B (40 runs, done ones skipped)
+2026-12-06 19:41:33 main14_armB attempt 1 start
+2026-12-06 19:52:29 main14_armB ok
+2026-12-06 19:52:29 main15_armA attempt 1 start
+2026-12-06 20:04:46 main15_armA ok
+2026-12-06 20:04:46 main15_armB attempt 1 start
+2026-12-06 20:19:11 main15_armB ok
+2026-12-06 20:19:11 main16_armA attempt 1 start
+2026-12-06 20:30:16 main16_armA ok
+2026-12-06 20:30:16 main16_armB attempt 1 start
+2026-12-06 20:45:26 main16_armB ok
+2026-12-06 20:45:26 main17_armA attempt 1 start
+2026-12-06 20:55:30 main17_armA ok
+2026-12-06 20:55:31 main17_armB attempt 1 start
+2026-12-06 21:13:54 main17_armB ok
+2026-12-06 21:13:54 main18_armA attempt 1 start
+2026-12-06 21:24:08 main18_armA ok
+2026-12-06 21:24:08 main18_armB attempt 1 start
+2026-12-06 21:36:37 main18_armB ok
+2026-12-06 21:36:37 main19_armA attempt 1 start
+2026-12-06 21:48:38 main19_armA ok
+2026-12-06 21:48:38 5-hour limit at 93.0% - waiting until 12/07/2026 00:43:47
+2026-12-07 00:33:35 queue start: arms A,B (40 runs, done ones skipped)
+2026-12-07 00:33:36 5-hour limit at 93.0% - waiting until 12/07/2026 00:43:47
+2026-12-07 00:43:47 main19_armB attempt 1 start
+2026-12-07 00:58:08 main19_armB ok
+2026-12-07 00:58:08 main20_armA attempt 1 start
+2026-12-07 01:09:08 main20_armA ok
+2026-12-07 01:09:08 main20_armB attempt 1 start
+2026-12-07 01:22:26 main20_armB ok
+2026-12-07 01:22:26 queue done
+2026-12-07 01:23:41 queue start: arms C (20 runs, done ones skipped)
+2026-12-07 01:23:41 main1_armC attempt 1 start
+2026-12-07 01:33:48 main1_armC ok
+2026-12-07 01:33:48 main2_armC attempt 1 start
+2026-12-07 01:43:15 main2_armC ok
+2026-12-07 01:43:15 main3_armC attempt 1 start
+2026-12-07 01:50:14 main3_armC ok
+2026-12-07 01:50:14 main4_armC attempt 1 start
+2026-12-07 01:59:46 main4_armC ok
+2026-12-07 01:59:46 main5_armC attempt 1 start
+2026-12-07 02:07:40 main5_armC ok
+2026-12-07 02:07:40 main6_armC attempt 1 start
+2026-12-07 02:16:54 main6_armC ok
+2026-12-07 02:16:54 main7_armC attempt 1 start
+2026-12-07 02:26:40 main7_armC ok
+2026-12-07 02:26:40 main8_armC attempt 1 start
+2026-12-07 02:35:30 main8_armC ok
+2026-12-07 02:35:30 main9_armC attempt 1 start
+2026-12-07 02:44:35 main9_armC ok
+2026-12-07 02:44:35 5-hour limit at 92.0% - waiting until 12/07/2026 05:45:59
+2026-12-07 05:45:58 main10_armC attempt 1 start
+2026-12-07 05:55:32 main10_armC ok
+2026-12-07 05:55:32 main11_armC attempt 1 start
+2026-12-07 06:02:37 main11_armC ok
+2026-12-07 06:02:37 main12_armC attempt 1 start
+2026-12-07 06:09:34 main12_armC ok
+2026-12-07 06:09:34 main13_armC attempt 1 start
+2026-12-07 06:16:22 main13_armC ok
+2026-12-07 06:16:22 main14_armC attempt 1 start
+2026-12-07 06:25:08 main14_armC ok
+2026-12-07 06:25:08 main15_armC attempt 1 start
+2026-12-07 06:36:11 main15_armC ok
+2026-12-07 06:36:11 main16_armC attempt 1 start
+2026-12-07 06:43:49 main16_armC ok
+2026-12-07 06:43:49 main17_armC attempt 1 start
+2026-12-07 06:50:31 main17_armC ok
+2026-12-07 06:50:31 main18_armC attempt 1 start
+2026-12-07 06:59:28 main18_armC ok
+2026-12-07 06:59:28 main19_armC attempt 1 start
+2026-12-07 07:08:53 main19_armC ok
+2026-12-07 07:08:53 main20_armC attempt 1 start
+2026-12-07 07:18:39 main20_armC ok
+2026-12-07 07:18:39 queue done

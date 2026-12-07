@@ -1,0 +1,1445 @@
+{
+ "paper": "main20",
+ "grader_note": "Graded per RUBRIC.md using only issues.json and X*.md. Levels: yes=1, partial=0.5, no=0. Precision is the share of full-list items that match at least one real issue, with partial counted 0.5; precision on the Top 3 is added for information. Human baseline: each reviewer's issues are scored against the other reviewers' issues by issue-id identity (the issue coding already merged overlapping points), with no cross-issue partial credit.",
+ "issues_n": 12,
+ "consensus_issues": [
+  "I1",
+  "I3",
+  "I4",
+  "I5",
+  "I7",
+  "I8"
+ ],
+ "reviews": {
+  "X1": {
+   "top3_note": "Explicit Top 3 in section 5; T1=W1, T2=W2, T3=W3+W4. Judged on the Top-3 text read with its referenced weaknesses.",
+   "n_weaknesses_full": 10,
+   "items": {
+    "top3": {
+     "T1": {
+      "text": "No comparison with existing VLA test-time selectors (RoboMonkey, V-GPS, CoVer-VLA, MG-Select) or simple controls; gain not attributable to design (W1)",
+      "matches": [
+       {
+        "issue": "I1",
+        "level": "yes",
+        "reason": "Names the same missing comparison to existing test-time selectors (RoboMonkey, V-GPS, CoVer-VLA, MG-Select)"
+       },
+       {
+        "issue": "I2",
+        "level": "partial",
+        "reason": "Names MG-Select as missing, but the Top-3 text faults the missing comparison, not the missing citation"
+       },
+       {
+        "issue": "I5",
+        "level": "partial",
+        "reason": "Asks for a single-score verifier on the same labels, which isolates only part of the design"
+       }
+      ]
+     },
+     "T2": {
+      "text": "Impractical premise (simulator snapshot restore, in-domain branch rollouts, no cross-benchmark transfer) and unexplained real-robot evaluator training (W2)",
+      "matches": [
+       {
+        "issue": "I4",
+        "level": "yes",
+        "reason": "Supervision needs simulator restoration and in-domain branch rollouts and does not carry to new benchmarks: the same scalability problem"
+       },
+       {
+        "issue": "I7",
+        "level": "yes",
+        "reason": "Says the paper does not explain how the real-robot evaluator was trained"
+       }
+      ]
+     },
+     "T3": {
+      "text": "Multi-objective/safety/calibration claims never measured (no anomaly rate, roughness, calibration), w* tuned for success; theory near-trivial; Tchebycheff, pairwise loss, calibration not ablated (W3+W4)",
+      "matches": [
+       {
+        "issue": "I8",
+        "level": "yes",
+        "reason": "No anomaly rate, roughness or calibration metric is reported"
+       },
+       {
+        "issue": "I6",
+        "level": "yes",
+        "reason": "Prop 1 is a textbook property and Prop 2 holds by construction"
+       },
+       {
+        "issue": "I5",
+        "level": "yes",
+        "reason": "Tchebycheff rule, pairwise loss and calibration are not ablated"
+       }
+      ]
+     }
+    },
+    "full": {
+     "W1": {
+      "text": "No comparison with existing test-time selectors or simplest controls; MG-Select not cited",
+      "matches": [
+       {
+        "issue": "I1",
+        "level": "yes",
+        "reason": "Same missing comparison to RoboMonkey, V-GPS, CoVer-VLA, MG-Select"
+       },
+       {
+        "issue": "I2",
+        "level": "yes",
+        "reason": "States MG-Select, a closely related selector, is not cited"
+       },
+       {
+        "issue": "I3",
+        "level": "partial",
+        "reason": "Fix asks for matched K and latency, but no total-cost comparison is the complaint"
+       },
+       {
+        "issue": "I5",
+        "level": "partial",
+        "reason": "Single-score verifier control isolates only part of the design"
+       }
+      ]
+     },
+     "W2": {
+      "text": "Needs simulator snapshot restoration; real-world pipeline unexplained; evaluator does not transfer across benchmarks",
+      "matches": [
+       {
+        "issue": "I4",
+        "level": "yes",
+        "reason": "N*K*R branch rollouts per context, unreported collection cost, needs in-domain simulator labels: same cost and scalability issue"
+       },
+       {
+        "issue": "I7",
+        "level": "yes",
+        "reason": "Evaluator training and anomaly labeling for the PiPER experiments are not described"
+       },
+       {
+        "issue": "I11",
+        "level": "partial",
+        "reason": "Asks how real-world anomalies were labeled, a narrower part of the protocol gap"
+       }
+      ]
+     },
+     "W3": {
+      "text": "Multi-objective benefits never measured: no anomaly rate, roughness, calibration ECE; harmful events never defined; w* tuned for success",
+      "matches": [
+       {
+        "issue": "I8",
+        "level": "yes",
+        "reason": "No anomaly rate, roughness or calibration error before and after temperature scaling"
+       },
+       {
+        "issue": "I11",
+        "level": "yes",
+        "reason": "Harmful events are only called task-specific and are never defined for any benchmark"
+       },
+       {
+        "issue": "I12",
+        "level": "partial",
+        "reason": "Same area (anomaly definition) but asks for definitions, not robustness to alternatives"
+       }
+      ]
+     },
+     "W4": {
+      "text": "Theory nearly immediate; Tchebycheff vs weighted sum, lambda_pref, temperature scaling, R, tau, rho not ablated",
+      "matches": [
+       {
+        "issue": "I5",
+        "level": "yes",
+        "reason": "Same list of missing component ablations"
+       },
+       {
+        "issue": "I6",
+        "level": "yes",
+        "reason": "Prop 1 is the classical property, Prop 2 holds by construction"
+       }
+      ]
+     },
+     "W5": {
+      "text": "No episode counts, seeds or intervals; RoboCasa gains implausibly uniform",
+      "matches": "none"
+     },
+     "W6": {
+      "text": "Unequal offline budget (N*K*R extra in-domain rollouts) and possible train/test task overlap; needs matched-data baseline",
+      "matches": [
+       {
+        "issue": "I3",
+        "level": "yes",
+        "reason": "Unequal budget: offline supervision the baseline never gets, no budget-matched comparison"
+       },
+       {
+        "issue": "I4",
+        "level": "partial",
+        "reason": "Notes the large rollout consumption, but not its scaling to new tasks"
+       }
+      ]
+     },
+     "W7": {
+      "text": "Missing protocol details (N, fine-tuning, h, H, W, w*, harmful-event predicates, code)",
+      "matches": [
+       {
+        "issue": "I11",
+        "level": "partial",
+        "reason": "Lists harmful-event predicates among many missing details"
+       }
+      ]
+     },
+     "W8": {
+      "text": "Latency reported only for OpenVLA; offline GPU-hours not reported",
+      "matches": [
+       {
+        "issue": "I3",
+        "level": "partial",
+        "reason": "Latency only for OpenVLA, but no compute-matched comparison asked"
+       },
+       {
+        "issue": "I4",
+        "level": "partial",
+        "reason": "Offline compute unreported, part of the cost issue"
+       }
+      ]
+     },
+     "W9": {
+      "text": "Overwrought writing; citation misattributions; no classical Tchebycheff reference",
+      "matches": [
+       {
+        "issue": "I6",
+        "level": "partial",
+        "reason": "Says strong wording overclaims a standard property; mainly a writing point"
+       }
+      ]
+     },
+     "W10": {
+      "text": "No limitations or failure-mode analysis",
+      "matches": "none"
+     }
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Names the same missing comparison to existing test-time selectors (RoboMonkey, V-GPS, CoVer-VLA, MG-Select)"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same missing comparison to RoboMonkey, V-GPS, CoVer-VLA, MG-Select"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Names MG-Select as missing, but the Top-3 text faults the missing comparison, not the missing citation"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "States MG-Select, a closely related selector, is not cited"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Unequal budget: offline supervision the baseline never gets, no budget-matched comparison"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Supervision needs simulator restoration and in-domain branch rollouts and does not carry to new benchmarks: the same scalability problem"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "N*K*R branch rollouts per context, unreported collection cost, needs in-domain simulator labels: same cost and scalability issue"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Tchebycheff rule, pairwise loss and calibration are not ablated"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Same list of missing component ablations"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Prop 1 is a textbook property and Prop 2 holds by construction"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Prop 1 is the classical property, Prop 2 holds by construction"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Says the paper does not explain how the real-robot evaluator was trained"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Evaluator training and anomaly labeling for the PiPER experiments are not described"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "No anomaly rate, roughness or calibration metric is reported"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "No anomaly rate, roughness or calibration error before and after temperature scaling"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Harmful events are only called task-specific and are never defined for any benchmark"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Same area (anomaly definition) but asks for definitions, not robustness to alternatives"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5417,
+     "top3_recall_consensus": 0.8333,
+     "full_recall_by_issue": 0.7917,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8611,
+     "precision_full": 0.65,
+     "precision_top3": 1.0
+    },
+    "partial_0": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.8333,
+     "full_recall_by_issue": 0.75,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8333,
+     "precision_full": 0.5,
+     "precision_top3": 1.0
+    },
+    "partial_1": {
+     "top3_recall": 0.5833,
+     "top3_recall_consensus": 0.8333,
+     "full_recall_by_issue": 0.8333,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8889,
+     "precision_full": 0.8,
+     "precision_top3": 1.0
+    }
+   }
+  },
+  "X2": {
+   "top3_note": "Explicit Top 3 in section 4. Judged on the Top-3 text read with its referenced weaknesses.",
+   "n_weaknesses_full": 12,
+   "items": {
+    "top3": {
+     "T1": {
+      "text": "No comparison to existing test-time selection/verification methods (RoboMonkey, V-GPS, CoVer-VLA, RoVer, best-of-K, value baselines) under matched K and compute; missing Tchebycheff-vs-weighted-sum and lambda_pref ablations",
+      "matches": [
+       {
+        "issue": "I1",
+        "level": "yes",
+        "reason": "Same missing comparison to other test-time selectors"
+       },
+       {
+        "issue": "I3",
+        "level": "yes",
+        "reason": "Asks for comparison under matched K and compute"
+       },
+       {
+        "issue": "I5",
+        "level": "yes",
+        "reason": "Names Tchebycheff vs weighted sum and lambda_pref ablations"
+       },
+       {
+        "issue": "I2",
+        "level": "partial",
+        "reason": "Names related selectors but does not say they are uncited"
+       }
+      ]
+     },
+     "T2": {
+      "text": "Limited novelty; Props 1 and 2 textbook or tautological yet over-claimed",
+      "matches": [
+       {
+        "issue": "I6",
+        "level": "yes",
+        "reason": "Props are textbook or tautological"
+       }
+      ]
+     },
+     "T3": {
+      "text": "Safety/anomaly claims not evaluated; undefined anomaly events; unexplained real-robot training; unreported offline rollout cost; no CIs/seeds",
+      "matches": [
+       {
+        "issue": "I8",
+        "level": "yes",
+        "reason": "No anomaly or roughness metrics: the safety claims are untested"
+       },
+       {
+        "issue": "I11",
+        "level": "yes",
+        "reason": "Anomaly events are undefined"
+       },
+       {
+        "issue": "I7",
+        "level": "yes",
+        "reason": "Real-robot training pipeline is unexplained"
+       },
+       {
+        "issue": "I4",
+        "level": "partial",
+        "reason": "Notes the unreported offline rollout cost, not its scaling"
+       },
+       {
+        "issue": "I12",
+        "level": "partial",
+        "reason": "Undefined anomaly events: same area, but no robustness to alternative definitions"
+       }
+      ]
+     }
+    },
+    "full": {
+     "W1": {
+      "text": "No external or compute-matched baselines (V-GPS, RoboMonkey, CoVer-VLA, RoVer, MG-Select, best-of-16 controls)",
+      "matches": [
+       {
+        "issue": "I1",
+        "level": "yes",
+        "reason": "Same missing comparison to existing test-time selectors"
+       },
+       {
+        "issue": "I3",
+        "level": "yes",
+        "reason": "Explicitly says there are no compute-matched baselines: 1 sample vs 16 plus simulator-trained selector"
+       },
+       {
+        "issue": "I2",
+        "level": "partial",
+        "reason": "Lists uncited selectors (verifier-free sampling, RoVer) as missing comparisons, not as missing citations"
+       },
+       {
+        "issue": "I5",
+        "level": "partial",
+        "reason": "Success-only value head control isolates only part of the design"
+       }
+      ]
+     },
+     "W2": {
+      "text": "Anomaly and roughness objectives never measured; no ECE; anomaly events never defined",
+      "matches": [
+       {
+        "issue": "I8",
+        "level": "yes",
+        "reason": "No anomaly rate, roughness or ECE"
+       },
+       {
+        "issue": "I11",
+        "level": "yes",
+        "reason": "Anomaly events are never defined for any benchmark; fix: define D per benchmark"
+       },
+       {
+        "issue": "I12",
+        "level": "partial",
+        "reason": "Asks for definitions, not robustness to alternative definitions"
+       }
+      ]
+     },
+     "W3": {
+      "text": "Baseline provenance (copied LIBERO-Plus numbers), redefined Total, uniform gains, unstated episode counts",
+      "matches": "none"
+     },
+     "W4": {
+      "text": "Real-world pipeline unexplained and statistically weak",
+      "matches": [
+       {
+        "issue": "I7",
+        "level": "yes",
+        "reason": "Does not say how the real-robot evaluator was trained"
+       }
+      ]
+     },
+     "W5": {
+      "text": "Theory elementary and oversold; optimizer's curse not addressed",
+      "matches": [
+       {
+        "issue": "I6",
+        "level": "yes",
+        "reason": "Prop 1 is the classical result and Prop 2 is tautological"
+       }
+      ]
+     },
+     "W6": {
+      "text": "Key design choices not ablated (Tchebycheff vs weighted sum, lambda_pref, temperature scaling, rho, tau, R, W, h)",
+      "matches": [
+       {
+        "issue": "I5",
+        "level": "yes",
+        "reason": "Same missing component ablations"
+       }
+      ]
+     },
+     "W7": {
+      "text": "Heavy unreported offline cost and hard simulator requirement; evaluators do not transfer",
+      "matches": [
+       {
+        "issue": "I4",
+        "level": "yes",
+        "reason": "240N rollouts per backbone and benchmark, task-specific anomaly labels, limits use on new settings"
+       },
+       {
+        "issue": "I3",
+        "level": "partial",
+        "reason": "Offline cost unreported, but no matched-cost comparison"
+       }
+      ]
+     },
+     "W8": {
+      "text": "Transfer results misdescribed; cross-backbone transfer puzzling given backbone-specific phi_VLA features",
+      "matches": [
+       {
+        "issue": "I9",
+        "level": "yes",
+        "reason": "Asks the same question: how cross-backbone transfer works with backbone-specific features"
+       }
+      ]
+     },
+     "W9": {
+      "text": "Too little experimental detail; latency only for OpenVLA; code not released",
+      "matches": [
+       {
+        "issue": "I3",
+        "level": "partial",
+        "reason": "Latency only for OpenVLA; no compute-matched comparison"
+       }
+      ]
+     },
+     "W10": {
+      "text": "Notation clash pi_0 vs generic policy; pi_ref ambiguous",
+      "matches": "none"
+     },
+     "W11": {
+      "text": "Thin related work (RoVer, verifier-free sampling, FOREWARN); no limitations section incl. continuation-policy mismatch",
+      "matches": [
+       {
+        "issue": "I2",
+        "level": "partial",
+        "reason": "Says related selectors are not discussed; broader related-work complaint"
+       },
+       {
+        "issue": "I10",
+        "level": "partial",
+        "reason": "Lists continuation-policy mismatch only as a limitation to mention, not as a bias in the target"
+       }
+      ]
+     },
+     "W12": {
+      "text": "Presentation: intensifiers, placeholder link, layout",
+      "matches": "none"
+     }
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same missing comparison to other test-time selectors"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same missing comparison to existing test-time selectors"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Names related selectors but does not say they are uncited"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Lists uncited selectors (verifier-free sampling, RoVer) as missing comparisons, not as missing citations"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Asks for comparison under matched K and compute"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Explicitly says there are no compute-matched baselines: 1 sample vs 16 plus simulator-trained selector"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Notes the unreported offline rollout cost, not its scaling"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "240N rollouts per backbone and benchmark, task-specific anomaly labels, limits use on new settings"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Names Tchebycheff vs weighted sum and lambda_pref ablations"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Same missing component ablations"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Props are textbook or tautological"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Prop 1 is the classical result and Prop 2 is tautological"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Real-robot training pipeline is unexplained"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Does not say how the real-robot evaluator was trained"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "No anomaly or roughness metrics: the safety claims are untested"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "No anomaly rate, roughness or ECE"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Asks the same question: how cross-backbone transfer works with backbone-specific features"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": "W11",
+      "level": "partial",
+      "reason": "Lists continuation-policy mismatch only as a limitation to mention, not as a bias in the target"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Anomaly events are undefined"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Anomaly events are never defined for any benchmark; fix: define D per benchmark"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Undefined anomaly events: same area, but no robustness to alternative definitions"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Asks for definitions, not robustness to alternative definitions"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.7083,
+     "top3_recall_consensus": 0.9167,
+     "full_recall_by_issue": 0.875,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9167,
+     "precision_full": 0.6667,
+     "precision_top3": 1.0
+    },
+    "partial_0": {
+     "top3_recall": 0.5833,
+     "top3_recall_consensus": 0.8333,
+     "full_recall_by_issue": 0.75,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8333,
+     "precision_full": 0.5833,
+     "precision_top3": 1.0
+    },
+    "partial_1": {
+     "top3_recall": 0.8333,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 1.0,
+     "precision_full": 0.75,
+     "precision_top3": 1.0
+    }
+   }
+  },
+  "X3": {
+   "top3_note": "Explicit Top 3 in section 5. Judged on the Top-3 text read with its referenced weaknesses.",
+   "n_weaknesses_full": 10,
+   "items": {
+    "top3": {
+     "T1": {
+      "text": "No comparison with existing verifier/value-guided selection methods (V-GPS, RoboMonkey, Hume, CoVer-VLA, VGAS, MG-Select, BID) at matched K and data; no simple controls (W1+W3)",
+      "matches": [
+       {
+        "issue": "I1",
+        "level": "yes",
+        "reason": "Same missing comparison, including MG-Select and BID"
+       },
+       {
+        "issue": "I3",
+        "level": "yes",
+        "reason": "Asks for comparison at matched K and data, with W3's unequal budget"
+       },
+       {
+        "issue": "I2",
+        "level": "partial",
+        "reason": "Names MG-Select and BID, but as missing comparisons, not missing citations"
+       }
+      ]
+     },
+     "T2": {
+      "text": "Limited novelty: theory is a known scalarization property, does not address optimizer's curse; Tchebycheff vs weighted sum, preference loss, calibration not ablated",
+      "matches": [
+       {
+        "issue": "I6",
+        "level": "yes",
+        "reason": "Theory is a known property of the scalarization"
+       },
+       {
+        "issue": "I5",
+        "level": "yes",
+        "reason": "Names the same missing ablations"
+       }
+      ]
+     },
+     "T3": {
+      "text": "Harmful events never defined or measured; evaluator gets large on-task supervision the baseline lacks; real-robot pipeline and cross-backbone transfer unexplained, n=20",
+      "matches": [
+       {
+        "issue": "I11",
+        "level": "yes",
+        "reason": "Harmful events are never defined"
+       },
+       {
+        "issue": "I8",
+        "level": "yes",
+        "reason": "Harmful events are never measured"
+       },
+       {
+        "issue": "I7",
+        "level": "yes",
+        "reason": "Real-robot training pipeline is unexplained"
+       },
+       {
+        "issue": "I9",
+        "level": "yes",
+        "reason": "Cross-backbone transfer is unexplained"
+       },
+       {
+        "issue": "I3",
+        "level": "partial",
+        "reason": "Unequal supervision, but no matched total-cost comparison"
+       },
+       {
+        "issue": "I4",
+        "level": "partial",
+        "reason": "Large on-task supervision noted, but not its cost or scaling"
+       },
+       {
+        "issue": "I12",
+        "level": "partial",
+        "reason": "Undefined events, but no robustness to alternative definitions"
+       }
+      ]
+     }
+    },
+    "full": {
+     "W1": {
+      "text": "No comparison with existing test-time selection methods (V-GPS, Hume, RoboMonkey, CoVer-VLA, VGAS; uncited MG-Select, BID, RoVer) and no simple controls",
+      "matches": [
+       {
+        "issue": "I1",
+        "level": "yes",
+        "reason": "Same missing comparison to existing selectors"
+       },
+       {
+        "issue": "I2",
+        "level": "yes",
+        "reason": "States MG-Select and BID are neither cited nor run"
+       },
+       {
+        "issue": "I5",
+        "level": "partial",
+        "reason": "BCE-only success head control isolates only part of the design"
+       }
+      ]
+     },
+     "W2": {
+      "text": "Design choices not isolated: Tchebycheff vs weighted sum, lambda_pref, temperature scaling, rho, tau, w*",
+      "matches": [
+       {
+        "issue": "I5",
+        "level": "yes",
+        "reason": "Same missing component ablations"
+       }
+      ]
+     },
+     "W3": {
+      "text": "Unequal supervision and budget (N*K*R on-task rollouts); total simulation cost unreported; baseline decoding unclear",
+      "matches": [
+       {
+        "issue": "I3",
+        "level": "yes",
+        "reason": "Unequal budget, with a data-matched alternative and offline GPU-hours requested"
+       },
+       {
+        "issue": "I4",
+        "level": "partial",
+        "reason": "Notes the unreported simulation cost, not its scaling"
+       }
+      ]
+     },
+     "W4": {
+      "text": "Real-robot evaluator training unexplained; cross-backbone transfer with backbone-specific features unexplained",
+      "matches": [
+       {
+        "issue": "I7",
+        "level": "yes",
+        "reason": "Real-world evaluator training is never stated"
+       },
+       {
+        "issue": "I9",
+        "level": "yes",
+        "reason": "Asks how backbone-specific feature evaluators can be exchanged"
+       }
+      ]
+     },
+     "W5": {
+      "text": "Multi-objective/safety claim never measured; harmful events undefined; no ECE or ranking accuracy",
+      "matches": [
+       {
+        "issue": "I8",
+        "level": "yes",
+        "reason": "No anomaly rate, roughness or ECE before and after temperature scaling"
+       },
+       {
+        "issue": "I11",
+        "level": "yes",
+        "reason": "Harmful events are never defined for any benchmark"
+       },
+       {
+        "issue": "I12",
+        "level": "partial",
+        "reason": "Asks for definitions, not robustness to alternatives"
+       }
+      ]
+     },
+     "W6": {
+      "text": "Theory standard; does not address optimizer's curse; novelty over value-guided selection thin",
+      "matches": [
+       {
+        "issue": "I6",
+        "level": "yes",
+        "reason": "Prop 1 is a textbook property, Prop 2 holds by substitution"
+       },
+       {
+        "issue": "I2",
+        "level": "partial",
+        "reason": "Says BID is close prior work, and in W1 that it is uncited"
+       }
+      ]
+     },
+     "W7": {
+      "text": "No seeds, CIs, episode counts; uniform gains",
+      "matches": "none"
+     },
+     "W8": {
+      "text": "Efficiency/scope overclaimed: latency only OpenVLA, no compute-matched comparison; resettable per-task simulator and large offline rollouts limit applicability",
+      "matches": [
+       {
+        "issue": "I3",
+        "level": "yes",
+        "reason": "No latency for pi0/pi0.5 and no compute-matched comparison"
+       },
+       {
+        "issue": "I4",
+        "level": "yes",
+        "reason": "Resettable per-task simulator and large offline rollouts limit real-world use: the same scaling problem"
+       }
+      ]
+     },
+     "W9": {
+      "text": "Missing reproducibility details (N, h, H, C, splits, W, w*, fine-tuning)",
+      "matches": "none"
+     },
+     "W10": {
+      "text": "Citation misattributions and presentation",
+      "matches": "none"
+     }
+    }
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same missing comparison, including MG-Select and BID"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Same missing comparison to existing selectors"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Names MG-Select and BID, but as missing comparisons, not missing citations"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "States MG-Select and BID are neither cited nor run"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Asks for comparison at matched K and data, with W3's unequal budget"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Unequal budget, with a data-matched alternative and offline GPU-hours requested"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Large on-task supervision noted, but not its cost or scaling"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Resettable per-task simulator and large offline rollouts limit real-world use: the same scaling problem"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Names the same missing ablations"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same missing component ablations"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Theory is a known property of the scalarization"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Prop 1 is a textbook property, Prop 2 holds by substitution"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Real-robot training pipeline is unexplained"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Real-world evaluator training is never stated"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Harmful events are never measured"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "No anomaly rate, roughness or ECE before and after temperature scaling"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Cross-backbone transfer is unexplained"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Asks how backbone-specific feature evaluators can be exchanged"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "Harmful events are never defined"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Harmful events are never defined for any benchmark"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Undefined events, but no robustness to alternative definitions"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "Asks for definitions, not robustness to alternatives"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.7917,
+     "top3_recall_consensus": 0.9167,
+     "full_recall_by_issue": 0.875,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9167,
+     "precision_full": 0.7,
+     "precision_top3": 1.0
+    },
+    "partial_0": {
+     "top3_recall": 0.6667,
+     "top3_recall_consensus": 0.8333,
+     "full_recall_by_issue": 0.8333,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8889,
+     "precision_full": 0.7,
+     "precision_top3": 1.0
+    },
+    "partial_1": {
+     "top3_recall": 0.9167,
+     "top3_recall_consensus": 1.0,
+     "full_recall_by_issue": 0.9167,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9444,
+     "precision_full": 0.7,
+     "precision_top3": 1.0
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I3",
+     "I4",
+     "I5",
+     "I7",
+     "I8",
+     "I10",
+     "I11",
+     "I12"
+    ],
+    "human": {
+     "top3": [
+      "I1",
+      "I2",
+      "I3"
+     ],
+     "top3_recall": 0.2222,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.6667,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.8,
+     "precision": 0.6667,
+     "n_items": 9
+    },
+    "X1": {
+     "top3_recall": 0.5556,
+     "top3_recall_consensus": 0.8333,
+     "full_recall": 0.8333,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9,
+     "partial_0": {
+      "top3_recall": 0.5556,
+      "full_recall": 0.7778
+     },
+     "partial_1": {
+      "top3_recall": 0.5556,
+      "full_recall": 0.8889
+     }
+    },
+    "X2": {
+     "top3_recall": 0.7778,
+     "top3_recall_consensus": 0.9167,
+     "full_recall": 0.8889,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9333,
+     "partial_0": {
+      "top3_recall": 0.6667,
+      "full_recall": 0.7778
+     },
+     "partial_1": {
+      "top3_recall": 0.8889,
+      "full_recall": 1.0
+     }
+    },
+    "X3": {
+     "top3_recall": 0.7778,
+     "top3_recall_consensus": 0.9167,
+     "full_recall": 0.8333,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9,
+     "partial_0": {
+      "top3_recall": 0.6667,
+      "full_recall": 0.7778
+     },
+     "partial_1": {
+      "top3_recall": 0.8889,
+      "full_recall": 0.8889
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9"
+    ],
+    "human": {
+     "top3": [
+      "I4",
+      "I10",
+      "I11"
+     ],
+     "top3_recall": 0.1111,
+     "top3_recall_consensus": 0.1667,
+     "full_recall": 0.2222,
+     "full_recall_consensus": 0.3333,
+     "full_recall_weighted": 0.2667,
+     "precision": 0.4,
+     "n_items": 5
+    },
+    "X1": {
+     "top3_recall": 0.7222,
+     "top3_recall_consensus": 0.8333,
+     "full_recall": 0.8889,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9333,
+     "partial_0": {
+      "top3_recall": 0.6667,
+      "full_recall": 0.8889
+     },
+     "partial_1": {
+      "top3_recall": 0.7778,
+      "full_recall": 0.8889
+     }
+    },
+    "X2": {
+     "top3_recall": 0.7778,
+     "top3_recall_consensus": 0.9167,
+     "full_recall": 0.9444,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9667,
+     "partial_0": {
+      "top3_recall": 0.6667,
+      "full_recall": 0.8889
+     },
+     "partial_1": {
+      "top3_recall": 0.8889,
+      "full_recall": 1.0
+     }
+    },
+    "X3": {
+     "top3_recall": 0.8889,
+     "top3_recall_consensus": 0.9167,
+     "full_recall": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 1.0,
+     "partial_0": {
+      "top3_recall": 0.7778,
+      "full_recall": 1.0
+     },
+     "partial_1": {
+      "top3_recall": 1.0,
+      "full_recall": 1.0
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12"
+    ],
+    "human": {
+     "top3": [
+      "I1",
+      "I3",
+      "I5"
+     ],
+     "top3_recall": 0.25,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.3333,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted": 0.4444,
+     "precision": 1.0,
+     "n_items": 4
+    },
+    "X1": {
+     "top3_recall": 0.5417,
+     "top3_recall_consensus": 0.8333,
+     "full_recall": 0.7917,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.8611,
+     "partial_0": {
+      "top3_recall": 0.5,
+      "full_recall": 0.75
+     },
+     "partial_1": {
+      "top3_recall": 0.5833,
+      "full_recall": 0.8333
+     }
+    },
+    "X2": {
+     "top3_recall": 0.7083,
+     "top3_recall_consensus": 0.9167,
+     "full_recall": 0.875,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9167,
+     "partial_0": {
+      "top3_recall": 0.5833,
+      "full_recall": 0.75
+     },
+     "partial_1": {
+      "top3_recall": 0.8333,
+      "full_recall": 1.0
+     }
+    },
+    "X3": {
+     "top3_recall": 0.7917,
+     "top3_recall_consensus": 0.9167,
+     "full_recall": 0.875,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted": 0.9167,
+     "partial_0": {
+      "top3_recall": 0.6667,
+      "full_recall": 0.8333
+     },
+     "partial_1": {
+      "top3_recall": 0.9167,
+      "full_recall": 0.9167
+     }
+    }
+   }
+  },
+  "mean_over_k": {
+   "human": {
+    "top3_recall": 0.1944,
+    "top3_recall_consensus": 0.3333,
+    "full_recall": 0.4074,
+    "full_recall_consensus": 0.6667,
+    "full_recall_weighted": 0.5037,
+    "precision": 0.6889
+   },
+   "X1": {
+    "top3_recall": 0.6065,
+    "top3_recall_consensus": 0.8333,
+    "full_recall": 0.838,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted": 0.8981
+   },
+   "X2": {
+    "top3_recall": 0.7546,
+    "top3_recall_consensus": 0.9167,
+    "full_recall": 0.9028,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted": 0.9389
+   },
+   "X3": {
+    "top3_recall": 0.8195,
+    "top3_recall_consensus": 0.9167,
+    "full_recall": 0.9028,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted": 0.9389
+   }
+  }
+ },
+ "summary_main": {
+  "X1": {
+   "top3_recall": 0.5417,
+   "top3_recall_consensus": 0.8333,
+   "full_recall_by_issue": 0.7917,
+   "full_recall_consensus": 1.0,
+   "full_recall_weighted_by_n_reviewers": 0.8611,
+   "precision_full": 0.65,
+   "precision_top3": 1.0
+  },
+  "X2": {
+   "top3_recall": 0.7083,
+   "top3_recall_consensus": 0.9167,
+   "full_recall_by_issue": 0.875,
+   "full_recall_consensus": 1.0,
+   "full_recall_weighted_by_n_reviewers": 0.9167,
+   "precision_full": 0.6667,
+   "precision_top3": 1.0
+  },
+  "X3": {
+   "top3_recall": 0.7917,
+   "top3_recall_consensus": 0.9167,
+   "full_recall_by_issue": 0.875,
+   "full_recall_consensus": 1.0,
+   "full_recall_weighted_by_n_reviewers": 0.9167,
+   "precision_full": 0.7,
+   "precision_top3": 1.0
+  }
+ }
+}

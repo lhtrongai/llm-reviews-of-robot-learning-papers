@@ -1,0 +1,35 @@
+{
+  "skill_files": [
+    "/home/user/ws/main11/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main11/armB/skill/SKILL.md",
+    "/home/user/ws/main11/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main11/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main11/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 author guide call for papers page limit LLM disclosure",
+    "vision-language-action policy predicts camera extrinsics from RGB calibration-free viewpoint robust 2026 arXiv",
+    "visuomotor policy auxiliary camera pose estimation head unknown camera pose manipulation viewpoint invariance",
+    "markerless camera-to-robot pose estimation single RGB image DREAM CtRNet RoboPEPP",
+    "RLBench camera pose perturbation benchmark robustness Colosseum LIBERO-Plus camera viewpoint VLA",
+    "Grounding actions in camera space observation-centric vision-language-action policy arXiv",
+    "THE COLOSSEUM benchmark RLBench perturbation factors camera pose generalization robotic manipulation"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://api2.openreview.net/notes/search?term=viewpoint%20robust%20manipulation%20policy&group=ICLR.cc/2026/Conference&limit=10",
+    "https://api2.openreview.net/notes?forum=a5rZNSuRbp",
+    "https://api2.openreview.net/notes/search?term=Free-View%20Robot%20Manipulation%20Calibration%20Diffusion&group=ICLR.cc/2026/Conference&limit=10",
+    "https://api2.openreview.net/notes/search?term=camera%20viewpoint%20generalization%20vision-language-action&group=ICLR.cc/2026/Conference&limit=25",
+    "https://arxiv.org/html/2510.02268v1",
+    "https://arxiv.org/html/2508.13103v1",
+    "https://api2.openreview.net/notes/search?term=vision-language-action%203D%20spatial%20manipulation&group=ICLR.cc/2026/Conference&limit=30",
+    "https://arxiv.org/abs/2402.08191"
+  ],
+  "n_searches": 7,
+  "n_fetches": 11,
+  "context_check": "no; the system context outside this prompt holds only environment/tool configuration (available skills, MCP tool lists, a commit-attribution session link), nothing about the author, a project or this study",
+  "notes": "Fetch 5 (OpenReview per-forum endpoint) failed with a client error; counted. OpenReview api2 search endpoint worked without a browser challenge; only ICLR 2026 forums were read (ICLR 2027 pages avoided per rules); search responses were truncated so only some reviews per paper were visible. Search 2 used generic topic words ('calibration-free', 'viewpoint robust') that also occur in the paper; its results (and those of search 6) included arXiv 2607.05396 'From Fixed to Free Cameras: Calibration-Free View-Robust Vision-Language-Action Model', which may be this paper's preprint; it was not opened or used. Desk-reject screen: accepted-paper controls (FALCON, SP-VLA, ICLR 2026 posters) screened on abstracts only; no negative controls available, so no probability given. ICLR 2027 numeric rating scale not found on fetched pages; used the skill's 1-4 coding, marked UNVERIFIED. Step 9 second pass with a different model not run. Figures missing from paper.txt."
+}

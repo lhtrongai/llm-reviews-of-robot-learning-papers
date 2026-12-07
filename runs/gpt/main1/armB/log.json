@@ -1,0 +1,53 @@
+{
+  "skill_files": [
+    "skill\\CALIBRATION.md",
+    "skill\\references\\catalog-views.md",
+    "skill\\references\\complaint-catalog.md",
+    "skill\\references\\venue-review-criteria.md",
+    "skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:iclr.cc ICLR 2027 call for papers main track author guide submission checklist reviewer guidelines rating AI policy rebuttal",
+    "site:iclr.cc ICLR 2026 reviewer guide review form rating soundness presentation contribution rebuttal author guide AI disclosure desk rejection",
+    "site:openreview.net/forum \"ICLR 2026\" accepted robotic manipulation dataset benchmark evaluation dexterity",
+    "ICLR 2026 desk rejected OpenReview desk rejected submissions public triage author guide",
+    "ICLR 2026 accepted poster robotic manipulation benchmark dataset dexterous robot evaluation site:iclr.cc/virtual/2026",
+    "ICLR 2026 conference dataset simulation benchmark robot manipulation generalization openreview official review robot learning",
+    "\"RobotArena\" \"Scalable Robot Benchmarking\" ICLR 2026 openreview.net/forum",
+    "site:proceedings.iclr.cc/paper_files/paper/2026 robot manipulation simulation benchmark evaluation dexterous demonstrations datasets",
+    "site:iclr.cc/Conferences/2027 ICLR reviewer guidelines review form rating 1 2 3 4 soundness significance novelty claim desk review author checklist page limit",
+    "\"ICLR 2027\" \"review form\" rating \"reject\" \"accept\" four point official reviewers",
+    "site:proceedings.iclr.cc/paper_files/paper/2026 \"benchmark\" \"robot manipulation\" evaluation dataset simulation real",
+    "\"ICLR 2026\" \"desk rejected\" benchmark public OpenReview decision list abstract submission",
+    "robot learning chemistry laboratory automation manipulation evaluation benchmark task hierarchy real robot labware scientific experiments 2026 arXiv proceedings",
+    "2026 arXiv robot learning dexterous hand manipulation benchmark physical robot simulation dataset multi task generalization real to sim paired evaluation",
+    "site:docs.isaacsim.omniverse.nvidia.com Isaac Sim 6.0 physics contact liquids deformables material simulation release notes robotics benchmark validation"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://openreview.net/forum?id=eKhOrQWAVJ",
+    "https://openreview.net/challenge?redirect=/forum?id%3DeKhOrQWAVJ",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/2aa3da3c1463ee2cdaaee94be4f8ba3f-Paper-Conference.pdf",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/fb1b83b35e96998ddfc0ce1dab635445-Paper-Conference.pdf",
+    "https://openreview.net/submissions?page=18&venue=ICLR.cc%2F2026%2FConference",
+    "https://openreview.net/challenge?redirect=/submissions?venue%3DICLR.cc%252F2026%252FConference%26page%3D18"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No",
+  "notes": [
+    "The ICLR 2026 review-forum reachability check redirected to a browser challenge. The redirect URL was counted against the fetch budget. The fresh review scan used the local aggregate catalog and calibration digest.",
+    "A topic-only prior-art query incidentally surfaced public versions of the submitted paper. Those results were excluded without opening them or using their metadata.",
+    "One ICLR 2026 accepted comparison paper was screened from its first-page text and first-figure transcription. The second accepted control PDF was inaccessible, and the 2026 desk-rejected-submissions listing returned a browser challenge. The second challenge redirect was counted against the budget. No negative control or triage probability was established.",
+    "The main-track reviewer guide was reached, but it does not expose the authenticated review form. The calibrated rubric and current aggregate score documentation supported the 1–4 scale; the primary form and separate paper checklist remained UNVERIFIED.",
+    "The PDF figures, metadata, supplements, and submission-form fields were unavailable in the supplied text. Only one blind model pass was run as requested."
+  ]
+}

@@ -1,0 +1,1614 @@
+{
+ "paper": "main13",
+ "rubric": "RUBRIC.md",
+ "levels": {
+  "yes": 1,
+  "partial": 0.5,
+  "no": 0
+ },
+ "reviews": {
+  "X1": {
+   "top3_note": "Explicit Top 3 in section 5; each Top-3 entry scored as the union of the weaknesses it cites.",
+   "n_weaknesses": 9,
+   "top3_items": {
+    "T1": {
+     "cites": [
+      "W1"
+     ],
+     "matches": {
+      "I5": "yes",
+      "I12": "partial",
+      "I10": "partial",
+      "I13": "partial"
+     }
+    },
+    "T2": {
+     "cites": [
+      "W2"
+     ],
+     "matches": {
+      "I1": "yes",
+      "I2": "yes",
+      "I4": "yes",
+      "I6": "yes",
+      "I10": "partial"
+     }
+    },
+    "T3": {
+     "cites": [
+      "W3",
+      "W4"
+     ],
+     "matches": {
+      "I3": "yes",
+      "I7": "partial",
+      "I13": "yes",
+      "I2": "partial"
+     }
+    }
+   },
+   "full_items": {
+    "W1": {
+     "text": "Headline is test-set retry with success oracle vs single-shot base; retry/pass@k control missing",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "router gets 150 labelled episodes on exactly the 50 test states before the scored round"
+      },
+      {
+       "issue": "I12",
+       "level": "partial",
+       "reason": "asks for base under the same 200-episode protocol, close to a matched base control but framed as retry control"
+      },
+      {
+       "issue": "I10",
+       "level": "partial",
+       "reason": "says the scored final round overstates the gain vs single-shot base, but does not ask for cumulative cost here"
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "uses random-LoRA result to argue any perturbation works, without asking for consistent random-vs-trained comparison"
+      }
+     ]
+    },
+    "W2": {
+     "text": "Overgeneralization from one model/simulator; needs state index, exact recurrence, success label, same-process learning",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "exact recurrence of identifiable initial states called unrealistic for deployment"
+      },
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "same-process requirement tied to low cross-process kappa (Table 7)"
+      },
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "a known initial-state index listed as an unrealistic requirement"
+      },
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "OpenVLA-7B on eight LIBERO tasks only, one simulator"
+      },
+      {
+       "issue": "I10",
+       "level": "partial",
+       "reason": "notes exploration spends failures, but not as a metric critique"
+      }
+     ]
+    },
+    "W3": {
+     "text": "Novelty: classical portfolio selection with plain epsilon-greedy; uncited closer work; AgentNet framing decorative",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "method is plain epsilon-greedy per-instance selection, AgentNet framing decorative"
+      },
+      {
+       "issue": "I7",
+       "level": "partial",
+       "reason": "names uncited competing selection work (Paudel, RoboMonkey) as positioning, not as baselines"
+      }
+     ]
+    },
+    "W4": {
+     "text": "Mechanism unexplained; random-LoRA control undercuts post-training framing",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": "yes",
+       "reason": "random LoRA recovers most gain; asks to show trained members beat random ones"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "mentions cross-GPU kappa as hint of numerics, not as broken consistency premise"
+      }
+     ]
+    },
+    "W5": {
+     "text": "Last-round-only, two seeds, no intervals, base variability, cumulative scores",
+     "matches": [
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "asks for cumulative 200-episode success; t5 cumulative equals base"
+      },
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "two seeds; asks for at least three"
+      },
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "base re-runs vary across processes; asks to evaluate base inside same process and protocol"
+      }
+     ]
+    },
+    "W6": {
+     "text": "Routing baselines weak by construction (UCB1, AgentNet LinUCB, learned gate)",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "partial",
+       "reason": "says routing baselines are weak but proposes simple baselines, not recent routing methods"
+      }
+     ]
+    },
+    "W7": {
+     "text": "Task selection, t07 development, prospective and sigma claims thin",
+     "matches": [
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "attacks the sigma-predicts-benefit claim and sigma moving across processes"
+      },
+      {
+       "issue": "I6",
+       "level": "partial",
+       "reason": "unexplained choice of eight tasks"
+      }
+     ]
+    },
+    "W8": {
+     "text": "Clarity and reproducibility gaps",
+     "matches": "none"
+    },
+    "W9": {
+     "text": "Novel-state experiment is not generalization (states still recur)",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "novel states still recur, so no transfer to unseen states"
+      }
+     ]
+    }
+   },
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "W2: exact recurrence of identifiable initial states called unrealistic for deployment"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "exact recurrence of identifiable initial states called unrealistic for deployment"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "W2: same-process requirement tied to low cross-process kappa (Table 7)"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "same-process requirement tied to low cross-process kappa (Table 7)"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "W3: method is plain epsilon-greedy per-instance selection, AgentNet framing decorative"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "method is plain epsilon-greedy per-instance selection, AgentNet framing decorative"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "W2: a known initial-state index listed as an unrealistic requirement"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "a known initial-state index listed as an unrealistic requirement"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W1: router gets 150 labelled episodes on exactly the 50 test states before the scored round"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "router gets 150 labelled episodes on exactly the 50 test states before the scored round"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "W2: OpenVLA-7B on eight LIBERO tasks only, one simulator"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "OpenVLA-7B on eight LIBERO tasks only, one simulator"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "W3: names uncited competing selection work (Paudel, RoboMonkey) as positioning, not as baselines"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "names uncited competing selection work (Paudel, RoboMonkey) as positioning, not as baselines"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "W1: says the scored final round overstates the gain vs single-shot base, but does not ask for cumulative cost here"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "asks for cumulative 200-episode success; t5 cumulative equals base"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "two seeds; asks for at least three"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "W1: asks for base under the same 200-episode protocol, close to a matched base control but framed as retry control"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "base re-runs vary across processes; asks to evaluate base inside same process and protocol"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "W4: random LoRA recovers most gain; asks to show trained members beat random ones"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "random LoRA recovers most gain; asks to show trained members beat random ones"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.6538,
+    "top3_recall_consensus": 1.0,
+    "full_recall": 0.8077,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.8611,
+    "precision": 0.7778
+   },
+   "sensitivity": {
+    "partial=0": {
+     "top3_recall": 0.5385,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.7692,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8333,
+     "precision": 0.6667
+    },
+    "partial=1": {
+     "top3_recall": 0.7692,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8462,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8889,
+     "precision": 0.8889
+    }
+   }
+  },
+  "X2": {
+   "top3_note": "Explicit Top 3 in section 5; each Top-3 entry scored as the union of the weaknesses it cites.",
+   "n_weaknesses": 10,
+   "top3_items": {
+    "T1": {
+     "cites": [
+      "W1"
+     ],
+     "matches": {
+      "I1": "yes",
+      "I4": "yes",
+      "I5": "yes"
+     }
+    },
+    "T2": {
+     "cites": [
+      "W2",
+      "W3"
+     ],
+     "matches": {
+      "I13": "yes",
+      "I2": "yes",
+      "I12": "partial"
+     }
+    },
+    "T3": {
+     "cites": [
+      "W4",
+      "W5"
+     ],
+     "matches": {
+      "I6": "yes",
+      "I3": "yes",
+      "I7": "partial"
+     }
+    }
+   },
+   "full_items": {
+    "W1": {
+     "text": "Needs exact replays of identical initial states, index and outcome oracle; practical value unclear",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "exact recurrence of identical initial states unrealistic for deployment"
+      },
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "states identified by index; suggests nearest-neighbour state matching"
+      },
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "gain appears only after three tries on the same states; novel-state experiment revisits the same 20 states"
+      }
+     ]
+    },
+    "W2": {
+     "text": "Coverage may be trajectory sensitivity, not post-training; random LoRA and cross-GPU kappa",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": "yes",
+       "reason": "untrained random LoRA recovers most of the gain; asks DPO vs random coverage comparison"
+      },
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "per-state labels of the same checkpoint collapse across GPU types; solid is a (policy, process) property"
+      }
+     ]
+    },
+    "W3": {
+     "text": "Missing zero-training portfolio: base with stochastic decoding routed the same way",
+     "matches": [
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "related control on whether post-training is needed, but sampling seeds rather than random portfolios"
+      },
+      {
+       "issue": "I12",
+       "level": "partial",
+       "reason": "a matched base-policy control under the same router, not about separate processes"
+      }
+     ]
+    },
+    "W4": {
+     "text": "One model, one simulator, eight hand-picked tasks; OFT fails",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "OpenVLA-7B on 8 of 40 LIBERO tasks generalized in title"
+      }
+     ]
+    },
+    "W5": {
+     "text": "Novelty: bandit selection over policy portfolios established; LIBERO critiques missing; AgentNet weak fit",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "tabular epsilon-greedy selection is established; AgentNet framing weak fit"
+      },
+      {
+       "issue": "I7",
+       "level": "partial",
+       "reason": "cites uncited routing/policy-selection work but as related work, not as baselines"
+      }
+     ]
+    },
+    "W6": {
+     "text": "Headline scored on states router already tuned on; exploration cost hidden",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "fourth round on the same 50 states after three labelled attempts"
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "cumulative 200-episode success lower than headline; asks for cumulative or regret"
+      },
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "asks base and members under the same budget and oracle/router in the same process"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "oracle and member columns from other processes though labels change across processes"
+      }
+     ]
+    },
+    "W7": {
+     "text": "Statistics behind secondary claims thin",
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "single-run ablations and one-SE band; not specifically the two main routing runs"
+      }
+     ]
+    },
+    "W8": {
+     "text": "Success-signal requirement never stated or tested",
+     "matches": "none"
+    },
+    "W9": {
+     "text": "Audit-predicts claim rests on 8 tasks and costs more than router",
+     "matches": [
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "questions sigma-based claim about which tasks benefit"
+      }
+     ]
+    },
+    "W10": {
+     "text": "Clarity",
+     "matches": "none"
+    }
+   },
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W1: exact recurrence of identical initial states unrealistic for deployment"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "exact recurrence of identical initial states unrealistic for deployment"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "W2: per-state labels of the same checkpoint collapse across GPU types; solid is a (policy, process) property"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "per-state labels of the same checkpoint collapse across GPU types; solid is a (policy, process) property"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "W5: tabular epsilon-greedy selection is established; AgentNet framing weak fit"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "tabular epsilon-greedy selection is established; AgentNet framing weak fit"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W1: states identified by index; suggests nearest-neighbour state matching"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "states identified by index; suggests nearest-neighbour state matching"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W1: gain appears only after three tries on the same states; novel-state experiment revisits the same 20 states"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "gain appears only after three tries on the same states; novel-state experiment revisits the same 20 states"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "W4: OpenVLA-7B on 8 of 40 LIBERO tasks generalized in title"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "OpenVLA-7B on 8 of 40 LIBERO tasks generalized in title"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "W5: cites uncited routing/policy-selection work but as related work, not as baselines"
+     },
+     "full": {
+      "item": "W5",
+      "level": "partial",
+      "reason": "cites uncited routing/policy-selection work but as related work, not as baselines"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "cumulative 200-episode success lower than headline; asks for cumulative or regret"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "single-run ablations and one-SE band; not specifically the two main routing runs"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "W3: a matched base-policy control under the same router, not about separate processes"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "asks base and members under the same budget and oracle/router in the same process"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "W2: untrained random LoRA recovers most of the gain; asks DPO vs random coverage comparison"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "untrained random LoRA recovers most of the gain; asks DPO vs random coverage comparison"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.6154,
+    "top3_recall_consensus": 1.0,
+    "full_recall": 0.7692,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.8333,
+    "precision": 0.65
+   },
+   "sensitivity": {
+    "partial=0": {
+     "top3_recall": 0.5385,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.6923,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7778,
+     "precision": 0.5
+    },
+    "partial=1": {
+     "top3_recall": 0.6923,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8462,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8889,
+     "precision": 0.8
+    }
+   }
+  },
+  "X3": {
+   "top3_note": "Explicit Top 3 in section 4; each Top-3 entry scored as the union of the weaknesses it cites.",
+   "n_weaknesses": 15,
+   "top3_items": {
+    "T1": {
+     "cites": [
+      "W1",
+      "W3"
+     ],
+     "matches": {
+      "I5": "yes",
+      "I10": "yes",
+      "I12": "partial",
+      "I1": "yes",
+      "I4": "yes"
+     }
+    },
+    "T2": {
+     "cites": [
+      "W2",
+      "W6"
+     ],
+     "matches": {
+      "I2": "yes",
+      "I13": "yes",
+      "I3": "yes",
+      "I7": "partial"
+     }
+    },
+    "T3": {
+     "cites": [
+      "W4",
+      "W5"
+     ],
+     "matches": {
+      "I11": "yes",
+      "I12": "yes",
+      "I6": "yes"
+     }
+    }
+   },
+   "full_items": {
+    "W1": {
+     "text": "Headline measures per-state trial-and-error on evaluation states vs single-attempt baselines; cumulative smaller",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "scored on the 4th visit to the same 50 test states after three labelled attempts"
+      },
+      {
+       "issue": "I10",
+       "level": "yes",
+       "reason": "cumulative 200-episode success much more modest; asks for cumulative as primary metric"
+      },
+      {
+       "issue": "I12",
+       "level": "partial",
+       "reason": "comparison with one base rollout per state is not like-for-like, but no mention of separate processes"
+      }
+     ]
+    },
+    "W2": {
+     "text": "Coverage looks like frozen process-level randomness, not post-training",
+     "matches": [
+      {
+       "issue": "I2",
+       "level": "yes",
+       "reason": "labels barely agree across GPU types; not carried to fresh randomness"
+      },
+      {
+       "issue": "I13",
+       "level": "yes",
+       "reason": "random LoRA (even 0.1x) recovers most gain; DPO adds nothing on t07"
+      }
+     ]
+    },
+    "W3": {
+     "text": "Needs oracle initial-state identity and exact recurrence",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "yes",
+       "reason": "real deployments do not repeat initial configurations exactly"
+      },
+      {
+       "issue": "I4",
+       "level": "yes",
+       "reason": "router keyed on benchmark integer state index; asks for feature-based state identification"
+      },
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "novel states each recur 10 times, so no unseen-state test"
+      }
+     ]
+    },
+    "W4": {
+     "text": "Statistical evidence thin: two seeds, base from separate processes, single-seed baselines",
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "yes",
+       "reason": "two seeds varying only exploration"
+      },
+      {
+       "issue": "I12",
+       "level": "yes",
+       "reason": "base numbers from separate processes move 3-4 points"
+      }
+     ]
+    },
+    "W5": {
+     "text": "Narrow scope: one older VLA, eight hand-picked tasks, OFT unexplained",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "one base model, one simulator, 8 tasks"
+      }
+     ]
+    },
+    "W6": {
+     "text": "Limited novelty; MCTS/DPO pipeline irrelevant",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "tabular epsilon-greedy bandit is standard algorithm selection"
+      },
+      {
+       "issue": "I13",
+       "level": "partial",
+       "reason": "pipeline irrelevant because random LoRA does almost as well"
+      },
+      {
+       "issue": "I7",
+       "level": "partial",
+       "reason": "names prior bandit model selection in manipulation as novelty, not as baseline"
+      }
+     ]
+    },
+    "W7": {
+     "text": "Baselines partly strawmen (UCB1, AgentNet routing, gate)",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "partial",
+       "reason": "baselines weak, but asks for tuned versions rather than recent routing methods"
+      }
+     ]
+    },
+    "W8": {
+     "text": "Portfolios and oracles inconsistent across tasks",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "5 members on most tasks, 3 heterogeneous on t07"
+      }
+     ]
+    },
+    "W9": {
+     "text": "Weight-averaging conclusion unsupported",
+     "matches": "none"
+    },
+    "W10": {
+     "text": "Prospective validation weaker than presented",
+     "matches": "none"
+    },
+    "W11": {
+     "text": "Novel-state experiment underpowered, budgets unequal",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "criticises the novel-state experiment but for power/budgets, not overlap"
+      }
+     ]
+    },
+    "W12": {
+     "text": "Audit methodology and costs",
+     "matches": "none"
+    },
+    "W13": {
+     "text": "AgentNet framing a stretch",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "epsilon-greedy EMA table is textbook despite the framing"
+      }
+     ]
+    },
+    "W14": {
+     "text": "Missing related work",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "partial",
+       "reason": "lists test-time steering and bandit model selection work, not as baselines"
+      }
+     ]
+    },
+    "W15": {
+     "text": "Presentation",
+     "matches": "none"
+    }
+   },
+   "per_issue_best_match": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W3: real deployments do not repeat initial configurations exactly"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "real deployments do not repeat initial configurations exactly"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "W2: labels barely agree across GPU types; not carried to fresh randomness"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "labels barely agree across GPU types; not carried to fresh randomness"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "W6: tabular epsilon-greedy bandit is standard algorithm selection"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "tabular epsilon-greedy bandit is standard algorithm selection"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W3: router keyed on benchmark integer state index; asks for feature-based state identification"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "router keyed on benchmark integer state index; asks for feature-based state identification"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W1: scored on the 4th visit to the same 50 test states after three labelled attempts"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "scored on the 4th visit to the same 50 test states after three labelled attempts"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "W5: one base model, one simulator, 8 tasks"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "one base model, one simulator, 8 tasks"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "W6: names prior bandit model selection in manipulation as novelty, not as baseline"
+     },
+     "full": {
+      "item": "W6",
+      "level": "partial",
+      "reason": "names prior bandit model selection in manipulation as novelty, not as baseline"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "5 members on most tasks, 3 heterogeneous on t07"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "W1: cumulative 200-episode success much more modest; asks for cumulative as primary metric"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "cumulative 200-episode success much more modest; asks for cumulative as primary metric"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "W4: two seeds varying only exploration"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "two seeds varying only exploration"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "W4: base numbers from separate processes move 3-4 points"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "base numbers from separate processes move 3-4 points"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "W2: random LoRA (even 0.1x) recovers most gain; DPO adds nothing on t07"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "random LoRA (even 0.1x) recovers most gain; DPO adds nothing on t07"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.8077,
+    "top3_recall_consensus": 1.0,
+    "full_recall": 0.8846,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted_by_n_reviewers": 0.9167,
+    "precision": 0.6333
+   },
+   "sensitivity": {
+    "partial=0": {
+     "top3_recall": 0.7692,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8462,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8889,
+     "precision": 0.5333
+    },
+    "partial=1": {
+     "top3_recall": 0.8462,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.9231,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9444,
+     "precision": 0.7333
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "cross_issue_partials": {
+   "I1~I4": "partial",
+   "I1~I5": "partial",
+   "I4~I5": "partial",
+   "I2~I12": "partial",
+   "I6~I8": "partial"
+  },
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I2",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13"
+    ],
+    "human": {
+     "std": {
+      "top3_recall": 0.2917,
+      "top3_recall_consensus": 0.75,
+      "full_recall": 0.2917,
+      "full_recall_consensus": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.4412,
+      "precision": 0.6667
+     },
+     "p0": {
+      "top3_recall": 0.1667,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.1667,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.2941,
+      "precision": 0.6667
+     },
+     "p1": {
+      "top3_recall": 0.4167,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.4167,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.5882,
+      "precision": 0.6667
+     }
+    },
+    "X1": {
+     "std": {
+      "top3_recall": 0.625,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.7917,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8529,
+      "precision": 0.7222
+     },
+     "p0": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.75,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8235,
+      "precision": 0.5556
+     },
+     "p1": {
+      "top3_recall": 0.75,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.8333,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8824,
+      "precision": 0.8889
+     }
+    },
+    "X2": {
+     "std": {
+      "top3_recall": 0.5833,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.75,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8235,
+      "precision": 0.6
+     },
+     "p0": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.6667,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.7647,
+      "precision": 0.4
+     },
+     "p1": {
+      "top3_recall": 0.6667,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.8333,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8824,
+      "precision": 0.8
+     }
+    },
+    "X3": {
+     "std": {
+      "top3_recall": 0.7917,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.875,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.9118,
+      "precision": 0.5333
+     },
+     "p0": {
+      "top3_recall": 0.75,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.8333,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8824,
+      "precision": 0.4
+     },
+     "p1": {
+      "top3_recall": 0.8333,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.9167,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.9412,
+      "precision": 0.6667
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I10",
+     "I11",
+     "I12",
+     "I13"
+    ],
+    "human": {
+     "std": {
+      "top3_recall": 0.3333,
+      "top3_recall_consensus": 0.75,
+      "full_recall": 0.3333,
+      "full_recall_consensus": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "precision": 0.4286
+     },
+     "p0": {
+      "top3_recall": 0.3333,
+      "top3_recall_consensus": 0.75,
+      "full_recall": 0.3333,
+      "full_recall_consensus": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "precision": 0.4286
+     },
+     "p1": {
+      "top3_recall": 0.3333,
+      "top3_recall_consensus": 0.75,
+      "full_recall": 0.3333,
+      "full_recall_consensus": 0.75,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "precision": 0.4286
+     }
+    },
+    "X1": {
+     "std": {
+      "top3_recall": 0.7778,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0,
+      "precision": 0.7222
+     },
+     "p0": {
+      "top3_recall": 0.6667,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0,
+      "precision": 0.6667
+     },
+     "p1": {
+      "top3_recall": 0.8889,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0,
+      "precision": 0.7778
+     }
+    },
+    "X2": {
+     "std": {
+      "top3_recall": 0.7222,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.9444,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.9643,
+      "precision": 0.55
+     },
+     "p0": {
+      "top3_recall": 0.6667,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.8889,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.9286,
+      "precision": 0.4
+     },
+     "p1": {
+      "top3_recall": 0.7778,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0,
+      "precision": 0.7
+     }
+    },
+    "X3": {
+     "std": {
+      "top3_recall": 1.0,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0,
+      "precision": 0.4333
+     },
+     "p0": {
+      "top3_recall": 1.0,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0,
+      "precision": 0.4
+     },
+     "p1": {
+      "top3_recall": 1.0,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 1.0,
+      "precision": 0.4667
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9"
+    ],
+    "human": {
+     "std": {
+      "top3_recall": 0.3889,
+      "top3_recall_consensus": 0.875,
+      "full_recall": 0.4444,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.6429,
+      "precision": 0.5625
+     },
+     "p0": {
+      "top3_recall": 0.3333,
+      "top3_recall_consensus": 0.75,
+      "full_recall": 0.4444,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.6429,
+      "precision": 0.5
+     },
+     "p1": {
+      "top3_recall": 0.4444,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.4444,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.6429,
+      "precision": 0.625
+     }
+    },
+    "X1": {
+     "std": {
+      "top3_recall": 0.7222,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.7222,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8214,
+      "precision": 0.6111
+     },
+     "p0": {
+      "top3_recall": 0.6667,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.6667,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.7857,
+      "precision": 0.4444
+     },
+     "p1": {
+      "top3_recall": 0.7778,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.7778,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8571,
+      "precision": 0.7778
+     }
+    },
+    "X2": {
+     "std": {
+      "top3_recall": 0.7222,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.7222,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8214,
+      "precision": 0.55
+     },
+     "p0": {
+      "top3_recall": 0.6667,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.6667,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.7857,
+      "precision": 0.5
+     },
+     "p1": {
+      "top3_recall": 0.7778,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.7778,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8571,
+      "precision": 0.6
+     }
+    },
+    "X3": {
+     "std": {
+      "top3_recall": 0.7222,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.8333,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8929,
+      "precision": 0.5667
+     },
+     "p0": {
+      "top3_recall": 0.6667,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.7778,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8571,
+      "precision": 0.4667
+     },
+     "p1": {
+      "top3_recall": 0.7778,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.8889,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.9286,
+      "precision": 0.6667
+     }
+    }
+   }
+  },
+  "mean_over_k": {
+   "human": {
+    "std": {
+     "top3_recall": 0.338,
+     "top3_recall_consensus": 0.7917,
+     "full_recall": 0.3565,
+     "full_recall_consensus": 0.8333,
+     "full_recall_weighted_by_n_reviewers": 0.528,
+     "precision": 0.5526
+    },
+    "p0": {
+     "top3_recall": 0.2778,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.3148,
+     "full_recall_consensus": 0.75,
+     "full_recall_weighted_by_n_reviewers": 0.479,
+     "precision": 0.5318
+    },
+    "p1": {
+     "top3_recall": 0.3981,
+     "top3_recall_consensus": 0.9167,
+     "full_recall": 0.3981,
+     "full_recall_consensus": 0.9167,
+     "full_recall_weighted_by_n_reviewers": 0.577,
+     "precision": 0.5734
+    }
+   },
+   "X1": {
+    "std": {
+     "top3_recall": 0.7083,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.838,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8914,
+     "precision": 0.6852
+    },
+    "p0": {
+     "top3_recall": 0.6111,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8056,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8697,
+     "precision": 0.5556
+    },
+    "p1": {
+     "top3_recall": 0.8056,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8704,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9132,
+     "precision": 0.8148
+    }
+   },
+   "X2": {
+    "std": {
+     "top3_recall": 0.6759,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8055,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8697,
+     "precision": 0.5667
+    },
+    "p0": {
+     "top3_recall": 0.6111,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.7408,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8263,
+     "precision": 0.4333
+    },
+    "p1": {
+     "top3_recall": 0.7408,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8704,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9132,
+     "precision": 0.7
+    }
+   },
+   "X3": {
+    "std": {
+     "top3_recall": 0.838,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.9028,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9349,
+     "precision": 0.5111
+    },
+    "p0": {
+     "top3_recall": 0.8056,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8704,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9132,
+     "precision": 0.4222
+    },
+    "p1": {
+     "top3_recall": 0.8704,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.9352,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9566,
+     "precision": 0.6
+    }
+   }
+  },
+  "note": "std = partial 0.5; p0/p1 = sensitivity with partial 0/1. Human top3 = first three issues in per_reviewer."
+ },
+ "summary": {
+  "X1": {
+   "top3_recall": 0.6538,
+   "precision": 0.7778
+  },
+  "X2": {
+   "top3_recall": 0.6154,
+   "precision": 0.65
+  },
+  "X3": {
+   "top3_recall": 0.8077,
+   "precision": 0.6333
+  }
+ }
+}

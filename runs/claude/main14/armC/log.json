@@ -1,0 +1,24 @@
+{
+  "searches": [
+    "ICLR 2027 reviewer guidelines",
+    "DART noise injection robust imitation learning optimize noise covariance",
+    "adversarial data collection human-collaborative perturbations robotic imitation learning",
+    "ICLR 2027 review form rating scale soundness presentation contribution",
+    "ICLR 2026 review rating scale 0 2 4 6 8 10 change",
+    "learned policy perturbs teleoperator commands during demonstration collection to elicit recovery behaviors",
+    "Bayesian disturbance injection imitation learning disturbance level optimized policy error"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://ar5iv.arxiv.org/html/1703.09327",
+    "https://arxiv.org/abs/2503.11646v1",
+    "https://blog.iclr.cc/?p=1150",
+    "https://iclr.cc/Conferences/2026/ReviewerGuide",
+    "https://arxiv.org/pdf/2205.04195",
+    "https://ar5iv.labs.arxiv.org/html/2103.13623"
+  ],
+  "n_searches": 7,
+  "n_fetches": 7,
+  "context_check": "no - system context holds only generic environment, tool/skill descriptions and a git-attribution session link; nothing about the author, a project or this study",
+  "notes": "ICLR 2027 numeric rating/confidence scale could not be verified from public reviewer guide (only accept/reject); used the recent 0/2/4/6/8/10 scale and said so in the review. Topic search 6 returned an arXiv result whose title may match this submission; it was not opened or used. scipy unavailable; paired t-tests computed manually with numpy (pairing of seeds across methods is an assumption, stated in the review)."
+}

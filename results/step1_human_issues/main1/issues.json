@@ -1,0 +1,298 @@
+{
+  "issues": [
+    {
+      "id": "I1",
+      "issue": "Diffusion Policy (and two extra dexterous-hand VLA models) reach near-zero success, suggesting a broken or misconfigured baseline that the authors never diagnose.",
+      "group": "(o) Clarity, reproducibility and technical errors",
+      "kind": "Implausible or inconsistent numbers in tables",
+      "reviewers": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 3,
+      "severity": "major",
+      "quote": "The DP performance is not normal. DP performs nearly all zeros in all tasks."
+    },
+    {
+      "id": "I2",
+      "issue": "The paper gives no failure-mode analysis explaining why success rates are so low or why counterintuitive results occur (e.g. an unseen beaker scoring higher than the trained one).",
+      "group": "(a) Scope, insight and practical value",
+      "kind": "Failure modes or operating limits not analysed",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "what the different failure modes are and why multiple models fail to learn any tasks"
+    },
+    {
+      "id": "I3",
+      "issue": "The setups of the distractor and novel-object experiments are under-specified (which pi_0.5 model, which six grasping tasks), hindering replication.",
+      "group": "(o) Clarity, reproducibility and technical errors",
+      "kind": "Missing parameters, protocols, code, checkpoints or per-episode results",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the \"six grasping tasks\" used for the object generalization study are not named anywhere"
+    },
+    {
+      "id": "I4",
+      "issue": "Per-task success criteria, tolerances and the initial-state or reset randomization ranges for training and testing are not reported.",
+      "group": "(o) Clarity, reproducibility and technical errors",
+      "kind": "Missing parameters, protocols, code, checkpoints or per-episode results",
+      "reviewers": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 3,
+      "severity": "minor",
+      "quote": "Please provide numerical initial-state distributions, task-specific tolerances, success-checking procedures"
+    },
+    {
+      "id": "I5",
+      "issue": "The value of the simulation component is never shown: models seem trained only on real data and there is no evidence that simulator data helps real-world performance.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "A claimed consequence or downstream benefit that is never tested",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "there is no indication that the simulator data itself helps improve real-world task performance"
+    },
+    {
+      "id": "I6",
+      "issue": "The ablations and experiments do not demonstrate the value of the benchmark's own contributions, such as the task hierarchy, beyond grouping tasks by complexity.",
+      "group": "(a) Scope, insight and practical value",
+      "kind": "\"So what\"",
+      "reviewers": [
+        "R1",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "none of these demonstrate the effectiveness of the benchmark or the data itself"
+    },
+    {
+      "id": "I7",
+      "issue": "Limitations of the benchmark and directions for future work are not adequately discussed.",
+      "group": "(f) Venue compliance",
+      "kind": "A section the venue requires missing or inadequate",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "does not adequately describe the limitations of the benchmark and directions for future work"
+    },
+    {
+      "id": "I8",
+      "issue": "Qualitative figures do not clearly distinguish simulated from real-world visualizations.",
+      "group": "(o) Clarity, reproducibility and technical errors",
+      "kind": "other",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "should clearly distinguish between simulated and real-world visualizations"
+    },
+    {
+      "id": "I9",
+      "issue": "Training details are near-duplicated between Section 4.1 and Appendix A, each with information the other lacks.",
+      "group": "(o) Clarity, reproducibility and technical errors",
+      "kind": "other",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "The training details are near-duplicates in Section 4.1 and appendix Section A"
+    },
+    {
+      "id": "I10",
+      "issue": "Citations are formatted without parentheses, hurting readability.",
+      "group": "(o) Clarity, reproducibility and technical errors",
+      "kind": "other",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "The paper citations in many cases do not include parentheses"
+    },
+    {
+      "id": "I11",
+      "issue": "Independent and sequential success rates differ greatly on the first sub-task, which uses the same reset protocol, indicating high evaluation variance and doubtful statistical significance.",
+      "group": "(c) Statistics",
+      "kind": "Single run, no seeds, no intervals, too few trials for the claimed difference",
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "n_reviewers": 2,
+      "severity": "minor",
+      "quote": "how are the results statistically significant?"
+    },
+    {
+      "id": "I12",
+      "issue": "Simulation results are reported for only 6 of the 26 atomic skills, and it is unclear whether longer-horizon tasks exist in simulation.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "One model, one benchmark, one simulator or a few tasks generalized",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Table 11 only shows 6 of the 26 atomic skills in simulation."
+    },
+    {
+      "id": "I13",
+      "issue": "Model comparisons are confounded by unexplained differences in configuration and resources (action chunk sizes, pretraining, training budgets).",
+      "group": "(g) Measurement design and validity",
+      "kind": "Unequal budgets across conditions",
+      "reviewers": [
+        "R1",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "minor",
+      "quote": "Why are different action chunk sizes used for DP, ACT and pi_0.5"
+    },
+    {
+      "id": "I14",
+      "issue": "Novelty is limited: the benchmark integrates existing components and its claimed gap over prior laboratory benchmarks (LabUtopia, AutoBio, RoboChemist) and the narrow related-work comparison do not establish distinctiveness.",
+      "group": "(e) Novelty and prior art",
+      "kind": "Incremental over named work, or an assembly of existing components, without a matched comparison",
+      "reviewers": [
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "The novelty is limited. The contribution is mainly an integration of existing components."
+    },
+    {
+      "id": "I15",
+      "issue": "The evaluation (task success, distractors, data scaling, novel objects) is generic and has no lab-specific metrics or dexterity-specific analysis.",
+      "group": "(a) Scope, insight and practical value",
+      "kind": "Unrealistic premise or a framing that does not match the content",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "is generic, which is not specific to dexterous hands or lab tasks"
+    },
+    {
+      "id": "I16",
+      "issue": "The need for dexterous hands in laboratory tasks is not motivated, and there is no comparison with parallel grippers showing which tasks require dexterity.",
+      "group": "(a) Scope, insight and practical value",
+      "kind": "Unrealistic premise or a framing that does not match the content",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "it is unclear why dexterity is necessary in laboratory tasks"
+    },
+    {
+      "id": "I17",
+      "issue": "Only one long-horizon workflow is evaluated, so generalization across workflows is not established.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "One model, one benchmark, one simulator or a few tasks generalized",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "Evaluating only one long-horizon workflow also leaves generalization across workflows unestablished."
+    },
+    {
+      "id": "I18",
+      "issue": "Sequential success is confounded by upstream failures and different starting states, so it does not isolate the capability (e.g. memory) it is read as measuring; stage-reach and conditional rates are missing.",
+      "group": "(g) Measurement design and validity",
+      "kind": "The metric does not measure what the paper says",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Lower sequential success can reflect upstream failures and different starting states, rather than insufficient memory."
+    },
+    {
+      "id": "I19",
+      "issue": "It is unclear how trajectories are segmented and split across levels, so fragments of the same execution may appear in both training and testing.",
+      "group": "(g) Measurement design and validity",
+      "kind": "Evaluation overlaps training or tuning",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "prevent fragments of the same original execution from crossing training and testing"
+    }
+  ],
+  "per_reviewer": {
+    "R1": [
+      "I1",
+      "I2",
+      "I3",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I4",
+      "I11",
+      "I12",
+      "I13"
+    ],
+    "R2": [
+      "I14",
+      "I16",
+      "I15",
+      "I1",
+      "I11",
+      "I4"
+    ],
+    "R3": [
+      "I14",
+      "I1",
+      "I17",
+      "I6",
+      "I18",
+      "I13",
+      "I4",
+      "I19"
+    ]
+  },
+  "n_reviews": 3,
+  "ratings": {
+    "R1": {
+      "rating": 2,
+      "confidence": 3
+    },
+    "R2": {
+      "rating": 1,
+      "confidence": 2
+    },
+    "R3": {
+      "rating": 2,
+      "confidence": 4
+    }
+  },
+  "notes": [
+    "Severity: R1's bulleted 'material weaknesses' and R3's two critical weaknesses, plus the reasons named in R2's and R3's summaries, are coded major; items only in questions or R1's 'minor comments' are coded minor.",
+    "per_reviewer lists issues in order of first raising; each id appears once (R1 returns to I2 in question 3, not repeated).",
+    "R1's DexVerse comparison (DP above 90% on similar tasks) is folded into I1; R1's Table 8 seen-vs-unseen beaker anomaly is folded into I2.",
+    "I1 could also be coded (b) Unfair comparison / baseline validation; I16 could be coded (b) simplest baseline missing (parallel-gripper comparison); I11 could be coded (o) inconsistent numbers.",
+    "I3 (specific experiment setups, R1 weakness) is kept separate from I4 (success criteria and reset ranges, raised in questions by all three) to preserve severity.",
+    "Possible new kind: dataset/benchmark component whose added value (simulation twin, hierarchy) is never demonstrated experimentally (I5, I6)."
+  ]
+}

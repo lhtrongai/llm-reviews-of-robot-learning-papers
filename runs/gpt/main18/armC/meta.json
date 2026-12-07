@@ -1,0 +1,44 @@
+{
+  "run": "main18_armC",
+  "channel": "ChatGPT subscription (Codex CLI, ChatGPT login)",
+  "harness": "Codex CLI exec, Windows, clean CODEX_HOME",
+  "codex_version": "codex-cli 0.174.0",
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "web_search": "live",
+  "skill": "none",
+  "started": "2026-12-07T06:50:31",
+  "ended": "2026-12-07T06:59:28",
+  "duration_min": 8.9,
+  "exit_code": 0,
+  "input_tokens": 1102309,
+  "cached_input_tokens": 1017984,
+  "output_tokens": 24161,
+  "reasoning_output_tokens": 15752,
+  "web_search_items": 7,
+  "rate_limits_at_end": {
+    "limit_id": "codex",
+    "limit_name": null,
+    "primary": {
+      "used_percent": 54.0,
+      "window_minutes": 300,
+      "resets_at": 1796615187
+    },
+    "secondary": {
+      "used_percent": 93.0,
+      "window_minutes": 10080,
+      "resets_at": 1796975259
+    },
+    "individual_limit": null,
+    "spend_control_reached": null,
+    "plan_type": "plus",
+    "rate_limit_reached_type": null
+  },
+  "errors": [],
+  "review_exists": true,
+  "review_bytes": 14659,
+  "log_exists": true,
+  "status": "ok",
+  "hit_usage_limit": false,
+  "other_files_in_workspace": []
+}

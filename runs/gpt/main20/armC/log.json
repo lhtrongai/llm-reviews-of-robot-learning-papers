@@ -1,0 +1,34 @@
+{
+  "searches": [
+    "site:iclr.cc ICLR 2027 reviewer guidelines review form rating recommendation scale",
+    "ICLR 2027 official review form rating scale borderline reject score OpenReview conference invitation",
+    "robot manipulation vision language action test time scaling learned verifiers action chunk ranking value guided candidate selection",
+    "vision language action inference time scaling robot manipulation learned critic failure prediction safety collisions best of N matched compute",
+    "ICLR 2027 review 4 point rating \"leaning reject\" site:iclr.cc OR site:openreview.net",
+    "robot manipulation test time scaling candidate action selection policy value learned verifier progress safety constraints contact smoothness VLA CoVer V-GPS",
+    "site:iclr.cc 2027 reviewer review \"rating\" \"leaning\" accept reject",
+    "\"ICLR 2027\" \"Leaning Reject\" review form \"1\" \"4\" rating score",
+    "V-GPS value guided policy steering test time robot manipulation learned value Nakamoto 2025 CoVer verification vision language action",
+    "site:blog.iclr.cc ICLR 2027 reviewer rating score four levels review form",
+    "CoVer-VLA learned verifier scalable data generation inference-time search robotics Kwok 2026 arxiv"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://arxiv.org/abs/2506.17811",
+    "https://arxiv.org/abs/2510.10975",
+    "https://arxiv.org/abs/2610.04933",
+    "https://proceedings.mlr.press/v270/nakamoto25a.html",
+    "https://arxiv.org/abs/2602.12281",
+    "https://arxiv.org/abs/2506.17811",
+    "https://arxiv.org/abs/2510.10975",
+    "https://arxiv.org/abs/2602.12281",
+    "https://proceedings.mlr.press/v270/nakamoto25a.html",
+    "https://blog.iclr.cc/2026/09/02/submission-policies-for-iclr-2027/"
+  ],
+  "n_searches": 11,
+  "n_fetches": 13,
+  "context_check": "No — no author, project, or study information.",
+  "notes": "Only the text extraction was available, so original figures, videos, links stripped from the text, and experiment artifacts could not be verified. An initial combined tool result was truncated and the affected material was reread in smaller ranges. I corrected an initial misreading of the LIBERO-Plus suite values after checking the written breakdown, which reproduces the reported totals. The conference-level OpenReview invitation was inaccessible, and public venue-wide scale descriptions corroborated the numeric score mapping. Counts are per query and per requested URL, including repeat and failed requests."
+}

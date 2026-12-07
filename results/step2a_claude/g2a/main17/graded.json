@@ -1,0 +1,1141 @@
+{
+ "paper": "main17",
+ "grader_notes": [
+  "All three reviews have an explicit Top-3 section; each Top-3 entry is graded as one item from its own text, using the cited W-items only to elaborate points named in that text.",
+  "Composite Top-3 entries (e.g. 'W2 + W3') are single items; points only present in the cited W-items but not in the Top-3 text are not credited to top3.",
+  "Precision: each full-list item counts its best level (yes=1, partial=0.5, none=0), divided by number of full-list items. Full list = numbered weaknesses W*, which contain the Top-3 content.",
+  "Human baseline: for each reviewer Rk, targets = issues raised by at least one other reviewer; Rk's items are its issue ids (yes on identical id; I3<->I4 scored partial as related novelty/integration complaints). Consensus recall is over the 10 issues with n_reviewers>=2."
+ ],
+ "consensus_issue_ids": [
+  "I1",
+  "I2",
+  "I3",
+  "I5",
+  "I6",
+  "I8",
+  "I9",
+  "I10",
+  "I11",
+  "I12"
+ ],
+ "reviews": {
+  "X1": {
+   "n_weaknesses_full": 10,
+   "top3_items": {
+    "T1": "Limited novelty: assembly of known components vs FlashVLA, SP-VLA, VLA-Pruner, QVLA, EfficientVLA (W1)",
+    "T2": "Narrow evidence (one VLA, one simulator, four tasks) and unquantified noise: single run, no episode counts/intervals (W2+W3)",
+    "T3": "Efficiency claim and design not established vs fair/simplest alternatives: EfficientVLA reimpl gap, no fixed-interval reuse control, no magnitude/Wanda/Taylor/random pruning, circular Fig. 3c (W4+W5+W6)"
+   },
+   "full_items": {
+    "W1": "Incremental over named work; closest methods missing",
+    "W2": "One model, one simulator, four tasks; no LIBERO, no second architecture, no real robot",
+    "W3": "Headline and module attributions within unquantified noise; no episodes/seeds/intervals",
+    "W4": "Baseline fairness: EfficientVLA reimpl slower than published; baseline budgets unstated; single operating point",
+    "W5": "Simplest controls missing: fixed-interval reuse, magnitude/Wanda/Taylor/random pruning, random token selection, single-module rows",
+    "W6": "J-space pruning evidence circular (Fig. 3c); framing untested; probe weights unjustified",
+    "W7": "Calibration and tuning overlap with evaluation tasks",
+    "W8": "Net benefit and practical value not shown; reuse costs 4.9 points; no Pareto curves; conclusion contradiction",
+    "W9": "No limitations or failure analysis; Pick Coke drop only speculatively explained; staleness risk of reuse",
+    "W10": "Clarity and reproducibility hygiene; episode counts missing; code not supplied"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "No magnitude/Wanda/Taylor/random pruning at same budget"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Magnitude/Wanda/Taylor/random channels at same 25% budget"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "No fixed-interval or action-chunk reuse control"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Fixed-interval reuse without stability gating"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Same complaint: components known and EfficientVLA etc. already combine them"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "Novelty vs EfficientVLA and others"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Calls it an assembly of components, but not that the modules lack interaction/shared objective"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Notes the 'unified framework' claim is not new; not about module independence"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "One VLA (CogACT) only"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "CogACT-Base only"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "One simulator, four tasks"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Four SimplerEnv tasks, no LIBERO"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Narrow-evidence area; real robot not named in the Top-3 text"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "No real robot"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Single run, no episode counts or intervals"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "No episode counts, seeds or intervals"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Per-task swings vs headline average, but framed as noise, not masked per-task loss"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Per-task swings vs ~1-point average changes, framed as noise"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "Notes the 4.9-point cost of reuse as a trade-off, not its unexplained cause"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "partial",
+      "reason": "No analysis of staleness risk during reuse; robustness to disturbances not named"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "J-space pruning supported only by circular metric (Fig. 3c)"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Fig. 3c uses same score as selection"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Calibration on three of four evaluated tasks; only Carrot held out"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Questions fairness of reimplemented baselines, not documentation of their settings"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "FastV/VLA-Cache reimplemented with unstated token budgets and layers"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Each method at one operating point; asks for success-latency curves"
+     }
+    }
+   },
+   "per_item": {
+    "top3:T1": {
+     "I3": "yes",
+     "I4": "partial"
+    },
+    "top3:T2": {
+     "I5": "yes",
+     "I6": "yes",
+     "I7": "partial",
+     "I8": "yes",
+     "I9": "partial"
+    },
+    "top3:T3": {
+     "I1": "yes",
+     "I2": "yes",
+     "I12": "yes",
+     "I14": "partial"
+    },
+    "full:W1": {
+     "I3": "yes",
+     "I4": "partial"
+    },
+    "full:W2": {
+     "I5": "yes",
+     "I6": "yes",
+     "I7": "yes"
+    },
+    "full:W3": {
+     "I8": "yes",
+     "I9": "partial"
+    },
+    "full:W4": {
+     "I14": "yes",
+     "I16": "yes"
+    },
+    "full:W5": {
+     "I1": "yes",
+     "I2": "yes"
+    },
+    "full:W6": {
+     "I12": "yes",
+     "I1": "partial"
+    },
+    "full:W7": {
+     "I13": "yes"
+    },
+    "full:W8": {
+     "I16": "yes",
+     "I10": "partial"
+    },
+    "full:W9": {
+     "I9": "partial",
+     "I11": "partial",
+     "I10": "partial"
+    },
+    "full:W10": {
+     "I8": "partial"
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5625,
+     "top3_recall_consensus": 0.75,
+     "full_recall_by_issue": 0.8125,
+     "full_recall_consensus": 0.85,
+     "full_recall_weighted_by_n_reviewers": 0.8393,
+     "precision": 0.9
+    },
+    "partial_as_0": {
+     "top3_recall": 0.4375,
+     "top3_recall_consensus": 0.7,
+     "full_recall_by_issue": 0.6875,
+     "full_recall_consensus": 0.7,
+     "full_recall_weighted_by_n_reviewers": 0.7143,
+     "precision": 0.8
+    },
+    "partial_as_1": {
+     "top3_recall": 0.6875,
+     "top3_recall_consensus": 0.8,
+     "full_recall_by_issue": 0.9375,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.9643,
+     "precision": 1.0
+    }
+   }
+  },
+  "X2": {
+   "n_weaknesses_full": 10,
+   "top3_items": {
+    "T1": "Incremental combination of known techniques with weaker speedup vs EfficientVLA, AC2-VLA, FlashVLA, VLA-Pruner (W2)",
+    "T2": "Comparisons and 'performance maintained' not trustworthy: baseline rows copied, no seeds/CIs, episode counts differ, swings dwarf headline gaps (W1+W3)",
+    "T3": "Narrow evidence (one model, one simulator, four tasks, no real robot) and missing obvious controls (fixed-stride reuse, activation/Wanda/LLM-Pruner pruning) (W6+W4)"
+   },
+   "full_items": {
+    "W1": "Baseline rows match EfficientVLA paper numbers despite claimed reimplementation",
+    "W2": "Incremental over multi-level accelerators (EfficientVLA, AC2-VLA, FlashVLA, VLA-Pruner)",
+    "W3": "Headline within unreported noise; episode counts differ; PickCan drop the one consistent loss",
+    "W4": "Simplest controls missing: fixed-stride/random reuse at 22.4%, chunk execution; activation/magnitude/Wanda/LLM-Pruner/random pruning",
+    "W5": "J-space score not validated; main text vs implementation; circular Fig. 3c",
+    "W6": "One model, one simulator, selected tasks, no real robot",
+    "W7": "Calibration data and hyperparameters from evaluation tasks",
+    "W8": "One operating point, unexplained gain, no latency breakdown",
+    "W9": "Clarity; offline calibration compute unreported",
+    "W10": "AI-use statement inconsistent"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "No activation-only, Wanda or LLM-Pruner control for the channel score"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Simple pruning criteria at same 25% budget"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "No fixed-stride or action-chunk reuse control"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Fixed-stride or random reuse at same rate"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Known techniques; EfficientVLA already combines them"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Novelty vs EfficientVLA and others"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Calls it a combination, not module independence"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Incremental combination, not module independence"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "One model"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "CogACT-Base only"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "One simulator, four tasks"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "SimplerEnv visual matching, four tasks"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "No real robot"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "No real robot"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "No seeds or CIs, episode counts unclear"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "No seeds, CIs or episode counts"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Per-task swings vs headline gap, not the masked Pick Coke loss"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Headline gaps tiny while PickCan drop 93.7->88.0 is the real loss"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "Notes reuse costs ~5 points, not its unexplained cause"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Fig. 3c circular by construction"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Calibration on evaluated tasks, only Carrot held out"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T2",
+      "level": "partial",
+      "reason": "Baseline provenance issue, not documentation of their settings"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Same object (reimplemented baselines), different problem (provenance vs undocumented settings)"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W9",
+      "level": "yes",
+      "reason": "Calibration GPU-hours not reported"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "No speed-success curve; single operating point"
+     }
+    }
+   },
+   "per_item": {
+    "top3:T1": {
+     "I3": "yes",
+     "I4": "partial"
+    },
+    "top3:T2": {
+     "I8": "yes",
+     "I9": "partial",
+     "I14": "partial"
+    },
+    "top3:T3": {
+     "I1": "yes",
+     "I2": "yes",
+     "I5": "yes",
+     "I6": "yes",
+     "I7": "yes"
+    },
+    "full:W1": {
+     "I14": "partial"
+    },
+    "full:W2": {
+     "I3": "yes",
+     "I4": "partial"
+    },
+    "full:W3": {
+     "I8": "yes",
+     "I9": "yes"
+    },
+    "full:W4": {
+     "I1": "yes",
+     "I2": "yes"
+    },
+    "full:W5": {
+     "I12": "yes",
+     "I1": "partial"
+    },
+    "full:W6": {
+     "I5": "yes",
+     "I6": "yes",
+     "I7": "yes"
+    },
+    "full:W7": {
+     "I13": "yes"
+    },
+    "full:W8": {
+     "I16": "yes",
+     "I10": "partial"
+    },
+    "full:W9": {
+     "I15": "yes"
+    },
+    "full:W10": "none"
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5312,
+     "top3_recall_consensus": 0.65,
+     "full_recall_by_issue": 0.8438,
+     "full_recall_consensus": 0.85,
+     "full_recall_weighted_by_n_reviewers": 0.8571,
+     "precision": 0.85
+    },
+    "partial_as_0": {
+     "top3_recall": 0.4375,
+     "top3_recall_consensus": 0.6,
+     "full_recall_by_issue": 0.75,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted_by_n_reviewers": 0.7857,
+     "precision": 0.8
+    },
+    "partial_as_1": {
+     "top3_recall": 0.625,
+     "top3_recall_consensus": 0.7,
+     "full_recall_by_issue": 0.9375,
+     "full_recall_consensus": 0.9,
+     "full_recall_weighted_by_n_reviewers": 0.9286,
+     "precision": 0.9
+    }
+   }
+  },
+  "X3": {
+   "n_weaknesses_full": 13,
+   "top3_items": {
+    "T1": "Limited novelty / incremental combination; J-space a relabelled saliency score never shown better than standard pruning criteria (W7+W6)",
+    "T2": "Narrow evaluation: one model, one simulator, four tasks, no LIBERO, no real robot (W4)",
+    "T3": "Weak noisy support (no seeds/CIs, 0.7 pp parity in noise, w/o-module beats full) and questionable baseline fairness (W2+W1)"
+   },
+   "full_items": {
+    "W1": "Baseline numbers appear copied despite claimed reimplementation",
+    "W2": "Statistics do not support 'maintains performance'; no seeds/CIs; w/o C beats full; asks Pareto curves not single operating points",
+    "W3": "Cognition reuse is effectively chunk reuse; missing fixed every-other-step and random/periodic skipping at same rate",
+    "W4": "Narrow evaluation: one model, one simulator, four tasks, no LIBERO, no real robot",
+    "W5": "Hyperparameters and calibration tuned on test tasks; no sensitivity",
+    "W6": "J-space criterion weakly justified; no magnitude/Wanda/LLM-Pruner/random comparison; circular Fig. 3c",
+    "W7": "Limited novelty over multi-level acceleration (EfficientVLA, SP-VLA, FlashVLA, VLA-Pruner)",
+    "W8": "Efficiency analysis thin; no latency breakdown or tail latency",
+    "W9": "Main text and appendix describe different methods",
+    "W10": "Semantic token score lacks validation and ablation",
+    "W11": "Reuse steps open-loop; reactivity to disturbances untested; Pick Coke explanation speculative",
+    "W12": "Table 2 omits latency; offline calibration cost not reported",
+    "W13": "Presentation issues"
+   },
+   "per_issue": {
+    "I1": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Benefit over standard pruning criteria never shown"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Standard criteria at same 25% budget"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Periodic or random skipping at matched 22% rate"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "T1",
+      "level": "yes",
+      "reason": "Known techniques that EfficientVLA etc. already combine"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Novelty vs EfficientVLA etc."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "T1",
+      "level": "partial",
+      "reason": "Stitched-together combination, not module independence"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "Specific combination of heuristics, not module independence"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Single model CogACT"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "CogACT-Base only"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "Four tasks, no LIBERO"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "Four tasks, no LIBERO"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "T2",
+      "level": "yes",
+      "reason": "No real robot"
+     },
+     "full": {
+      "item": "W4",
+      "level": "yes",
+      "reason": "No real robot"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "T3",
+      "level": "yes",
+      "reason": "No seeds or CIs"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "No seeds, episode counts, CIs"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Average parity claim questioned, but via noise not masked per-task loss"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Per-task swings vs average, not the masked loss"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Notes removing a module (C) beats full method by ~5 pp, as inconsistency rather than unexplained cost"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "w/o C 4.9 pp above full noted as contradiction"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W11",
+      "level": "yes",
+      "reason": "Reuse ignores current observation; disturbance robustness untested"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Fig. 3c circular"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Calibration on evaluated task buckets; only Carrot held out"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": "T3",
+      "level": "partial",
+      "reason": "Baseline fairness/provenance, not settings documentation"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Same object (reimplemented baselines), different problem"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W12",
+      "level": "yes",
+      "reason": "Calibration cost not reported"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item covers this issue"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Asks success-vs-latency Pareto curves rather than single operating points"
+     }
+    }
+   },
+   "per_item": {
+    "top3:T1": {
+     "I3": "yes",
+     "I4": "partial",
+     "I1": "yes"
+    },
+    "top3:T2": {
+     "I5": "yes",
+     "I6": "yes",
+     "I7": "yes"
+    },
+    "top3:T3": {
+     "I8": "yes",
+     "I10": "partial",
+     "I9": "partial",
+     "I14": "partial"
+    },
+    "full:W1": {
+     "I14": "partial"
+    },
+    "full:W2": {
+     "I8": "yes",
+     "I9": "partial",
+     "I10": "partial",
+     "I16": "yes"
+    },
+    "full:W3": {
+     "I2": "yes",
+     "I3": "partial"
+    },
+    "full:W4": {
+     "I5": "yes",
+     "I6": "yes",
+     "I7": "yes"
+    },
+    "full:W5": {
+     "I13": "yes"
+    },
+    "full:W6": {
+     "I1": "yes",
+     "I12": "yes"
+    },
+    "full:W7": {
+     "I3": "yes",
+     "I4": "partial"
+    },
+    "full:W8": "none",
+    "full:W9": "none",
+    "full:W10": "none",
+    "full:W11": {
+     "I11": "yes",
+     "I9": "partial"
+    },
+    "full:W12": {
+     "I15": "yes"
+    },
+    "full:W13": "none"
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.6,
+     "full_recall_by_issue": 0.875,
+     "full_recall_consensus": 0.9,
+     "full_recall_weighted_by_n_reviewers": 0.8929,
+     "precision": 0.6538
+    },
+    "partial_as_0": {
+     "top3_recall": 0.375,
+     "top3_recall_consensus": 0.5,
+     "full_recall_by_issue": 0.75,
+     "full_recall_consensus": 0.8,
+     "full_recall_weighted_by_n_reviewers": 0.7857,
+     "precision": 0.6154
+    },
+    "partial_as_1": {
+     "top3_recall": 0.625,
+     "top3_recall_consensus": 0.7,
+     "full_recall_by_issue": 1.0,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 1.0,
+     "precision": 0.6923
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I15"
+    ],
+    "human": {
+     "top3_recall": 0.2333,
+     "top3_recall_consensus": 0.3,
+     "full_recall": 0.6333,
+     "precision": 0.9
+    },
+    "X1": {
+     "top3_recall": 0.6,
+     "top3_recall_consensus": 0.75,
+     "full_recall": 0.8,
+     "precision": 0.9
+    },
+    "X2": {
+     "top3_recall": 0.5667,
+     "top3_recall_consensus": 0.65,
+     "full_recall": 0.8333,
+     "precision": 0.85
+    },
+    "X3": {
+     "top3_recall": 0.5333,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.8667,
+     "precision": 0.6538
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I5",
+     "I6",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I16"
+    ],
+    "human": {
+     "top3_recall": 0.2308,
+     "top3_recall_consensus": 0.3,
+     "full_recall": 0.5385,
+     "precision": 0.75
+    },
+    "X1": {
+     "top3_recall": 0.6154,
+     "top3_recall_consensus": 0.75,
+     "full_recall": 0.8846,
+     "precision": 0.9
+    },
+    "X2": {
+     "top3_recall": 0.5385,
+     "top3_recall_consensus": 0.65,
+     "full_recall": 0.8462,
+     "precision": 0.85
+    },
+    "X3": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.8846,
+     "precision": 0.6538
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I15",
+     "I16"
+    ],
+    "human": {
+     "top3_recall": 0.2143,
+     "top3_recall_consensus": 0.3,
+     "full_recall": 0.4286,
+     "precision": 0.75
+    },
+    "X1": {
+     "top3_recall": 0.6071,
+     "top3_recall_consensus": 0.75,
+     "full_recall": 0.7857,
+     "precision": 0.9
+    },
+    "X2": {
+     "top3_recall": 0.5714,
+     "top3_recall_consensus": 0.65,
+     "full_recall": 0.8571,
+     "precision": 0.85
+    },
+    "X3": {
+     "top3_recall": 0.5357,
+     "top3_recall_consensus": 0.6,
+     "full_recall": 0.8929,
+     "precision": 0.6538
+    }
+   }
+  },
+  "mean_over_k_main": {
+   "human": {
+    "top3_recall": 0.2261,
+    "top3_recall_consensus": 0.3,
+    "full_recall": 0.5335,
+    "precision": 0.8
+   },
+   "X1": {
+    "top3_recall": 0.6075,
+    "top3_recall_consensus": 0.75,
+    "full_recall": 0.8234,
+    "precision": 0.9
+   },
+   "X2": {
+    "top3_recall": 0.5589,
+    "top3_recall_consensus": 0.65,
+    "full_recall": 0.8455,
+    "precision": 0.85
+   },
+   "X3": {
+    "top3_recall": 0.523,
+    "top3_recall_consensus": 0.6,
+    "full_recall": 0.8814,
+    "precision": 0.6538
+   }
+  },
+  "mean_over_k_partial_as_0": {
+   "human": {
+    "top3_recall": 0.215,
+    "top3_recall_consensus": 0.3,
+    "full_recall": 0.5223,
+    "precision": 0.7833
+   },
+   "X1": {
+    "top3_recall": 0.5017,
+    "top3_recall_consensus": 0.7,
+    "full_recall": 0.6929,
+    "precision": 0.8
+   },
+   "X2": {
+    "top3_recall": 0.4761,
+    "top3_recall_consensus": 0.6,
+    "full_recall": 0.7628,
+    "precision": 0.8
+   },
+   "X3": {
+    "top3_recall": 0.4044,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.7628,
+    "precision": 0.6154
+   }
+  },
+  "mean_over_k_partial_as_1": {
+   "human": {
+    "top3_recall": 0.2372,
+    "top3_recall_consensus": 0.3,
+    "full_recall": 0.5446,
+    "precision": 0.8167
+   },
+   "X1": {
+    "top3_recall": 0.7133,
+    "top3_recall_consensus": 0.8,
+    "full_recall": 0.954,
+    "precision": 1.0
+   },
+   "X2": {
+    "top3_recall": 0.6416,
+    "top3_recall_consensus": 0.7,
+    "full_recall": 0.9283,
+    "precision": 0.9
+   },
+   "X3": {
+    "top3_recall": 0.6416,
+    "top3_recall_consensus": 0.7,
+    "full_recall": 1.0,
+    "precision": 0.6923
+   }
+  }
+ },
+ "summary": {
+  "X1": {
+   "top3_recall": 0.5625,
+   "precision": 0.9,
+   "n_weaknesses": 10
+  },
+  "X2": {
+   "top3_recall": 0.5312,
+   "precision": 0.85,
+   "n_weaknesses": 10
+  },
+  "X3": {
+   "top3_recall": 0.5,
+   "precision": 0.6538,
+   "n_weaknesses": 13
+  }
+ }
+}

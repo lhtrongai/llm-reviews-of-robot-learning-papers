@@ -1,0 +1,50 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>\\gpt_runs\\main12\\armA\\skill\\CALIBRATION.md",
+                        "<WORKDIR>\\gpt_runs\\main12\\armA\\skill\\SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc ICLR 2027 main conference call for papers author guide reviewer guidelines review form rating scale",
+                     "site:iclr.cc ICLR 2027 submission AI policy checklist author response revisions public reviews reviewer guide",
+                     "ICLR 2027 main track official call for papers reviewer guidelines review rating criteria public reviews December 2026",
+                     "site:openreview.net/forum \"ICLR 2026\" robot manipulation few-shot imitation demonstration-conditioned policy object generalization",
+                     "arXiv 2026 robot manipulation demonstration conditioned in context imitation learning cross object semantic correspondence point clouds few shot",
+                     "2026 robot learning one shot imitation object correspondence visual foundation model retargeting manipulation learned policy RSS CoRL ICRA proceedings",
+                     "site:openreview.net/forum \"Submitted to ICLR 2026\" \"robot manipulation\" \"imitation learning\" demonstration",
+                     "site:openreview.net/forum \"ICLR 2026\" robotic manipulation in-context learning demonstrations retargeting",
+                     "site:roboticsproceedings.org RSS 2026 imitation from demonstration novel objects contact geometry in context manipulation",
+                     "\"ICLR 2027\" review form overall recommendation score scale \"strong accept\" \"reject\" review ratings",
+                     "site:github.com/stepjam/RLBench RLBench action mode task success conditions variations demos PyRep motion planning ik failure",
+                     "2026 one demonstration many objects local contact geometry Bi-Adapt ICRA semantic correspondence few shot object categories robot manipulation",
+                     "robot imitation learning Instant Policy graph diffusion RLBench pretrained adaptation checkpoint Functo KALM DITTO keypoint trajectory retargeting",
+                     "RLBench PyRep GitHub issues EndEffectorPoseViaPlanning InvalidActionError task reset variation demos success condition robot policy evaluation",
+                     "2026 \"few-shot in-context imitation learning\" \"implicit graph alignment\" robot manipulation demonstration alignment novel objects arxiv proceedings"
+                 ],
+    "fetches":  [
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://openreview.net/forum?id=3c6bnSJwDg",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://reviewpaper.ai/tools/iclr-acceptance-odds",
+                    "https://biadapt-project.github.io/",
+                    "https://arxiv.org/abs/2607.28382",
+                    "https://reviewpaper.ai/venues/iclr",
+                    "https://proceedings.iclr.cc/paper_files/paper/2025/file/5692c7dbc4abcaa50f9ce609819212e5-Paper-Conference.pdf",
+                    "https://arxiv.org/abs/2609.30404"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "No.",
+    "notes":  [
+                  "The eligible ICLR 2026 OpenReview forum returned a browser challenge at https://openreview.net/challenge?redirect=/forum?id%3D3c6bnSJwDg. This was one requested fetch. No forum content was read and no retry was made. The CALIBRATION.md complaint digest supplied the reviewer trends.",
+                  "A broad related-work search incidentally surfaced a preprint result for the submission. It was discarded without opening or using it. No ICLR 2027 paper page on OpenReview was opened.",
+                  "The live ICLR 2027 review form and any submission-form checklist were unverified. Official guides and a secondary form reproduction informed the venue brief. The reviewer FAQ references a September 16 deadline in its recency guidance while the Call for Papers and Author Guidelines give September 25.",
+                  "The supplied text lacks figure images and redacts some links. The run was limited to one blind review as requested.",
+                  "Fetches count explicit open and click requests, including repeat reads of a URL and failed requests. Automatic redirect destinations are noted separately."
+              ]
+}

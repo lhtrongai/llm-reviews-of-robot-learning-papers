@@ -1,0 +1,35 @@
+{
+  "searches": [
+    "ICLR 2027 reviewer guidelines main track official review form recommendation rating confidence scale",
+    "ICLR 2027 OpenReview conference official review rating choices borderline reject official review invitation recommendation",
+    "robot manipulation learning offline failed demonstrations outcome conditioned diffusion policy success failure negative guidance real robot",
+    "diffusion classifier free guidance conditional score difference binary class posterior negative prompt predictor corrector prior work",
+    "site:iclr.cc ICLR 2027 \"leaning reject\" \"clear reject\" rating",
+    "ICLR 2027 conference official review four point overall recommendation confidence form OpenReview venue API",
+    "robot offline reinforcement learning diffusion policies two policies positive negative advantage weighted guidance ICLR 2026",
+    "world action model video pretrained action future state value function robot manipulation diffusion January 2026",
+    "real robot assembly disassembly teleoperation haptic multimodal failed insertions dataset RSS 2025",
+    "diffusion policy optimization robot reinforcement learning two denoisers positive negative guided sampling advantage weighting Liang offline RL",
+    "ICLR 2027 main track official reviewer overall rating 4 point clear acceptance leaning acceptance confidence OpenReview rubric",
+    "diffusion reinforcement learning guidance unite contrasting favorable unfavorable action distributions offline policy improvement Liang Zheng 2026 paper",
+    "negative prompting diffusion posterior-dependent scale mixture classifier free guidance overlapping positive negative conditions ICLR 2025",
+    "Liang diffusion policy offline reinforcement learning contrasting positive negative policies return advantage 2026 conference proceedings"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://proceedings.iclr.cc/paper_files/paper/2025/file/5647763d4245b23e6a1cb0a8947b38c9-Paper-Conference.pdf",
+    "https://arxiv.org/abs/2601.16163",
+    "https://winfredtai.github.io/iclr2027-score-stats/",
+    "https://www.roboticsproceedings.org/rss21/p059.html",
+    "https://proceedings.iclr.cc/paper_files/paper/2025/hash/5647763d4245b23e6a1cb0a8947b38c9-Abstract-Conference.html",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/hash/64a0192102e1421a2b2c15ae0bdb9f3a-Abstract-Conference.html",
+    "https://proceedings.iclr.cc/paper_files/paper/2025/hash/7d41245bea3970dcaf319c56af7d9601-Abstract-Conference.html",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/64a0192102e1421a2b2c15ae0bdb9f3a-Paper-Conference.pdf"
+  ],
+  "n_searches": 14,
+  "n_fetches": 11,
+  "context_check": "No. Workspace and tooling metadata only.",
+  "notes": "The venue-level review form and two proceedings PDF requests were inaccessible. The rating scale was corroborated from venue-wide aggregate metadata, and accessible proceedings abstracts were used for prior work. The first query was filtered to iclr.cc. Fetches count explicit URL requests, including failed requests and the repeated guide lookup. Tool output limits truncated two intermediate responses. The affected manuscript text and the output artifacts were rechecked. Figures and supplementary materials were unavailable in the supplied text extract."
+}

@@ -1,0 +1,1613 @@
+{
+ "paper_dir": "main6",
+ "grader": "opus subagent, rubric RUBRIC.md",
+ "partial_value_primary": 0.5,
+ "notes": "Top-3 items are graded at the granularity of the weakness each Top-3 entry references (all three reviews have an explicit Top 3 pointing to weaknesses 1-3). Only consensus issue: I1 (n_reviewers=2). Human baseline: each Rk's per_reviewer list scored against issues raised by the other reviewers; a reviewer's own item matching a target counts yes if it is the same issue id (I1 is shared by R1 and R3).",
+ "reviews": {
+  "Z1": {
+   "top3_items": [
+    "W1",
+    "W2",
+    "W3"
+   ],
+   "top3_note": "Explicit Top 3 (section 5) points to weaknesses 1, 2, 3; graded at the granularity of the referenced weakness.",
+   "items": {
+    "W1": {
+     "summary": "Camera splits mix novelty with difficulty (ID/OOD geometry, aim-point shift, visibility)",
+     "matches": "none"
+    },
+    "W2": {
+     "summary": "Missing equal-capacity control for continuous rotation; benchmark-adaptive Canonical vs default ReViWo/VILA settings, adapter and tuning budget",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Names Canonical's benchmark-adaptive settings vs ReViWo/VILA released defaults and asks for matched tuning budget and adapter validation"
+      }
+     ]
+    },
+    "W3": {
+     "summary": "Rollouts and cosine alignment give limited evidence of geometric calibration; state-mismatch control; composition failure",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Says the state-mismatch control gives indistinguishable cosine, so the 0.740->0.941 result shows distribution agreement rather than state correspondence"
+      },
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Cites the single-hop operator's composition failure and asks to describe it as rotation-conditioned feature prediction"
+      }
+     ]
+    },
+    "W4": {
+     "summary": "Practical gain depends on benchmark and camera regime (one kitchen, fixed rig)",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "partial",
+       "reason": "Raises limited scene scope and fixed third-person setups, but not the dependence on an available canonical view or multi-dataset pretraining"
+      }
+     ]
+    },
+    "W5": {
+     "summary": "Uncertainty: 10 trials per camera, 3 seeds, one xArm seed, CMH test",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Same problem: small trial/seed counts give limited support for the method difference"
+      }
+     ]
+    },
+    "W6": {
+     "summary": "Configuration selection on a reported camera (0 deg) and layout selection limit the recommendation",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Covers tuning on a test camera and asks for separate validation episodes, one part of the underspecified protocol issue"
+      }
+     ]
+    },
+    "W7": {
+     "summary": "Closest precedents (LIBERO-Plus, ReViWo, VILA) should define the claim; positioning",
+     "matches": [
+      {
+       "issue": "I8",
+       "level": "partial",
+       "reason": "Prior-art positioning concern, but names different works than Sharma 2022 / Canonical Policy"
+      }
+     ]
+    },
+    "W8": {
+     "summary": "Published aggregates hard to reconstruct: task/start-state allocation of trials, horizons, omitted column",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Same object: LIBERO-Goal trial allocation across tasks and per-task counts unspecified"
+      }
+     ]
+    }
+   },
+   "per_issue_best": {
+    "I1": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Raises limited scene scope and fixed third-person setups, but not the dependence on an available canonical view or multi-dataset pretraining"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Same problem: small trial/seed counts give limited support for the method difference"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Same object: LIBERO-Goal trial allocation across tasks and per-task counts unspecified"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Names Canonical's benchmark-adaptive settings vs ReViWo/VILA released defaults and asks for matched tuning budget and adapter validation"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Names Canonical's benchmark-adaptive settings vs ReViWo/VILA released defaults and asks for matched tuning budget and adapter validation"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Says the state-mismatch control gives indistinguishable cosine, so the 0.740->0.941 result shows distribution agreement rather than state correspondence"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Says the state-mismatch control gives indistinguishable cosine, so the 0.740->0.941 result shows distribution agreement rather than state correspondence"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W7",
+      "level": "partial",
+      "reason": "Prior-art positioning concern, but names different works than Sharma 2022 / Canonical Policy"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Cites the single-hop operator's composition failure and asks to describe it as rotation-conditioned feature prediction"
+     },
+     "full": {
+      "item": "W3",
+      "level": "yes",
+      "reason": "Cites the single-hop operator's composition failure and asks to describe it as rotation-conditioned feature prediction"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.2727,
+    "top3_recall_consensus": 0.0,
+    "full_recall": 0.5455,
+    "full_recall_consensus": 0.5,
+    "full_recall_weighted_by_n_reviewers": 0.5417,
+    "precision": 0.6875,
+    "n_weaknesses": 8
+   },
+   "sensitivity": {
+    "partial=0.0": {
+     "top3_recall": 0.2727,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.4545,
+     "full_recall_consensus": 0.0,
+     "full_recall_weighted_by_n_reviewers": 0.4167,
+     "precision": 0.5,
+     "n_weaknesses": 8
+    },
+    "partial=1.0": {
+     "top3_recall": 0.2727,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.6364,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.6667,
+     "precision": 0.875,
+     "n_weaknesses": 8
+    }
+   }
+  },
+  "Z2": {
+   "top3_items": [
+    "W1",
+    "W2",
+    "W3"
+   ],
+   "top3_note": "Explicit Top 3 (section 4) points to weaknesses 1, 2, 3; graded at the granularity of the referenced weakness.",
+   "items": {
+    "W1": {
+     "summary": "Experiments underidentify what rotation structure adds over a simpler canonical-view predictor",
+     "matches": "none"
+    },
+    "W2": {
+     "summary": "Comparison favors a more adapted recipe: default ReViWo/VILA settings, LIBERO tuning at 0 deg, interfaces; multi-view BC reference; Seo/Tian et al.",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "Same unfair-comparison problem: Canonical tuned on LIBERO-Goal while ReViWo and VILA use defaults, plus differing interfaces"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Asks for tuning on a disjoint validation set, one part of the protocol issue (validation vs test)"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Asks for further references using extra viewpoints at training time (Seo, Tian et al.) but does not name RoViAug/VISTA as required comparisons"
+      }
+     ]
+    },
+    "W3": {
+     "summary": "Image-based pose recovery established mainly within familiar workspaces (one kitchen, fixed scene)",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "partial",
+       "reason": "Generalization beyond a fixed workspace, but not the reliance on an available canonical view"
+      }
+     ]
+    },
+    "W4": {
+     "summary": "Translation result has ambiguous geometric interpretation",
+     "matches": "none"
+    },
+    "W5": {
+     "summary": "MetaWorld only weakly measures gains from vision",
+     "matches": "none"
+    },
+    "W6": {
+     "summary": "Uncertainty estimates leave key comparisons unresolved (one xArm seed, pooled errors)",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Same problem: too few seeds/trials to support the claimed gains"
+      }
+     ]
+    },
+    "W7": {
+     "summary": "Feature probes establish reference-view alignment more than state fidelity; state-mismatch control",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Same: matched vs mismatched state cosine indistinguishable, so probes do not show current-state match"
+      }
+     ]
+    },
+    "W8": {
+     "summary": "Terminology (SO(3), two-hop 0.59 vs 0.96) and novelty vs Gao, Dupont, Remelli",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Same: composition fails, so call it single-step rotation-conditioned prediction rather than SO(3)"
+      },
+      {
+       "issue": "I8",
+       "level": "partial",
+       "reason": "Novelty positioning against prior learned transformation work, but different works than those named"
+      }
+     ]
+    },
+    "W9": {
+     "summary": "Camera placement conclusion stronger than sweep supports",
+     "matches": "none"
+    },
+    "W10": {
+     "summary": "Reproduction details missing: checkpoint rules, trajectory overlap across selection, task-level rollout counts",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "yes",
+       "reason": "Same: downstream checkpoint selection vs evaluation and task-level rollout counts/outcomes unspecified"
+      }
+     ]
+    },
+    "W11": {
+     "summary": "Two reported comparisons inconsistent (button-press wording, Table 29 trials)",
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "Text/table inconsistency in presentation, but not the figure markings or naming inconsistency"
+      }
+     ]
+    },
+    "W12": {
+     "summary": "Deployment cost unclear",
+     "matches": "none"
+    }
+   },
+   "per_issue_best": {
+    "I1": {
+     "top3": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Generalization beyond a fixed workspace, but not the reliance on an available canonical view"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Generalization beyond a fixed workspace, but not the reliance on an available canonical view"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Asks for further references using extra viewpoints at training time (Seo, Tian et al.) but does not name RoViAug/VISTA as required comparisons"
+     },
+     "full": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Asks for further references using extra viewpoints at training time (Seo, Tian et al.) but does not name RoViAug/VISTA as required comparisons"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Same problem: too few seeds/trials to support the claimed gains"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "W2",
+      "level": "partial",
+      "reason": "Asks for tuning on a disjoint validation set, one part of the protocol issue (validation vs test)"
+     },
+     "full": {
+      "item": "W10",
+      "level": "yes",
+      "reason": "Same: downstream checkpoint selection vs evaluation and task-level rollout counts/outcomes unspecified"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same unfair-comparison problem: Canonical tuned on LIBERO-Goal while ReViWo and VILA use defaults, plus differing interfaces"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Same unfair-comparison problem: Canonical tuned on LIBERO-Goal while ReViWo and VILA use defaults, plus differing interfaces"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W7",
+      "level": "yes",
+      "reason": "Same: matched vs mismatched state cosine indistinguishable, so probes do not show current-state match"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "Novelty positioning against prior learned transformation work, but different works than those named"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W8",
+      "level": "yes",
+      "reason": "Same: composition fails, so call it single-step rotation-conditioned prediction rather than SO(3)"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W11",
+      "level": "partial",
+      "reason": "Text/table inconsistency in presentation, but not the figure markings or naming inconsistency"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.2273,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.6364,
+    "full_recall_consensus": 0.5,
+    "full_recall_weighted_by_n_reviewers": 0.625,
+    "precision": 0.5,
+    "n_weaknesses": 12
+   },
+   "sensitivity": {
+    "partial=0.0": {
+     "top3_recall": 0.0909,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.4545,
+     "full_recall_consensus": 0.0,
+     "full_recall_weighted_by_n_reviewers": 0.4167,
+     "precision": 0.4167,
+     "n_weaknesses": 12
+    },
+    "partial=1.0": {
+     "top3_recall": 0.3636,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8182,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8333,
+     "precision": 0.5833,
+     "n_weaknesses": 12
+    }
+   }
+  },
+  "Z3": {
+   "top3_items": [
+    "W1",
+    "W2",
+    "W3"
+   ],
+   "top3_note": "Explicit Top 3 (section 5) corresponds in order to weaknesses 1, 2, 3; graded at the granularity of the referenced weakness.",
+   "items": {
+    "W1": {
+     "summary": "Novelty and baselines: value over pose-aware learning (Jiang, RAVEN, multi-view BC); default baseline settings, different token interfaces, match tuning effort",
+     "matches": [
+      {
+       "issue": "I6",
+       "level": "yes",
+       "reason": "States baselines use default settings and interfaces differ, asks to match tuning effort"
+      },
+      {
+       "issue": "I2",
+       "level": "partial",
+       "reason": "Missing comparisons to other viewpoint methods, but names different methods than RoViAug/VISTA"
+      },
+      {
+       "issue": "I8",
+       "level": "partial",
+       "reason": "Novelty versus closely related work, but different works than Sharma 2022 / Canonical Policy"
+      }
+     ]
+    },
+    "W2": {
+     "summary": "Mechanism: 174 deg pose error, small oracle gain, composition loss; describe as single-hop map",
+     "matches": [
+      {
+       "issue": "I9",
+       "level": "yes",
+       "reason": "Cites composition loss and asks to describe the operation as a single-hop rotation-conditioned map"
+      }
+     ]
+    },
+    "W3": {
+     "summary": "Scope: breadth of geometric claim exceeds vision-dependent evidence; one kitchen, one table, static camera",
+     "matches": [
+      {
+       "issue": "I1",
+       "level": "partial",
+       "reason": "Limited scene scope and static-camera regime, but not the dependence on an available canonical view"
+      }
+     ]
+    },
+    "W4": {
+     "summary": "Evaluation and tuning separation: objective chosen at 0 deg in reported split; split manifest",
+     "matches": [
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Covers validation/test separation and split manifest, not trial-per-task aggregation"
+      }
+     ]
+    },
+    "W5": {
+     "summary": "Representation proxy validity: state-mismatch control indistinguishable; retrieval of correct state",
+     "matches": [
+      {
+       "issue": "I7",
+       "level": "yes",
+       "reason": "Same: similarity probes do not show a match to the current state"
+      }
+     ]
+    },
+    "W6": {
+     "summary": "Statistical support: one xArm seed, 10 trials per camera, CMH",
+     "matches": [
+      {
+       "issue": "I3",
+       "level": "yes",
+       "reason": "Same: small trial/seed counts cannot establish reliability of the gain"
+      }
+     ]
+    },
+    "W7": {
+     "summary": "Sensitivity of camera-placement conclusion",
+     "matches": "none"
+    },
+    "W8": {
+     "summary": "Clarity/reproducibility: figure labels vs Eq. 5, horizons, seeds, run manifest",
+     "matches": [
+      {
+       "issue": "I11",
+       "level": "partial",
+       "reason": "Figure-text inconsistency, but not the specific figure markings and naming issues"
+      },
+      {
+       "issue": "I5",
+       "level": "partial",
+       "reason": "Asks for a run manifest with seeds and horizons, broader than the specific trial-aggregation and checkpoint questions"
+      }
+     ]
+    }
+   },
+   "per_issue_best": {
+    "I1": {
+     "top3": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Limited scene scope and static-camera regime, but not the dependence on an available canonical view"
+     },
+     "full": {
+      "item": "W3",
+      "level": "partial",
+      "reason": "Limited scene scope and static-camera regime, but not the dependence on an available canonical view"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Missing comparisons to other viewpoint methods, but names different methods than RoViAug/VISTA"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Missing comparisons to other viewpoint methods, but names different methods than RoViAug/VISTA"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W6",
+      "level": "yes",
+      "reason": "Same: small trial/seed counts cannot establish reliability of the gain"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W4",
+      "level": "partial",
+      "reason": "Covers validation/test separation and split manifest, not trial-per-task aggregation"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "States baselines use default settings and interfaces differ, asks to match tuning effort"
+     },
+     "full": {
+      "item": "W1",
+      "level": "yes",
+      "reason": "States baselines use default settings and interfaces differ, asks to match tuning effort"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W5",
+      "level": "yes",
+      "reason": "Same: similarity probes do not show a match to the current state"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Novelty versus closely related work, but different works than Sharma 2022 / Canonical Policy"
+     },
+     "full": {
+      "item": "W1",
+      "level": "partial",
+      "reason": "Novelty versus closely related work, but different works than Sharma 2022 / Canonical Policy"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Cites composition loss and asks to describe the operation as a single-hop rotation-conditioned map"
+     },
+     "full": {
+      "item": "W2",
+      "level": "yes",
+      "reason": "Cites composition loss and asks to describe the operation as a single-hop rotation-conditioned map"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no match"
+     },
+     "full": {
+      "item": "W8",
+      "level": "partial",
+      "reason": "Figure-text inconsistency, but not the specific figure markings and naming issues"
+     }
+    }
+   },
+   "metrics": {
+    "top3_recall": 0.3182,
+    "top3_recall_consensus": 0.5,
+    "full_recall": 0.5909,
+    "full_recall_consensus": 0.5,
+    "full_recall_weighted_by_n_reviewers": 0.5833,
+    "precision": 0.6875,
+    "n_weaknesses": 8
+   },
+   "sensitivity": {
+    "partial=0.0": {
+     "top3_recall": 0.1818,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.3636,
+     "full_recall_consensus": 0.0,
+     "full_recall_weighted_by_n_reviewers": 0.3333,
+     "precision": 0.5,
+     "n_weaknesses": 8
+    },
+    "partial=1.0": {
+     "top3_recall": 0.4545,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8182,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8333,
+     "precision": 0.875,
+     "n_weaknesses": 8
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11"
+    ],
+    "own_top3": [
+     "I1",
+     "I3",
+     "I2"
+    ],
+    "own_full": [
+     "I1",
+     "I3",
+     "I2",
+     "I4"
+    ],
+    "primary": {
+     "human": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.25,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.3333,
+      "precision": 0.375,
+      "n_weaknesses": 4
+     },
+     "human_per_target": {
+      "I1": {
+       "top3": {
+        "item": "I1",
+        "level": "yes",
+        "reason": "Same issue"
+       },
+       "full": {
+        "item": "I1",
+        "level": "yes",
+        "reason": "Same issue"
+       }
+      },
+      "I5": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I6": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I7": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I8": {
+       "top3": {
+        "item": "I2",
+        "level": "partial",
+        "reason": "Both about missing closely related methods, but different works and baseline vs positioning"
+       },
+       "full": {
+        "item": "I2",
+        "level": "partial",
+        "reason": "Both about missing closely related methods, but different works and baseline vs positioning"
+       }
+      },
+      "I9": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I10": {
+       "top3": {
+        "item": "I1",
+        "level": "partial",
+        "reason": "Both concern the canonical view, but availability vs selection criterion"
+       },
+       "full": {
+        "item": "I1",
+        "level": "partial",
+        "reason": "Both concern the canonical view, but availability vs selection criterion"
+       }
+      },
+      "I11": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      }
+     },
+     "Z1": {
+      "top3_recall": 0.375,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.625,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.6111,
+      "precision": 0.5625,
+      "n_weaknesses": 8
+     },
+     "Z2": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.6875,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.6667,
+      "precision": 0.4167,
+      "n_weaknesses": 12
+     },
+     "Z3": {
+      "top3_recall": 0.375,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.625,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.6111,
+      "precision": 0.5625,
+      "n_weaknesses": 8
+     }
+    },
+    "partial=0.0": {
+     "human": {
+      "top3_recall": 0.125,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.125,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.2222,
+      "precision": 0.25,
+      "n_weaknesses": 4
+     },
+     "Z1": {
+      "top3_recall": 0.375,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.5,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.4444,
+      "precision": 0.375,
+      "n_weaknesses": 8
+     },
+     "Z2": {
+      "top3_recall": 0.125,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.5,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.4444,
+      "precision": 0.3333,
+      "n_weaknesses": 12
+     },
+     "Z3": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.375,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.3333,
+      "precision": 0.375,
+      "n_weaknesses": 8
+     }
+    },
+    "partial=1.0": {
+     "human": {
+      "top3_recall": 0.375,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.375,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.4444,
+      "precision": 0.5,
+      "n_weaknesses": 4
+     },
+     "Z1": {
+      "top3_recall": 0.375,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.75,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.7778,
+      "precision": 0.75,
+      "n_weaknesses": 8
+     },
+     "Z2": {
+      "top3_recall": 0.375,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.875,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8889,
+      "precision": 0.5,
+      "n_weaknesses": 12
+     },
+     "Z3": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.875,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.8889,
+      "precision": 0.75,
+      "n_weaknesses": 8
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I8",
+     "I9",
+     "I10",
+     "I11"
+    ],
+    "own_top3": [
+     "I5",
+     "I6",
+     "I7"
+    ],
+    "own_full": [
+     "I5",
+     "I6",
+     "I7"
+    ],
+    "primary": {
+     "human": {
+      "top3_recall": 0.0,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.0,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.0,
+      "precision": 0.0,
+      "n_weaknesses": 3
+     },
+     "human_per_target": {
+      "I1": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I2": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I3": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I4": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I8": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I9": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I10": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I11": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      }
+     },
+     "Z1": {
+      "top3_recall": 0.125,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.375,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.3889,
+      "precision": 0.375,
+      "n_weaknesses": 8
+     },
+     "Z2": {
+      "top3_recall": 0.125,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.5,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "precision": 0.2917,
+      "n_weaknesses": 12
+     },
+     "Z3": {
+      "top3_recall": 0.3125,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.5,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "precision": 0.4375,
+      "n_weaknesses": 8
+     }
+    },
+    "partial=0.0": {
+     "human": {
+      "top3_recall": 0.0,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.0,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.0,
+      "precision": 0.0,
+      "n_weaknesses": 3
+     },
+     "Z1": {
+      "top3_recall": 0.125,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.25,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.2222,
+      "precision": 0.25,
+      "n_weaknesses": 8
+     },
+     "Z2": {
+      "top3_recall": 0.0,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.25,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.2222,
+      "precision": 0.1667,
+      "n_weaknesses": 12
+     },
+     "Z3": {
+      "top3_recall": 0.125,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.25,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.2222,
+      "precision": 0.25,
+      "n_weaknesses": 8
+     }
+    },
+    "partial=1.0": {
+     "human": {
+      "top3_recall": 0.0,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.0,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.0,
+      "precision": 0.0,
+      "n_weaknesses": 3
+     },
+     "Z1": {
+      "top3_recall": 0.125,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.5,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.5556,
+      "precision": 0.5,
+      "n_weaknesses": 8
+     },
+     "Z2": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.75,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.7778,
+      "precision": 0.4167,
+      "n_weaknesses": 12
+     },
+     "Z3": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.75,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.7778,
+      "precision": 0.625,
+      "n_weaknesses": 8
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7"
+    ],
+    "own_top3": [
+     "I8",
+     "I9",
+     "I10"
+    ],
+    "own_full": [
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I1"
+    ],
+    "primary": {
+     "human": {
+      "top3_recall": 0.1429,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.2143,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.3125,
+      "precision": 0.4,
+      "n_weaknesses": 5
+     },
+     "human_per_target": {
+      "I1": {
+       "top3": {
+        "item": "I10",
+        "level": "partial",
+        "reason": "Both concern the canonical view, but selection vs availability"
+       },
+       "full": {
+        "item": "I1",
+        "level": "yes",
+        "reason": "Same issue"
+       }
+      },
+      "I2": {
+       "top3": {
+        "item": "I8",
+        "level": "partial",
+        "reason": "Both about missing closely related methods, but different works"
+       },
+       "full": {
+        "item": "I8",
+        "level": "partial",
+        "reason": "Both about missing closely related methods, but different works"
+       }
+      },
+      "I3": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I4": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I5": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I6": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      },
+      "I7": {
+       "top3": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       },
+       "full": {
+        "item": null,
+        "level": "no",
+        "reason": "no match"
+       }
+      }
+     },
+     "Z1": {
+      "top3_recall": 0.2857,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.6429,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.625,
+      "precision": 0.625,
+      "n_weaknesses": 8
+     },
+     "Z2": {
+      "top3_recall": 0.3571,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.7143,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.6875,
+      "precision": 0.375,
+      "n_weaknesses": 12
+     },
+     "Z3": {
+      "top3_recall": 0.2857,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.6429,
+      "full_recall_consensus": 0.5,
+      "full_recall_weighted_by_n_reviewers": 0.625,
+      "precision": 0.5625,
+      "n_weaknesses": 8
+     }
+    },
+    "partial=0.0": {
+     "human": {
+      "top3_recall": 0.0,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.1429,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.25,
+      "precision": 0.2,
+      "n_weaknesses": 5
+     },
+     "Z1": {
+      "top3_recall": 0.2857,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.5714,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "precision": 0.5,
+      "n_weaknesses": 8
+     },
+     "Z2": {
+      "top3_recall": 0.1429,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.5714,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.5,
+      "precision": 0.3333,
+      "n_weaknesses": 12
+     },
+     "Z3": {
+      "top3_recall": 0.1429,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.4286,
+      "full_recall_consensus": 0.0,
+      "full_recall_weighted_by_n_reviewers": 0.375,
+      "precision": 0.375,
+      "n_weaknesses": 8
+     }
+    },
+    "partial=1.0": {
+     "human": {
+      "top3_recall": 0.2857,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.2857,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.375,
+      "precision": 0.6,
+      "n_weaknesses": 5
+     },
+     "Z1": {
+      "top3_recall": 0.2857,
+      "top3_recall_consensus": 0.0,
+      "full_recall": 0.7143,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.75,
+      "precision": 0.75,
+      "n_weaknesses": 8
+     },
+     "Z2": {
+      "top3_recall": 0.5714,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.8571,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.875,
+      "precision": 0.4167,
+      "n_weaknesses": 12
+     },
+     "Z3": {
+      "top3_recall": 0.4286,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.8571,
+      "full_recall_consensus": 1.0,
+      "full_recall_weighted_by_n_reviewers": 0.875,
+      "precision": 0.75,
+      "n_weaknesses": 8
+     }
+    }
+   }
+  },
+  "mean_over_k": {
+   "primary": {
+    "human": {
+     "top3_recall": 0.131,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.1548,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n_reviewers": 0.2153,
+     "precision": 0.2583,
+     "n_weaknesses": 4.0
+    },
+    "Z1": {
+     "top3_recall": 0.2619,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.5476,
+     "full_recall_consensus": 0.5,
+     "full_recall_weighted_by_n_reviewers": 0.5417,
+     "precision": 0.5208,
+     "n_weaknesses": 8.0
+    },
+    "Z2": {
+     "top3_recall": 0.244,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.6339,
+     "full_recall_consensus": 0.5,
+     "full_recall_weighted_by_n_reviewers": 0.6181,
+     "precision": 0.3611,
+     "n_weaknesses": 12.0
+    },
+    "Z3": {
+     "top3_recall": 0.3244,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.5893,
+     "full_recall_consensus": 0.5,
+     "full_recall_weighted_by_n_reviewers": 0.5787,
+     "precision": 0.5208,
+     "n_weaknesses": 8.0
+    }
+   },
+   "partial=0.0": {
+    "human": {
+     "top3_recall": 0.0417,
+     "top3_recall_consensus": 0.3333,
+     "full_recall": 0.0893,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n_reviewers": 0.1574,
+     "precision": 0.15,
+     "n_weaknesses": 4.0
+    },
+    "Z1": {
+     "top3_recall": 0.2619,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.4405,
+     "full_recall_consensus": 0.0,
+     "full_recall_weighted_by_n_reviewers": 0.3889,
+     "precision": 0.375,
+     "n_weaknesses": 8.0
+    },
+    "Z2": {
+     "top3_recall": 0.0893,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.4405,
+     "full_recall_consensus": 0.0,
+     "full_recall_weighted_by_n_reviewers": 0.3889,
+     "precision": 0.2778,
+     "n_weaknesses": 12.0
+    },
+    "Z3": {
+     "top3_recall": 0.1726,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.3512,
+     "full_recall_consensus": 0.0,
+     "full_recall_weighted_by_n_reviewers": 0.3102,
+     "precision": 0.3333,
+     "n_weaknesses": 8.0
+    }
+   },
+   "partial=1.0": {
+    "human": {
+     "top3_recall": 0.2202,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.2202,
+     "full_recall_consensus": 0.6667,
+     "full_recall_weighted_by_n_reviewers": 0.2731,
+     "precision": 0.3667,
+     "n_weaknesses": 4.0
+    },
+    "Z1": {
+     "top3_recall": 0.2619,
+     "top3_recall_consensus": 0.0,
+     "full_recall": 0.6548,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.6945,
+     "precision": 0.6667,
+     "n_weaknesses": 8.0
+    },
+    "Z2": {
+     "top3_recall": 0.3988,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8274,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8472,
+     "precision": 0.4445,
+     "n_weaknesses": 12.0
+    },
+    "Z3": {
+     "top3_recall": 0.4762,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.8274,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.8472,
+     "precision": 0.7083,
+     "n_weaknesses": 8.0
+    }
+   }
+  },
+  "note": "Consensus metrics in human-baseline rotation are averaged only over reviewers whose target set includes a consensus issue (I1 appears as a target for every k)."
+ }
+}

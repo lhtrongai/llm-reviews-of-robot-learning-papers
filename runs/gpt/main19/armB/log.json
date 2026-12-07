@@ -1,0 +1,56 @@
+{
+    "skill_files":  [
+                        "<WORKDIR>/gpt_runs/main19/armB/skill/CALIBRATION.md",
+                        "<WORKDIR>/gpt_runs/main19/armB/skill/references/catalog-views.md",
+                        "<WORKDIR>/gpt_runs/main19/armB/skill/references/complaint-catalog.md",
+                        "<WORKDIR>/gpt_runs/main19/armB/skill/references/venue-review-criteria.md",
+                        "<WORKDIR>/gpt_runs/main19/armB/skill/SKILL.md"
+                    ],
+    "searches":  [
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 call for papers author guide submission policy main track page limit generative AI checklist",
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 reviewer guidelines review form score scale technical quality significance originality clarity rebuttal",
+                     "site:iclr.cc/Conferences/2027 ICLR 2027 author guide reviewer rating 1 2 3 4 AI disclosure paper checklist public reviews quotas",
+                     "ICLR 2026 accepted continual reinforcement learning nonstationary environments online adaptation openreview",
+                     "site:openreview.net/forum ICLR 2026 \"Accept\" continual reinforcement learning non-stationary plasticity adaptation",
+                     "ICLR 2026 accepted continual reinforcement learning non-stationary plasticity site:iclr.cc/virtual/2026",
+                     "ICLR 2027 official review rating scale 1 2 3 4 \"recommendation\" review form site:iclr.cc OR site:api2.openreview.net",
+                     "site:iclr.cc/Conferences/2027 ICLR CallForPapers AIPolicyForAuthors AI usage declaration checklist 2027",
+                     "\"Activation Function Design Sustains Plasticity in Continual Learning\" OR \"The Rank and Gradient Lost in Non-stationarity\" OpenReview ICLR 2026 reinforcement learning",
+                     "ICLR 2026 nonstationary reinforcement learning desk rejected submission public confirmed desk rejection before peer review",
+                     "ICLR 2027 review form 1 2 3 4 rating weak reject weak accept recommendations OpenReview official reviewer rating scale checklist",
+                     "multiobjective steepest descent Fliege Svaiter Sener Koltun multi-task learning multi-objective optimization common descent inexact gradients trust region",
+                     "robotics 2026 Bozkurt adaptive policy selection fine-tuning interaction budgets offline-to-online reinforcement learning OR Dong batch online reinforcement learning robotics OR CLARE continual adapter routing expansion",
+                     "2026 nonstationary continual reinforcement learning online adaptation benchmark safe continual reinforcement learning environment shifts arxiv proceedings predictive continual learning",
+                     "site:docs.isaacsim.omniverse.nvidia.com Isaac Sim documentation articulation set joint positions immediately teleport physics articulation controller"
+                 ],
+    "fetches":  [
+                    "https://iclr.cc/Conferences/2027/CallForPapers",
+                    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+                    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+                    "https://iclr.cc/public/CodeOfEthics",
+                    "https://m0rtzz.github.io/paper-notes/ICLR2026/reinforcement_learning/the_rank_and_gradient_lost_in_non-stationarity_sample_weight_decay_for_mitigatin/",
+                    "https://openreview.net/forum?id=5DpzzTPnJZ",
+                    "https://openreview.net/pdf/28a2beb0a1c24e92bdb6c39f9c9a8b5c2dfe6fe5.pdf#page=1",
+                    "https://openreview.net/pdf/6efb590f35e7773291fed8894791e37310609462.pdf#page=1",
+                    "https://iclr.cc/public/CodeOfEthics",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/2886558a03d11f95d4020a460fe4a390-Paper-Conference.pdf#page=1",
+                    "https://proceedings.iclr.cc/paper_files/paper/2026/file/9c8df8de46c1a1b39b30b9f74be69c02-Paper-Conference.pdf#page=1",
+                    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review\u0026expired=true",
+                    "https://arxiv.org/abs/1810.04650"
+                ],
+    "n_searches":  15,
+    "n_fetches":  15,
+    "context_check":  "no",
+    "notes":  [
+                  "Search results reported a robots.txt restriction for the iclr.cc/virtual/2026 path.",
+                  "The ICLR 2026 OpenReview forum and both OpenReview control-PDF requests returned browser challenges. The web service handled redirects within those requests. The review scan used the supplied catalog views and the control screen used ICLR proceedings PDFs.",
+                  "The ICLR 2027 venue-level review invitation was inaccessible. Exact official form fields and any standalone checklist remain unverified. The rating band uses reported aggregate anchors consistent with the calibration scale.",
+                  "The ICLR 2027 Reviewer Guidelines FAQ gives a September 16 full deadline for its contemporaneous-work example, while the Author Guidelines and Call for Papers give September 25.",
+                  "The extraction omitted figure images and rendered PDF layout. Both accepted controls were assessed on page-one text from camera-ready versions. No eligible desk-rejected control was verified.",
+                  "This requested single pass used GPT-6 (Codex). The supplied ML calibration used Claude Opus 5.5 on VLA evaluation.",
+                  "A combined Windows command exceeded the process command-line limit. The review and audit were written separately.",
+                  "Counts include every explicit search query and URL-directed fetch attempt, including the blocked forum, PDFs and invitation, and the repeated Code of Ethics read."
+              ]
+}

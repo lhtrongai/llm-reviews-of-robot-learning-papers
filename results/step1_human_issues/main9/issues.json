@@ -1,0 +1,225 @@
+{
+  "issues": [
+    {
+      "id": "I1",
+      "issue": "A VGM-free, no-video-loss control (same VLM plus action expert) is missing, so the gains may come from VLM conditioning rather than the video-shaped Predictive Intent.",
+      "group": "(b) Baselines, controls and ablations",
+      "kind": "The simplest baseline or control a reviewer thinks of first is missing",
+      "reviewers": [
+        "R1",
+        "R4"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "the paper never tests a VGM-free control baseline"
+    },
+    {
+      "id": "I2",
+      "issue": "The claimed benefit of keeping the VGM at inference is not supported: default [name of main9] only uses it as a single-pass current-frame encoder, and removing VGM features barely changes results.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "Claim true by definition, or evidence of the wrong kind",
+      "reviewers": [
+        "R1",
+        "R4"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "default [name of main9] does not denoise future video at inference."
+    },
+    {
+      "id": "I3",
+      "issue": "The default single-pass VGM inference setup is underspecified (inputs for future latent positions and flow timestep).",
+      "group": "(o) Clarity, reproducibility and technical errors",
+      "kind": "Missing parameters, protocols, code, checkpoints or per-episode results",
+      "reviewers": [
+        "R1"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "what is passed for the two future latent time positions and the flow timestep"
+    },
+    {
+      "id": "I4",
+      "issue": "The method is close to World Tokens and InternVLA-A1.5, offers limited novelty over them, and is not compared against them.",
+      "group": "(e) Novelty and prior art",
+      "kind": "Incremental over named work, or an assembly of existing components, without a matched comparison",
+      "reviewers": [
+        "R1",
+        "R4"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "Limited methodological novelty over closely related work."
+    },
+    {
+      "id": "I5",
+      "issue": "The central premise that multi-layer shared-attention fusion hurts expert specialization is never tested with a matched direct-fusion baseline (same backbones, data, budget).",
+      "group": "(b) Baselines, controls and ablations",
+      "kind": "The simplest baseline or control a reviewer thinks of first is missing",
+      "reviewers": [
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "n_reviewers": 3,
+      "severity": "major",
+      "quote": "no matched shared-attention fusion baseline is trained under the same data, backbone, and budget"
+    },
+    {
+      "id": "I6",
+      "issue": "There is no quantitative probe showing the Predictive Intent encodes execution intent rather than task-level semantics.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "Claim true by definition, or evidence of the wrong kind",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "the assumption that Predictive Intent captures task-execution intent lacks quantitative probe"
+    },
+    {
+      "id": "I7",
+      "issue": "Baseline comparisons are confounded: numbers are copied from other papers and baselines differ in backbone, training data and embodied pretraining.",
+      "group": "(b) Baselines, controls and ablations",
+      "kind": "Unfair comparison",
+      "reviewers": [
+        "R2",
+        "R3"
+      ],
+      "n_reviewers": 2,
+      "severity": "major",
+      "quote": "Most baseline numbers are taken from third-party papers or leaderboards rather than reproduced"
+    },
+    {
+      "id": "I8",
+      "issue": "Free design choices (intent capacity, loss weights, projection layers, training schedule) are not ablated.",
+      "group": "(b) Baselines, controls and ablations",
+      "kind": "A component is not isolated by an ablation",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "several free choices like intent capacity, loss weights, the number of projection layers"
+    },
+    {
+      "id": "I9",
+      "issue": "Stage-1-only training is worse than single-stage training, which conflicts with the stated role of the frozen-VGM Stage 1.",
+      "group": "(d) Claims beyond the evidence",
+      "kind": "A claim contradicted by the paper's own results",
+      "reviewers": [
+        "R2"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "Why is Stage-1-only worse than single-stage training"
+    },
+    {
+      "id": "I10",
+      "issue": "Results lack confidence intervals or multi-seed experiments.",
+      "group": "(c) Statistics",
+      "kind": "Single run, no seeds, no intervals, too few trials for the claimed difference",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "would be more convincing with confidence intervals or multi-seed experiments."
+    },
+    {
+      "id": "I11",
+      "issue": "The real-world Motus baseline numbers look anomalously low, suggesting an insufficiently tuned baseline.",
+      "group": "(b) Baselines, controls and ablations",
+      "kind": "Unfair comparison",
+      "reviewers": [
+        "R3"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "I find the Motus numbers in Table 3 hard to reconcile."
+    },
+    {
+      "id": "I12",
+      "issue": "The prompt-conditioned VGM ablation changes both the conditioning source and the learned representation, so it cannot isolate the benefit of shared Predictive Intent.",
+      "group": "(b) Baselines, controls and ablations",
+      "kind": "A component is not isolated by an ablation",
+      "reviewers": [
+        "R4"
+      ],
+      "n_reviewers": 1,
+      "severity": "major",
+      "quote": "changes both the conditioning source and the learned representation"
+    },
+    {
+      "id": "I13",
+      "issue": "The necessity of dedicated Intent Tokens versus conditioning on standard VLM features is not tested.",
+      "group": "(b) Baselines, controls and ablations",
+      "kind": "The simplest baseline or control a reviewer thinks of first is missing",
+      "reviewers": [
+        "R4"
+      ],
+      "n_reviewers": 1,
+      "severity": "minor",
+      "quote": "whether introducing dedicated Predictive Intent Tokens is necessary"
+    }
+  ],
+  "per_reviewer": {
+    "R1": [
+      "I1",
+      "I2",
+      "I3",
+      "I4"
+    ],
+    "R2": [
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9"
+    ],
+    "R3": [
+      "I7",
+      "I5",
+      "I10",
+      "I11"
+    ],
+    "R4": [
+      "I4",
+      "I5",
+      "I12",
+      "I1",
+      "I13",
+      "I2"
+    ]
+  },
+  "n_reviews": 4,
+  "ratings": {
+    "R1": {
+      "rating": 3,
+      "confidence": 3
+    },
+    "R2": {
+      "rating": 2,
+      "confidence": 3
+    },
+    "R3": {
+      "rating": 3,
+      "confidence": 2
+    },
+    "R4": {
+      "rating": 2,
+      "confidence": 3
+    }
+  },
+  "notes": [
+    "Severity rule used: major if the point is in a reviewer's critical_weaknesses and framed as undermining a central claim or contribution; points raised only as questions, or phrased as 'would be more convincing' or as a supporting aside, coded minor. All four ratings are low (2-3).",
+    "I1 merges R1 W1/Q1 (VGM-free control) with R4 W2 (small drop when removing Stage 1 video supervision suggests gains come from VLM conditioning). R4 Q2 (Intent Tokens vs standard VLM features) kept separate as I13.",
+    "I2 merges R1 W2 (inference-time world model claim vs VGM used as static current-frame encoder) with R4 Q3 (VGM-to-AE ablation 14.6 vs 15.5; justify retaining the VGM at deployment). Could be split if a stricter merge rule is used.",
+    "I4 merges R1 Q3 (missing comparison with World Tokens and InternVLA-A1.5) with R4 W1 (limited novelty over the same two works); catalog kind e2 covers both 'incremental' and 'without a matched comparison'.",
+    "R3 W1 is coded under both I7 (Motus comparison confounded by pretraining data, configuration, training strategy) and I5 (needs controlled direct-fusion comparison); R3 W3 restates I5.",
+    "I11 (Motus under-tuned) kept separate from I7 (copied third-party numbers): related unfair-comparison kind but a different specific complaint.",
+    "R1 W2 also mentions unspecified 'Stage 2 inconsistencies' with no detail; not coded as a separate issue.",
+    "I8 (hyperparameter/design-choice ablations) has no exact catalog kind; coded as b4 as the closest fit (g 'thresholds or weights chosen by hand without sensitivity analysis' is metric-specific).",
+    "No new catalog group needed; all issues fit existing kinds."
+  ]
+}

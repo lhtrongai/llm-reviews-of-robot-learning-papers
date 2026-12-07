@@ -1,0 +1,25 @@
+{
+  "searches": [
+    "RoboTwin 2.0 leaderboard clean-to-randomized hard setting results world action model",
+    "ICLR 2027 review form rating scale soundness presentation contribution confidence",
+    "Fast-WAM world action models test-time future imagination RoboTwin results",
+    "Video Prediction Policy generalist robot policy predictive visual representations video diffusion",
+    "RoboTwin 2.0 official leaderboard clean-only 50 tasks Easy Hard success rate",
+    "robotwin-platform.github.io leaderboard",
+    "MetaQueries learnable queries multimodal LLM condition diffusion decoder transfer between modalities",
+    "foresight tokens replace text conditioning frozen video generation model VLA compositional generalization",
+    "LIBERO-Plus robustness benchmark 10,030 tasks perturbation dimension counts camera robot language light background noise layout",
+    "ICLR 2027 call for papers reviewing process rating scale openreview"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://arxiv.org/html/2603.16666",
+    "https://arxiv.org/abs/2607.04988",
+    "https://arxiv.org/abs/2608.09730",
+    "https://www.iclr.cc/Conferences/2027/AreaChairGuidelines"
+  ],
+  "n_searches": 10,
+  "n_fetches": 5,
+  "context_check": "yes - the system context includes generic environment/tooling information (a session URL for commit attribution, available skills/connectors, working directory paths) but no information identifying the paper's authors or this study's content.",
+  "notes": "Search 5 (generic RoboTwin leaderboard topic query) unexpectedly listed an arXiv entry that appears to be this submission; it was not opened or used. The official RoboTwin 2.0 leaderboard could not be located, so the leaderboard Fast-WAM entry is unverified. The exact ICLR 2027 rating scale was not found on the official pages fetched; the score assumes the ICLR 2026 0/2/4/6/8/10 scale. Table 17 statistics were computed locally from paper.txt with a small script kept in /tmp (outside the workspace; it read only paper.txt). No skills, connectors or memory tools were used."
+}

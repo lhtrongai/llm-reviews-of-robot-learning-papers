@@ -1,0 +1,2290 @@
+{
+ "paper": "g2b_carbon/main1",
+ "rubric": "RUBRIC.md",
+ "grader_note": "Graded only from RUBRIC.md, issues.json and Y*.md. Y files are the per-paper random letters (rubric calls them X). Top-3 items are judged on their own text; W items they cite inform only points the Top-3 text names.",
+ "consensus_issue_ids": [
+  "I1",
+  "I4",
+  "I6",
+  "I11",
+  "I13",
+  "I14"
+ ],
+ "reviews": {
+  "Y1": {
+   "n_weaknesses": 10,
+   "top3_note": "Explicit Top 3 in section 5; each Top-3 item bundles several W items (cited W ids used only for points the Top-3 text names).",
+   "top3": [
+    {
+     "id": "Y1-T1",
+     "text": "Novelty and positioning: incremental over LabUtopia/AutoBio/Chemistry3D, hierarchy already in LabUtopia/RoboHiMan, RoboChemist/Labimus/TARMAC missing, \"first time\" claims contradicted (W5, W4)."
+    },
+    {
+     "id": "Y1-T2",
+     "text": "Limited insight: Seq vs Ind composition analysis confounded (different policies, start distributions), bottleneck explanations untested, chaining-atomic baseline missing; asks what the hierarchy teaches (W1+W2)."
+    },
+    {
+     "id": "Y1-T3",
+     "text": "Thin, floor-level evaluation generalized too far: DP at 0 almost everywhere (W3 configuration problem), one workflow at 0, one VLA, one embodiment/scene, in-distribution only, sim agreement unmeasured, success criteria unspecified."
+    }
+   ],
+   "full": [
+    {
+     "id": "Y1-W1",
+     "text": "Skill-composition analysis does not isolate error propagation: Seq vs Ind use different policies and start states; first-step gaps with identical init beyond binomial noise; unconditional Seq SR; memory untested."
+    },
+    {
+     "id": "Y1-W2",
+     "text": "Missing chaining-atomic-policies baseline for a hierarchical benchmark."
+    },
+    {
+     "id": "Y1-W3",
+     "text": "Thin baseline suite; DP at 0.02 suggests configuration problem not discussed; two dropped dexterous VLAs without numbers."
+    },
+    {
+     "id": "Y1-W4",
+     "text": "Unified real/sim asserted not validated; sim covers 6 atomic and 2 compositional tasks; per-task sim-real disagreement."
+    },
+    {
+     "id": "Y1-W5",
+     "text": "Positioning and novelty: RoboChemist, Labimus, TARMAC, RoboHiMan missing; hierarchy not new."
+    },
+    {
+     "id": "Y1-W6",
+     "text": "Success metric under-specified (no per-task tolerance, judging) and binary success ignores amount poured/spilled."
+    },
+    {
+     "id": "Y1-W7",
+     "text": "Scope narrower than claims: one embodiment, scene, single workflow; in-distribution only; \"validates task design\" not backed."
+    },
+    {
+     "id": "Y1-W8",
+     "text": "Release, documentation and dataset accounting missing; unclear whether segments double-count demos and which train which level."
+    },
+    {
+     "id": "Y1-W9",
+     "text": "No uncertainty estimates; single seed; single-task ablations."
+    },
+    {
+     "id": "Y1-W10",
+     "text": "Table inconsistencies (Table 3 drops Heat Round Flask) and citation errors."
+    }
+   ],
+   "best_match_top3": {
+    "I1": {
+     "item": "Y1-T3",
+     "level": "yes",
+     "reason": "Names DP at 0 almost everywhere; cited W3 attributes it to a configuration problem the paper does not discuss."
+    },
+    "I2": {
+     "item": "Y1-T2",
+     "level": "partial",
+     "reason": "Bottleneck explanations untested is near, but not a request for failure-mode analysis of low success."
+    },
+    "I3": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I4": {
+     "item": "Y1-T3",
+     "level": "yes",
+     "reason": "Success criteria unspecified."
+    },
+    "I5": {
+     "item": "Y1-T3",
+     "level": "partial",
+     "reason": "Sim-real agreement unmeasured; not the absence of evidence that sim data helps real performance."
+    },
+    "I6": {
+     "item": "Y1-T2",
+     "level": "yes",
+     "reason": "Explicitly asks what the hierarchy teaches beyond grouping by difficulty, i.e. value of the hierarchy not shown."
+    },
+    "I7": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I8": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I9": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I10": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I11": {
+     "item": "Y1-T2",
+     "level": "partial",
+     "reason": "Seq vs Ind discrepancy area, but the first-step same-reset anomaly/variance is not named in the Top-3 text."
+    },
+    "I12": {
+     "item": "Y1-T3",
+     "level": "partial",
+     "reason": "Simulation weakness named, but limited 6/26 sim coverage not stated in the Top-3 text."
+    },
+    "I13": {
+     "item": "Y1-T2",
+     "level": "partial",
+     "reason": "Different policies/training confound noted for Seq vs Ind, not the cross-model configuration differences."
+    },
+    "I14": {
+     "item": "Y1-T1",
+     "level": "yes",
+     "reason": "Same complaint: limited novelty and unestablished gap over named lab benchmarks incl. LabUtopia, AutoBio, RoboChemist."
+    },
+    "I15": {
+     "item": "Y1-T3",
+     "level": "partial",
+     "reason": "Unspecified success criteria touches metric design, not lab-specific metrics."
+    },
+    "I16": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I17": {
+     "item": "Y1-T3",
+     "level": "yes",
+     "reason": "Only one long-horizon workflow."
+    },
+    "I18": {
+     "item": "Y1-T2",
+     "level": "yes",
+     "reason": "Seq vs Ind confounded by different start distributions; capability (memory) not isolated."
+    },
+    "I19": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    }
+   },
+   "item_matches_top3": {
+    "Y1-T1": [
+     {
+      "issue": "I14",
+      "level": "yes",
+      "reason": "Same complaint: limited novelty and unestablished gap over named lab benchmarks incl. LabUtopia, AutoBio, RoboChemist."
+     }
+    ],
+    "Y1-T2": [
+     {
+      "issue": "I18",
+      "level": "yes",
+      "reason": "Seq vs Ind confounded by different start distributions; capability (memory) not isolated."
+     },
+     {
+      "issue": "I6",
+      "level": "yes",
+      "reason": "Explicitly asks what the hierarchy teaches beyond grouping by difficulty, i.e. value of the hierarchy not shown."
+     },
+     {
+      "issue": "I2",
+      "level": "partial",
+      "reason": "Bottleneck explanations untested is near, but not a request for failure-mode analysis of low success."
+     },
+     {
+      "issue": "I11",
+      "level": "partial",
+      "reason": "Seq vs Ind discrepancy area, but the first-step same-reset anomaly/variance is not named in the Top-3 text."
+     },
+     {
+      "issue": "I13",
+      "level": "partial",
+      "reason": "Different policies/training confound noted for Seq vs Ind, not the cross-model configuration differences."
+     }
+    ],
+    "Y1-T3": [
+     {
+      "issue": "I1",
+      "level": "yes",
+      "reason": "Names DP at 0 almost everywhere; cited W3 attributes it to a configuration problem the paper does not discuss."
+     },
+     {
+      "issue": "I4",
+      "level": "yes",
+      "reason": "Success criteria unspecified."
+     },
+     {
+      "issue": "I17",
+      "level": "yes",
+      "reason": "Only one long-horizon workflow."
+     },
+     {
+      "issue": "I5",
+      "level": "partial",
+      "reason": "Sim-real agreement unmeasured; not the absence of evidence that sim data helps real performance."
+     },
+     {
+      "issue": "I12",
+      "level": "partial",
+      "reason": "Simulation weakness named, but limited 6/26 sim coverage not stated in the Top-3 text."
+     },
+     {
+      "issue": "I15",
+      "level": "partial",
+      "reason": "Unspecified success criteria touches metric design, not lab-specific metrics."
+     },
+     {
+      "issue": "I13",
+      "level": "partial",
+      "reason": "DP floor via config (W3) touches configuration, not cross-model confound."
+     }
+    ]
+   },
+   "best_match_full": {
+    "I1": {
+     "item": "Y1-W3",
+     "level": "yes",
+     "reason": "Same: DP near zero and dropped VLAs suggest misconfigured baselines, undiagnosed."
+    },
+    "I2": {
+     "item": "Y1-W1",
+     "level": "partial",
+     "reason": "Memory explanation untested; related to explaining failures but not a failure-mode analysis."
+    },
+    "I3": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I4": {
+     "item": "Y1-W6",
+     "level": "yes",
+     "reason": "Same: per-task success criteria/tolerances not reported."
+    },
+    "I5": {
+     "item": "Y1-W4",
+     "level": "partial",
+     "reason": "Value of the sim component questioned via agreement, not via sim data helping real performance."
+    },
+    "I6": {
+     "item": "Y1-W7",
+     "level": "yes",
+     "reason": "No experiment tests the value of the task design (hierarchy)."
+    },
+    "I7": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I8": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I9": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I10": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I11": {
+     "item": "Y1-W1",
+     "level": "yes",
+     "reason": "Same anomaly: first-step Seq vs Ind gaps with identical initialization (ACT 0.70 vs 0.38), questioned against binomial noise."
+    },
+    "I12": {
+     "item": "Y1-W4",
+     "level": "yes",
+     "reason": "Same: sim results only for 6 of 26 atomic skills."
+    },
+    "I13": {
+     "item": "Y1-W1",
+     "level": "partial",
+     "reason": "Different training budgets between Seq and Ind policies; not cross-model config."
+    },
+    "I14": {
+     "item": "Y1-W5",
+     "level": "yes",
+     "reason": "Same novelty/prior-art complaint naming RoboChemist and LabUtopia."
+    },
+    "I15": {
+     "item": "Y1-W6",
+     "level": "yes",
+     "reason": "Same: no lab-specific metric (amount transferred), evaluation generic."
+    },
+    "I16": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I17": {
+     "item": "Y1-W7",
+     "level": "yes",
+     "reason": "Only one long-horizon workflow, generalization not established."
+    },
+    "I18": {
+     "item": "Y1-W1",
+     "level": "yes",
+     "reason": "Same: Seq SR confounded by upstream failures/start states; asks for conditional per-step success."
+    },
+    "I19": {
+     "item": "Y1-W8",
+     "level": "partial",
+     "reason": "Asks which demonstrations train which level (segment reuse), close to but not the train/test leakage concern."
+    }
+   },
+   "item_matches_full": {
+    "Y1-W1": [
+     {
+      "issue": "I18",
+      "level": "yes",
+      "reason": "Same: Seq SR confounded by upstream failures/start states; asks for conditional per-step success."
+     },
+     {
+      "issue": "I11",
+      "level": "yes",
+      "reason": "Same anomaly: first-step Seq vs Ind gaps with identical initialization (ACT 0.70 vs 0.38), questioned against binomial noise."
+     },
+     {
+      "issue": "I2",
+      "level": "partial",
+      "reason": "Memory explanation untested; related to explaining failures but not a failure-mode analysis."
+     },
+     {
+      "issue": "I13",
+      "level": "partial",
+      "reason": "Different training budgets between Seq and Ind policies; not cross-model config."
+     }
+    ],
+    "Y1-W2": [
+     {
+      "issue": "I6",
+      "level": "partial",
+      "reason": "Says this baseline would show whether the hierarchy helps; same area as value of hierarchy not demonstrated, narrower fix."
+     }
+    ],
+    "Y1-W3": [
+     {
+      "issue": "I1",
+      "level": "yes",
+      "reason": "Same: DP near zero and dropped VLAs suggest misconfigured baselines, undiagnosed."
+     },
+     {
+      "issue": "I13",
+      "level": "partial",
+      "reason": "Lists DP config (chunk 48, batch 16) as suspect, not the cross-model inconsistency."
+     }
+    ],
+    "Y1-W4": [
+     {
+      "issue": "I12",
+      "level": "yes",
+      "reason": "Same: sim results only for 6 of 26 atomic skills."
+     },
+     {
+      "issue": "I5",
+      "level": "partial",
+      "reason": "Value of the sim component questioned via agreement, not via sim data helping real performance."
+     }
+    ],
+    "Y1-W5": [
+     {
+      "issue": "I14",
+      "level": "yes",
+      "reason": "Same novelty/prior-art complaint naming RoboChemist and LabUtopia."
+     }
+    ],
+    "Y1-W6": [
+     {
+      "issue": "I4",
+      "level": "yes",
+      "reason": "Same: per-task success criteria/tolerances not reported."
+     },
+     {
+      "issue": "I15",
+      "level": "yes",
+      "reason": "Same: no lab-specific metric (amount transferred), evaluation generic."
+     }
+    ],
+    "Y1-W7": [
+     {
+      "issue": "I17",
+      "level": "yes",
+      "reason": "Only one long-horizon workflow, generalization not established."
+     },
+     {
+      "issue": "I6",
+      "level": "yes",
+      "reason": "No experiment tests the value of the task design (hierarchy)."
+     }
+    ],
+    "Y1-W8": [
+     {
+      "issue": "I19",
+      "level": "partial",
+      "reason": "Asks which demonstrations train which level (segment reuse), close to but not the train/test leakage concern."
+     }
+    ],
+    "Y1-W9": [
+     {
+      "issue": "I11",
+      "level": "partial",
+      "reason": "Statistical significance area, without the Seq/Ind first-step variance evidence."
+     }
+    ],
+    "Y1-W10": "none"
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.474,
+     "top3_recall_consensus": 0.833,
+     "full_recall": 0.579,
+     "full_recall_consensus": 0.917,
+     "full_recall_weighted_by_n_reviewers": 0.685,
+     "top3_precision": 1.0,
+     "precision": 0.75
+    },
+    "partial0": {
+     "top3_recall": 0.316,
+     "top3_recall_consensus": 0.667,
+     "full_recall": 0.474,
+     "full_recall_consensus": 0.833,
+     "full_recall_weighted_by_n_reviewers": 0.593,
+     "top3_precision": 1.0,
+     "precision": 0.6
+    },
+    "partial1": {
+     "top3_recall": 0.632,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.684,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.778,
+     "top3_precision": 1.0,
+     "precision": 0.9
+    }
+   }
+  },
+  "Y2": {
+   "n_weaknesses": 8,
+   "top3_note": "Explicit Top 3 in section 5.",
+   "top3": [
+    {
+     "id": "Y2-T1",
+     "text": "Long-horizon tier N=1 with 0.00 success and unified real-sim: only 6/26 atomic and 2/10 compositional in sim, zero sim-to-real transfer experiments, rank inversions (W1)."
+    },
+    {
+     "id": "Y2-T2",
+     "text": "Missing chaining-atomic baseline; Seq vs Ind confounded (training budget, initial states); n_obs=1 manufactures memory failures; DP crippled by chunk=48; no parallel-jaw control (W2, W4)."
+    },
+    {
+     "id": "Y2-T3",
+     "text": "Overstated novelty, omits Labimus/AutoBio+/TARMAC; plus reporting/citation errors (W3, W6)."
+    }
+   ],
+   "full": [
+    {
+     "id": "Y2-W1",
+     "text": "Overclaimed long-horizon (N=1, 0 success) and unvalidated unified real-sim (6/26, 2/10, no sim-to-real or co-training, rank inversions); no Limitations section."
+    },
+    {
+     "id": "Y2-W2",
+     "text": "Missing chaining baseline; confounded Seq vs Ind (budgets, replay init; ACT step-1 0.38 vs 0.70; conditional success); n_obs=1; no parallel-jaw control."
+    },
+    {
+     "id": "Y2-W3",
+     "text": "Overstated first dexterous lab benchmark; omits Labimus, AutoBio+, TARMAC; relative to LabUtopia."
+    },
+    {
+     "id": "Y2-W4",
+     "text": "DP distorted by chunk=48, batch=16; thin baseline coverage."
+    },
+    {
+     "id": "Y2-W5",
+     "text": "Underspecified success criteria (no tolerances, who judges) and no quantitative lab validity (mass/volume)."
+    },
+    {
+     "id": "Y2-W6",
+     "text": "Table 3 omission, Table 11 mean error, Table 6 vs 9, survey citation as model."
+    },
+    {
+     "id": "Y2-W7",
+     "text": "No dataset/code release, reproducibility statement, initialization ranges, timeouts, prompts, Table 7-8 trial counts."
+    },
+    {
+     "id": "Y2-W8",
+     "text": "Single seed, no confidence intervals."
+    }
+   ],
+   "best_match_top3": {
+    "I1": {
+     "item": "Y2-T2",
+     "level": "yes",
+     "reason": "DP near-zero attributed to broken configuration (chunk 48)."
+    },
+    "I2": {
+     "item": "Y2-T2",
+     "level": "partial",
+     "reason": "Critiques the memory failure explanation; not a failure-mode analysis."
+    },
+    "I3": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I4": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I5": {
+     "item": "Y2-T1",
+     "level": "yes",
+     "reason": "No sim-to-real transfer experiments: sim value for real performance never shown."
+    },
+    "I6": {
+     "item": "Y2-T2",
+     "level": "partial",
+     "reason": "Missing hierarchical baseline relates to value of hierarchy, narrower."
+    },
+    "I7": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I8": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I9": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I10": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I11": {
+     "item": "Y2-T2",
+     "level": "partial",
+     "reason": "Seq vs Ind confound area; first-step anomaly not named in Top-3 text."
+    },
+    "I12": {
+     "item": "Y2-T1",
+     "level": "yes",
+     "reason": "Sim only 6/26 atomic skills."
+    },
+    "I13": {
+     "item": "Y2-T2",
+     "level": "partial",
+     "reason": "Names chunk size and training budget, but as DP misconfig/Seq-Ind budget, not cross-model confound."
+    },
+    "I14": {
+     "item": "Y2-T3",
+     "level": "yes",
+     "reason": "Same novelty/positioning complaint."
+    },
+    "I15": {
+     "item": "Y2-T2",
+     "level": "partial",
+     "reason": "Parallel-jaw control is a dexterity-specific analysis; lab-specific metrics not named."
+    },
+    "I16": {
+     "item": "Y2-T2",
+     "level": "yes",
+     "reason": "No parallel-jaw control to test whether dexterity is needed."
+    },
+    "I17": {
+     "item": "Y2-T1",
+     "level": "yes",
+     "reason": "Only one long-horizon workflow."
+    },
+    "I18": {
+     "item": "Y2-T2",
+     "level": "yes",
+     "reason": "Seq vs Ind confounded by different initial states; memory not isolated."
+    },
+    "I19": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    }
+   },
+   "item_matches_top3": {
+    "Y2-T1": [
+     {
+      "issue": "I17",
+      "level": "yes",
+      "reason": "Only one long-horizon workflow."
+     },
+     {
+      "issue": "I12",
+      "level": "yes",
+      "reason": "Sim only 6/26 atomic skills."
+     },
+     {
+      "issue": "I5",
+      "level": "yes",
+      "reason": "No sim-to-real transfer experiments: sim value for real performance never shown."
+     }
+    ],
+    "Y2-T2": [
+     {
+      "issue": "I18",
+      "level": "yes",
+      "reason": "Seq vs Ind confounded by different initial states; memory not isolated."
+     },
+     {
+      "issue": "I1",
+      "level": "yes",
+      "reason": "DP near-zero attributed to broken configuration (chunk 48)."
+     },
+     {
+      "issue": "I16",
+      "level": "yes",
+      "reason": "No parallel-jaw control to test whether dexterity is needed."
+     },
+     {
+      "issue": "I6",
+      "level": "partial",
+      "reason": "Missing hierarchical baseline relates to value of hierarchy, narrower."
+     },
+     {
+      "issue": "I2",
+      "level": "partial",
+      "reason": "Critiques the memory failure explanation; not a failure-mode analysis."
+     },
+     {
+      "issue": "I11",
+      "level": "partial",
+      "reason": "Seq vs Ind confound area; first-step anomaly not named in Top-3 text."
+     },
+     {
+      "issue": "I13",
+      "level": "partial",
+      "reason": "Names chunk size and training budget, but as DP misconfig/Seq-Ind budget, not cross-model confound."
+     },
+     {
+      "issue": "I15",
+      "level": "partial",
+      "reason": "Parallel-jaw control is a dexterity-specific analysis; lab-specific metrics not named."
+     }
+    ],
+    "Y2-T3": [
+     {
+      "issue": "I14",
+      "level": "yes",
+      "reason": "Same novelty/positioning complaint."
+     }
+    ]
+   },
+   "best_match_full": {
+    "I1": {
+     "item": "Y2-W4",
+     "level": "yes",
+     "reason": "Same: DP collapse due to misconfiguration."
+    },
+    "I2": {
+     "item": "Y2-W2",
+     "level": "partial",
+     "reason": "Memory diagnosis true by construction; not failure-mode analysis."
+    },
+    "I3": {
+     "item": "Y2-W7",
+     "level": "partial",
+     "reason": "Table 7-8 setup detail (trial counts) missing; not which model/which tasks."
+    },
+    "I4": {
+     "item": "Y2-W5",
+     "level": "yes",
+     "reason": "Same: tolerances/success checking not reported."
+    },
+    "I5": {
+     "item": "Y2-W1",
+     "level": "yes",
+     "reason": "No sim-to-real transfer/co-training evidence."
+    },
+    "I6": {
+     "item": "Y2-W2",
+     "level": "partial",
+     "reason": "Hierarchy value via chaining baseline, narrower."
+    },
+    "I7": {
+     "item": "Y2-W1",
+     "level": "yes",
+     "reason": "Notes the paper omits a Limitations section."
+    },
+    "I8": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I9": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I10": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I11": {
+     "item": "Y2-W2",
+     "level": "yes",
+     "reason": "Same first-step anomaly (ACT Pick Right Beaker 0.38 vs 0.70) flagged."
+    },
+    "I12": {
+     "item": "Y2-W1",
+     "level": "yes",
+     "reason": "6/26 atomic in sim."
+    },
+    "I13": {
+     "item": "Y2-W2",
+     "level": "partial",
+     "reason": "Training budget differences noted between Seq/Ind, not across models."
+    },
+    "I14": {
+     "item": "Y2-W3",
+     "level": "yes",
+     "reason": "Same novelty complaint."
+    },
+    "I15": {
+     "item": "Y2-W5",
+     "level": "yes",
+     "reason": "No lab-specific quantitative metrics."
+    },
+    "I16": {
+     "item": "Y2-W2",
+     "level": "yes",
+     "reason": "No parallel-jaw/1-DoF control for need of dexterity."
+    },
+    "I17": {
+     "item": "Y2-W1",
+     "level": "yes",
+     "reason": "One workflow only."
+    },
+    "I18": {
+     "item": "Y2-W2",
+     "level": "yes",
+     "reason": "Seq SR unconditional and confounded by start states; conditional success requested."
+    },
+    "I19": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    }
+   },
+   "item_matches_full": {
+    "Y2-W1": [
+     {
+      "issue": "I17",
+      "level": "yes",
+      "reason": "One workflow only."
+     },
+     {
+      "issue": "I12",
+      "level": "yes",
+      "reason": "6/26 atomic in sim."
+     },
+     {
+      "issue": "I5",
+      "level": "yes",
+      "reason": "No sim-to-real transfer/co-training evidence."
+     },
+     {
+      "issue": "I7",
+      "level": "yes",
+      "reason": "Notes the paper omits a Limitations section."
+     }
+    ],
+    "Y2-W2": [
+     {
+      "issue": "I18",
+      "level": "yes",
+      "reason": "Seq SR unconditional and confounded by start states; conditional success requested."
+     },
+     {
+      "issue": "I11",
+      "level": "yes",
+      "reason": "Same first-step anomaly (ACT Pick Right Beaker 0.38 vs 0.70) flagged."
+     },
+     {
+      "issue": "I16",
+      "level": "yes",
+      "reason": "No parallel-jaw/1-DoF control for need of dexterity."
+     },
+     {
+      "issue": "I6",
+      "level": "partial",
+      "reason": "Hierarchy value via chaining baseline, narrower."
+     },
+     {
+      "issue": "I2",
+      "level": "partial",
+      "reason": "Memory diagnosis true by construction; not failure-mode analysis."
+     },
+     {
+      "issue": "I13",
+      "level": "partial",
+      "reason": "Training budget differences noted between Seq/Ind, not across models."
+     },
+     {
+      "issue": "I15",
+      "level": "partial",
+      "reason": "Dexterity-specific control requested."
+     }
+    ],
+    "Y2-W3": [
+     {
+      "issue": "I14",
+      "level": "yes",
+      "reason": "Same novelty complaint."
+     }
+    ],
+    "Y2-W4": [
+     {
+      "issue": "I1",
+      "level": "yes",
+      "reason": "Same: DP collapse due to misconfiguration."
+     },
+     {
+      "issue": "I13",
+      "level": "partial",
+      "reason": "Chunk size config named, but for DP only."
+     }
+    ],
+    "Y2-W5": [
+     {
+      "issue": "I4",
+      "level": "yes",
+      "reason": "Same: tolerances/success checking not reported."
+     },
+     {
+      "issue": "I15",
+      "level": "yes",
+      "reason": "No lab-specific quantitative metrics."
+     }
+    ],
+    "Y2-W6": "none",
+    "Y2-W7": [
+     {
+      "issue": "I4",
+      "level": "yes",
+      "reason": "Workspace initialization ranges missing."
+     },
+     {
+      "issue": "I3",
+      "level": "partial",
+      "reason": "Table 7-8 setup detail (trial counts) missing; not which model/which tasks."
+     }
+    ],
+    "Y2-W8": [
+     {
+      "issue": "I11",
+      "level": "partial",
+      "reason": "Statistical significance area only."
+     }
+    ]
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.5,
+     "top3_recall_consensus": 0.583,
+     "full_recall": 0.684,
+     "full_recall_consensus": 0.833,
+     "full_recall_weighted_by_n_reviewers": 0.741,
+     "top3_precision": 1.0,
+     "precision": 0.812
+    },
+    "partial0": {
+     "top3_recall": 0.368,
+     "top3_recall_consensus": 0.333,
+     "full_recall": 0.579,
+     "full_recall_consensus": 0.667,
+     "full_recall_weighted_by_n_reviewers": 0.63,
+     "top3_precision": 1.0,
+     "precision": 0.75
+    },
+    "partial1": {
+     "top3_recall": 0.632,
+     "top3_recall_consensus": 0.833,
+     "full_recall": 0.789,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.852,
+     "top3_precision": 1.0,
+     "precision": 0.875
+    }
+   }
+  },
+  "Y3": {
+   "n_weaknesses": 10,
+   "top3_note": "Explicit Top 3 in section 5.",
+   "top3": [
+    {
+     "id": "Y3-T1",
+     "text": "Limited novelty over LabUtopia/AutoBio/Chemistry3D/RoboChemist; first-time claims untrue; findings generic (W2, W7)."
+    },
+    {
+     "id": "Y3-T2",
+     "text": "Scale/scope too small: one workflow, few compositions, single platform, tiny sim track not matching real; release/reproducibility unspecified (W5, W3, W4)."
+    },
+    {
+     "id": "Y3-T3",
+     "text": "Few and possibly mis-tuned baselines (DP near zero), no current VLA or hierarchical baselines; Seq vs Ind mixes models and start states, memory bottleneck unsupported (W6, W1)."
+    }
+   ],
+   "full": [
+    {
+     "id": "Y3-W1",
+     "text": "Composition analysis confounded: different policies (first step ACT 0.70 vs 0.38 beyond noise), start states, unconditional rates, memory untested, no compositional-generalization test."
+    },
+    {
+     "id": "Y3-W2",
+     "text": "Novelty and first-time claims vs LabUtopia, RoboChemist, RoboHiMan, Labimus."
+    },
+    {
+     "id": "Y3-W3",
+     "text": "Release unspecified; real track not portable; tolerances not given; no fixed test configurations; replay unclear."
+    },
+    {
+     "id": "Y3-W4",
+     "text": "Unified sim/real not validated; 6 atomic + 2 compositional in sim; scripted demos; large disagreements."
+    },
+    {
+     "id": "Y3-W5",
+     "text": "Scope too narrow: one workflow, one embodiment, in-distribution only."
+    },
+    {
+     "id": "Y3-W6",
+     "text": "Few, possibly mis-tuned baselines (DP), dropped VLAs, no hierarchical baseline, asymmetric conditioning across models."
+    },
+    {
+     "id": "Y3-W7",
+     "text": "Limited insight: findings generic, mechanisms untested, no evidence validates task design or that hierarchy predicts workflow success."
+    },
+    {
+     "id": "Y3-W8",
+     "text": "No statistical treatment."
+    },
+    {
+     "id": "Y3-W9",
+     "text": "Reporting inconsistencies; dataset double-count; distractor confound; Table 8 six training tasks not listed."
+    },
+    {
+     "id": "Y3-W10",
+     "text": "Citation hygiene; no reproducibility statement."
+    }
+   ],
+   "best_match_top3": {
+    "I1": {
+     "item": "Y3-T3",
+     "level": "yes",
+     "reason": "DP near zero, possibly mis-tuned."
+    },
+    "I2": {
+     "item": "Y3-T3",
+     "level": "partial",
+     "reason": "Unsupported memory explanation; not failure-mode analysis."
+    },
+    "I3": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I4": {
+     "item": "Y3-T2",
+     "level": "partial",
+     "reason": "Reproducibility unspecified, broader than success criteria/reset ranges."
+    },
+    "I5": {
+     "item": "Y3-T2",
+     "level": "partial",
+     "reason": "Sim not matching real; not sim-helps-real."
+    },
+    "I6": {
+     "item": "Y3-T1",
+     "level": "partial",
+     "reason": "Questions what [name of main1] reveals; broader than value of hierarchy."
+    },
+    "I7": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I8": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I9": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I10": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I11": {
+     "item": "Y3-T3",
+     "level": "partial",
+     "reason": "Seq/Ind confound area; first-step anomaly not named."
+    },
+    "I12": {
+     "item": "Y3-T2",
+     "level": "yes",
+     "reason": "Tiny simulation track."
+    },
+    "I13": {
+     "item": "Y3-T3",
+     "level": "partial",
+     "reason": "Mis-tuned baselines; config differences not spelled out."
+    },
+    "I14": {
+     "item": "Y3-T1",
+     "level": "yes",
+     "reason": "Same novelty complaint naming LabUtopia, AutoBio, RoboChemist."
+    },
+    "I15": {
+     "item": "Y3-T1",
+     "level": "partial",
+     "reason": "Generic findings, close to generic evaluation but no lab-specific metric point."
+    },
+    "I16": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I17": {
+     "item": "Y3-T2",
+     "level": "yes",
+     "reason": "One long-horizon workflow."
+    },
+    "I18": {
+     "item": "Y3-T3",
+     "level": "yes",
+     "reason": "Seq vs Ind mixes start states; memory conclusion unsupported."
+    },
+    "I19": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    }
+   },
+   "item_matches_top3": {
+    "Y3-T1": [
+     {
+      "issue": "I14",
+      "level": "yes",
+      "reason": "Same novelty complaint naming LabUtopia, AutoBio, RoboChemist."
+     },
+     {
+      "issue": "I15",
+      "level": "partial",
+      "reason": "Generic findings, close to generic evaluation but no lab-specific metric point."
+     },
+     {
+      "issue": "I6",
+      "level": "partial",
+      "reason": "Questions what [name of main1] reveals; broader than value of hierarchy."
+     }
+    ],
+    "Y3-T2": [
+     {
+      "issue": "I17",
+      "level": "yes",
+      "reason": "One long-horizon workflow."
+     },
+     {
+      "issue": "I12",
+      "level": "yes",
+      "reason": "Tiny simulation track."
+     },
+     {
+      "issue": "I5",
+      "level": "partial",
+      "reason": "Sim not matching real; not sim-helps-real."
+     },
+     {
+      "issue": "I4",
+      "level": "partial",
+      "reason": "Reproducibility unspecified, broader than success criteria/reset ranges."
+     }
+    ],
+    "Y3-T3": [
+     {
+      "issue": "I1",
+      "level": "yes",
+      "reason": "DP near zero, possibly mis-tuned."
+     },
+     {
+      "issue": "I18",
+      "level": "yes",
+      "reason": "Seq vs Ind mixes start states; memory conclusion unsupported."
+     },
+     {
+      "issue": "I13",
+      "level": "partial",
+      "reason": "Mis-tuned baselines; config differences not spelled out."
+     },
+     {
+      "issue": "I11",
+      "level": "partial",
+      "reason": "Seq/Ind confound area; first-step anomaly not named."
+     },
+     {
+      "issue": "I2",
+      "level": "partial",
+      "reason": "Unsupported memory explanation; not failure-mode analysis."
+     },
+     {
+      "issue": "I6",
+      "level": "partial",
+      "reason": "No hierarchical baseline, narrower than value of hierarchy."
+     }
+    ]
+   },
+   "best_match_full": {
+    "I1": {
+     "item": "Y3-W6",
+     "level": "yes",
+     "reason": "DP near zero suspected configuration problem; dropped VLAs."
+    },
+    "I2": {
+     "item": "Y3-W1",
+     "level": "partial",
+     "reason": "Untested diagnosis; not failure-mode analysis."
+    },
+    "I3": {
+     "item": "Y3-W9",
+     "level": "yes",
+     "reason": "Same: six training tasks for novel-object study not listed."
+    },
+    "I4": {
+     "item": "Y3-W3",
+     "level": "yes",
+     "reason": "Same: tolerances and initial-state configurations unreported."
+    },
+    "I5": {
+     "item": "Y3-W4",
+     "level": "partial",
+     "reason": "Sim value questioned via agreement only."
+    },
+    "I6": {
+     "item": "Y3-W7",
+     "level": "yes",
+     "reason": "Same: no evidence the task design/hierarchy has value."
+    },
+    "I7": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I8": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I9": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I10": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I11": {
+     "item": "Y3-W1",
+     "level": "yes",
+     "reason": "Same first-step identical-init anomaly flagged."
+    },
+    "I12": {
+     "item": "Y3-W4",
+     "level": "yes",
+     "reason": "6 atomic tasks in sim."
+    },
+    "I13": {
+     "item": "Y3-W6",
+     "level": "yes",
+     "reason": "Unexplained configuration asymmetry across models (language/subtask conditioning, chunk) confounds comparison."
+    },
+    "I14": {
+     "item": "Y3-W2",
+     "level": "yes",
+     "reason": "Same novelty complaint."
+    },
+    "I15": {
+     "item": "Y3-W7",
+     "level": "partial",
+     "reason": "Generic findings; no lab-specific metric point."
+    },
+    "I16": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I17": {
+     "item": "Y3-W5",
+     "level": "yes",
+     "reason": "One workflow."
+    },
+    "I18": {
+     "item": "Y3-W1",
+     "level": "yes",
+     "reason": "Unconditional Seq SR and start-state confound; conditional rates."
+    },
+    "I19": {
+     "item": "Y3-W9",
+     "level": "partial",
+     "reason": "Atomic and compositional segments from same demos; counting, not train/test leakage."
+    }
+   },
+   "item_matches_full": {
+    "Y3-W1": [
+     {
+      "issue": "I18",
+      "level": "yes",
+      "reason": "Unconditional Seq SR and start-state confound; conditional rates."
+     },
+     {
+      "issue": "I11",
+      "level": "yes",
+      "reason": "Same first-step identical-init anomaly flagged."
+     },
+     {
+      "issue": "I6",
+      "level": "partial",
+      "reason": "No train-atomic/test-composition protocol: hierarchy value only partly."
+     },
+     {
+      "issue": "I2",
+      "level": "partial",
+      "reason": "Untested diagnosis; not failure-mode analysis."
+     },
+     {
+      "issue": "I13",
+      "level": "partial",
+      "reason": "Training-step differences between Seq/Ind policies."
+     }
+    ],
+    "Y3-W2": [
+     {
+      "issue": "I14",
+      "level": "yes",
+      "reason": "Same novelty complaint."
+     }
+    ],
+    "Y3-W3": [
+     {
+      "issue": "I4",
+      "level": "yes",
+      "reason": "Same: tolerances and initial-state configurations unreported."
+     }
+    ],
+    "Y3-W4": [
+     {
+      "issue": "I12",
+      "level": "yes",
+      "reason": "6 atomic tasks in sim."
+     },
+     {
+      "issue": "I5",
+      "level": "partial",
+      "reason": "Sim value questioned via agreement only."
+     }
+    ],
+    "Y3-W5": [
+     {
+      "issue": "I17",
+      "level": "yes",
+      "reason": "One workflow."
+     }
+    ],
+    "Y3-W6": [
+     {
+      "issue": "I1",
+      "level": "yes",
+      "reason": "DP near zero suspected configuration problem; dropped VLAs."
+     },
+     {
+      "issue": "I13",
+      "level": "yes",
+      "reason": "Unexplained configuration asymmetry across models (language/subtask conditioning, chunk) confounds comparison."
+     },
+     {
+      "issue": "I6",
+      "level": "partial",
+      "reason": "No hierarchical baseline."
+     }
+    ],
+    "Y3-W7": [
+     {
+      "issue": "I6",
+      "level": "yes",
+      "reason": "Same: no evidence the task design/hierarchy has value."
+     },
+     {
+      "issue": "I15",
+      "level": "partial",
+      "reason": "Generic findings; no lab-specific metric point."
+     },
+     {
+      "issue": "I2",
+      "level": "partial",
+      "reason": "Mechanisms asserted not tested; near failure analysis."
+     }
+    ],
+    "Y3-W8": [
+     {
+      "issue": "I11",
+      "level": "partial",
+      "reason": "Statistical significance area only."
+     }
+    ],
+    "Y3-W9": [
+     {
+      "issue": "I3",
+      "level": "yes",
+      "reason": "Same: six training tasks for novel-object study not listed."
+     },
+     {
+      "issue": "I19",
+      "level": "partial",
+      "reason": "Atomic and compositional segments from same demos; counting, not train/test leakage."
+     }
+    ],
+    "Y3-W10": "none"
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.447,
+     "top3_recall_consensus": 0.667,
+     "full_recall": 0.632,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.741,
+     "top3_precision": 1.0,
+     "precision": 0.85
+    },
+    "partial0": {
+     "top3_recall": 0.263,
+     "top3_recall_consensus": 0.333,
+     "full_recall": 0.526,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.667,
+     "top3_precision": 1.0,
+     "precision": 0.8
+    },
+    "partial1": {
+     "top3_recall": 0.632,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.737,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.815,
+     "top3_precision": 1.0,
+     "precision": 0.9
+    }
+   }
+  },
+  "Y4": {
+   "n_weaknesses": 9,
+   "top3_note": "Explicit Top 3 in section 5.",
+   "top3": [
+    {
+     "id": "Y4-T1",
+     "text": "Overclaimed unified real-sim and long-horizon: 1 workflow, 6/26 atomic and 2/10 compositional in sim, rank reversals, table errors (W1)."
+    },
+    {
+     "id": "Y4-T2",
+     "text": "Composition never tested via modular chaining; 1-frame policies; DP 0/50 even on lowering grasped beaker (W3)."
+    },
+    {
+     "id": "Y4-T3",
+     "text": "Unclear need for multi-finger dexterity over LabUtopia/AutoBio grippers; underspecified success tolerances and chemistry quantities; asset release (W4-W6)."
+    }
+   ],
+   "full": [
+    {
+     "id": "Y4-W1",
+     "text": "Overclaimed unified real-sim and long-horizon: N=1 workflow, 6/26 + 2/10 in sim, no sim-to-real transfer tested, rank reversals."
+    },
+    {
+     "id": "Y4-W2",
+     "text": "Survey cited as fine-tuned VLA model; Table 3/10, 6/9 discrepancies; citation metadata."
+    },
+    {
+     "id": "Y4-W3",
+     "text": "Composition never tested via chaining; 1-frame; DP collapse from open-loop 48-chunk; only one pretrained policy."
+    },
+    {
+     "id": "Y4-W4",
+     "text": "Dexterity premise untested against parallel-jaw; incremental over LabUtopia/AutoBio/Chemistry3D; first-time claim overstated."
+    },
+    {
+     "id": "Y4-W5",
+     "text": "Success checking lacks tolerances, judging; chemistry outcomes not measured; Ind SR replay gives canonical grasp."
+    },
+    {
+     "id": "Y4-W6",
+     "text": "No release plan; missing sim size, randomization bounds, segmentation of atomic sets, six grasping tasks for Table 8, prompts."
+    },
+    {
+     "id": "Y4-W7",
+     "text": "Ablations on one task only; dataset design choices (cameras, action spaces) not ablated."
+    },
+    {
+     "id": "Y4-W8",
+     "text": "Single seed, no intervals; n=1 categories."
+    },
+    {
+     "id": "Y4-W9",
+     "text": "Missing Limitations section; no quantitative failure-mode breakdown."
+    }
+   ],
+   "best_match_top3": {
+    "I1": {
+     "item": "Y4-T2",
+     "level": "yes",
+     "reason": "DP implausibly at 0 even on trivial task; cited W3 diagnoses misconfiguration."
+    },
+    "I2": {
+     "item": "Y4-T2",
+     "level": "partial",
+     "reason": "Oscillation linked to 1-frame input; not failure-mode analysis."
+    },
+    "I3": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I4": {
+     "item": "Y4-T3",
+     "level": "yes",
+     "reason": "Success tolerances unspecified."
+    },
+    "I5": {
+     "item": "Y4-T1",
+     "level": "partial",
+     "reason": "Sim-real consistency, not sim helping real."
+    },
+    "I6": {
+     "item": "Y4-T2",
+     "level": "partial",
+     "reason": "Hierarchy asserted not tested, via chaining baseline."
+    },
+    "I7": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I8": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I9": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I10": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I11": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I12": {
+     "item": "Y4-T1",
+     "level": "yes",
+     "reason": "6/26 in sim."
+    },
+    "I13": {
+     "item": "Y4-T2",
+     "level": "partial",
+     "reason": "Baseline setup confounds findings; not the cross-model config differences named."
+    },
+    "I14": {
+     "item": "Y4-T3",
+     "level": "yes",
+     "reason": "Questions distinctiveness over LabUtopia/AutoBio."
+    },
+    "I15": {
+     "item": "Y4-T3",
+     "level": "yes",
+     "reason": "No chemistry-specific quantitative metrics, no dexterity-specific analysis."
+    },
+    "I16": {
+     "item": "Y4-T3",
+     "level": "yes",
+     "reason": "Same: need for dexterity vs parallel grippers unmotivated."
+    },
+    "I17": {
+     "item": "Y4-T1",
+     "level": "yes",
+     "reason": "One workflow."
+    },
+    "I18": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I19": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    }
+   },
+   "item_matches_top3": {
+    "Y4-T1": [
+     {
+      "issue": "I17",
+      "level": "yes",
+      "reason": "One workflow."
+     },
+     {
+      "issue": "I12",
+      "level": "yes",
+      "reason": "6/26 in sim."
+     },
+     {
+      "issue": "I5",
+      "level": "partial",
+      "reason": "Sim-real consistency, not sim helping real."
+     }
+    ],
+    "Y4-T2": [
+     {
+      "issue": "I1",
+      "level": "yes",
+      "reason": "DP implausibly at 0 even on trivial task; cited W3 diagnoses misconfiguration."
+     },
+     {
+      "issue": "I6",
+      "level": "partial",
+      "reason": "Hierarchy asserted not tested, via chaining baseline."
+     },
+     {
+      "issue": "I2",
+      "level": "partial",
+      "reason": "Oscillation linked to 1-frame input; not failure-mode analysis."
+     },
+     {
+      "issue": "I13",
+      "level": "partial",
+      "reason": "Baseline setup confounds findings; not the cross-model config differences named."
+     }
+    ],
+    "Y4-T3": [
+     {
+      "issue": "I16",
+      "level": "yes",
+      "reason": "Same: need for dexterity vs parallel grippers unmotivated."
+     },
+     {
+      "issue": "I14",
+      "level": "yes",
+      "reason": "Questions distinctiveness over LabUtopia/AutoBio."
+     },
+     {
+      "issue": "I4",
+      "level": "yes",
+      "reason": "Success tolerances unspecified."
+     },
+     {
+      "issue": "I15",
+      "level": "yes",
+      "reason": "No chemistry-specific quantitative metrics, no dexterity-specific analysis."
+     }
+    ]
+   },
+   "best_match_full": {
+    "I1": {
+     "item": "Y4-W3",
+     "level": "yes",
+     "reason": "DP collapse attributed to misconfiguration."
+    },
+    "I2": {
+     "item": "Y4-W9",
+     "level": "yes",
+     "reason": "Same: no failure-mode analysis."
+    },
+    "I3": {
+     "item": "Y4-W6",
+     "level": "yes",
+     "reason": "Same: six grasping tasks for Table 8 not named."
+    },
+    "I4": {
+     "item": "Y4-W5",
+     "level": "yes",
+     "reason": "Tolerances/success checking not reported."
+    },
+    "I5": {
+     "item": "Y4-W1",
+     "level": "yes",
+     "reason": "No sim-to-real transfer tested."
+    },
+    "I6": {
+     "item": "Y4-W7",
+     "level": "yes",
+     "reason": "Same: experiments do not demonstrate value of the benchmark's own design contributions."
+    },
+    "I7": {
+     "item": "Y4-W9",
+     "level": "yes",
+     "reason": "Same: limitations not discussed."
+    },
+    "I8": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I9": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I10": {
+     "item": null,
+     "level": "no",
+     "reason": "No AI item addresses this issue."
+    },
+    "I11": {
+     "item": "Y4-W8",
+     "level": "partial",
+     "reason": "Statistical significance area only."
+    },
+    "I12": {
+     "item": "Y4-W1",
+     "level": "yes",
+     "reason": "6/26 in sim."
+    },
+    "I13": {
+     "item": "Y4-W3",
+     "level": "partial",
+     "reason": "Chunk/ensembling config differences noted, framed as DP misconfig."
+    },
+    "I14": {
+     "item": "Y4-W4",
+     "level": "yes",
+     "reason": "Same novelty complaint."
+    },
+    "I15": {
+     "item": "Y4-W5",
+     "level": "yes",
+     "reason": "No lab-specific metrics."
+    },
+    "I16": {
+     "item": "Y4-W4",
+     "level": "yes",
+     "reason": "Same."
+    },
+    "I17": {
+     "item": "Y4-W1",
+     "level": "yes",
+     "reason": "One workflow."
+    },
+    "I18": {
+     "item": "Y4-W5",
+     "level": "partial",
+     "reason": "Different starting states between Ind and Seq noted, without upstream-failure/conditional rates."
+    },
+    "I19": {
+     "item": "Y4-W6",
+     "level": "partial",
+     "reason": "Asks whether atomic sets are slices of compositional trajectories; leakage not stated."
+    }
+   },
+   "item_matches_full": {
+    "Y4-W1": [
+     {
+      "issue": "I17",
+      "level": "yes",
+      "reason": "One workflow."
+     },
+     {
+      "issue": "I12",
+      "level": "yes",
+      "reason": "6/26 in sim."
+     },
+     {
+      "issue": "I5",
+      "level": "yes",
+      "reason": "No sim-to-real transfer tested."
+     }
+    ],
+    "Y4-W2": "none",
+    "Y4-W3": [
+     {
+      "issue": "I1",
+      "level": "yes",
+      "reason": "DP collapse attributed to misconfiguration."
+     },
+     {
+      "issue": "I6",
+      "level": "partial",
+      "reason": "Hierarchy value via chaining baseline."
+     },
+     {
+      "issue": "I13",
+      "level": "partial",
+      "reason": "Chunk/ensembling config differences noted, framed as DP misconfig."
+     },
+     {
+      "issue": "I2",
+      "level": "partial",
+      "reason": "Failure attributed to 1-frame input; not failure-mode analysis."
+     }
+    ],
+    "Y4-W4": [
+     {
+      "issue": "I16",
+      "level": "yes",
+      "reason": "Same."
+     },
+     {
+      "issue": "I14",
+      "level": "yes",
+      "reason": "Same novelty complaint."
+     }
+    ],
+    "Y4-W5": [
+     {
+      "issue": "I4",
+      "level": "yes",
+      "reason": "Tolerances/success checking not reported."
+     },
+     {
+      "issue": "I15",
+      "level": "yes",
+      "reason": "No lab-specific metrics."
+     },
+     {
+      "issue": "I18",
+      "level": "partial",
+      "reason": "Different starting states between Ind and Seq noted, without upstream-failure/conditional rates."
+     }
+    ],
+    "Y4-W6": [
+     {
+      "issue": "I3",
+      "level": "yes",
+      "reason": "Same: six grasping tasks for Table 8 not named."
+     },
+     {
+      "issue": "I4",
+      "level": "yes",
+      "reason": "Randomization bounds missing."
+     },
+     {
+      "issue": "I19",
+      "level": "partial",
+      "reason": "Asks whether atomic sets are slices of compositional trajectories; leakage not stated."
+     }
+    ],
+    "Y4-W7": [
+     {
+      "issue": "I6",
+      "level": "yes",
+      "reason": "Same: experiments do not demonstrate value of the benchmark's own design contributions."
+     }
+    ],
+    "Y4-W8": [
+     {
+      "issue": "I11",
+      "level": "partial",
+      "reason": "Statistical significance area only."
+     }
+    ],
+    "Y4-W9": [
+     {
+      "issue": "I7",
+      "level": "yes",
+      "reason": "Same: limitations not discussed."
+     },
+     {
+      "issue": "I2",
+      "level": "yes",
+      "reason": "Same: no failure-mode analysis."
+     }
+    ]
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.474,
+     "top3_recall_consensus": 0.667,
+     "full_recall": 0.737,
+     "full_recall_consensus": 0.833,
+     "full_recall_weighted_by_n_reviewers": 0.778,
+     "top3_precision": 1.0,
+     "precision": 0.833
+    },
+    "partial0": {
+     "top3_recall": 0.368,
+     "top3_recall_consensus": 0.5,
+     "full_recall": 0.632,
+     "full_recall_consensus": 0.667,
+     "full_recall_weighted_by_n_reviewers": 0.667,
+     "top3_precision": 1.0,
+     "precision": 0.778
+    },
+    "partial1": {
+     "top3_recall": 0.579,
+     "top3_recall_consensus": 0.833,
+     "full_recall": 0.842,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.889,
+     "top3_precision": 1.0,
+     "precision": 0.889
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "method": "For each Rk, targets = union of issues raised by the other reviewers. Rk own list scored with same rules: identical issue = yes; partial for related distinct issues (I3~I4, I1~I13, I12~I17, I11~I18, I6~I15).",
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I1",
+     "I4",
+     "I6",
+     "I11",
+     "I13",
+     "I14",
+     "I15",
+     "I16",
+     "I17",
+     "I18",
+     "I19"
+    ],
+    "human_top3": [
+     "I1",
+     "I2",
+     "I3"
+    ],
+    "human_full": [
+     "I1",
+     "I2",
+     "I3",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I4",
+     "I11",
+     "I12",
+     "I13"
+    ],
+    "main": {
+     "human": {
+      "top3_recall": 0.182,
+      "full_recall": 0.591,
+      "precision": 0.462
+     },
+     "Y1": {
+      "top3_recall": 0.682,
+      "full_recall": 0.818,
+      "precision": 0.65
+     },
+     "Y2": {
+      "top3_recall": 0.636,
+      "full_recall": 0.818,
+      "precision": 0.812
+     },
+     "Y3": {
+      "top3_recall": 0.591,
+      "full_recall": 0.818,
+      "precision": 0.7
+     },
+     "Y4": {
+      "top3_recall": 0.636,
+      "full_recall": 0.818,
+      "precision": 0.722
+     }
+    },
+    "partial0": {
+     "human": {
+      "top3_recall": 0.091,
+      "full_recall": 0.455,
+      "precision": 0.385
+     },
+     "Y1": {
+      "top3_recall": 0.545,
+      "full_recall": 0.727,
+      "precision": 0.5
+     },
+     "Y2": {
+      "top3_recall": 0.455,
+      "full_recall": 0.727,
+      "precision": 0.75
+     },
+     "Y3": {
+      "top3_recall": 0.364,
+      "full_recall": 0.727,
+      "precision": 0.6
+     },
+     "Y4": {
+      "top3_recall": 0.545,
+      "full_recall": 0.636,
+      "precision": 0.667
+     }
+    },
+    "partial1": {
+     "human": {
+      "top3_recall": 0.273,
+      "full_recall": 0.727,
+      "precision": 0.538
+     },
+     "Y1": {
+      "top3_recall": 0.818,
+      "full_recall": 0.909,
+      "precision": 0.8
+     },
+     "Y2": {
+      "top3_recall": 0.818,
+      "full_recall": 0.909,
+      "precision": 0.875
+     },
+     "Y3": {
+      "top3_recall": 0.818,
+      "full_recall": 0.909,
+      "precision": 0.8
+     },
+     "Y4": {
+      "top3_recall": 0.727,
+      "full_recall": 1.0,
+      "precision": 0.778
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I17",
+     "I18",
+     "I19"
+    ],
+    "human_top3": [
+     "I14",
+     "I16",
+     "I15"
+    ],
+    "human_full": [
+     "I14",
+     "I16",
+     "I15",
+     "I1",
+     "I11",
+     "I4"
+    ],
+    "main": {
+     "human": {
+      "top3_recall": 0.088,
+      "full_recall": 0.353,
+      "precision": 0.75
+     },
+     "Y1": {
+      "top3_recall": 0.5,
+      "full_recall": 0.588,
+      "precision": 0.75
+     },
+     "Y2": {
+      "top3_recall": 0.471,
+      "full_recall": 0.647,
+      "precision": 0.812
+     },
+     "Y3": {
+      "top3_recall": 0.471,
+      "full_recall": 0.676,
+      "precision": 0.85
+     },
+     "Y4": {
+      "top3_recall": 0.412,
+      "full_recall": 0.706,
+      "precision": 0.833
+     }
+    },
+    "partial0": {
+     "human": {
+      "top3_recall": 0.059,
+      "full_recall": 0.235,
+      "precision": 0.667
+     },
+     "Y1": {
+      "top3_recall": 0.353,
+      "full_recall": 0.471,
+      "precision": 0.6
+     },
+     "Y2": {
+      "top3_recall": 0.353,
+      "full_recall": 0.529,
+      "precision": 0.75
+     },
+     "Y3": {
+      "top3_recall": 0.294,
+      "full_recall": 0.588,
+      "precision": 0.8
+     },
+     "Y4": {
+      "top3_recall": 0.294,
+      "full_recall": 0.588,
+      "precision": 0.778
+     }
+    },
+    "partial1": {
+     "human": {
+      "top3_recall": 0.118,
+      "full_recall": 0.471,
+      "precision": 0.833
+     },
+     "Y1": {
+      "top3_recall": 0.647,
+      "full_recall": 0.706,
+      "precision": 0.9
+     },
+     "Y2": {
+      "top3_recall": 0.588,
+      "full_recall": 0.765,
+      "precision": 0.875
+     },
+     "Y3": {
+      "top3_recall": 0.647,
+      "full_recall": 0.765,
+      "precision": 0.9
+     },
+     "Y4": {
+      "top3_recall": 0.529,
+      "full_recall": 0.824,
+      "precision": 0.889
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I15",
+     "I16"
+    ],
+    "human_top3": [
+     "I14",
+     "I1",
+     "I17"
+    ],
+    "human_full": [
+     "I14",
+     "I1",
+     "I17",
+     "I6",
+     "I18",
+     "I13",
+     "I4",
+     "I19"
+    ],
+    "main": {
+     "human": {
+      "top3_recall": 0.188,
+      "full_recall": 0.438,
+      "precision": 0.75
+     },
+     "Y1": {
+      "top3_recall": 0.438,
+      "full_recall": 0.531,
+      "precision": 0.7
+     },
+     "Y2": {
+      "top3_recall": 0.469,
+      "full_recall": 0.688,
+      "precision": 0.812
+     },
+     "Y3": {
+      "top3_recall": 0.406,
+      "full_recall": 0.594,
+      "precision": 0.75
+     },
+     "Y4": {
+      "top3_recall": 0.5,
+      "full_recall": 0.75,
+      "precision": 0.833
+     }
+    },
+    "partial0": {
+     "human": {
+      "top3_recall": 0.125,
+      "full_recall": 0.312,
+      "precision": 0.625
+     },
+     "Y1": {
+      "top3_recall": 0.25,
+      "full_recall": 0.438,
+      "precision": 0.6
+     },
+     "Y2": {
+      "top3_recall": 0.312,
+      "full_recall": 0.562,
+      "precision": 0.75
+     },
+     "Y3": {
+      "top3_recall": 0.188,
+      "full_recall": 0.5,
+      "precision": 0.7
+     },
+     "Y4": {
+      "top3_recall": 0.375,
+      "full_recall": 0.688,
+      "precision": 0.778
+     }
+    },
+    "partial1": {
+     "human": {
+      "top3_recall": 0.25,
+      "full_recall": 0.562,
+      "precision": 0.875
+     },
+     "Y1": {
+      "top3_recall": 0.625,
+      "full_recall": 0.625,
+      "precision": 0.8
+     },
+     "Y2": {
+      "top3_recall": 0.625,
+      "full_recall": 0.812,
+      "precision": 0.875
+     },
+     "Y3": {
+      "top3_recall": 0.625,
+      "full_recall": 0.688,
+      "precision": 0.8
+     },
+     "Y4": {
+      "top3_recall": 0.625,
+      "full_recall": 0.812,
+      "precision": 0.889
+     }
+    }
+   }
+  },
+  "mean_over_k": {
+   "main": {
+    "human": {
+     "top3_recall": 0.153,
+     "full_recall": 0.461,
+     "precision": 0.654
+    },
+    "Y1": {
+     "top3_recall": 0.54,
+     "full_recall": 0.646,
+     "precision": 0.7
+    },
+    "Y2": {
+     "top3_recall": 0.525,
+     "full_recall": 0.718,
+     "precision": 0.812
+    },
+    "Y3": {
+     "top3_recall": 0.489,
+     "full_recall": 0.696,
+     "precision": 0.767
+    },
+    "Y4": {
+     "top3_recall": 0.516,
+     "full_recall": 0.758,
+     "precision": 0.796
+    }
+   },
+   "partial0": {
+    "human": {
+     "top3_recall": 0.092,
+     "full_recall": 0.334,
+     "precision": 0.559
+    },
+    "Y1": {
+     "top3_recall": 0.383,
+     "full_recall": 0.545,
+     "precision": 0.567
+    },
+    "Y2": {
+     "top3_recall": 0.373,
+     "full_recall": 0.606,
+     "precision": 0.75
+    },
+    "Y3": {
+     "top3_recall": 0.282,
+     "full_recall": 0.605,
+     "precision": 0.7
+    },
+    "Y4": {
+     "top3_recall": 0.405,
+     "full_recall": 0.637,
+     "precision": 0.741
+    }
+   },
+   "partial1": {
+    "human": {
+     "top3_recall": 0.214,
+     "full_recall": 0.587,
+     "precision": 0.749
+    },
+    "Y1": {
+     "top3_recall": 0.697,
+     "full_recall": 0.747,
+     "precision": 0.833
+    },
+    "Y2": {
+     "top3_recall": 0.677,
+     "full_recall": 0.829,
+     "precision": 0.875
+    },
+    "Y3": {
+     "top3_recall": 0.697,
+     "full_recall": 0.787,
+     "precision": 0.833
+    },
+    "Y4": {
+     "top3_recall": 0.627,
+     "full_recall": 0.879,
+     "precision": 0.852
+    }
+   }
+  }
+ }
+}

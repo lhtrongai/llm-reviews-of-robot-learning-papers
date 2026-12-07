@@ -1,0 +1,50 @@
+{
+  "skill_files": [
+    "<WORKDIR>\\gpt_runs\\main2\\armA\\skill\\CALIBRATION.md",
+    "<WORKDIR>\\gpt_runs\\main2\\armA\\skill\\SKILL.md"
+  ],
+  "searches": [
+    "site:openreview.net/forum \"ICLR 2026\" robot manipulation vision language action episodic memory long horizon review",
+    "site:iclr.cc ICLR 2027 Call for Papers Reviewer Guidelines AI Policy review scores author response checklist main conference",
+    "ICLR 2027 official reviewer review form rating recommendation score scale checklist site:iclr.cc OR site:blog.iclr.cc OR site:docs.openreview.net",
+    "robot manipulation vision language action episodic memory bounded bank consolidation replacement eviction action prediction recent arXiv 2026",
+    "robot manipulation memory keyframes event admission eviction long horizon site:proceedings.iclr.cc OR site:openreview.net 2026",
+    "RoboTwin simulator memory benchmark documentation GitHub issues long horizon seed success checker step limits repeated state events",
+    "ICLR 2027 paper submission mandatory reproducibility checklist official review rating borderline reject accept OpenReview form",
+    "RoboTwin 2.0 robot manipulation simulator official documentation evaluation seeds step limits check success GitHub",
+    "robot vision language action long horizon event driven keyframe memory simulation benchmark site:arxiv.org 2026",
+    "site:iclr.cc/Conferences/2027 mandatory checklist reproducibility statement paper submissions ICLR 2027",
+    "site:github.com/RoboTwin-Platform/RoboTwin/issues evaluation seed success rate step limit policy",
+    "ICLR 2027 review form \"leaning reject\" \"leaning accept\" official rating four point scale",
+    "site:github.com \"2606.20092\" robot manipulation policy checkpoint benchmark evaluation",
+    "site:iclr.cc/Conferences/2027 paper checklist ai disclosure mandatory submission form reproducibility no AI use",
+    "site:proceedings.iclr.cc/paper_files/paper/2026 robotic manipulation memory bank consolidation temporal token merging episodic memory"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+    "https://openreview.net/forum?id=1dH4ARGdwD",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://iclr.cc/public/CodeOfEthics",
+    "https://api2.openreview.net/invitations?id=ICLR.cc%2F2027%2FConference%2F-%2FOfficial_Review",
+    "https://arxiv.org/html/2508.19236v2",
+    "https://arxiv.org/abs/2611.00634",
+    "https://arxiv.org/abs/2603.01229",
+    "https://arxiv.org/html/2606.20092",
+    "https://arxiv.org/html/2508.19236v2",
+    "https://github.com/RoboTwin-Platform/RoboTwin/issues/482",
+    "https://github.com/InternRobotics/EventVLA/blob/main/README.md"
+  ],
+  "n_searches": 15,
+  "n_fetches": 15,
+  "context_check": "No.",
+  "notes": [
+    "Only one independent model pass was requested. The input was a text extraction with figure graphics absent and links redacted, which limited checks of the PDF and supplementary artifacts.",
+    "The permitted ICLR 2026 forum probe hit browser verification and redirected to https://openreview.net/challenge?redirect=/forum?id%3D1dH4ARGdwD. The trend scan used the workspace calibration digest. No ICLR 2027 paper forum was opened.",
+    "The official conference-level review invitation was inaccessible. The four-point rating was corroborated by exact-year secondary sources. The full form and a standalone mandatory paper checklist remain unverified.",
+    "The EventVLA README request redirected to https://github.com/Sage-PhysicalAI/EventVLA/blob/main/README.md. The paper's reference to an updated 77.5% official baseline was not independently verified in either checked source.",
+    "Counts include each submitted search query and explicit URL retrieval, including find calls, repeats, and failed retrievals. The web tool handled the redirects within the original requests."
+  ]
+}

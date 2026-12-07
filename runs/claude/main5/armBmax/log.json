@@ -1,0 +1,52 @@
+{
+  "skill_files": [
+    "/home/user/ws/main5/armBmax/skill/CALIBRATION.md",
+    "/home/user/ws/main5/armBmax/skill/SKILL.md",
+    "/home/user/ws/main5/armBmax/skill/references/catalog-views.md",
+    "/home/user/ws/main5/armBmax/skill/references/complaint-catalog.md",
+    "/home/user/ws/main5/armBmax/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2026 conference paper reinforcement learning fine-tuning vision-language-action model flow matching policy [allowed_domains: openreview.net]",
+    "offline reinforcement learning post-training flow-matching vision-language-action policy learned critic 2026 arXiv",
+    "Policy Agnostic RL offline and online fine-tuning of any policy class critic re-ranks sampled actions then distills into diffusion or OpenVLA policy",
+    "value-guided policy steering generalist robot policies re-rank sampled actions offline-trained Q-function test time",
+    "MixGRPO mixed ODE-SDE sampling sliding window flow-based GRPO efficiency; Flow-GRPO ODE-to-SDE conversion",
+    "RL-100 real-world reinforcement learning diffusion policy iterative offline RL PPO-style objective over denoising steps robotic manipulation",
+    "group relative policy optimization with learned Q critic on offline robot dataset flow policy VLA without environment rollouts 2026",
+    "RoboTwin 2.0 documentation policy evaluation protocol seeds 100 episodes clean demo_clean 50 demonstrations eval script",
+    "SimpleVLA-RL scaling VLA training via reinforcement learning arXiv abstract",
+    "Conservative Q-Learning for Offline Reinforcement Learning Kumar 2020 penalize Q-values of out-of-distribution actions",
+    "DSRL steering diffusion policy with latent space reinforcement learning noise-space policy pi0 offline"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://api2.openreview.net/notes?forum=YETCQLcKtn",
+    "https://arxiv.org/html/2509.04063v1",
+    "https://arxiv.org/abs/2510.14830v1",
+    "https://openreview.net/pdf/376ea41422d8f63f58a4916b9a9783de90e8e461.pdf",
+    "https://openreview.net/pdf/147b7fd7390a0941cddabb4c84d9982c91c32df1.pdf",
+    "https://arxiv.org/html/2506.18088v1",
+    "https://arxiv.org/html/2602.12691",
+    "https://iclr.cc/Conferences/2027/AreaChairGuidelines",
+    "https://arxiv.org/abs/2412.06685v1",
+    "https://arxiv.org/abs/2410.13816v1"
+  ],
+  "n_searches": 11,
+  "n_fetches": 14,
+  "context_check": "no - outside this prompt the system context holds only generic material (tool and connector definitions with server instructions, a list of generally available skills, environment details such as working directory, platform, date and model name, and a git/PR attribution reminder); nothing about the author, a project or this study.",
+  "notes": [
+    "Trend scan: the single OpenReview reachability fetch (api2 notes of an ICLR 2026 forum, YETCQLcKtn) failed with a client error; per SKILL.md step 3.3 no retry, fallback to the skill's catalog views/complaint catalog (2026-11-28) and the CALIBRATION.md digest (2026-11-19). ICLR 2027 OpenReview pages were not opened, per run rules. The failed fetch is counted in n_fetches.",
+    "The ICLR 2027 review form and rating scale are not stated on any fetched official page (Reviewer, Author, AC guidelines, CFP); the score band uses the 1-4 scale mentioned in the skill's CALIBRATION.md and is marked UNVERIFIED.",
+    "Official ICLR 2027 pages conflict: full-paper deadline Sep 16 (Reviewer Guide) vs Sep 25 (CFP, Author Guide); contemporaneous window 2 months (Reviewer Guide) vs 4 months (AC Guide); revision end Nov 18 (Author Guide) vs Nov 27 (AC Guide); reviewer-AC discussion end Nov 25 vs Dec 16 (CFP). Flagged in the review.",
+    "Desk-reject screen: two accepted ICLR 2026 controls (FPO, SimpleVLA-RL) were screened and both got SEND; no negative controls were available (none supplied; searching for other people's desk-rejected papers is forbidden by the skill), so no triage probability is given.",
+    "SKILL.md step 9 (second independent blind pass with a different model) was not run; single pass by Claude Opus 5.5.",
+    "arXiv 2606.08015 (title not displayed) ranked first in two topic searches; it was deliberately not opened because it might be the paper under review.",
+    "paper.txt lacks figures; values in Figs. 2-3 were read from extracted axis labels. URLs in the paper appear as '[link removed]', so the anonymity of link targets could not be checked.",
+    "V-GPS and RL-100 were checked only at abstract level; the ARFM page was read up to 100k characters; no benchmark issue trackers were searched (budget); the RoboTwin protocol was checked only via the RoboTwin 2.0 paper.",
+    "Calibration rows in CALIBRATION.md are for VLA evaluation papers, not method papers; hit rates were treated as hints only."
+  ]
+}

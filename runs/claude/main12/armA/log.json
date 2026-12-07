@@ -1,0 +1,34 @@
+{
+  "skill_files": [
+    "/home/user/ws/main12/armA/skill/CALIBRATION.md",
+    "/home/user/ws/main12/armA/skill/SKILL.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit author guide",
+    "Instant Policy in-context imitation learning graph diffusion pseudo-demonstrations RLBench",
+    "in-context imitation learning semantic correspondence vision foundation model cross-object generalization arXiv 2025",
+    "DINOBot robot manipulation retrieval alignment vision foundation models one-shot imitation",
+    "in-context imitation learning robot unseen objects 2026 arXiv Instant Policy extension",
+    "one-shot imitation dense semantic correspondence trajectory transfer novel object instances robot 2025",
+    "openreview ICLR 2026 in-context imitation learning robot manipulation keypoint policy",
+    "Instant Policy In-Context Imitation Learning via Graph Diffusion openreview forum",
+    "DenseMatcher 3D semantic correspondence category-level manipulation from one demo",
+    "ICLR 2026 review form rating scale 0 2 4 6 8 10 soundness presentation contribution"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/CallForPapers",
+    "https://blog.iclr.cc/?p=1150",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://arxiv.org/html/2411.12633v2",
+    "https://arxiv.org/html/2603.07530",
+    "https://arxiv.org/html/2606.08154",
+    "https://arxiv.org/pdf/2607.28382",
+    "https://openreview.net/forum?id=cD4Qop8N8X",
+    "https://papercopilot.com/venue-overview/iclr-2026-venue-overview/"
+  ],
+  "n_searches": 10,
+  "n_fetches": 10,
+  "context_check": "no - system context outside this prompt contains only generic tool/environment descriptions and a session attribution link, no information about the author, a project or this study",
+  "notes": "OpenReview reachability fetch (ICLR 2025 Instant Policy forum, not an ICLR 2027 page) returned a browser challenge; trend scan fell back to the CALIBRATION.md digest. Topic searches 3, 5 and 6 returned a result entry with this paper's title on arXiv (2608.16715), and searches 7 and 8 returned an OpenReview forum with a near-identical title (ddxq6ACoY3); none of these was opened. Search 3 contained the generic phrase 'cross-object generalization', which also appears in the paper title; it was intended as a topic query. Search 7 also returned another OpenReview forum of unknown year (WXFfMLyB6y), deliberately not opened to avoid any ICLR 2027 page. The ICLR 2027 numeric rating scale could not be verified (marked UNVERIFIED in review). Only one review pass was run (SKILL step 9 asks for two). Figures missing from paper text."
+}

@@ -1,0 +1,40 @@
+{
+  "skill_files": [
+    "/home/user/ws/main2/armB/skill/CALIBRATION.md",
+    "/home/user/ws/main2/armB/skill/SKILL.md",
+    "/home/user/ws/main2/armB/skill/references/catalog-views.md",
+    "/home/user/ws/main2/armB/skill/references/complaint-catalog.md",
+    "/home/user/ws/main2/armB/skill/references/venue-review-criteria.md"
+  ],
+  "searches": [
+    "ICLR 2027 call for papers page limit author guide LLM usage disclosure",
+    "MemoryVLA perceptual-cognitive memory openreview ICLR 2026 reviews",
+    "learning what to forget learned memory expiration transformer Expire-Span",
+    "memory-dependent robotic manipulation benchmark VLA policies 2026 arXiv",
+    "streaming video LLM memory bank compression merge similar adjacent frames fixed budget",
+    "MIKASA-Robo-VLA benchmarking memory VLA long-horizon manipulation",
+    "learned memory write eviction policy partially observable reinforcement learning agent which observations to store fixed capacity",
+    "VLA episodic memory learned keyframe retention eviction bounded memory long-horizon manipulation 2026"
+  ],
+  "fetches": [
+    "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+    "https://iclr.cc/Conferences/2027/AuthorGuide",
+    "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+    "https://api2.openreview.net/notes?content.title=MemoryVLA:%20Perceptual-Cognitive%20Memory%20in%20Vision-Language-Action%20Models%20for%20Robotic%20Manipulation",
+    "https://arxiv.org/abs/2603.04639",
+    "https://proceedings.mlr.press/v306/dai26c.html",
+    "https://arxiv.org/pdf/2606.25658",
+    "https://arxiv.org/html/2512.19154",
+    "https://arxiv.org/pdf/2602.02574",
+    "https://arxiv.org/abs/2010.01753",
+    "https://arxiv.org/pdf/2604.18791",
+    "https://arxiv.org/pdf/2610.05418",
+    "https://arxiv.org/pdf/2606.20092",
+    "https://arxiv.org/abs/2508.19236"
+  ],
+  "n_searches": 8,
+  "n_fetches": 15,
+  "context_check": "yes: the system context holds a relayed project-owner comment about browser use and the user's connector/tool listings (including a Hugging Face username); none of it concerns this paper, its authors or this study, and none was used.",
+  "notes": "AuthorGuide URL returned a client error (counted as a fetch); AuthorGuidelines used instead. The api2.openreview.net reachability fetch (an ICLR 2026 paper, not ICLR 2027) was refused by the environment permission layer before any request; counted conservatively as a fetch; trend scan fell back to catalog views and the CALIBRATION.md digest. No ICLR 2027 OpenReview page opened; the paper's title and method name were not searched (EventVLA, a cited prior work, was fetched via a topic-search result). Figures and hyperlinks were missing from paper.txt. Desk-reject screen had one partial positive control (MemoryVLA abstract only) and no negative controls, so no triage probability given. ICLR 2027 numeric rating scale not found on fetched pages; the 1-4 scale is taken from CALIBRATION.md and marked UNVERIFIED. Single pass only (step 9 second pass not run). No skill/plugin/MCP/memory tools invoked."
+}

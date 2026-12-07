@@ -1,0 +1,882 @@
+{
+ "paper": "main11",
+ "grader_note": "Graded per RUBRIC.md; top3 taken from each review's explicit Top-3 section mapped to its weaknesses; full = numbered weakness list. Desk-reject checks, questions and audit sections not counted as items.",
+ "issues": [
+  "I1",
+  "I2",
+  "I3",
+  "I4",
+  "I5",
+  "I6",
+  "I7",
+  "I8",
+  "I9",
+  "I10",
+  "I11",
+  "I12",
+  "I13"
+ ],
+ "consensus_issues": [
+  "I5"
+ ],
+ "reviews": {
+  "Z1": {
+   "top3_note": "Explicit Top 3 in section 4, each pointing to weaknesses 1-3.",
+   "top3": [
+    "Z1-W1",
+    "Z1-W2",
+    "Z1-W3"
+   ],
+   "items": {
+    "Z1-W1": {
+     "text": "MAJOR: action coordinates and pose supervision changed together; add base-frame policy with same auxiliary pose loss",
+     "matches": {
+      "I12": "yes"
+     }
+    },
+    "Z1-W2": {
+     "text": "MAJOR: misses closest alternatives (OC-VLA, GeoAware-VLA, ReViWo); test a calibration-free baseline",
+     "matches": {
+      "I11": "yes",
+      "I1": "partial"
+     }
+    },
+    "Z1-W3": {
+     "text": "MAJOR: view split is near-neighbor interpolation; hardware on one horizontal arc; moving camera only qualitative",
+     "matches": {
+      "I5": "yes"
+     }
+    },
+    "Z1-W4": {
+     "text": "MAJOR: residual hardware fragility; 9.39 deg rotation error at 15 deg; i.i.d. perturbations say little about persistent bias",
+     "matches": {
+      "I9": "yes",
+      "I8": "partial",
+      "I6": "partial"
+     }
+    },
+    "Z1-W5": {
+     "text": "MAJOR: precision of comparisons (seeds, intervals, pairing)",
+     "matches": "none"
+    },
+    "Z1-W6": {
+     "text": "MINOR: density study confounds density, data volume and test set",
+     "matches": "none"
+    },
+    "Z1-W7": {
+     "text": "MINOR: pose-independence argument for camera-frame actions too strong",
+     "matches": "none"
+    },
+    "Z1-W8": {
+     "text": "MINOR: calibration and input dependencies (proprioception, calibrated training labels) should be stated up front",
+     "matches": {
+      "I4": "partial"
+     }
+    },
+    "Z1-W9": {
+     "text": "MINOR: implementation details underspecified (checkpoints, encoder tensor and gradient path, metric)",
+     "matches": {
+      "I13": "partial"
+     }
+    },
+    "Z1-W10": {
+     "text": "MINOR: evaluation subsets inconsistent (6 vs 10 tasks, Table 6, Fig. 6 numbers)",
+     "matches": "none"
+    }
+   },
+   "best_match_per_issue": {
+    "I1": {
+     "top3": {
+      "item": "Z1-W2",
+      "level": "partial",
+      "reason": "Cites calibrated camera-space OC-VLA but asks for a calibration-free alternative, not a policy given explicit calibration from a geometric model."
+     },
+     "full": {
+      "item": "Z1-W2",
+      "level": "partial",
+      "reason": "Cites calibrated camera-space OC-VLA but asks for a calibration-free alternative, not a policy given explicit calibration from a geometric model."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "Z1-W8",
+      "level": "partial",
+      "reason": "Flags reliance on calibrated pose labels in training as under-stated, but not the contradiction with the cost-of-multi-view motivation or the unevaluated single-view setting."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "Z1-W3",
+      "level": "yes",
+      "reason": "Same point: held-out views inside training arc, limited hardware offsets, handheld only qualitative."
+     },
+     "full": {
+      "item": "Z1-W3",
+      "level": "yes",
+      "reason": "Same point: held-out views inside training arc, limited hardware offsets, handheld only qualitative."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "Z1-W4",
+      "level": "partial",
+      "reason": "Observes absolute declines are similar across models, i.e. gain does not grow with shift, without naming multi-view training as the cause."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "Z1-W4",
+      "level": "partial",
+      "reason": "Notes pose error rising to 9.39 deg at 15 deg, but not the regressor memorizing training poses."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "Z1-W4",
+      "level": "yes",
+      "reason": "Same critique: independent synthetic rotation noise vs persistent/correlated bias."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "Z1-W2",
+      "level": "yes",
+      "reason": "Names OC-VLA and other view-robust methods as missing comparisons."
+     },
+     "full": {
+      "item": "Z1-W2",
+      "level": "yes",
+      "reason": "Names OC-VLA and other view-robust methods as missing comparisons."
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "Z1-W1",
+      "level": "yes",
+      "reason": "Same missing control: base-frame policy with identical pose head/loss to separate camera-frame actions from extra supervision."
+     },
+     "full": {
+      "item": "Z1-W1",
+      "level": "yes",
+      "reason": "Same missing control: base-frame policy with identical pose head/loss to separate camera-frame actions from extra supervision."
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "Z1-W9",
+      "level": "partial",
+      "reason": "Asks for the encoder tensor/gradient path feeding the head, close to but less explicit than the attachment-point question."
+     }
+    }
+   },
+   "metrics": {
+    "n_weaknesses": 10,
+    "top3_recall": 0.2692,
+    "top3_recall_consensus": 1.0,
+    "top3_recall_weighted": 0.3214,
+    "full_recall": 0.5,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted": 0.5357,
+    "precision": 0.5,
+    "sensitivity": {
+     "partial=0": {
+      "top3_recall": 0.2308,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.3077,
+      "full_recall_weighted": 0.3571,
+      "precision": 0.4
+     },
+     "partial=1": {
+      "top3_recall": 0.3077,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.6923,
+      "full_recall_weighted": 0.7143,
+      "precision": 0.6
+     }
+    }
+   }
+  },
+  "Z2": {
+   "top3_note": "Explicit Top 3 in section 5; items correspond to weaknesses 1, 2 and 3.",
+   "top3": [
+    "Z2-W1",
+    "Z2-W2",
+    "Z2-W3"
+   ],
+   "items": {
+    "Z2-W1": {
+     "text": "MAJOR: novelty over OC-VLA, VistaBot, Cross-View Action Consistency; only vanilla backbones compared; add calibration-free baseline",
+     "matches": {
+      "I11": "yes",
+      "I1": "partial"
+     }
+    },
+    "Z2-W2": {
+     "text": "MAJOR: claims beyond evidence; interpolation within arc, horizontal hardware offsets, large gains already at 0 deg, moving camera qualitative",
+     "matches": {
+      "I5": "yes",
+      "I6": "yes"
+     }
+    },
+    "Z2-W3": {
+     "text": "MAJOR: base-frame policy with same pose auxiliary loss missing; fixed nominal rotation replay",
+     "matches": {
+      "I12": "yes"
+     }
+    },
+    "Z2-W4": {
+     "text": "MAJOR: measurement validity; visibility/occlusion under orbit, success predicates",
+     "matches": "none"
+    },
+    "Z2-W5": {
+     "text": "MAJOR: density study confounds and Table 6 normalization",
+     "matches": "none"
+    },
+    "Z2-W6": {
+     "text": "MAJOR: pose-independence overstated; per-step random noise averages out vs persistent bias",
+     "matches": {
+      "I9": "yes"
+     }
+    },
+    "Z2-W7": {
+     "text": "MINOR: statistics, seeds and paired uncertainty",
+     "matches": "none"
+    },
+    "Z2-W8": {
+     "text": "MINOR: abstract understates proprioception and offline calibration used in training",
+     "matches": {
+      "I4": "partial"
+     }
+    },
+    "Z2-W9": {
+     "text": "MINOR: reproducibility; feature description in 4.1 vs Appendix C image-encoder default; task-count mismatch",
+     "matches": {
+      "I13": "yes"
+     }
+    }
+   },
+   "best_match_per_issue": {
+    "I1": {
+     "top3": {
+      "item": "Z2-W1",
+      "level": "partial",
+      "reason": "Comparison area overlaps, but asks for calibration-free policies rather than ones given explicit calibration."
+     },
+     "full": {
+      "item": "Z2-W1",
+      "level": "partial",
+      "reason": "Comparison area overlaps, but asks for calibration-free policies rather than ones given explicit calibration."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "Z2-W8",
+      "level": "partial",
+      "reason": "Flags reliance on calibrated training labels as framing issue, not the multi-view-cost contradiction or single-view evaluation."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "Z2-W2",
+      "level": "yes",
+      "reason": "Same: tests only within training range / small offsets, handheld only qualitative."
+     },
+     "full": {
+      "item": "Z2-W2",
+      "level": "yes",
+      "reason": "Same: tests only within training range / small offsets, handheld only qualitative."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "Z2-W2",
+      "level": "yes",
+      "reason": "Same observation: large gains already at 0 deg seen view, so gain under shift is not shown."
+     },
+     "full": {
+      "item": "Z2-W2",
+      "level": "yes",
+      "reason": "Same observation: large gains already at 0 deg seen view, so gain under shift is not shown."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "Z2-W6",
+      "level": "yes",
+      "reason": "Same: per-step random noise averages out, fixed viewpoint gives persistent rotation bias."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "Z2-W1",
+      "level": "yes",
+      "reason": "Same missing comparison to prior viewpoint-robust methods incl. OC-VLA."
+     },
+     "full": {
+      "item": "Z2-W1",
+      "level": "yes",
+      "reason": "Same missing comparison to prior viewpoint-robust methods incl. OC-VLA."
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "Z2-W3",
+      "level": "yes",
+      "reason": "Same missing ablation separating action frame from pose supervision."
+     },
+     "full": {
+      "item": "Z2-W3",
+      "level": "yes",
+      "reason": "Same missing ablation separating action frame from pose supervision."
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "Z2-W9",
+      "level": "yes",
+      "reason": "Same: inconsistency about whether the head uses image-encoder features."
+     }
+    }
+   },
+   "metrics": {
+    "n_weaknesses": 9,
+    "top3_recall": 0.3462,
+    "top3_recall_consensus": 1.0,
+    "top3_recall_weighted": 0.3929,
+    "full_recall": 0.5385,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted": 0.5714,
+    "precision": 0.6111,
+    "sensitivity": {
+     "partial=0": {
+      "top3_recall": 0.3077,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.4615,
+      "full_recall_weighted": 0.5,
+      "precision": 0.5556
+     },
+     "partial=1": {
+      "top3_recall": 0.3846,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.6154,
+      "full_recall_weighted": 0.6429,
+      "precision": 0.6667
+     }
+    }
+   }
+  },
+  "Z3": {
+   "top3_note": "Explicit Top 3 in section 5; items correspond to MAJOR weaknesses 1, 2 and 3.",
+   "top3": [
+    "Z3-W1",
+    "Z3-W2",
+    "Z3-W3"
+   ],
+   "items": {
+    "Z3-W1": {
+     "text": "MAJOR: claims beyond evidence; interpolation in one arc, static horizontal offsets, low success at 15 deg, absolute drop not reduced, handheld qualitative",
+     "matches": {
+      "I5": "yes",
+      "I6": "partial"
+     }
+    },
+    "Z3-W2": {
+     "text": "MAJOR: novelty vs OC-VLA and DREAM; compare with modular RGB pose estimator or calibrated oracle reference",
+     "matches": {
+      "I1": "yes",
+      "I11": "yes"
+     }
+    },
+    "Z3-W3": {
+     "text": "MAJOR: base-frame policy with same geometric head and pose loss missing",
+     "matches": {
+      "I12": "yes"
+     }
+    },
+    "Z3-W4": {
+     "text": "MAJOR: visibility/occlusion under orbit; density study confounds",
+     "matches": "none"
+    },
+    "Z3-W5": {
+     "text": "MAJOR: per-step independent noise vs correlated/sustained bias; hardware 9.39 deg vs sim 1.41 deg",
+     "matches": {
+      "I9": "yes",
+      "I8": "partial"
+     }
+    },
+    "Z3-W6": {
+     "text": "MINOR: clarity of inputs and calibrated training labels",
+     "matches": {
+      "I4": "partial"
+     }
+    },
+    "Z3-W7": {
+     "text": "MINOR: statistics",
+     "matches": "none"
+    },
+    "Z3-W8": {
+     "text": "MINOR: reproducibility (checkpoints, GR00T version, splits, Table 9 tuning)",
+     "matches": "none"
+    },
+    "Z3-W9": {
+     "text": "MINOR: result accounting (6 vs 10 tasks, Table 6, Fig. 6 numbers)",
+     "matches": "none"
+    }
+   },
+   "best_match_per_issue": {
+    "I1": {
+     "top3": {
+      "item": "Z3-W2",
+      "level": "yes",
+      "reason": "Asks for a policy fed by an off-the-shelf pose estimator / calibrated reference, i.e. explicit calibration baseline."
+     },
+     "full": {
+      "item": "Z3-W2",
+      "level": "yes",
+      "reason": "Asks for a policy fed by an off-the-shelf pose estimator / calibrated reference, i.e. explicit calibration baseline."
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "Z3-W6",
+      "level": "partial",
+      "reason": "Flags calibrated training labels as under-stated, not the multi-view-cost contradiction."
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "Z3-W1",
+      "level": "yes",
+      "reason": "Same: only within-arc interpolation and up to 15 deg static offsets; handheld qualitative."
+     },
+     "full": {
+      "item": "Z3-W1",
+      "level": "yes",
+      "reason": "Same: only within-arc interpolation and up to 15 deg static offsets; handheld qualitative."
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "Z3-W1",
+      "level": "partial",
+      "reason": "Notes absolute drop from 0 deg is not reduced (gain sits at canonical view) but does not attribute it to multi-view training."
+     },
+     "full": {
+      "item": "Z3-W1",
+      "level": "partial",
+      "reason": "Notes absolute drop from 0 deg is not reduced (gain sits at canonical view) but does not attribute it to multi-view training."
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "Z3-W5",
+      "level": "partial",
+      "reason": "Points out pose error much larger on hardware at 15 deg than in sim, but not regressor memorization."
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": "Z3-W5",
+      "level": "yes",
+      "reason": "Same: independent per-step noise vs sustained bias."
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": "Z3-W2",
+      "level": "yes",
+      "reason": "Names OC-VLA as closest prior work and asks for a matched comparison."
+     },
+     "full": {
+      "item": "Z3-W2",
+      "level": "yes",
+      "reason": "Names OC-VLA as closest prior work and asks for a matched comparison."
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": "Z3-W3",
+      "level": "yes",
+      "reason": "Same missing ablation."
+     },
+     "full": {
+      "item": "Z3-W3",
+      "level": "yes",
+      "reason": "Same missing ablation."
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "No item addresses this issue."
+     }
+    }
+   },
+   "metrics": {
+    "n_weaknesses": 9,
+    "top3_recall": 0.3462,
+    "top3_recall_consensus": 1.0,
+    "top3_recall_weighted": 0.3929,
+    "full_recall": 0.5,
+    "full_recall_consensus": 1.0,
+    "full_recall_weighted": 0.5357,
+    "precision": 0.5,
+    "sensitivity": {
+     "partial=0": {
+      "top3_recall": 0.3077,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.3846,
+      "full_recall_weighted": 0.4286,
+      "precision": 0.4444
+     },
+     "partial=1": {
+      "top3_recall": 0.3846,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.6154,
+      "full_recall_weighted": 0.6429,
+      "precision": 0.5556
+     }
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "per_reviewer": {
+   "R1": {
+    "targets": [
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13"
+    ],
+    "human_top3_recall": 0.1,
+    "human_full_recall": 0.1,
+    "human_match_notes": {
+     "I2->I4": "partial",
+     "I1->I11": "partial"
+    },
+    "ai": {
+     "Z1": {
+      "top3_recall": 0.3,
+      "full_recall": 0.6
+     },
+     "Z2": {
+      "top3_recall": 0.4,
+      "full_recall": 0.65
+     },
+     "Z3": {
+      "top3_recall": 0.35,
+      "full_recall": 0.55
+     }
+    }
+   },
+   "R2": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I5",
+     "I12",
+     "I13"
+    ],
+    "human_top3_recall": 0.3333,
+    "human_full_recall": 0.4167,
+    "human_match_notes": {
+     "I4->I2": "partial",
+     "I5->I5": "yes",
+     "I6->I12": "partial",
+     "I11->I1": "partial"
+    },
+    "ai": {
+     "Z1": {
+      "top3_recall": 0.4167,
+      "full_recall": 0.5
+     },
+     "Z2": {
+      "top3_recall": 0.4167,
+      "full_recall": 0.5833
+     },
+     "Z3": {
+      "top3_recall": 0.5,
+      "full_recall": 0.5
+     }
+    }
+   },
+   "R3": {
+    "targets": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11"
+    ],
+    "human_top3_recall": 0.1364,
+    "human_full_recall": 0.1364,
+    "human_match_notes": {
+     "I5->I5": "yes",
+     "I12->I6": "partial"
+    },
+    "ai": {
+     "Z1": {
+      "top3_recall": 0.2273,
+      "full_recall": 0.4545
+     },
+     "Z2": {
+      "top3_recall": 0.3182,
+      "full_recall": 0.4545
+     },
+     "Z3": {
+      "top3_recall": 0.3182,
+      "full_recall": 0.5
+     }
+    }
+   }
+  },
+  "mean": {
+   "human_top3_recall": 0.1899,
+   "human_full_recall": 0.2177,
+   "Z1": {
+    "top3_recall": 0.3147,
+    "full_recall": 0.5182
+   },
+   "Z2": {
+    "top3_recall": 0.3783,
+    "full_recall": 0.5626
+   },
+   "Z3": {
+    "top3_recall": 0.3894,
+    "full_recall": 0.5167
+   }
+  },
+  "note": "Reviewer-vs-reviewer levels: R1 I1~I11 partial (different comparison methods, same area); R1 I2~I4 partial (training calibration premise); R2 I6~R3 I12 partial (both question source of gain); I5 shared by R2 and R3 = yes; R1 I3 vs I9 judged no."
+ }
+}

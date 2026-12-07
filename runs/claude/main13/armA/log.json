@@ -1,0 +1,35 @@
+{
+ "skill_files": [
+  "/home/user/ws/main13/armA/skill/CALIBRATION.md",
+  "/home/user/ws/main13/armA/skill/SKILL.md"
+ ],
+ "searches": [
+  "ICLR 2027 call for papers page limit author guide",
+  "openreview ICLR 2026 SimpleVLA-RL reviews",
+  "test-time scaling vision-language-action models sampling verifier RoboMonkey",
+  "online policy selection bandit among multiple robot policies deployment arXiv 2025",
+  "LIBERO evaluation variance random seeds GPU nondeterminism VLA success rate reproducibility",
+  "checkpoint ensembles snapshot ensembles diversity of fine-tuning checkpoints per-instance selection",
+  "Snapshot Ensembles: Train 1, get M for free",
+  "VLA policy pass@k retries initial state best-of-N rollouts success detector deployment",
+  "ensemble of robot manipulation policies switching selection per episode diffusion policy mixture of experts 2025",
+  "LIBERO-PRO LIBERO-Plus memorization initial state perturbation VLA robustness",
+  "ICLR 2027 review form rating scale soundness presentation contribution"
+ ],
+ "fetches": [
+  "https://iclr.cc/Conferences/2027/ReviewerGuidelines",
+  "https://iclr.cc/Conferences/2027/AIPolicyForReviewers",
+  "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+  "https://blog.iclr.cc/?p=1150",
+  "https://www.iclr.cc/virtual/2026/poster/10009314",
+  "https://openreview.net/forum?id=TQhSodCM4r",
+  "https://neurips.cc/virtual/2026/178329",
+  "https://proceedings.mlr.press/v270/paudel25a.html",
+  "https://arxiv.org/html/2506.17811v2",
+  "https://arxiv.org/abs/2510.03827v1"
+ ],
+ "n_searches": 11,
+ "n_fetches": 10,
+ "context_check": "no - system context outside the prompt holds only generic environment/tool configuration (available tools, skills, MCP server descriptions) and a session attribution link, no information about the author, a project or this study",
+ "notes": "OpenReview reachability check (ICLR 2026 forum, not ICLR 2027) hit a browser challenge, so the recent-review trend scan fell back to the CALIBRATION.md digest. ICLR 2027 rating scale could not be verified from fetched pages (marked UNVERIFIED). Step 9 two independent passes not possible in a single run. Paper text lacks figures. No installed skills, connectors, memory or MCP tools were used; no search on the paper's title or method name."
+}

@@ -1,0 +1,1460 @@
+{
+ "paper_folder": "main7",
+ "grader_note": "Top3 taken from each review's explicit 'Top 3' section (all three Z reviews have one). Full list = numbered weaknesses (Top3 items are restatements of full-list items, so precision/count use the full list only). Precision: item scores max level over its matches (partial=0.5).",
+ "reviews": {
+  "Z1": {
+   "n_weaknesses": 9,
+   "best_match_per_issue": {
+    "I1": {
+     "top3": {
+      "item": "Z1-T3",
+      "level": "yes",
+      "reason": "Names pi-Flow as the source of the core objective; same novelty concern"
+     },
+     "full": {
+      "item": "Z1-W3",
+      "level": "yes",
+      "reason": "pi-Flow already establishes the objective; same novelty concern"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W6",
+      "level": "yes",
+      "reason": "Title/framing broader than narrow evidence"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "Z1-T2",
+      "level": "yes",
+      "reason": "Same problem: PVD advantage depends on solver setup (small at 4 steps, 2-step failure)"
+     },
+     "full": {
+      "item": "Z1-W2",
+      "level": "yes",
+      "reason": "Solver-setup dependence: small 4-step gap, 2-step failure"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": "Z1-T2",
+      "level": "yes",
+      "reason": "2-step comparison confounded by DAgger's higher-resolution (4-step) teacher"
+     },
+     "full": {
+      "item": "Z1-W2",
+      "level": "yes",
+      "reason": "2-step PVD matches a 34.1% two-step teacher while DAgger uses four-step teacher"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "Z1-T1",
+      "level": "partial",
+      "reason": "Ablation attribution flagged as confounded, but not that the placement-novelty claim is contradicted by the velocity-target gain"
+     },
+     "full": {
+      "item": "Z1-W1",
+      "level": "partial",
+      "reason": "Same ablation (Table 3) and attribution area, but argues confounding rather than that the gain comes from velocity supervision not placement"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "Z1-T2",
+      "level": "yes",
+      "reason": "4-step margin small relative to repeat-evaluation variability"
+     },
+     "full": {
+      "item": "Z1-W2",
+      "level": "yes",
+      "reason": "4-step +2.2 within reported 0.6-2.5 repeat variation"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W7",
+      "level": "yes",
+      "reason": "Few seeds, single-seed ablation/solver results"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W5",
+      "level": "yes",
+      "reason": "Flags higher full-run GPU-hours and missing net-benefit (matched-time) evidence"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W2",
+      "level": "partial",
+      "reason": "Notes the field bound only certifies same-grid fidelity and does not explain downstream results; does not call it standard"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W6",
+      "level": "partial",
+      "reason": "Notes the fixed-vs-Gaussian ManiSkill noise and asks for a Gaussian repeat, as a generalization limit rather than an unjustified discrepancy"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W8",
+      "level": "partial",
+      "reason": "Same config/horizon area (Table 7, horizon vs benchmark default) but not the rationale for short predicted horizons"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z1-W9",
+      "level": "partial",
+      "reason": "A clarity point in the derivation, but not the notation/beta/length issues"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    }
+   },
+   "items": {
+    "Z1-T1": {
+     "list": "top3",
+     "summary": "Controls incomplete: density changes time schedule; no endpoint target at learner solver states",
+     "matches": {
+      "I5": "partial"
+     }
+    },
+    "Z1-T2": {
+     "list": "top3",
+     "summary": "Hard to choose a solver budget: 4-step margin small vs repeat variability; 2-step uses higher-resolution teacher",
+     "matches": {
+      "I3": "yes",
+      "I6": "yes",
+      "I4": "yes"
+     }
+    },
+    "Z1-T3": {
+     "list": "top3",
+     "summary": "Incremental finding: local objective follows pi-Flow; concurrent robot studies",
+     "matches": {
+      "I1": "yes"
+     }
+    },
+    "Z1-W1": {
+     "list": "full",
+     "summary": "Ordered ablation given causal reading it only partly supports; missing endpoint-at-solver-states cell",
+     "matches": {
+      "I5": "partial"
+     }
+    },
+    "Z1-W2": {
+     "list": "full",
+     "summary": "Solver results leave deployment regime unresolved; 4-step +2.2 within 0.6-2.5 variation; 2-step teacher quality confound; bound vs hypothesis",
+     "matches": {
+      "I3": "yes",
+      "I6": "yes",
+      "I4": "yes",
+      "I10": "partial"
+     }
+    },
+    "Z1-W3": {
+     "list": "full",
+     "summary": "Novelty vs pi-Flow and concurrent robot preprints",
+     "matches": {
+      "I1": "yes"
+     }
+    },
+    "Z1-W4": {
+     "list": "full",
+     "summary": "4-step headline uses success-once; success-at-end gap negative",
+     "matches": "none"
+    },
+    "Z1-W5": {
+     "list": "full",
+     "summary": "Value of fresh student interaction open; GPU-hours +17/41/25%; matched-time only ManiSkill seed 0",
+     "matches": {
+      "I8": "yes"
+     }
+    },
+    "Z1-W6": {
+     "list": "full",
+     "summary": "Title broad for one architecture/lineage; ManiSkill fixed training noise vs Gaussian deployment; mixed shift evidence",
+     "matches": {
+      "I2": "yes",
+      "I13": "partial"
+     }
+    },
+    "Z1-W7": {
+     "list": "full",
+     "summary": "Statistics: solver and ablation rankings mostly seed 0; no power or intervals",
+     "matches": {
+      "I7": "yes",
+      "I6": "partial"
+     }
+    },
+    "Z1-W8": {
+     "list": "full",
+     "summary": "Reproducibility: revisions, reset files, benchmark-default mapping, 160-action MT50 horizon, PVD mask",
+     "matches": {
+      "I14": "partial"
+     }
+    },
+    "Z1-W9": {
+     "list": "full",
+     "summary": "Technical clarity: conditional variance should condition on solver time (Sec 3.3)",
+     "matches": {
+      "I15": "partial"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.2647,
+     "top3_recall_consensus": 0.6667,
+     "top3_recall_weighted": 0.3571,
+     "full_recall": 0.5588,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.6429,
+     "precision": 0.7222
+    },
+    "partial_0": {
+     "top3_recall": 0.2353,
+     "top3_recall_consensus": 0.6667,
+     "top3_recall_weighted": 0.3333,
+     "full_recall": 0.4118,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.5238,
+     "precision": 0.5556
+    },
+    "partial_1": {
+     "top3_recall": 0.2941,
+     "top3_recall_consensus": 0.6667,
+     "top3_recall_weighted": 0.381,
+     "full_recall": 0.7059,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7619,
+     "precision": 0.8889
+    }
+   }
+  },
+  "Z2": {
+   "n_weaknesses": 8,
+   "best_match_per_issue": {
+    "I1": {
+     "top3": {
+      "item": "Z2-T2",
+      "level": "yes",
+      "reason": "pi-Flow named as establishing the central regression"
+     },
+     "full": {
+      "item": "Z2-W2",
+      "level": "yes",
+      "reason": "pi-Flow already regresses teacher velocity on learner solver states"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z2-W5",
+      "level": "yes",
+      "reason": "General claims exceed narrow matched-lineage evidence"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "Z2-T3",
+      "level": "yes",
+      "reason": "Advantage depends on solver setup (shrinks when tuned at 4 steps)"
+     },
+     "full": {
+      "item": "Z2-W3",
+      "level": "yes",
+      "reason": "Gain shrinks to +2.2 when trained/deployed at 4 steps"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z2-W4",
+      "level": "yes",
+      "reason": "PVD imitates 34.1% two-step teacher vs DAgger four-step endpoints"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "Z2-T1",
+      "level": "partial",
+      "reason": "Ablation attribution area; argues missing control rather than contradiction of placement novelty"
+     },
+     "full": {
+      "item": "Z2-W1",
+      "level": "partial",
+      "reason": "Reports small placement increment but frames as incomplete attribution, not contradiction of claimed novelty"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "Z2-T3",
+      "level": "partial",
+      "reason": "Gap shrinks at 4 steps but not stated to be within noise"
+     },
+     "full": {
+      "item": "Z2-W3",
+      "level": "yes",
+      "reason": "+2.2 on the order of 0.6-2.5 repeat variation"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z2-W1",
+      "level": "yes",
+      "reason": "Placement/target increments rest on one seed and one reset set; asks seed replication"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": "Z2-T3",
+      "level": "yes",
+      "reason": "Training costs more across all three suites"
+     },
+     "full": {
+      "item": "Z2-W3",
+      "level": "yes",
+      "reason": "Higher GPU-hours despite matched evaluations"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z2-W3",
+      "level": "yes",
+      "reason": "Asks why adapt a same-size Base instead of running the teacher"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z2-W2",
+      "level": "yes",
+      "reason": "Calls Appendix D a standard one-step solver bound not linked to control performance"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z2-W8",
+      "level": "partial",
+      "reason": "Clarity of loss notation, but not the stop-gradient/derivation/beta issues"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    }
+   },
+   "items": {
+    "Z2-T1": {
+     "list": "top3",
+     "summary": "Ablation cannot assign gain to label: density bundled with time sampling, placement on one sequence, no crossed endpoint-on-solver-states contrast",
+     "matches": {
+      "I5": "partial"
+     }
+    },
+    "Z2-T2": {
+     "list": "top3",
+     "summary": "Novelty rests on narrow empirical comparison; pi-Flow and Wan et al.",
+     "matches": {
+      "I1": "yes"
+     }
+    },
+    "Z2-T3": {
+     "list": "top3",
+     "summary": "Useful operating regime uncertain: 4-step tuning shrinks gap, success-at-end weakens, training costs more in all suites",
+     "matches": {
+      "I3": "yes",
+      "I8": "yes",
+      "I6": "partial"
+     }
+    },
+    "Z2-W1": {
+     "list": "full",
+     "summary": "Label attribution incomplete: density + time schedule, fixed start noise, one-seed placement increment +4.4/0.0",
+     "matches": {
+      "I5": "partial",
+      "I7": "yes"
+     }
+    },
+    "Z2-W2": {
+     "list": "full",
+     "summary": "Small methodological increment over pi-Flow and Wan et al.; standard one-step solver bound leaves control performance open",
+     "matches": {
+      "I1": "yes",
+      "I10": "yes"
+     }
+    },
+    "Z2-W3": {
+     "list": "full",
+     "summary": "Deployment choice sensitive: 4-step +2.2 within 0.6-2.5 variation; success-at-end; +17/41/25% GPU-hours; same-size Base vs running teacher",
+     "matches": {
+      "I3": "yes",
+      "I6": "yes",
+      "I8": "yes",
+      "I9": "yes"
+     }
+    },
+    "Z2-W4": {
+     "list": "full",
+     "summary": "Low-step mechanism undetermined: 2-step teacher endpoint quality confound; bound does not explain collapse",
+     "matches": {
+      "I4": "yes",
+      "I3": "yes",
+      "I10": "partial"
+     }
+    },
+    "Z2-W5": {
+     "list": "full",
+     "summary": "Transfer evidence bounded by common checkpoint lineage; delimit general claims",
+     "matches": {
+      "I2": "yes"
+     }
+    },
+    "Z2-W6": {
+     "list": "full",
+     "summary": "Uncertainty: two Meta-World seeds, single-seed ablations, no equivalence margin",
+     "matches": {
+      "I7": "yes",
+      "I6": "partial"
+     }
+    },
+    "Z2-W7": {
+     "list": "full",
+     "summary": "Diagnostic examples selected from PVD-only successes",
+     "matches": "none"
+    },
+    "Z2-W8": {
+     "list": "full",
+     "summary": "Reproduction details deferred; PVD mask unclear in Eq. 3/Algorithm 1",
+     "matches": {
+      "I15": "partial"
+     }
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.2353,
+     "top3_recall_consensus": 0.6667,
+     "top3_recall_weighted": 0.3333,
+     "full_recall": 0.5882,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.6667,
+     "precision": 0.8125
+    },
+    "partial_0": {
+     "top3_recall": 0.1765,
+     "top3_recall_consensus": 0.6667,
+     "top3_recall_weighted": 0.2857,
+     "full_recall": 0.5294,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.619,
+     "precision": 0.75
+    },
+    "partial_1": {
+     "top3_recall": 0.2941,
+     "top3_recall_consensus": 0.6667,
+     "top3_recall_weighted": 0.381,
+     "full_recall": 0.6471,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7143,
+     "precision": 0.875
+    }
+   }
+  },
+  "Z3": {
+   "n_weaknesses": 12,
+   "best_match_per_issue": {
+    "I1": {
+     "top3": {
+      "item": "Z3-T3",
+      "level": "yes",
+      "reason": "Close precedents for the core objective (pi-Flow/Shallow-pi in W3)"
+     },
+     "full": {
+      "item": "Z3-W3",
+      "level": "yes",
+      "reason": "Names pi-Flow and Shallow-pi exactly as the real issue"
+     }
+    },
+    "I2": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z3-W11",
+      "level": "yes",
+      "reason": "Conclusions broader than the narrow matched-simulation evidence"
+     }
+    },
+    "I3": {
+     "top3": {
+      "item": "Z3-T1",
+      "level": "yes",
+      "reason": "Advantage depends on solver setting"
+     },
+     "full": {
+      "item": "Z3-W1",
+      "level": "yes",
+      "reason": "Solver-setup dependence at 4 steps"
+     }
+    },
+    "I4": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z3-W5",
+      "level": "yes",
+      "reason": "Two-step teacher asymmetry confound"
+     }
+    },
+    "I5": {
+     "top3": {
+      "item": "Z3-T2",
+      "level": "yes",
+      "reason": "States solver-state placement gives no incremental benefit, i.e. gain is from velocity target"
+     },
+     "full": {
+      "item": "Z3-W2",
+      "level": "yes",
+      "reason": "Placement adds nothing at 8 steps; gain from velocity target"
+     }
+    },
+    "I6": {
+     "top3": {
+      "item": "Z3-T1",
+      "level": "yes",
+      "reason": "4-step gap of similar size to repeat-evaluation variation"
+     },
+     "full": {
+      "item": "Z3-W1",
+      "level": "yes",
+      "reason": "2.2 gap comparable to up to 2.5 repeat variation"
+     }
+    },
+    "I7": {
+     "top3": {
+      "item": "Z3-T2",
+      "level": "yes",
+      "reason": "Single-seed ablation underlies the placement result"
+     },
+     "full": {
+      "item": "Z3-W2",
+      "level": "yes",
+      "reason": "Placement benefit rests on one training seed"
+     }
+    },
+    "I8": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z3-W9",
+      "level": "yes",
+      "reason": "Higher GPU-hours and asks for source of costs"
+     }
+    },
+    "I9": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I10": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I11": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I12": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z3-W4",
+      "level": "yes",
+      "reason": "Asks to evaluate the proposed Sec 3.3 multi-endpoint control"
+     }
+    },
+    "I13": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z3-W4",
+      "level": "yes",
+      "reason": "Fixed ManiSkill training noise vs Gaussian evaluation discrepancy"
+     }
+    },
+    "I14": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I15": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": "Z3-W8",
+      "level": "partial",
+      "reason": "Notation/clarity of losses, not the specific stop-gradient/beta/derivation points"
+     }
+    },
+    "I16": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    },
+    "I17": {
+     "top3": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     },
+     "full": {
+      "item": null,
+      "level": "no",
+      "reason": "no item addresses this issue"
+     }
+    }
+   },
+   "items": {
+    "Z3-T1": {
+     "list": "top3",
+     "summary": "Baseline sensitivity: gain shrinks to 2.2 at 4 steps, comparable to repeat variation",
+     "matches": {
+      "I3": "yes",
+      "I6": "yes"
+     }
+    },
+    "Z3-T2": {
+     "list": "top3",
+     "summary": "Mechanism identification: single-seed ablation bundles time schedule with density, no endpoint-on-student-states control, no placement benefit at 8 steps",
+     "matches": {
+      "I5": "yes",
+      "I7": "yes"
+     }
+    },
+    "Z3-T3": {
+     "list": "top3",
+     "summary": "Marginal novelty: teacher-velocity regression and on-trajectory queries have close precedents; online value unresolved",
+     "matches": {
+      "I1": "yes"
+     }
+    },
+    "Z3-W1": {
+     "list": "full",
+     "summary": "Gain depends on action-chunk baseline solver setting; 4-step 2.2 vs 2.5 variation; PPO optimizer settings",
+     "matches": {
+      "I3": "yes",
+      "I6": "yes"
+     }
+    },
+    "Z3-W2": {
+     "list": "full",
+     "summary": "Ablation entangles target, density, placement; interpolant control ties PVD at 8 steps; 4.4 placement gain from one seed",
+     "matches": {
+      "I5": "yes",
+      "I7": "yes"
+     }
+    },
+    "Z3-W3": {
+     "list": "full",
+     "summary": "Incremental contribution: pi-Flow, Shallow-pi, Flow-OPD; online interaction value",
+     "matches": {
+      "I1": "yes"
+     }
+    },
+    "Z3-W4": {
+     "list": "full",
+     "summary": "ManiSkill fixed training noise vs Gaussian evaluation; run Gaussian training; test Sec 3.3 multi-endpoint control",
+     "matches": {
+      "I13": "yes",
+      "I12": "yes"
+     }
+    },
+    "Z3-W5": {
+     "list": "full",
+     "summary": "Teacher solver quality and grid shift: 2-step PVD matches 34.1% teacher, DAgger 4-step endpoints",
+     "matches": {
+      "I4": "yes",
+      "I3": "yes"
+     }
+    },
+    "Z3-W6": {
+     "list": "full",
+     "summary": "CALVIN holdout protocol underspecified",
+     "matches": "none"
+    },
+    "Z3-W7": {
+     "list": "full",
+     "summary": "Uncertainty thin: two Meta-World seeds, seed-0 solver and target controls",
+     "matches": {
+      "I7": "yes",
+      "I6": "partial"
+     }
+    },
+    "Z3-W8": {
+     "list": "full",
+     "summary": "Loss support and reduction unclear (masks) and relation to Prop 1",
+     "matches": {
+      "I15": "partial"
+     }
+    },
+    "Z3-W9": {
+     "list": "full",
+     "summary": "Compute: 17/25/41% higher GPU-hours; identify student/teacher/rollout costs",
+     "matches": {
+      "I8": "yes"
+     }
+    },
+    "Z3-W10": {
+     "list": "full",
+     "summary": "Metric interpretation: success once vs at end; CALVIN conditional rates",
+     "matches": "none"
+    },
+    "Z3-W11": {
+     "list": "full",
+     "summary": "Scope of generalization narrow: one architecture/lineage; scope conclusions",
+     "matches": {
+      "I2": "yes"
+     }
+    },
+    "Z3-W12": {
+     "list": "full",
+     "summary": "Verification depends on absent materials",
+     "matches": "none"
+    }
+   },
+   "metrics": {
+    "main": {
+     "top3_recall": 0.2941,
+     "top3_recall_consensus": 1.0,
+     "top3_recall_weighted": 0.4286,
+     "full_recall": 0.6176,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.6905,
+     "precision": 0.7083
+    },
+    "partial_0": {
+     "top3_recall": 0.2941,
+     "top3_recall_consensus": 1.0,
+     "top3_recall_weighted": 0.4286,
+     "full_recall": 0.5882,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.6667,
+     "precision": 0.6667
+    },
+    "partial_1": {
+     "top3_recall": 0.2941,
+     "top3_recall_consensus": 1.0,
+     "top3_recall_weighted": 0.4286,
+     "full_recall": 0.6471,
+     "full_recall_consensus": 1.0,
+     "full_recall_weighted_by_n_reviewers": 0.7143,
+     "precision": 0.75
+    }
+   }
+  }
+ },
+ "human_baseline": {
+  "method": "For each Rk: targets = issues raised by at least one other reviewer; Rk's top3 = first three of per_reviewer[Rk], full = all; Rk's items are real issues matched to targets (same id = yes; cross-issue partials: I3/I4, I3/I6, I5/I7, I6/I7, I8/I9, I11/I2). AI reviews scored against the same targets; mean over k.",
+  "per_reviewer": {
+   "main": {
+    "R1": {
+     "targets": [
+      "I1",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human": {
+      "top3_recall": 0.2188,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.2188,
+      "full_recall_consensus": 0.6667
+     },
+     "Z1": {
+      "top3_recall": 0.2812,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.5312,
+      "full_recall_consensus": 1.0
+     },
+     "Z2": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.5625,
+      "full_recall_consensus": 1.0
+     },
+     "Z3": {
+      "top3_recall": 0.3125,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.5938,
+      "full_recall_consensus": 1.0
+     }
+    },
+    "R2": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I7",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human": {
+      "top3_recall": 0.1538,
+      "top3_recall_consensus": 0.5,
+      "full_recall": 0.1923,
+      "full_recall_consensus": 0.6667
+     },
+     "Z1": {
+      "top3_recall": 0.1538,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.4615,
+      "full_recall_consensus": 1.0
+     },
+     "Z2": {
+      "top3_recall": 0.1538,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.5,
+      "full_recall_consensus": 1.0
+     },
+     "Z3": {
+      "top3_recall": 0.2308,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.5,
+      "full_recall_consensus": 1.0
+     }
+    },
+    "R3": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8"
+     ],
+     "human": {
+      "top3_recall": 0.375,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.6875,
+      "full_recall_consensus": 1.0
+     },
+     "Z1": {
+      "top3_recall": 0.5625,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.9375,
+      "full_recall_consensus": 1.0
+     },
+     "Z2": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.9375,
+      "full_recall_consensus": 1.0
+     },
+     "Z3": {
+      "top3_recall": 0.625,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0
+     }
+    }
+   },
+   "partial_0": {
+    "R1": {
+     "targets": [
+      "I1",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human": {
+      "top3_recall": 0.125,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.125,
+      "full_recall_consensus": 0.6667
+     },
+     "Z1": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.375,
+      "full_recall_consensus": 1.0
+     },
+     "Z2": {
+      "top3_recall": 0.1875,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.5,
+      "full_recall_consensus": 1.0
+     },
+     "Z3": {
+      "top3_recall": 0.3125,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.5625,
+      "full_recall_consensus": 1.0
+     }
+    },
+    "R2": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I7",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human": {
+      "top3_recall": 0.0769,
+      "top3_recall_consensus": 0.3333,
+      "full_recall": 0.1538,
+      "full_recall_consensus": 0.6667
+     },
+     "Z1": {
+      "top3_recall": 0.1538,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.3077,
+      "full_recall_consensus": 1.0
+     },
+     "Z2": {
+      "top3_recall": 0.1538,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.4615,
+      "full_recall_consensus": 1.0
+     },
+     "Z3": {
+      "top3_recall": 0.2308,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.4615,
+      "full_recall_consensus": 1.0
+     }
+    },
+    "R3": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8"
+     ],
+     "human": {
+      "top3_recall": 0.25,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.375,
+      "full_recall_consensus": 1.0
+     },
+     "Z1": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.875,
+      "full_recall_consensus": 1.0
+     },
+     "Z2": {
+      "top3_recall": 0.375,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.875,
+      "full_recall_consensus": 1.0
+     },
+     "Z3": {
+      "top3_recall": 0.625,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0
+     }
+    }
+   },
+   "partial_1": {
+    "R1": {
+     "targets": [
+      "I1",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human": {
+      "top3_recall": 0.3125,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.3125,
+      "full_recall_consensus": 0.6667
+     },
+     "Z1": {
+      "top3_recall": 0.3125,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.6875,
+      "full_recall_consensus": 1.0
+     },
+     "Z2": {
+      "top3_recall": 0.3125,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.625,
+      "full_recall_consensus": 1.0
+     },
+     "Z3": {
+      "top3_recall": 0.3125,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.625,
+      "full_recall_consensus": 1.0
+     }
+    },
+    "R2": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I7",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17"
+     ],
+     "human": {
+      "top3_recall": 0.2308,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.2308,
+      "full_recall_consensus": 0.6667
+     },
+     "Z1": {
+      "top3_recall": 0.1538,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.6154,
+      "full_recall_consensus": 1.0
+     },
+     "Z2": {
+      "top3_recall": 0.1538,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 0.5385,
+      "full_recall_consensus": 1.0
+     },
+     "Z3": {
+      "top3_recall": 0.2308,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 0.5385,
+      "full_recall_consensus": 1.0
+     }
+    },
+    "R3": {
+     "targets": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8"
+     ],
+     "human": {
+      "top3_recall": 0.5,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0
+     },
+     "Z1": {
+      "top3_recall": 0.625,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0
+     },
+     "Z2": {
+      "top3_recall": 0.625,
+      "top3_recall_consensus": 0.6667,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0
+     },
+     "Z3": {
+      "top3_recall": 0.625,
+      "top3_recall_consensus": 1.0,
+      "full_recall": 1.0,
+      "full_recall_consensus": 1.0
+     }
+    }
+   }
+  },
+  "mean": {
+   "main": {
+    "human": {
+     "top3_recall": 0.2492,
+     "top3_recall_consensus": 0.6111,
+     "full_recall": 0.3662,
+     "full_recall_consensus": 0.7778
+    },
+    "Z1": {
+     "top3_recall": 0.3325,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.6434,
+     "full_recall_consensus": 1.0
+    },
+    "Z2": {
+     "top3_recall": 0.3013,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.6667,
+     "full_recall_consensus": 1.0
+    },
+    "Z3": {
+     "top3_recall": 0.3894,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.6979,
+     "full_recall_consensus": 1.0
+    }
+   },
+   "partial_0": {
+    "human": {
+     "top3_recall": 0.1506,
+     "top3_recall_consensus": 0.5556,
+     "full_recall": 0.2179,
+     "full_recall_consensus": 0.7778
+    },
+    "Z1": {
+     "top3_recall": 0.3013,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.5192,
+     "full_recall_consensus": 1.0
+    },
+    "Z2": {
+     "top3_recall": 0.2388,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.6122,
+     "full_recall_consensus": 1.0
+    },
+    "Z3": {
+     "top3_recall": 0.3894,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.6747,
+     "full_recall_consensus": 1.0
+    }
+   },
+   "partial_1": {
+    "human": {
+     "top3_recall": 0.3478,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.5144,
+     "full_recall_consensus": 0.7778
+    },
+    "Z1": {
+     "top3_recall": 0.3638,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.7676,
+     "full_recall_consensus": 1.0
+    },
+    "Z2": {
+     "top3_recall": 0.3638,
+     "top3_recall_consensus": 0.6667,
+     "full_recall": 0.7212,
+     "full_recall_consensus": 1.0
+    },
+    "Z3": {
+     "top3_recall": 0.3894,
+     "top3_recall_consensus": 1.0,
+     "full_recall": 0.7212,
+     "full_recall_consensus": 1.0
+    }
+   }
+  }
+ }
+}
