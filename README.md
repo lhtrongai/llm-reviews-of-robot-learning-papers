@@ -8,8 +8,8 @@ This repository holds the code, prompts, harness, grading rubric, protocol and g
 
 - Sample: 20 ICLR 2027 robot-learning submissions (plus 2 pilot papers), stratified into low, mid and high score tiers by the mean reviewer score at freeze time (7 low, 7 mid, 6 high). Reviews were frozen at selection and not opened until all runs were done. All models in the study have knowledge cutoffs before the reviews were written.
 - Arms (same paper text, same prompt frame, at most 15 web searches and 15 fetches per run):
-  - A: review skill without the complaint catalog (skill commit `3b6196d`).
-  - B: review skill with the complaint catalog (skill commit `e06dca9`, version 1.3.2).
+  - A: base release of the review skill, without the complaint catalog (skill commit `3b6196d`).
+  - B: release 1.3.2 of the review skill (skill commit `e06dca9`), which adds the complaint catalog, new ranking rules and longer instructions. A versus B compares two whole releases, not the catalog alone.
   - C: same model, no skill, generic reviewer prompt.
   - D: human baseline. Each real reviewer is treated as a "prediction" of the other reviewers' complaints.
 - Models and harnesses:
@@ -25,7 +25,7 @@ This repository holds the code, prompts, harness, grading rubric, protocol and g
 | Claude Opus 5.5 (high) | 50.1 | 43.6 | 48.2 | -6.5 [-10.3, -2.4] |
 | GPT-6.2 Sol (max) | 34.9 | 35.6 | 32.2 | +0.7 [-2.2, +3.4] |
 
-Adding the complaint catalog lowered Claude's Top-3 recall, replicating the earlier pilot test. The drop does not appear in GPT. Both skill arms are more precise than the no-skill arm for both models. Full tables: `results/step2a_claude/results_2a.md`, `results/step2b_gpt/results_2b_gpt.md`, `results/step2b_carbon/results_2b_carbon.md`.
+Switching from the base release (A) to release 1.3.2 (B) lowered Claude's Top-3 recall, replicating the earlier pilot test. B changes several parts at once (the complaint catalog, new ranking rules and longer instructions), so the drop is not evidence that the catalog alone causes it. The drop does not appear in GPT. Both skill arms are more precise than the no-skill arm for both models. Full tables: `results/step2a_claude/results_2a.md`, `results/step2b_gpt/results_2b_gpt.md`, `results/step2b_carbon/results_2b_carbon.md`.
 
 ## Layout
 
