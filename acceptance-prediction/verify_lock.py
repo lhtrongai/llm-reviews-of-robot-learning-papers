@@ -3,7 +3,9 @@
 Files marked "substituted" in public_vs_locked_sha256.tsv had local paths and one internal study code
 replaced by the fixed table in substitutions.json; this script undoes the table and checks that the
 result has the locked sha256. Run from this folder: python3 verify_lock.py"""
-import csv, hashlib, json, sys
+import csv, hashlib, json, os, sys
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 subs = json.load(open("substitutions.json"))
 bad = 0
 for r in csv.DictReader(open("public_vs_locked_sha256.tsv"), delimiter="\t"):
