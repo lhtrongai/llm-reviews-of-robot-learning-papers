@@ -1,0 +1,422 @@
+{
+ "S1123": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S1411": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S1501": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S1544": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 3
+ },
+ "S1622": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S1882": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S1948": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 3
+ },
+ "S1999": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S2012": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S2081": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S2184": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S2333": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S2484": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 3
+ },
+ "S2507": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S2731": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S2807": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S2868": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 3
+ },
+ "S2927": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S3037": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S3306": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S3703": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 3
+ },
+ "S3789": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S3839": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S3845": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 3
+ },
+ "S3855": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 3
+ },
+ "S4006": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S4018": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 3
+ },
+ "S4040": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S4063": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S4264": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S4281": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S4380": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 3
+ },
+ "S4402": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 3
+ },
+ "S4523": {
+  "scale_min": 1,
+  "scale_max": 10,
+  "band_low": 3,
+  "band_high": 5,
+  "lean_level": 3
+ },
+ "S4538": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S4908": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S5294": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S5810": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 3
+ },
+ "S5904": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S5979": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S5992": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S6145": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S6314": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S6509": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S6560": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S6605": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 3
+ },
+ "S6733": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S6894": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 3
+ },
+ "S6938": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S7197": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 3
+ },
+ "S7615": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S7666": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S8422": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S9335": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 3
+ },
+ "S9352": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S9479": {
+  "scale_min": 1,
+  "scale_max": 10,
+  "band_low": 3,
+  "band_high": 5,
+  "lean_level": 3
+ },
+ "S9560": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S9799": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S9879": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ },
+ "S9987": {
+  "scale_min": 1,
+  "scale_max": 10,
+  "band_low": 4,
+  "band_high": 5,
+  "lean_level": 3
+ }
+}

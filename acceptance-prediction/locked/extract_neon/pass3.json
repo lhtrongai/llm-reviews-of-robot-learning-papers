@@ -1,0 +1,51 @@
+{
+ "S2484": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S2868": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S3845": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S3855": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S4402": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S6605": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 2,
+  "band_high": 3,
+  "lean_level": 2
+ },
+ "S7197": {
+  "scale_min": 1,
+  "scale_max": 4,
+  "band_low": 1,
+  "band_high": 2,
+  "lean_level": 2
+ }
+}

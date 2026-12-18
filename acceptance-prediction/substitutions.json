@@ -1,0 +1,46 @@
+[
+ [
+  "/mnt/project-files/rpr13/extract_neon/normalized/",
+  "<runs>/neon_normalized/"
+ ],
+ [
+  "/mnt/project-files/rpr12/runs/rpr12_runs/",
+  "<runs>/s2_claude/"
+ ],
+ [
+  "/mnt/project-files/rpr12/gpt_runs/unz/",
+  "<runs>/s2_gpt/"
+ ],
+ [
+  "/mnt/project-files/rpr13/runs/rpr13_runs/",
+  "<runs>/s3_claude/"
+ ],
+ [
+  "/mnt/project-files/rpr13/gpt_runs/unz/",
+  "<runs>/s3_gpt/"
+ ],
+ [
+  "/mnt/project-files/rpr04/runs/",
+  "<runs>/s1_claude_part1/"
+ ],
+ [
+  "/home/user/x13/r6/rpr06/runs/",
+  "<runs>/s1_claude_part2/"
+ ],
+ [
+  "/home/user/x13/s1g/rpr_iclr_gpt/",
+  "<runs>/s1_gpt/"
+ ],
+ [
+  "/home/user/x13/s1g/rpr_iclr_carbon/",
+  "<runs>/s1_carbon/"
+ ],
+ [
+  "/mnt/project-files/rpr20/final/",
+  "<runs>/neon_raw/"
+ ],
+ [
+  "RPR 13",
+  "Acceptance-prediction study"
+ ]
+]
