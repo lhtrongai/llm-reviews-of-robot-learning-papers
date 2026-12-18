@@ -2,7 +2,7 @@
 
 This folder holds the follow-up study to the main study in this repository. The main study asks whether an LLM reviewer catches the complaints that real reviewers raise. This one asks whether the score in an LLM review ranks papers the way the reviewers and area chairs of ICLR 2027 did.
 
-**Status.** All AI scores were extracted and locked by SHA-256 before ICLR 2027 decisions became public (lock deadline 15/12/2026 23:59 UTC+7; decisions became public on OpenReview on 17/12/2026). Scoring against the decisions is in progress. Results will be added here.
+**Status.** All AI scores were extracted and locked by SHA-256 before ICLR 2027 decisions became public (lock deadline 15/12/2026 23:59 UTC+7; decisions became public on OpenReview on 17/12/2026). Outcomes were fetched on 17/12/2026 13:05 UTC and scored on 18/12/2026 with the locked `analysis.py`, unchanged.
 
 ## Design in brief
 
@@ -14,6 +14,25 @@ This folder holds the follow-up study to the main study in this repository. The 
 - Human variables: mean final reviewer rating (1-4 scale) and the accept/reject decision, fetched after decisions in one batch.
 - Analysis (fixed before decisions): Spearman rho between `p_score` and mean rating (H1), AUC of `p_score` for acceptance (H2, primary only with at least 8 accepts and 8 non-accepts), and the AI against a single held-out human reviewer (H3, leave-one-reviewer-out). Bootstrap over papers, 10,000 resamples, seed 20261216.
 
+## Results
+
+The score in the primary arm ranks papers in the same direction as the ICLR reviewers, but it does not separate accepted from rejected papers by the registered criterion, and a single human reviewer predicts the decision better.
+
+| Test (Claude A, N = 60) | Estimate | 95% CI | Registered verdict |
+|---|---|---|---|
+| H1: Spearman rho, `p_score` vs mean final rating | 0.444 | [0.192, 0.662] | Supported (CI above 0) |
+| H2: AUC of `p_score` for acceptance (15 accepted, 45 not) | 0.681 | [0.500, 0.851] | Not supported (lower bound not above 0.5) |
+| H3: rho of AI minus rho of one held-out reviewer | -0.116 (0.420 vs 0.536) | [-0.403, 0.188] | Not separable at this N |
+| H3: AUC of AI minus AUC of one held-out reviewer | -0.220 (0.681 vs 0.900) | [-0.416, -0.031] | AI worse than one reviewer |
+
+- Reference points: the mean reviewer rating gives an AUC of 0.991 for the decision; always predicting reject is right for 75% of papers.
+- H2 sits on the boundary. Dropping the one withdrawn paper (registered sensitivity analysis) moves the lower bound to 0.501. The verdict follows the primary analysis, in which the withdrawn paper counts as not accepted.
+- Secondary arms, descriptive only: GPT A (N = 59) rho 0.243 [-0.009, 0.472], AUC 0.560 [0.414, 0.695]; Neon A (N = 60, different harness) rho 0.514 [0.307, 0.682], AUC 0.728 [0.585, 0.857].
+- Exploratory: adding `p_score` to the mean rating in a logistic model of the decision does not improve it (likelihood ratio 0.187, p = 0.67). Claude A leans reject (lean level 2 or 3) on every paper.
+- `p_score` takes few distinct values (8 for Claude A, 4 for GPT A and Neon A), so many papers tie, which limits both rho and AUC.
+
+All numbers, including the sensitivity analyses, per-group results and paired arm differences, are in `results/results.json`. Its two verdict strings are in Vietnamese without diacritics: "khong tach duoc voi N nay" (not separable at this N) and "AI kem hon mot reviewer" (AI worse than one reviewer).
+
 ## Layout
 
 | Path | Contents |
@@ -23,8 +42,19 @@ This folder holds the follow-up study to the main study in this repository. The 
 | `scripts/` | `extract.py` (blind snippets and combine), `EXTRACT_PROMPT.md`, `normalize_neon.py`, `analysis.py` (numpy only), `make_fake.py` and a fake-data test, `build_human.py` (outcome table). |
 | `locked/extract_main/` | Locked extraction for Claude and GPT arms (263 reviews): `predictions.tsv`, the three extractor passes, sealed code mapping, review hashes, `LOCK_SHA256.txt`. |
 | `locked/extract_neon/` | The same for the Neon arm (60 reviews). |
+| `results/human.tsv` | Outcome table by label: reviewer ratings at fetch time and at freeze time, decision, venue. |
+| `results/results.json` | Output of `scripts/analysis.py` on the locked predictions and `results/human.tsv` (see Reproducing the results below). |
 | `LOCK_ALL.txt` | Master lock: hashes of both lock lists, the scripts and the protocol, with the lock time. |
 | `public_vs_locked_sha256.tsv`, `substitutions.json`, `verify_lock.py` | How the public copies relate to the locked files (see below). |
+
+## Reproducing the results
+
+```
+{ cat locked/extract_main/predictions.tsv; tail -n +2 locked/extract_neon/predictions.tsv; } > all_predictions.tsv
+python3 scripts/analysis.py all_predictions.tsv results/human.tsv out/ --boot 10000
+```
+
+This rebuilds `results/results.json` byte for byte (SHA-256 01b27ed0f833bd2e7d8e28019493a943399aa57112db0ad420c64a1fc1c0f180). The script needs only Python 3 and numpy; the seed is fixed inside.
 
 ## Checking the lock
 
@@ -33,4 +63,3 @@ Most files here are byte-identical to the locked files. Files that held local pa
 ## Held back for now
 
 - Mapping from labels to OpenReview ids, paper text, full AI review texts, the blind score snippets (`snippets.tar`, hashes listed) and the normalised Neon reviews. These follow the main study's release.
-- Outcome table and results, until scoring is finished.
